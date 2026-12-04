@@ -16,7 +16,7 @@ test('capture original 3D Lagos run, authored obstacle and mobile screenshot ref
   page.on('pageerror',e=>errors.push(e.message));
   const reset=await page.request.post(ROOT+'/eko/control',{data:{resetPreview:true,mode:'player',outfit:'lagos-streetwear'}});
   expect(reset.ok()).toBeTruthy();
-  await page.goto(ROOT+'/eko/',{waitUntil:'domcontentloaded'});
+  await page.goto(ROOT+'/eko/legacy',{waitUntil:'domcontentloaded'});
   await expect(page.locator('#connection')).toContainText('CONNECTED',{timeout:25000});
   await expect(page.locator('#state')).toHaveText('RUN LIVE');
   // Let any prior semantic-event toast settle so the screenshot is an honest
@@ -59,7 +59,7 @@ test('capture original 3D Lagos run, authored obstacle and mobile screenshot ref
 test('capture real portrait visual reference without overlaid active AI controls',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.request.post(ROOT+'/eko/control',{data:{resetPreview:true,mode:'ai',outfit:'lagos-streetwear'}});
-  await page.goto(ROOT+'/eko/',{waitUntil:'domcontentloaded'});
+  await page.goto(ROOT+'/eko/legacy',{waitUntil:'domcontentloaded'});
   await expect(page.locator('#connection')).toContainText('CONNECTED',{timeout:25000});
   await expect(page.locator('[data-control="Space"]')).toBeHidden();
   await expect.poll(async()=>page.evaluate(()=>window.__EKO_VISUAL_AUDIT__?.()?.character.inFrame),{timeout:17000}).toBe(true);

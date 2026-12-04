@@ -1,0 +1,2361 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "opened": "2026-12-04T16:18:24.318Z",
+  "errors": [],
+  "events": [
+    {
+      "name": "00-menu",
+      "at": "2026-12-04T16:18:25.968Z",
+      "elapsedMs": 1651,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 20,
+          "drawCalls": 26,
+          "triangles": 55366,
+          "geometries": 26,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "lagos-streetwear",
+          "drawCalls": 8,
+          "triangles": 10322,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        }
+      ]
+    },
+    {
+      "name": "01-wardrobe",
+      "at": "2026-12-04T16:18:28.557Z",
+      "elapsedMs": 4239,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 42,
+          "drawCalls": 26,
+          "triangles": 55366,
+          "geometries": 26,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "lagos-streetwear",
+          "drawCalls": 8,
+          "triangles": 10322,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        },
+        {
+          "id": "",
+          "text": "×",
+          "width": 40,
+          "height": 40,
+          "x": 326,
+          "y": 24,
+          "font": "25px"
+        },
+        {
+          "id": "",
+          "text": "Mainland original\nStreetwear · ready to run",
+          "width": 165,
+          "height": 138,
+          "x": 24,
+          "y": 170.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Sunday blue\nAgbada & fila inspired",
+          "width": 165,
+          "height": 138,
+          "x": 201,
+          "y": 170.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Golden heritage\nIsi agu & red cap inspired",
+          "width": 165,
+          "height": 138,
+          "x": 24,
+          "y": 320.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Northern light\nBaban riga inspired",
+          "width": 165,
+          "height": 138,
+          "x": 201,
+          "y": 320.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "MAKE IT MINE\n✓",
+          "width": 342,
+          "height": 53,
+          "x": 24,
+          "y": 501.328125,
+          "font": "11px"
+        }
+      ]
+    },
+    {
+      "name": "02-wardrobe-selected",
+      "at": "2026-12-04T16:18:33.707Z",
+      "elapsedMs": 9389,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 65,
+          "drawCalls": 25,
+          "triangles": 54976,
+          "geometries": 27,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        },
+        {
+          "id": "",
+          "text": "×",
+          "width": 40,
+          "height": 40,
+          "x": 326,
+          "y": 24,
+          "font": "25px"
+        },
+        {
+          "id": "",
+          "text": "Mainland original\nStreetwear · ready to run",
+          "width": 165,
+          "height": 138,
+          "x": 24,
+          "y": 170.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Sunday blue\nAgbada & fila inspired",
+          "width": 165,
+          "height": 138,
+          "x": 201,
+          "y": 170.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Golden heritage\nIsi agu & red cap inspired",
+          "width": 165,
+          "height": 138,
+          "x": 24,
+          "y": 320.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "Northern light\nBaban riga inspired",
+          "width": 165,
+          "height": 138,
+          "x": 201,
+          "y": 320.140625,
+          "font": "16px"
+        },
+        {
+          "id": "",
+          "text": "MAKE IT MINE\n✓",
+          "width": 342,
+          "height": 53,
+          "x": 24,
+          "y": 501.328125,
+          "font": "11px"
+        }
+      ]
+    },
+    {
+      "name": "03-outfit-menu",
+      "at": "2026-12-04T16:18:39.404Z",
+      "elapsedMs": 15086,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 88,
+          "drawCalls": 25,
+          "triangles": 54976,
+          "geometries": 27,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        }
+      ]
+    },
+    {
+      "name": "04-settings",
+      "at": "2026-12-04T16:18:42.446Z",
+      "elapsedMs": 18128,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 111,
+          "drawCalls": 25,
+          "triangles": 54976,
+          "geometries": 27,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        },
+        {
+          "id": "",
+          "text": "×",
+          "width": 40,
+          "height": 40,
+          "x": 326,
+          "y": 24,
+          "font": "25px"
+        },
+        {
+          "id": "quality",
+          "text": "Light\nBalanced\nRich",
+          "width": 86,
+          "height": 40,
+          "x": 280,
+          "y": 140.75,
+          "font": "10px"
+        },
+        {
+          "id": "condition",
+          "text": "Morning\nAfternoon\nGolden hour\nAfter dark\nRainfall",
+          "width": 100,
+          "height": 40,
+          "x": 266,
+          "y": 215.75,
+          "font": "10px"
+        },
+        {
+          "id": "sound",
+          "text": "OFF",
+          "width": 63,
+          "height": 38,
+          "x": 303,
+          "y": 290.75,
+          "font": "10px"
+        },
+        {
+          "id": "reduced-motion",
+          "text": "OFF",
+          "width": 63,
+          "height": 38,
+          "x": 303,
+          "y": 363.75,
+          "font": "10px"
+        },
+        {
+          "id": "touch-buttons",
+          "text": "OFF",
+          "width": 63,
+          "height": 38,
+          "x": 303,
+          "y": 436.75,
+          "font": "10px"
+        },
+        {
+          "id": "difficulty",
+          "text": "Easy rhythm\nStreet smart\nFull flow",
+          "width": 102,
+          "height": 40,
+          "x": 264,
+          "y": 509.75,
+          "font": "10px"
+        },
+        {
+          "id": "practice",
+          "text": "Yaba Morning\nBalogun Market\nMarina Drive\nOshodi Interchange\nVictoria Island\nBridge Run",
+          "width": 342,
+          "height": 40,
+          "x": 24,
+          "y": 634.75,
+          "font": "10px"
+        },
+        {
+          "id": "start-practice",
+          "text": "EXPLORE THIS DISTRICT\n→",
+          "width": 342,
+          "height": 55,
+          "x": 24,
+          "y": 686.75,
+          "font": "11px"
+        }
+      ]
+    },
+    {
+      "name": "05-journey",
+      "at": "2026-12-04T16:18:44.854Z",
+      "elapsedMs": 20536,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": -1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 144,
+          "drawCalls": 25,
+          "triangles": 54976,
+          "geometries": 27,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.08959221843162,
+          "centerX": 147.5152377218252
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 20.600000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": null,
+        "worker": {},
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        },
+        {
+          "id": "",
+          "text": "×",
+          "width": 40,
+          "height": 40,
+          "x": 326,
+          "y": 24,
+          "font": "25px"
+        }
+      ]
+    },
+    {
+      "name": "06-run-touch",
+      "at": "2026-12-04T16:18:47.395Z",
+      "elapsedMs": 23077,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "hud",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 166,
+          "drawCalls": 34,
+          "triangles": 57934,
+          "geometries": 32,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 14,
+            "p50": 166.70000000000073,
+            "p95": 383.3000000000029,
+            "p99": 383.3000000000029,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "run",
+          "stridePhase": 0.31855247807714093,
+          "footContacts": [
+            false,
+            false
+          ],
+          "heightPx": 168.22371798562938,
+          "centerX": 194.99956668845965
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 191.14352711399886,
+          "backDistance": 32.856472886001136,
+          "triangles": 44884,
+          "geometryBytes": 4230120,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 21.5,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 171,
+          "distance": 34.272772,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 340,
+          "coinCount": 0,
+          "lives": 3,
+          "phase": "running",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 0,
+            "stumbleTicks": 0,
+            "grounded": true,
+            "action": "run"
+          },
+          "visibleHazards": 5
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 171,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 3.8999999999068677,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 5,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 0,
+          "observedEventLatencyMs": {
+            "count": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "pause",
+          "text": "Ⅱ",
+          "width": 38,
+          "height": 38,
+          "x": 336,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "",
+          "text": "←",
+          "width": 48,
+          "height": 48,
+          "x": 78,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↑",
+          "width": 48,
+          "height": 48,
+          "x": 140,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↓",
+          "width": 48,
+          "height": 48,
+          "x": 202,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "→",
+          "width": 48,
+          "height": 48,
+          "x": 264,
+          "y": 700,
+          "font": "26px"
+        }
+      ]
+    },
+    {
+      "name": "07-jump",
+      "at": "2026-12-04T16:18:50.177Z",
+      "elapsedMs": 25859,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "hud",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 182,
+          "drawCalls": 32,
+          "triangles": 55732,
+          "geometries": 32,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 30,
+            "p50": 149.90000000000146,
+            "p95": 350,
+            "p99": 383.3000000000029,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "stumble",
+          "stridePhase": 0.1519927173076887,
+          "footContacts": [
+            false,
+            false
+          ],
+          "heightPx": 168.2236749904501,
+          "centerX": 194.9999999927557
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 203.20963787000002,
+          "backDistance": 20.790362129999984,
+          "triangles": 44626,
+          "geometryBytes": 4202256,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 13.100000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 280,
+          "distance": 54.806203,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 580,
+          "coinCount": 0,
+          "lives": 2,
+          "phase": "running",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 5,
+            "stumbleTicks": 0,
+            "grounded": true,
+            "action": "run"
+          },
+          "visibleHazards": 3
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 280,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 3.8999999999068677,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 4,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 1,
+          "observedEventLatencyMs": {
+            "count": 1,
+            "p50": 51.39999999990687,
+            "p95": 51.39999999990687,
+            "p99": 51.39999999990687,
+            "max": 51.39999999990687
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "pause",
+          "text": "Ⅱ",
+          "width": 38,
+          "height": 38,
+          "x": 336,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "",
+          "text": "←",
+          "width": 48,
+          "height": 48,
+          "x": 78,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↑",
+          "width": 48,
+          "height": 48,
+          "x": 140,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↓",
+          "width": 48,
+          "height": 48,
+          "x": 202,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "→",
+          "width": 48,
+          "height": 48,
+          "x": 264,
+          "y": 700,
+          "font": "26px"
+        }
+      ]
+    },
+    {
+      "name": "08-slide",
+      "at": "2026-12-04T16:18:52.661Z",
+      "elapsedMs": 28343,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "hud",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 208,
+          "drawCalls": 33,
+          "triangles": 56330,
+          "geometries": 34,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 56,
+            "p50": 83.29999999999927,
+            "p95": 350,
+            "p99": 383.3000000000029,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "run",
+          "stridePhase": 0.764367075000651,
+          "footContacts": [
+            false,
+            false
+          ],
+          "heightPx": 168.2236749897313,
+          "centerX": 195
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 179.2252912099966,
+          "backDistance": 44.77470879000339,
+          "triangles": 44626,
+          "geometryBytes": 4202256,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 13.100000000093132,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 394,
+          "distance": 77.613111,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 810,
+          "coinCount": 0,
+          "lives": 1,
+          "phase": "running",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 87,
+            "stumbleTicks": 21,
+            "grounded": true,
+            "action": "hit"
+          },
+          "visibleHazards": 4
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 394,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 3.8999999999068677,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 4,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 2,
+          "observedEventLatencyMs": {
+            "count": 2,
+            "p50": 25.800000000279397,
+            "p95": 25.800000000279397,
+            "p99": 25.800000000279397,
+            "max": 51.39999999990687
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "pause",
+          "text": "Ⅱ",
+          "width": 38,
+          "height": 38,
+          "x": 336,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "",
+          "text": "←",
+          "width": 48,
+          "height": 48,
+          "x": 78,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↑",
+          "width": 48,
+          "height": 48,
+          "x": 140,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "↓",
+          "width": 48,
+          "height": 48,
+          "x": 202,
+          "y": 700,
+          "font": "26px"
+        },
+        {
+          "id": "",
+          "text": "→",
+          "width": 48,
+          "height": 48,
+          "x": 264,
+          "y": 700,
+          "font": "26px"
+        }
+      ]
+    },
+    {
+      "name": "09-pause",
+      "at": "2026-12-04T16:18:54.017Z",
+      "elapsedMs": 29699,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "pause-screen",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 233,
+          "drawCalls": 31,
+          "triangles": 56028,
+          "geometries": 34,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 61,
+            "p50": 83.29999999999927,
+            "p95": 350,
+            "p99": 383.3000000000029,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "stumble",
+          "stridePhase": 0.5859219230769241,
+          "footContacts": [
+            false,
+            true
+          ],
+          "heightPx": 168.2236749897313,
+          "centerX": 195
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 206.953206,
+          "backDistance": 17.046794000000006,
+          "triangles": 44802,
+          "geometryBytes": 4221264,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 11.700000000186265,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 417,
+          "distance": 81.046794,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 890,
+          "coinCount": 0,
+          "lives": 1,
+          "phase": "paused",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 64,
+            "stumbleTicks": 0,
+            "grounded": true,
+            "action": "run"
+          },
+          "visibleHazards": 2
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 417,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 3.8999999999068677,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 0,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 2,
+          "observedEventLatencyMs": {
+            "count": 2,
+            "p50": 25.800000000279397,
+            "p95": 25.800000000279397,
+            "p99": 25.800000000279397,
+            "max": 51.39999999990687
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "resume",
+          "text": "KEEP RUNNING\n→",
+          "width": 302,
+          "height": 53,
+          "x": 44,
+          "y": 396.0625,
+          "font": "11px"
+        },
+        {
+          "id": "restart",
+          "text": "START A FRESH RUN",
+          "width": 302,
+          "height": 53,
+          "x": 44,
+          "y": 469.0625,
+          "font": "11px"
+        },
+        {
+          "id": "back-home",
+          "text": "Back to the city",
+          "width": 302,
+          "height": 35,
+          "x": 44,
+          "y": 522.0625,
+          "font": "11px"
+        }
+      ]
+    },
+    {
+      "name": "10-result",
+      "at": "2026-12-04T16:18:57.923Z",
+      "elapsedMs": 33605,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "result",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 299,
+          "drawCalls": 33,
+          "triangles": 56198,
+          "geometries": 35,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 103,
+            "p50": 66.69999999999709,
+            "p95": 216.70000000000073,
+            "p99": 350,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "failure",
+          "stridePhase": 0.36066807692307634,
+          "footContacts": [
+            false,
+            false
+          ],
+          "heightPx": 168.2236749897313,
+          "centerX": 195
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 203.724526,
+          "backDistance": 20.275474000000003,
+          "triangles": 44408,
+          "geometryBytes": 4178712,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 6.899999999906868,
+          "buildMsMax": 69.90000000037253
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 591,
+          "distance": 116.275474,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 1240,
+          "coinCount": 0,
+          "lives": 0,
+          "phase": "gameover",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 90,
+            "stumbleTicks": 24,
+            "grounded": true,
+            "action": "dead"
+          },
+          "visibleHazards": 4
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 591,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 5.900000000372529,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 5,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 2,
+          "observedEventLatencyMs": {
+            "count": 2,
+            "p50": 25.800000000279397,
+            "p95": 25.800000000279397,
+            "p99": 25.800000000279397,
+            "max": 51.39999999990687
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "run-again",
+          "text": "LET'S GO AGAIN\n→",
+          "width": 302,
+          "height": 53,
+          "x": 44,
+          "y": 534.5625,
+          "font": "11px"
+        },
+        {
+          "id": "result-home",
+          "text": "Back to the city",
+          "width": 302,
+          "height": 35,
+          "x": 44,
+          "y": 587.5625,
+          "font": "11px"
+        }
+      ]
+    },
+    {
+      "name": "11-journey-after",
+      "at": "2026-12-04T16:18:59.813Z",
+      "elapsedMs": 35495,
+      "audit": {
+        "version": "eko-endless-v1",
+        "screen": "menu",
+        "mode": "player",
+        "epoch": 1,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "rasterWidth": 390,
+          "rasterHeight": 844
+        },
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "quality": "balanced",
+        "condition": "morning",
+        "loadingMs": 1304.9000000003725,
+        "renderer": {
+          "frames": 332,
+          "drawCalls": 25,
+          "triangles": 54976,
+          "geometries": 35,
+          "textures": 4,
+          "frameIntervals": {
+            "count": 103,
+            "p50": 66.69999999999709,
+            "p95": 216.70000000000073,
+            "p99": 350,
+            "max": 449.90000000000146
+          },
+          "measurement": "rAF/render-call intervals, not physical display-present timing"
+        },
+        "hero": {
+          "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+          "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+          "outfitIds": [
+            "lagos-streetwear",
+            "yoruba-agbada-fila",
+            "igbo-isi-agu-red-cap",
+            "hausa-baban-riga-cap"
+          ],
+          "strideDistance": 5.2,
+          "contactDistance": 0.72,
+          "bones": 23,
+          "activeOutfit": "yoruba-agbada-fila",
+          "drawCalls": 7,
+          "triangles": 9932,
+          "allocatedTriangles": 14754,
+          "authoredSurfaces": 138,
+          "state": "idle",
+          "stridePhase": 0,
+          "footContacts": [
+            true,
+            true
+          ],
+          "heightPx": 169.18748474769572,
+          "centerX": 146.52870128953643
+        },
+        "city": {
+          "version": "eko-city-1",
+          "quality": "balanced",
+          "disposed": false,
+          "district": "yaba",
+          "segments": 7,
+          "segmentLength": 32,
+          "frontDistance": 192,
+          "backDistance": 32,
+          "triangles": 44644,
+          "geometryBytes": 4204200,
+          "geometries": 18,
+          "drawCallsEstimate": 19,
+          "textureBytes": 5592405.333333333,
+          "ambientPedestrians": 16,
+          "ambientTraffic": 4,
+          "buildMsLatest": 17,
+          "buildMsMax": 98.39999999990687
+        },
+        "audio": {
+          "enabled": false,
+          "activeVoices": 0,
+          "voiceLimit": 28,
+          "context": "not-created",
+          "provenance": "original-synthesized-no-samples"
+        },
+        "simulation": {
+          "tick": 591,
+          "distance": 116.275474,
+          "district": {
+            "index": 0,
+            "id": "yaba",
+            "name": "Yaba Morning"
+          },
+          "score": 1240,
+          "coinCount": 0,
+          "lives": 0,
+          "phase": "gameover",
+          "player": {
+            "x": 0,
+            "y": 0,
+            "vy": 0,
+            "vx": 0,
+            "lane": 1,
+            "targetLane": 1,
+            "slideTicks": 0,
+            "hitTicks": 90,
+            "stumbleTicks": 24,
+            "grounded": true,
+            "action": "dead"
+          },
+          "visibleHazards": 4
+        },
+        "worker": {
+          "logicalTickRate": 60,
+          "snapshotRate": 30,
+          "totalSteps": 591,
+          "decisions": 0,
+          "pilotActions": 0,
+          "maximumTickMs": 5.900000000372529,
+          "maximumDebtMs": 53,
+          "inputOverflows": 0,
+          "catchupBatches": 0,
+          "timingDebtMs": 0,
+          "intent": "You are in control"
+        },
+        "input": {
+          "sent": 2,
+          "observedEventLatencyMs": {
+            "count": 2,
+            "p50": 25.800000000279397,
+            "p95": 25.800000000279397,
+            "p99": 25.800000000279397,
+            "max": 51.39999999990687
+          },
+          "method": "DOM input to received action event; excludes actual display latency"
+        },
+        "memory": {
+          "usedJSHeapSize": 16100000,
+          "totalJSHeapSize": 33100000
+        },
+        "errors": [],
+        "contextLosses": 0
+      },
+      "targets": [
+        {
+          "id": "",
+          "text": "E\nSTREET RUN",
+          "width": 120,
+          "height": 33,
+          "x": 22,
+          "y": 24.5,
+          "font": "9px"
+        },
+        {
+          "id": "open-settings",
+          "text": "⚙",
+          "width": 42,
+          "height": 42,
+          "x": 326,
+          "y": 20,
+          "font": "22px"
+        },
+        {
+          "id": "play",
+          "text": "RUN THE CITY\n→",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 650,
+          "font": "11px"
+        },
+        {
+          "id": "watch",
+          "text": "WATCH TAYO RUN\n↗",
+          "width": 346,
+          "height": 53,
+          "x": 22,
+          "y": 712,
+          "font": "11px"
+        },
+        {
+          "id": "open-wardrobe",
+          "text": "◈ WARDROBE",
+          "width": 79.5,
+          "height": 32,
+          "x": 22,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "open-records",
+          "text": "✦ MY JOURNEY",
+          "width": 87.8125,
+          "height": 32,
+          "x": 280.1875,
+          "y": 777,
+          "font": "8px"
+        },
+        {
+          "id": "",
+          "text": "Development journal ↗",
+          "width": 74,
+          "height": 7,
+          "x": 294,
+          "y": 821,
+          "font": "6px"
+        },
+        {
+          "id": "",
+          "text": "×",
+          "width": 40,
+          "height": 40,
+          "x": 326,
+          "y": 24,
+          "font": "25px"
+        }
+      ]
+    }
+  ]
+}

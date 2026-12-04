@@ -1,5 +1,5 @@
 'use strict';
-// A development-only authoritative host. Simulations remain in the existing Eko engine.
+// Eko development host: legacy authority stays intact; the new runner owns authority in its browser worker.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -90,7 +90,7 @@ function tick() {
   }
 }
 function send(res, code, type, body, cache = 'no-store') {
-  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; frame-src 'self'" });
+  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'self' data:; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; frame-src 'self'" });
   res.end(body);
 }
 function readBody(req) {
@@ -107,7 +107,20 @@ function readBody(req) {
   });
 }
 const FILES = new Map([
-  ['/eko/', ['public/eko-run/index.html', 'text/html; charset=utf-8']],
+  ['/eko/', ['public/eko-run/endless/index.html', 'text/html; charset=utf-8']],
+  ['/eko/legacy', ['public/eko-run/index.html', 'text/html; charset=utf-8']],
+  ['/eko/endless/main.js', ['public/eko-run/endless/main.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/style.css', ['public/eko-run/endless/style.css', 'text/css; charset=utf-8']],
+  ['/eko/endless/tayo.js', ['public/eko-run/endless/tayo.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/city.js', ['public/eko-run/endless/city.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/props.js', ['public/eko-run/endless/props.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/audio.js', ['public/eko-run/endless/audio.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/profile.js', ['public/eko-run/endless/profile.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/runner-worker.js', ['public/eko-run/endless/runner-worker.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/authority.mjs', ['games/eko-street-run/src/endless/authority.mjs', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/assets/eko-sans.ttf', ['public/eko-run/endless/assets/eko-sans.ttf', 'font/ttf']],
+  ['/eko/endless/assets/eko-sans-bold.ttf', ['public/eko-run/endless/assets/eko-sans-bold.ttf', 'font/ttf']],
+  ['/eko/endless/assets/FONT-LICENSE.txt', ['public/eko-run/endless/assets/FONT-LICENSE.txt', 'text/plain; charset=utf-8']],
   ['/eko/app.js', ['public/eko-run/app.js', 'text/javascript; charset=utf-8']],
   ['/eko/theme.css', ['public/eko-run/theme.css', 'text/css; charset=utf-8']],
   ['/eko/character-craft.js', ['public/eko-run/character-craft.js', 'text/javascript; charset=utf-8']],
@@ -122,7 +135,11 @@ const FILES = new Map([
   ['/eko/hazard-sculpt.js', ['public/eko-run/hazard-sculpt.js', 'text/javascript; charset=utf-8']],
   ['/eko/district-landmarks.js', ['public/eko-run/district-landmarks.js', 'text/javascript; charset=utf-8']],
   ['/eko/camera-director.js', ['public/eko-run/camera-director.js', 'text/javascript; charset=utf-8']],
-  ['/eko/progress', ['public/eko-run/progress.html', 'text/html; charset=utf-8']],
+  ['/eko/progress/legacy', ['public/eko-run/progress.html', 'text/html; charset=utf-8']],
+  ['/eko/progress', ['public/eko-run/endless/progress.html', 'text/html; charset=utf-8']],
+  ['/eko/progress/', ['public/eko-run/endless/progress.html', 'text/html; charset=utf-8']],
+  ['/eko/endless/progress.js', ['public/eko-run/endless/progress.js', 'text/javascript; charset=utf-8']],
+  ['/eko/endless/progress.css', ['public/eko-run/endless/progress.css', 'text/css; charset=utf-8']],
   ['/eko/progress.js', ['public/eko-run/progress.js', 'text/javascript; charset=utf-8']],
   ['/eko/gauntlet.json', ['public/eko-run/gauntlet.json', 'application/json; charset=utf-8']],
   ['/vendor/three.module.js', ['node_modules/three/build/three.module.js', 'text/javascript; charset=utf-8']],
@@ -130,6 +147,16 @@ const FILES = new Map([
 ]);
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if(req.method==='GET' && url.pathname.startsWith('/eko/endless/evidence/')){
+    const evidenceRoot=path.join(ROOT,'public/eko-run/endless/evidence');
+    const file=path.resolve(evidenceRoot,url.pathname.slice('/eko/endless/evidence/'.length));
+    const mime={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.json':'application/json','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.wav':'audio/wav'}[path.extname(file)];
+    if(!file.startsWith(evidenceRoot+path.sep)||!mime||!fs.existsSync(file))return send(res,404,'text/plain','Evidence not found');
+    const stat=fs.statSync(file);if(!stat.isFile())return send(res,404,'text/plain','Evidence not found');
+    const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+    if(range){const start=Number(range[1]),end=range[2]?Math.min(Number(range[2]),stat.size-1):stat.size-1;if(start>end||start>=stat.size){res.writeHead(416,{'Content-Range':`bytes */${stat.size}`});return res.end();}res.writeHead(206,{'Content-Type':mime,'Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${stat.size}`,'Content-Length':end-start+1});return fs.createReadStream(file,{start,end}).pipe(res);}
+    res.writeHead(200,{'Content-Type':mime,'Content-Length':stat.size,'Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'});return fs.createReadStream(file).pipe(res);
+  }
   if (req.method === 'GET' && url.pathname === '/eko/health') {
     return send(res, fault ? 503 : 200, 'application/json', JSON.stringify({ status: fault ? 'quarantined' : 'ok', tick: state.tick, clients: clients.size, mode, pilot: pilot.metrics(), district: state.progression?.districtId || null }));
   }

@@ -62,11 +62,11 @@ const captures=[];
 let pendingCapture=null;
 $('open-preview').addEventListener('click',()=>{
   frame.loading='eager'; // user requested the playable preview: no lazy-delay below fold
-  if(!frame.getAttribute('src'))frame.src='/eko/';
+  if(!frame.getAttribute('src'))frame.src='/eko/legacy';
   $('open-preview').disabled=true;
   $('capture-status').textContent='Loading real 3D renderer. Wait for connection, then capture.';
 });
-$('open-game').addEventListener('click',()=>window.open('/eko/','_blank','noopener'));
+$('open-game').addEventListener('click',()=>window.open('/eko/legacy','_blank','noopener'));
 frame.addEventListener('load',()=>{
   if(!frame.getAttribute('src'))return; // ignore initial about:blank iframe load
   frame.classList.add('ready');
