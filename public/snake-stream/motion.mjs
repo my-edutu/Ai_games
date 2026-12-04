@@ -37,6 +37,21 @@ export function buildMotion(snapshot, previous, fraction = 1) {
     const old = cellPoint(previous.snake[0].cell, width, height);
     direction = { x: head.x - old.x, z: head.z - old.z };
   }
+  // Use the visible head/neck tangent during ordinary consecutive motion.
+  // The authoritative cell heading alone snaps a full quarter turn at alpha=0.
+  // Require both snapshots to contain a connected neck and local movement;
+  // portal exits and resets retain their existing discrete heading rules.
+  if (consecutive && snake.length > 1 && previous.snake?.length > 1
+      && distance(snake[0].cell, snake[1].cell, width) === 1
+      && distance(previous.snake[0].cell, previous.snake[1].cell, width) === 1
+      && distance(snake[0].cell, previous.snake[0].cell, width) <= 1
+      && distance(snake[1].cell, previous.snake[1].cell, width) <= 1
+      && paths[0]?.length > 1) {
+    const [head, neck] = paths[0];
+    const dx = head.x - neck.x, dz = head.z - neck.z;
+    const length = Math.hypot(dx, dz);
+    if (length > 0.0001) direction = { x: dx / length, z: dz / length };
+  }
   // A portal may leave a one-cell head on the far bank. The old east-facing
   // default was invented, not inferred from public motion: preserve the
   // previous contiguous head/neck heading within this SAME movement/run.
