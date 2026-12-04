@@ -33,8 +33,13 @@ for(const snippet of [
  'tagWorkSkinRange(11,brimStart);',
  'tagWorkSkinRange(11,capStart);'
 ])expect(snippet);
-const detailed=src.slice(src.indexOf('function villager(p)'),
- src.indexOf('function stoneBoulder('));
+// Optional rendering parameters must not turn a real worker into an empty
+// test slice. Locate the named declaration, then bound its original body.
+const detailedStart=src.search(/\bfunction\s+villager\s*\(/);
+const detailedEnd=src.indexOf('function stoneBoulder(',detailedStart);
+assert(detailedStart>=0&&detailedEnd>detailedStart,
+ 'Original full-detail villager body exists');
+const detailed=src.slice(detailedStart,detailedEnd);
 for(const snippet of ['tagWorkSkinRange(j,from);',
  'tagWorkSkinRange(j+1,from);','tagWorkSkinRange(j+2,from);',
  'tagWorkSkinRange(j+3,from);','tagWorkSkinRange(j+4,from);',
@@ -84,3 +89,4 @@ assert(src.includes('gl.disableVertexAttribArray(skinJointAttribute)'),
  'Bone attribute must be released after draw');
 console.log('W128 SOURCE CONTRACT PASS: '+samples+
  ' real-detail original coordinate projections, full 13-joint routing, bounded resident GPU joint integration');
+

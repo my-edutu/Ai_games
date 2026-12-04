@@ -1,0 +1,53 @@
+name: Tiny Kingdom camera visibility and matched replay
+on:
+  push:
+    branches: [feat/tiny-kingdom-post-main-gauntlet-20261031]
+    paths:
+      - public/tiny-kingdom/index.html
+      - scripts/tiny-kingdom-clipped-post-contract.cjs
+      - scripts/tiny-kingdom-courier-visibility-contract.cjs
+      - scripts/tiny-kingdom-camera-evidence.cjs
+      - .github/workflows/tiny-kingdom-camera-regression.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tiny-camera-visibility-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  camera-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Camera projection and real geometry contracts
+        run: |
+          node --test scripts/tiny-kingdom-clipped-post-contract.cjs scripts/tiny-kingdom-courier-visibility-contract.cjs
+          node scripts/tiny-kingdom-w125-camera-contract.cjs
+          node scripts/tiny-kingdom-w128-detailed-workskin-contract.cjs
+          node scripts/tiny-kingdom-w289-real-workcoat-contract.cjs
+          node scripts/tiny-kingdom-w187-camera-ray-broadphase-contract.cjs
+          node scripts/tiny-kingdom-w279-physical-eye-broadphase.cjs
+          node scripts/tiny-kingdom-w283-physical-residency.cjs
+          node --test tests/browser/tiny-kingdom-w428-controls-contract.cjs
+      - name: Fetch pinned pre-change source for identical-world comparison
+        run: git fetch --no-tags --depth=1 origin aec3e4b31de79c2393bf1e4e3759495e29af738d
+      - run: npx playwright install --with-deps chromium
+      - name: Actual 390px and desktop workday before and after
+        run: node scripts/tiny-kingdom-camera-evidence.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiny-kingdom-camera-replay-${{ github.sha }}
+          path: artifacts/tiny-kingdom-camera-regression/
+          retention-days: 14
+          if-no-files-found: warn

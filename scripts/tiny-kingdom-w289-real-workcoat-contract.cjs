@@ -31,10 +31,15 @@ const shiftA=render(feet,false,true,.4),shiftB=render(feet,false,true,-.4);
 assert.ok(shiftA.v.reduce((t,x,i)=>t+Math.abs(x-shiftB.v[i]),0)>.01,
  'real planted profession body leads cloth');
 assert.match(src.slice(src.indexOf('function renderRealVillageWorkwear('),src.indexOf('// Gauntlet 041:')),/const physical=realWorkcoatMotion\(p,rig\)/);
-const compact=src.slice(src.indexOf('function compactVillager(p){'),src.indexOf('function villager(p){'));
+const compactStart=src.search(/\bfunction\s+compactVillager\s*\(/);
+const detailedStart=src.search(/\bfunction\s+villager\s*\(/);
+assert.ok(compactStart>=0&&detailedStart>compactStart,
+ 'Original compact villager body exists independently of optional parameters');
+const compact=src.slice(compactStart,detailedStart);
 assert.match(compact,/W289 wool, skin and boots must not inherit the wooden market shader/);
 assert.match(compact,/materialScope\(MATERIAL\.GENERAL,\(\)=>\{/);
 for(const m of src.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)){
  if(m[1].trim())new vm.Script(m[1],{filename:'production-inline-html.js'});
 }
 console.log('W289 original source IK-gait dress and real human material PASS: '+front.triangles+' near-body triangles; motion vertex delta '+difference.toFixed(2)+'; no browser, FPS or milestone claim');
+

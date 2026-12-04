@@ -18,7 +18,14 @@ assert.match(html,/function requestSettlementOverview\(/);
 assert.match(html,/function getFreeCameraCollisionAudit\(/);
 assert.match(html,/function getCameraNavigationAudit\(/);
 assert.match(html,/cameraNavigationStats\.pinchGestures\+\+/);
-assert.match(html,/getCameraNavigationAudit,getFreeCameraCollisionAudit,getCamera:/);
+// Inspection methods may be interleaved with newer APIs. Assert each export,
+// without making unrelated object-property order part of the camera contract.
+const exportStart=game.indexOf('window.__tinyKingdom=');
+assert.ok(exportStart>=0,'real game inspection API exists');
+const exported=game.slice(exportStart);
+for(const name of ['getCameraNavigationAudit','getFreeCameraCollisionAudit','getCamera'])
+ assert.match(exported,new RegExp('(?:[,{]\\s*)'+name+'\\s*(?=[:,}])'),
+  name+' must remain available on the real game inspection API');
 assert.match(html,/progressCameraReturn\(wallDt\)/);
 assert.match(html,/body\[data-hud="cinema"\] #camera-tools\{display:none!important\}/);
 const start=game.indexOf('function freeCameraEyeClear(');
@@ -33,3 +40,4 @@ assert.equal(physical([12,1.5,12],realRoof),true,'unobstructed village eye is le
 assert.equal(physical([12,.65,12],[]),false,'camera cannot pass below real ground');
 assert.equal(physical([NaN,5,12],[]),false,'non-finite camera is invalid');
 console.log('W125 PASS: inline script parses; genuine physical-eye samples, world-first camera controls and replay isolation source contract');
+

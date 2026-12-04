@@ -25,7 +25,8 @@ test('W428 complete original 390px input remains accessible from a 44px compact 
   assert.match(html,new RegExp('id="'+id+'"'));
 });
 test('W428 real original citizens preserve all profession rigs and draw budget',()=>{
- const from=html.indexOf('function compactVillager(p){'),to=html.indexOf('function villager(p){',from);
+ const from=html.search(/\bfunction\s+compactVillager\s*\(/),
+  to=html.search(/\bfunction\s+villager\s*\(/);
  assert.ok(from>0&&to>from);
  const compact=html.slice(from,to);
  for(const fragment of ['taperedMedievalLimb(joint(leg.hip),joint(leg.knee)',

@@ -13,7 +13,11 @@ function extract(start,end){
  assert(a>0&&b>a,'original camera function missing: '+start);
  return html.slice(a,b);
 }
-const source=extract('const CAMERA_RAY_CELL_METERS=8,','function followRayBlockers(')+
+// Include the actual retained-envelope implementation consumed by the eye
+// and proximity queries; the exhaustive test oracles remain independent.
+const source=extract('const physicalRoofEnvelopeCache=',
+ 'function getPhysicalRoofEnvelopeResidentAudit(')+
+ extract('const CAMERA_RAY_CELL_METERS=8,','function followRayBlockers(')+
  extract('const cameraEyeCounters=', '// A clear centre ray');
 const kinds=new Set(['home','hall','granary','courier-cart','arcade','belfry','receiving-hall-post']);
 let groundHeight=0;
@@ -105,3 +109,4 @@ assert(nearAudit.exact<nearAudit.possible,
 assert.equal(nearAudit.authorityChanged,false);
 assert.equal(audit.authoritativeStateChanged,false);
 console.log('W280 source PASS: '+checked+' real camera samples parity including grown-town homes, live moved escrowed courier, 8m boundaries and invalid-index full fallback. CPU slab reduction is structural; actual frame timing, live gameplay, physical hardware 30fps and blinded experience judgement remain UNPROVEN.');
+

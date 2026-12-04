@@ -23429,6 +23429,19 @@ function documentaryWorkHandTargets(person){
    person.z+(-si*localX+co*localZ)*scale];
  });
 }
+// Hauling is a traveling state, so the stationary worksite helper returns
+// no wrists. Use the same original rig and body transform as the renderer
+// when checking a courier's hands around the physical cart shafts.
+function documentaryCourierHandTargets(person){
+ const index=people.indexOf(person);
+ if(index<0||!isLoadedCourierOnRoad(person))return [];
+ const rig=citizenRigPose(person),body=citizenEmbodiedPose(person,index,rig);
+ const bind={scale:.92+(index%5)*.045,x:person.x,z:person.z,
+  ground:terrain(person.x,person.z),angle:realWorkerFacing(person)};
+ const transform=selectVisibleCitizenDetail().indices.has(index)?
+  workSkinDetailedPoint:workSkinPoint;
+ return rig.arms.map(arm=>transform(arm.wrist,rig,body,bind));
+}
 function rotateWorksiteVertices(first,originX,originZ,angle){
  // Rotate BOTH points and normals by the very same worker-facing transform
  // used by villager(). Never mutate authoritative world locations or jobs.
@@ -30046,22 +30059,51 @@ function marketCourierPostSightline(eye,target){
   Math.max(0,Math.min(t,cy+hy)-Math.max(b,cy-hy));
  const regionX=.49,regionY=.72;
  function probe(x,z,bottomHeight,topHeight,radius,kind){
-  const ground=terrain(x,z),projected=[];
-  for(const y of [ground+bottomHeight,ground+topHeight]){
-   const d=[x-eye[0],y-eye[1],z-eye[2]],
-    depth=d.reduce((sum,v,i)=>sum+v*forward[i],0);
-   if(depth<=.18||depth>=distance-.15)continue;
-   projected.push({depth,
-    x:(d[0]*right[0]+d[2]*right[2])/(depth*tx),
-    y:d.reduce((sum,v,i)=>sum+v*up[i],0)/(depth*ty)});
+  const ground=terrain(x,z),clipNear=.18,clipFar=distance-.15;
+  if(clipFar<=clipNear)return;
+  // Clip the complete physical timber envelope, not just its two endpoints.
+  // A nearby upright can cross the worker's view while its foot is beyond
+  // the worker plane and its top is behind the camera. Endpoint rejection
+  // used to call that visible foreground post completely clear. Include
+  // radius in depth as well as screen width so a thick post crossing either
+  // plane cannot disappear. This encloses the original rounded supports;
+  // no building, citizen or piece of timber is hidden or moved.
+  const bottom=ground+bottomHeight-radius,top=ground+topHeight+radius;
+  const centreY=(bottom+top)*.5,halfHeight=(top-bottom)*.5;
+  const centreDepth=(x-eye[0])*forward[0]+(centreY-eye[1])*forward[1]+
+   (z-eye[2])*forward[2];
+  const depthSpan=radius*(Math.abs(forward[0])+Math.abs(forward[2]))+
+   halfHeight*Math.abs(forward[1]);
+  if(centreDepth+depthSpan<clipNear||centreDepth-depthSpan>clipFar)return;
+  const corners=[];
+  for(const sx of [-1,1])for(const y of [bottom,top])for(const sz of [-1,1]){
+   const dx=x+sx*radius-eye[0],dy=y-eye[1],dz=z+sz*radius-eye[2];
+   corners.push({depth:dx*forward[0]+dy*forward[1]+dz*forward[2],
+    side:dx*right[0]+dz*right[2],up:dx*up[0]+dy*up[1]+dz*up[2]});
   }
-  if(!projected.length)return;
-  const near=Math.min(...projected.map(p=>p.depth));
-  const hx=radius/(near*tx),hy=radius/(near*ty);
-  const left=Math.min(...projected.map(p=>p.x))-hx;
-  const rightEdge=Math.max(...projected.map(p=>p.x))+hx;
-  const low=Math.min(...projected.map(p=>p.y))-hy;
-  const high=Math.max(...projected.map(p=>p.y))+hy;
+  let left=Infinity,rightEdge=-Infinity,low=Infinity,high=-Infinity,
+   near=Infinity;
+  const project=(depth,side,vertical)=>{
+   const px=side/(depth*tx),py=vertical/(depth*ty);
+   left=Math.min(left,px);rightEdge=Math.max(rightEdge,px);
+   low=Math.min(low,py);high=Math.max(high,py);near=Math.min(near,depth);
+  };
+  for(let i=0;i<corners.length;i++){
+   const a=corners[i];
+   if(a.depth>=clipNear&&a.depth<=clipFar)project(a.depth,a.side,a.up);
+   // Each of the twelve box edges is visited once. Its intersections with
+   // both clipping planes retain foreground sections with no visible corner.
+   for(const bit of [1,2,4]){
+    const j=i^bit;if(j<=i)continue;
+    const b=corners[j];
+    for(const plane of [clipNear,clipFar]){
+     if((a.depth-plane)*(b.depth-plane)>=0)continue;
+     const t=(plane-a.depth)/(b.depth-a.depth);
+     project(plane,a.side+(b.side-a.side)*t,a.up+(b.up-a.up)*t);
+    }
+   }
+  }
+  if(!Number.isFinite(near))return;
   const width=Math.max(0,Math.min(regionX,rightEdge)-Math.max(-regionX,left));
   const height=Math.max(0,Math.min(regionY,high)-Math.max(-regionY,low));
   if(width<=0||height<=0)return;
@@ -31187,20 +31229,36 @@ function tryReusePhysicalCourierShot(cache,citizen,preferredYaw,now){
   human=projectedWorkerBodyFraction(eye,target,citizen);
  if(!clearance.clear||blockers!==0||
    !terrainClearWorkerSightline(eye,target)||scene.cover>=.20||
+   (scene.actorCoreCover||0)>=.15||
    (scene.cargoCover||0)>=.18||plants.faceBlockers!==0||
    plants.cover>=.26||!Number.isFinite(human)||human<.16){
   courierShotPhysicalRejections++;return null;
  }
- courierShotPhysicalReuses++;
- return {...prior,eye,target,routeHeading:heading,blockers:0,
+ const shot={...prior,eye,target,routeHeading:heading,blockers:0,
   eyeCollision:clearance,projectedWorkerHeightFraction:human,
   foregroundSceneCover:scene.cover,
+  foregroundActorCoreCover:scene.actorCoreCover||0,
   foregroundBuildingCover:scene.buildingCover||0,
   foregroundCargoCover:scene.cargoCover||0,
   foregroundSceneLargest:scene.largest||0,
   foregroundSceneVolumes:scene.volumes||0,
   foregroundVegetationCover:plants.cover,
-  vegetationFaceBlockers:plants.faceBlockers,
+  vegetationFaceBlockers:plants.faceBlockers};
+ // The road can carry an otherwise valid camera behind a narrow market
+ // timber or another citizen. Recheck the current physical hands, body and
+ // clipped posts; a cached zero-cover measurement belongs to the OLD eye.
+ // Rejection resumes the existing full camera search without moving anyone.
+ const post=marketCourierPostSightline(eye,target);
+ const framing=cameraShotFraming(shot,roofs,citizen,
+  documentaryCourierHandTargets(citizen));
+ if(post.centerCover>=.035||post.workerCoreCover>=.045||
+   post.workerFaceCover>=.02||framing.handBlockers>0||
+   framing.foregroundCitizenBlockers>0||framing.blockedBodyRays>2||
+   framing.cameraProximityWarnings>0){
+  courierShotPhysicalRejections++;return null;
+ }
+ courierShotPhysicalReuses++;
+ return {...shot,...framing,marketPostSightline:post,
   physicallyRevalidatedCourierShot:true};
 }
 function observedWorkdayCameraPlan(citizen,preferredYaw){
