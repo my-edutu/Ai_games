@@ -29,12 +29,14 @@ export function sourceOriginalGuardianThresholdSignature({
     if(side<0){
       add('original-portal-cantilever-left',
         [4.15,5.34,-3.3],[-3.72,5.45,-.34],.17,'bronze');
+      // Carry the outer edge trim into the taller upper load path instead
+      // of crossing the filmed exterior shoulder view at the former y5.7m.
       add('original-portal-highlight-left',
-        [4.15,5.34,-.42],[-4.04,5.70,-.38],.07,'edge');
+        [4.15,5.34,-.42],[-4.04,7.65,-.38],.07,'edge');
       add('original-portal-shoulder-left',
         [-3.72,5.45,-.34],[-2.26,6.95,-.34],.18,'bronze');
       add('original-portal-outer-arch-left',
-        [-4.04,5.70,-.38],[-2.95,7.35,-.38],.12,'edge');
+        [-4.04,7.65,-.38],[-2.95,8.50,-.38],.12,'edge');
     }else{
       add('original-portal-inner-'+wing,
         [side*3.72,.24,-.34],[side*3.72,4.95,-.34],.17,'bronze');
@@ -43,15 +45,15 @@ export function sourceOriginalGuardianThresholdSignature({
       add('original-portal-shoulder-'+wing,
         [side*3.72,4.95,-.34],[side*2.26,6.95,-.34],.18,'bronze');
       add('original-portal-outer-arch-'+wing,
-        [side*4.04,5.15,-.38],[side*2.95,7.35,-.38],.12,'edge');
+        [side*4.04,5.15,-.38],[side*2.95,8.50,-.38],.12,'edge');
     }
   }
   add('original-portal-crown',
     [-2.26,6.95,-.34],[2.26,6.95,-.34],.19,'bronze');
   add('original-portal-upper-tie',
-    [-2.95,7.35,-.38],[2.95,7.35,-.38],.1,'edge');
+    [-2.95,8.50,-.38],[2.95,8.50,-.38],.1,'edge');
   add('original-portal-keystone',
-    [0,7.09,-.40],[0,7.64,-.40],.17,'bronze');
+    [0,6.95,-.38],[0,8.50,-.38],.17,'bronze');
   return {
     sourceBound:true,oldCapId:'f8:cap',thresholdX:guardianExitX,
     nonColliding:true,openingWidth:7.44,

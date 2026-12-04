@@ -105,8 +105,23 @@ export function guardianLinkSite(source, t, offset = 0) {
     ? Math.min(143000, Math.max(115000, source.guardianHalfHeight * 6.8)) *
       Math.sin(Math.PI * t / .44) ** 2
     : 0;
-  const y = source.fromY + (source.toY - source.fromY) * t +
-    Math.sin(Math.PI * t) * 6200 + nearHoist + offset;
+  // The original F8 portrait audit also hit the power-spine clutches.
+  // The first hoist protected t=.23 but left the later two HP bearings on
+  // the pedestrian-height descent. Make a second physically connected high
+  // transmission bay, with a smooth rise and return to the same real lock.
+  // The three clutch sites and actual rail now share a clearance envelope.
+  const smooth = v => { const u=clamp01(v);return u*u*(3-2*u); };
+  const secondBay = source.floor===8 && source.guardianHalfHeight>0 &&
+    t>.44 && t<1
+    ? smooth((t-.44)/.09)*smooth((1-t)/.18)
+    : 0;
+  const linearY=source.fromY+(source.toY-source.fromY)*t;
+  const overheadClearance=Math.max(0,
+    Math.max(source.fromY+source.guardianHalfHeight*2-9000,source.toY)
+      +80000-linearY);
+  const y = linearY +
+    Math.sin(Math.PI * t) * 6200 + nearHoist +
+    (secondBay>0 ? secondBay*overheadClearance : 0) + offset;
   const radius = 26.2 + 1.48 * Math.min(1, t / .18) - .03 * t +
     2.55 * Math.sin(Math.PI * t);
   return pointFor(x, y, source.baseY, source.width, radius);

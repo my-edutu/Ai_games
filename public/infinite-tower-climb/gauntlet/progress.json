@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-01",
-  "verdict": "FAIL / OPEN — G51 source-pinned 27/27 logical + 4/4 real Chromium scoped PASS; t301 AND t302 leg pose changes are measurable but very small; independent/commercial/motion/native FPS/accessibility/soak gates OPEN",
-  "nextGap": "Next highest failure: inspect genuine normal-speed grip → boot load → knee-driven toe-off, including t302→303 full return; G51 changed only 181 desktop/548 portrait pixels at t301 and 162/696 at t302, far too small to establish convincingly weighted climb. Preserve immutable authority while increasing readable limb/hip dynamics and verify actual frame pacing on intended devices, accessibility and long-run soak; obtain independent official Jusant/ASTRO BOT comparison.",
+  "updated": "2026-12-04",
+  "verdict": "P0 OPEN — actual source-pinned PR76 footage audited; 9/10 quality jobs, 9/9 recording jobs, 0/2 strict native event alignments; cathedral candidate NOT EVALUATED.",
+  "nextGap": "Inspect new native 1x desktop/portrait cathedral candidate versus both actual archived original PR76 danger and frozen baseline films. Verify four vaulted bays, whole moving climber, real gate lock/threshold, continuous first F9 elevated route, and rendering cost. No device or independent commercial pass.",
   "capture": "/tower/gauntlet/evidence/14-foundry-follow.webp",
   "captureLabel": "Actual tick 118 · compact HUD and clearer hostile equipment",
   "iterations": [
@@ -377,6 +377,30 @@
       "title": "Carry the real upper-deck support-leg push-off into the next authentic climbing frame",
       "finding": "Read PR head/AGENTS/GAUNTLET/current G50 ledger/review/CI; directly downloaded and inspected exact G50 artifact 13081710098 with 32 genuine WebGL desktop/portrait tick-matched stills, source-sha e26857a. G50's only visible leg change was at t301. G51 replaces the single-frame pose with a 3D deck-height/same-run/platform/radius-gated upper-leg/knee/ankle toe-off blend over authentic t301 and t302, tapering fully back to ordinary flight at t303. No character root, autonomous authority, collisions, AI, RNG, assets, draw calls, shaders or replay changes. Actual new screenshots show localized boot changes at both ticks but still too small to establish Jusant/ASTRO BOT-grade weight transfer. Fresh builder/critic/Ultracode workspace tunnel NOT_FOUND: SELF-REVIEW ONLY; independent gate OPEN.",
       "checks": "Initial G15 Tower Landing Evidence 41168718432 directly verified completed SUCCESS with downloadable artifact 13029769123; no assumed pending pass. RED test-only df3303a, Tower Ledge 41302558750 FAILED as designed with 26/27 Node passing, one t302 knee regression actual=0; build passed and browser skipped. GREEN runtime 5c4b0cf, Tower Ledge 41302747433 SUCCESS: npm ci/build, 27/27 real-rig logical, 4/4 Chromium browser. Downloaded source-matched GPU artifact 13081864500: 32 genuine PNGs, 16 authority checksum pairs identical to G50, zero reported screenshot errors. G50→G51 changes (>8 RGB max channel): t301 desktop181/576000, portrait548/329160; t302 desktop162/576000, portrait696/329160; t298–300 and t303–318 pixel-identical. G51 Landing 41302747384, Guardian 41302747375, Realism 41302747353, Continuous Motion 41302747366 SUCCESS in bounded scope; broad catalogue 41302752225 IN_PROGRESS at review. Held stills and renderer submission NOT sustained FPS or normal-speed physical motion. Overall commercial visual, independent review, accessible UI, native sustained FPS and long-run soak FAIL/OPEN. PR draft; no merge, force push or deploy."
+    },
+    {
+      "number": "76A",
+      "date": "2026-12-04",
+      "title": "Actual original danger films: baseline",
+      "finding": "The frozen solid-cylinder baseline has stronger architectural mass but contains repetitive decks, dominant machinery and the same toy-like character. Reviewed decoded frames, not a blind or full-motion verdict.",
+      "checks": "Frozen source 1731b380; original SHA256 verified in both native viewport sidecars. Timing/authority differences forbid a matched native crossing claim.",
+      "capture": "https://github.com/my-edutu/Ai_games/actions/runs/47377151887/artifacts/15861482914"
+    },
+    {
+      "number": "76B",
+      "date": "2026-12-04",
+      "title": "Actual original danger films: integrated passage candidate",
+      "finding": "Actual candidate source 0c7b1f0 shows an open but sparse bronze structure, a still obstructed portrait ray at tick293 and a delayed violet-world transition. A quality win is not established.",
+      "checks": "Both new Three regressions passed; 9/10 quality jobs with unrelated Maze phase6 timeout; 9/9 recording/ledge jobs; 0/2 native danger alignment. Desktop/portrait source HUD-to-violet 2.75s/3.00s. Independent votes 0/5; device unknown.",
+      "capture": "https://github.com/my-edutu/Ai_games/actions/runs/47377151887/artifacts/15861457937"
+    },
+    {
+      "number": "76C",
+      "date": "2026-12-04",
+      "title": "Rebuild architectural identity as a four-vault Clockwork cathedral",
+      "finding": "Candidate 9ad89418 adds actual grounded carved piers, four open vaulted bays and continuous crown/foundation to the original retained central core. Bounded noncolliding rear architecture stays inside the real inner deck radius.",
+      "checks": "Generated source mesh 1,092 triangles, finite nondegenerate positions, maximum radial extent 19.65m. New real Three tests and source-pinned native capture requested. No new rendered comparison or independent pass claimed.",
+      "capture": "https://github.com/my-edutu/Ai_games/actions/runs/47379230922"
     }
   ],
   "captures": [

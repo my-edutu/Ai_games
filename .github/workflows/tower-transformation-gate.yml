@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/tower-transformation-gauntlet-20261101
+      - feat/tower-p0-integrated-passage-20261204
     # Source/test edits must still receive an exact-code veto. Evidence-journal
     # commits change no shipped game and must not add runners to the already
     # backlogged Actions queue. Keep manual exact-SHA dispatch available.

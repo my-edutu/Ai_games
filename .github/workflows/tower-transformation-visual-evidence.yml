@@ -5,7 +5,7 @@ name: Tower Transformation Real Gameplay Evidence
 # immutable github.sha. This neither edits gameplay nor cures runner shortage.
 on:
   push:
-    branches: [feat/tower-transformation-gauntlet-20261101]
+    branches: [feat/tower-transformation-gauntlet-20261101, feat/tower-p0-integrated-passage-20261204]
     paths:
       - public/infinite-tower-climb/gauntlet/capture-request.json
       # Gameplay/world geometry changes now get source-pinned native 1x

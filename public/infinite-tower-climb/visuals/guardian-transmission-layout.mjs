@@ -49,3 +49,23 @@ export function observedGuardianTransmissionCorners(lockCenter) {
  }
  return corners;
 }
+
+// Floor eight is seen from an exterior annular camera during real combat.
+// A full-height moving bronze sheet repeatedly crossed the climber. Use a
+// physically readable, waist-high, counterweighted gate rather than moving
+// opaque head-height steel across the pedestrian lane. The crest, lock,
+// authored frame and authoritative threshold still communicate the seal.
+// Both paired leaves keep six connected solid members and the same original
+// HP/winch-driven motion and overhead storage bay. Dimensions are visual m.
+export function clockworkGuardianSealLeafLayout(side) {
+  if(side!==-1&&side!==1)return null;
+  const pieces=[];
+  const low=.18, middle=.88, high=1.58, barHeight=high-low; // bevel extends nominal unit geometry by .05 at each end
+  for(const [x,width] of [[1.54,.105],[2.35,.11],[2.9,.16]])
+    pieces.push({p:[side*x,middle,0],s:[width,barHeight,.28]});
+  // Three continuous rails connect all uprights, with an open seam for the
+  // real lock crest. The complete leaf moves, never just its decorative skin.
+  for(const [y,thickness] of [[low,.14],[middle,.11],[high,.14]])
+    pieces.push({p:[side*1.56,y,0],s:[2.80,thickness,.28]});
+  return {pieces,trim:{p:[side*2.82,middle,.19],s:[.13,1.26,.075]}};
+}

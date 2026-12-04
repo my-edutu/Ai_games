@@ -392,3 +392,43 @@ test('actual source gantry hoists the guardian-side relay and FIRST physical clu
       'the game source, defeat and collision state are never touched');
   } finally {effect.dispose();}
 });
+
+test('F8 retains the real lock endpoints and supports every HP clutch above the pedestrian silhouette', async () => {
+  const {observedGuardianCircuit,guardianLinkSite,createTowerGuardianCircuit}=await modulePromise;
+  const live=snapshot({tick:281,chunkBaseY:2880000,guardianExitX:304896,
+    enemies:[{...snapshot().enemies[0],x:235000,y:3250000,halfHeight:18000,health:6}],
+    platforms:[{id:'f8:cap',x:115200,y:3212000,width:249600,height:12000}]});
+  const original=JSON.stringify(live);
+  const source=observedGuardianCircuit(live);
+  const crown=(live.enemies[0].y+live.enemies[0].halfHeight-live.chunkBaseY)/10000;
+  const lock=(source.toY-source.baseY)/10000;
+  for(const t of [.23,.53,.82]){
+    const site=guardianLinkSite(source,t);
+    assert.ok(site.y>=crown+8,'all original clutch centres must clear the guardian crown');
+  }
+  const entry=guardianLinkSite(source,0), exit=guardianLinkSite(source,1);
+  assert.equal(entry.y,(source.fromY-source.baseY)/10000);
+  assert.ok(Math.abs(exit.y-lock)<1e-8);
+  for(const boundary of [.44,.53,.82,1]){
+    const a=guardianLinkSite(source,boundary-1e-6),b=guardianLinkSite(source,boundary);
+    assert.ok(Math.abs(a.y-b.y)<.001,'the connected hoist cannot jump at '+boundary);
+  }
+  const effect=createTowerGuardianCircuit(THREE);
+  try{
+    effect.update(live,{quality:'low'});
+    const clutches=effect.group.getObjectByName('GuardianSourcePowerSpineClutches');
+    const rail=effect.group.getObjectByName('GuardianLockTwinBronzeRails');
+    assert.equal(clutches.count,6);
+    assert.equal(rail.count,44);
+    const m=new THREE.Matrix4();
+    clutches.geometry.computeBoundingBox();
+    for(let i=0;i<clutches.count;i++){
+      clutches.getMatrixAt(i,m);
+      const bounds=clutches.geometry.boundingBox.clone().applyMatrix4(m);
+      assert.ok(bounds.min.y>crown+6,'actual metal envelope, not merely its origin, must clear the body');
+    }
+    assert.equal(JSON.stringify(live),original);
+    effect.update({...live,enemies:[{...live.enemies[0],active:false,health:0}]});
+    assert.equal(effect.group.visible,false);
+  } finally {effect.dispose();}
+});
