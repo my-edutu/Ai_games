@@ -6,6 +6,8 @@ on:
       - public/tiny-kingdom/index.html
       - scripts/tiny-kingdom-clipped-post-contract.cjs
       - scripts/tiny-kingdom-courier-visibility-contract.cjs
+      - scripts/tiny-kingdom-foreground-bind-contract.cjs
+      - scripts/tiny-kingdom-watch-life-contract.cjs
       - scripts/tiny-kingdom-camera-evidence.cjs
       - .github/workflows/tiny-kingdom-camera-regression.yml
   workflow_dispatch:
@@ -31,7 +33,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Camera projection and real geometry contracts
         run: |
-          node --test scripts/tiny-kingdom-clipped-post-contract.cjs scripts/tiny-kingdom-courier-visibility-contract.cjs
+          node --test scripts/tiny-kingdom-clipped-post-contract.cjs scripts/tiny-kingdom-courier-visibility-contract.cjs scripts/tiny-kingdom-foreground-bind-contract.cjs scripts/tiny-kingdom-watch-life-contract.cjs
           node scripts/tiny-kingdom-w125-camera-contract.cjs
           node scripts/tiny-kingdom-w128-detailed-workskin-contract.cjs
           node scripts/tiny-kingdom-w289-real-workcoat-contract.cjs

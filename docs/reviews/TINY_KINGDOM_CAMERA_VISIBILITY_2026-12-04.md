@@ -1,4 +1,4 @@
-# Tiny Kingdom camera visibility repair — 4 December 2026
+# Tiny Kingdom camera visibility and worker coherence — 4 December 2026
 
 ## Requirement and scope
 
@@ -105,3 +105,75 @@ iteration; repair any load-bearing failure before promoting this change.
 The larger human readability, sustained workday, Day-120 and independent
 G088/commercial-reference acceptance gates remain open in the active
 transformation contract. This repair does not close them.
+
+## Follow-up: first-frame body coherence and an idle-world control
+
+The camera repair was published as
+[`8f1cfbb`](https://github.com/my-edutu/Ai_games/commit/8f1cfbb32c50618e7da1a4449d2441dcddc5e136).
+Actual browser run
+[47369150224](https://github.com/my-edutu/Ai_games/actions/runs/47369150224)
+failed two W549 assertions and preserved its videos and traces. Those
+failures were investigated instead of being retried until green:
+
+- At 390px the active-state wait and the subsequent evidence read were
+  separate browser commands. Between them, Alina genuinely finished the
+  shift. Both audits then reported an inactive worker. The repaired test
+  obtains the complete active witness in the same polling expression and
+  labels the later unpaused capture with its own timing.
+- At 1024px the Watch village life click arrived in an interval without
+  harvest, freight, household errands or an eligible worker. The production
+  function returned without following anybody. The fix uses the existing
+  waiting-farmer observer: it follows a real idle or traveling farmer and
+  reports that real harvest has not begun. Existing active-work, grain,
+  freight and buyer priorities remain ahead of this fallback.
+
+Inspection of the recorded bodies also led to a separate confirmed renderer
+defect. A freshly baked working mesh already faced its job focus, while
+`prepareForegroundResidents()` stored the route-facing angle for its bind
+segments. The live joint palette consequently moved body parts on their
+first frame, even with no simulation change. Eight added lines align the
+fresh **skinned** entry's angle with the existing bind rig before generating
+its segments. Non-skinned root transforms and unloading admission remain
+unchanged. This does not add another body or replace the existing art.
+
+The new `scripts/tiny-kingdom-foreground-bind-contract.cjs` executes the
+actual rig, resident entry construction, vertex transformation and all 13
+joint palettes, with probe triangles in place of art primitives. Independent
+review reproduced **3 failures / 5 passes before**, then **8/8 passes after**.
+
+| Unchanged-pose probe | Maximum displacement before | After |
+| --- | ---: | ---: |
+| Stationary gatherer | 0.855525 m | 0 m |
+| First nonzero route-heading fixture | 0.031866 m | 0 m |
+| Forge worker facing the anvil | 1.259430 m | 0 m |
+| Unloaded walker and escrowed courier controls | 0 m | 0 m |
+
+All 208 palette values remain finite. Twenty-one unchanged draws require
+one mesh bake, one rig solve, one bind and one palette fill, with twenty
+reuses, both before and after. These are measured source-operation counts,
+not a browser frame-rate claim. The source finding proves a root mismatch;
+its contribution to the visible screenshot defects still requires the
+matched browser review.
+
+The matched runner now records the actual foreground/skin admission audits.
+It also derives a quiet-world snapshot from the original seeded simulation,
+clicks the original Watch village life button in both versions, checks the
+baseline's missed follow and the candidate's real-farmer follow, and verifies
+that the click does not change the world checksum or invent work. Its usual
+identical fixed-step replay comparison follows the click. No synthetic
+nighttime actors or jobs are inserted.
+
+Focused existing Actions results on `8f1cfbb` include passing W279 and W283
+contracts, and the W226/W187 workflow's real mobile courier-to-market and
+saved-receipt browser test. The detailed joint browser checks at 390px and
+1024px also passed their steps. These results do not override the failed
+W549 run or constitute a repository-wide green result. The new matched
+runner and the follow-up source changes require their own terminal browser
+results before this checkpoint can be promoted.
+
+The idle-follow regression in `scripts/tiny-kingdom-watch-life-contract.cjs`
+reproduced two failures before the fallback, then passed **4/4**. It covers
+an actual resting farmer, a traveling farmer, retained active-harvest
+priority and an honest absent-subject response. The combined clipped-post,
+courier, foreground-bind, idle-follow and existing controls contracts pass
+**24/24 locally**. The browser runner and W549 spec also parse successfully.

@@ -47,34 +47,47 @@ for(const width of [390,1024]){
    });
   }
   expect(liveCamera).toBeTruthy();
-  await page.waitForFunction(()=>window.__tinyKingdom?.getWorkdayView?.().active&&
-   window.__tinyKingdom?.getWorkdayCompositionAudit?.().active,
-   null,{timeout:110000});
-  // Evidence that the camera ACTUALLY follows a WORKING ORIGINAL citizen.
-  // The old W549 screenshot was taken after Mira had already gone home.
-  // That is not evidence that a market post was cleared during her shift.
-  const activeWitness=await page.evaluate(()=>{
+  // Acquire and detach the complete witness in the SAME poll that proves
+  // active work. A separate evaluate can run after a genuine shift ends.
+  const activeHandle=await page.waitForFunction(()=>{
    const g=window.__tinyKingdom,c=g.getWorkdayCompositionAudit(),
-    p=g.getCitizenCameraPlan(),w=g.getWorkdayView();
-   return {time:g.getState().state.t,workday:w,composition:c,
-    camera:g.getCamera(),plan:p?{yaw:p.yaw,pitch:p.pitch,zoom:p.zoom,
-     post:p.marketPostSightline,actorHeight:p.projectedWorkerHeightFraction,
-     coreCover:p.foregroundActorCoreCover,blockers:p.blockers}:null,
-    checksum:g.exportSnapshot().checksum};
-  });
+    p=g.getCitizenCameraPlan(),w=g.getWorkdayView(),camera=g.getCamera();
+   if(!w.active||!c.active||!camera.follow||!p)return false;
+   const witness=JSON.parse(JSON.stringify({time:g.getState().state.t,
+    workday:w,composition:c,camera,plan:p,checksum:g.exportSnapshot().checksum}));
+   const freeze=value=>{
+    if(value&&typeof value==='object'){
+     Object.values(value).forEach(freeze);Object.freeze(value);
+    }
+    return value;
+   };
+   return freeze(witness);
+  },null,{timeout:110000});
+  const activeWitness=await activeHandle.jsonValue();
+  await activeHandle.dispose();
   expect(activeWitness.workday.active?.citizen).toBe(activeWitness.composition.actor);
   expect(activeWitness.workday.active?.job).toBe(activeWitness.composition.job);
   const activeFolder='artifacts/tiny-kingdom-w549/'+width;
   fs.mkdirSync(activeFolder,{recursive:true});
+  // The simulation stays unpaused. This later image is bounded by fresh
+  // activity/authority observations, not labelled as the earlier active frame.
+  const readCaptureBound=()=>{
+   const g=window.__tinyKingdom;
+   return {time:g.getState().state.t,checksum:g.exportSnapshot().checksum,
+    subject:g.getLiveWorkdayView(),follow:g.getCamera().follow};
+  };
+  const screenshotBefore=await page.evaluate(readCaptureBound);
   const activeScreenshot=await page.screenshot({fullPage:false});
-  fs.writeFileSync(path.join(activeFolder,'active-workday-before-shift-end.png'),
+  const screenshotAfter=await page.evaluate(readCaptureBound);
+  fs.writeFileSync(path.join(activeFolder,'unpaused-world-after-active-witness.png'),
    activeScreenshot);
   fs.writeFileSync(path.join(activeFolder,'active-worker-physical-post.json'),
    JSON.stringify({sourceSha:process.env.GITHUB_SHA||'local',viewport:width,
-    activeWitness,authorityUnchangedByPhoto:true,
-    heldWorldState:'unpaused; genuine actor; no artificial employment',
+    activeWitness,screenshotBounds:{before:screenshotBefore,after:screenshotAfter},
+    screenshotDescription:'Later unpaused frame; the worker may complete a shift between the active witness and this image',
+    worldState:'unpaused; genuine actor; no artificial employment',
     actuallyPostClear:'NOT PROVEN from camera metrics alone'},null,2));
-  await info.attach('active-real-worker-'+width+'.png',
+  await info.attach('unpaused-world-after-active-witness-'+width+'.png',
    {body:activeScreenshot,contentType:'image/png'});
   expect(activeWitness.workday.active).not.toBeNull();
   expect(activeWitness.composition.active).toBe(true);
@@ -82,7 +95,7 @@ for(const width of [390,1024]){
   console.log('W549 ACTUAL ACTIVE SHIFT CAMERA',JSON.stringify({
    width,actor:activeWitness.composition.actor,job:activeWitness.composition.job,
    currentPost:activeWitness.composition.marketPostSightline?.centerCover??null,
-   plannedPost:activeWitness.plan.post?.centerCover??null,
+   plannedPost:activeWitness.plan.marketPostSightline?.centerCover??null,
    actualActorCore:activeWitness.composition.actorCoreCover??null}));
   const start=await page.evaluate(()=>window.__tinyKingdom.getState().state.t);
   await page.waitForFunction(t=>window.__tinyKingdom.getState().state.t>t+.001,
@@ -107,14 +120,15 @@ for(const width of [390,1024]){
   const folder='artifacts/tiny-kingdom-w549/'+width;
   fs.mkdirSync(folder,{recursive:true});
   const screenshot=await page.screenshot({fullPage:false});
-  fs.writeFileSync(path.join(folder,'original-unpaused-worker.png'),screenshot);
+  fs.writeFileSync(path.join(folder,'unpaused-follow-continuation.png'),screenshot);
   fs.writeFileSync(path.join(folder,'physical-camera-audit.json'),JSON.stringify({
    sourceSha:process.env.GITHUB_SHA||'local',viewport:{width,height:width===390?844:720},
    workload:'Real unpaused original Watch Life actor. No injected world or camera fake',
    backend:'CI Chromium, GPU and physical-hardware measurements NOT VERIFIED',
    pinnedG088:'2f6deb43feb1a1557848d44def53a6109deb1ab1',
    matchedG088Video:false,experience:'NOT PROVEN',commercialQuality:'FAIL',
-   independentBlindedReview:'NOT AVAILABLE',before,followStart:start,audit,errors
+   independentBlindedReview:'NOT AVAILABLE',before,followStart:start,audit,errors,
+   screenshotDescription:'Unpaused follow frame captured after this audit; current activity may have advanced'
   },null,2));
   await info.attach('original-workday-'+width+'.png',{body:screenshot,contentType:'image/png'});
   expect(audit.camera.follow).toBe(true);
@@ -134,3 +148,4 @@ for(const width of [390,1024]){
    hardwareFps:'NOT PROVEN',independentReview:'NOT PROVEN'}));
  });
 }
+

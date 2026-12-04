@@ -65,10 +65,26 @@ async function fixtureWorld(){
    return null;
   });
   assert.ok(freight,'Original rules must produce an actual loaded courier near market');
+  const quiet=await page.evaluate(()=>{
+   const g=window.__tinyKingdom;
+   const provisions=new Set(['Traveling to market for provisions',
+    'Collecting household provisions','Traveling home with provisions']);
+   for(let tick=0;tick<720*40;tick++){
+    g.step(1/30);if(tick%10)continue;
+    if(g.getActiveWorksites().length||g.getActiveDeliveries().length)continue;
+    // Inspect the actual saved activities; the public state summary omits them.
+    const snapshot=g.exportSnapshot(),original=snapshot.payload.people;
+    if(original.some(p=>p.activity==='Harvesting grain'||
+      p.activity.startsWith('Traveling to ')||provisions.has(p.activity)))continue;
+    if(original.some(p=>p.job==='farmer'))return snapshot;
+   }
+   return null;
+  });
+  assert.ok(quiet,'Original simulation must reach an honest interval without work, freight or a buyer');
   report.fixtures={initial:initial.checksum,harvest:harvest.checksum,freight:freight.snapshot.checksum,
-   parcel:freight.id,courier:freight.citizen};
-  fs.writeFileSync(path.join(out,'original-fixtures.json'),JSON.stringify({initial,harvest,freight}));
-  return {initial,harvest,freight};
+   quiet:quiet.checksum,parcel:freight.id,courier:freight.citizen};
+  fs.writeFileSync(path.join(out,'original-fixtures.json'),JSON.stringify({initial,harvest,freight,quiet}));
+  return {initial,harvest,freight,quiet};
  }finally{
   const video=page.video();await context.close();
   if(video)report.fixtureVideo=path.basename(await video.path());
@@ -79,8 +95,9 @@ async function capture(variant,width,fixtures){
  const label=variant+'-'+width,{page,context}=await open(variant,width,label);
  const record={variant,width,scenes:[]};report.captures.push(record);save();
  try{
-  for(const scene of ['overview','harvest','freight']){
-   const snapshot=scene==='overview'?fixtures.initial:scene==='harvest'?fixtures.harvest:fixtures.freight.snapshot;
+  for(const scene of ['overview','harvest','freight','quiet']){
+   const snapshot=scene==='overview'?fixtures.initial:scene==='harvest'?fixtures.harvest:
+    scene==='freight'?fixtures.freight.snapshot:fixtures.quiet;
    await page.evaluate(({snapshot,scene,id})=>{
     const g=window.__tinyKingdom;g.setSpeed(0);
     g.setCamera({yaw:.7,pitch:.7,zoom:34,focus:[0,0]});
@@ -88,9 +105,23 @@ async function capture(variant,width,fixtures){
     if(scene==='harvest')g.watchHarvestShift();
     if(scene==='freight')g.watchDelivery(id);
    },{snapshot,scene,id:fixtures.freight.id});
+   if(scene==='quiet')await page.locator('#world-watch-life').click();
    await nextFrame(page);await nextFrame(page);
    const before=await page.evaluate(()=>window.__tinyKingdom.exportSnapshot());
    assert.equal(before.checksum,snapshot.checksum,'Camera selection cannot change saved authority');
+   const selection=await page.evaluate(()=>({camera:window.__tinyKingdom.getCamera(),
+    citizen:window.__tinyKingdom.getSelectedCitizen(),plan:window.__tinyKingdom.getCitizenCameraPlan(),
+    currentWork:window.__tinyKingdom.getActiveWorksites(),foreground:window.__tinyKingdom.getForegroundResidentAudit()}));
+   if(scene==='quiet'){
+    assert.equal(selection.currentWork.length,0,'Waiting observer must not invent employment');
+    assert.equal(selection.camera.follow,variant==='after',
+     'Pinned source loses the quiet-world click; candidate follows a real waiting farmer');
+    if(variant==='after'){
+     assert.ok(selection.plan,'Waiting farmer uses the real physical follow camera');
+     assert.ok(snapshot.payload.people.some(p=>p.name===selection.citizen&&p.job==='farmer'),
+      'The selected farmer must already exist in the saved world');
+    }
+   }
    await page.screenshot({path:path.join(out,label+'-'+scene+'-start.png')});
    const samples=[];
    for(let frame=0;frame<24;frame++){
@@ -103,6 +134,7 @@ async function capture(variant,width,fixtures){
      return {time:g.getState().state.t,selected:g.getSelectedCitizen(),
       frame,post:frame?g.getMarketStructuralSightline(frame.eye,frame.target):null,
       plan:g.getCitizenCameraPlan(),cpu:g.getFrameProfile().latest,
+      foreground:g.getForegroundResidentAudit(),skin:g.getForegroundSkinAudit(),
       triangles:g.renderStats().lastFrameTriangles,glError:gl?gl.getError():null};
     }));
    }
@@ -119,7 +151,7 @@ async function capture(variant,width,fixtures){
    if(variant==='after')assert.equal(after.snapshot.checksum,beforeRecord?.endChecksum,
     'Identical fixed steps must preserve byte-identical replay across camera changes');
    await page.screenshot({path:path.join(out,label+'-'+scene+'-end.png')});
-   record.scenes.push({scene,startChecksum:before.checksum,endChecksum:after.snapshot.checksum,
+   record.scenes.push({scene,selection,startChecksum:before.checksum,endChecksum:after.snapshot.checksum,
     metrics:after.metrics,profile:after.profile,cadence:after.cadence,samples});save();
   }
   // Verify visible touch controls and keyboard exit through the original UI.

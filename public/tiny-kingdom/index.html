@@ -3588,6 +3588,14 @@ function prepareForegroundResidents(rows,frame,nearPeople){
     if(skinned){
      entry.scale=.92+(i%5)*.045;
      const bindRig=citizenRigPose(p);
+     // The original villager mesh already faces its work/haul focus. Bind
+     // those same world-space vertices to that facing; a route-facing bind
+     // would move separate body parts on the first unchanged GPU draw.
+     // Unskinned residents retain their existing commuter-root convention.
+     if(bindRig.working||bindRig.hauling){
+      const focus=bindRig.acting.focus;
+      entry.angle=focus?Math.atan2(focus[0]-p.x,focus[1]-p.z):0;
+     }
      entry.bindSegments=workSkinSegments(bindRig,
       citizenEmbodiedPose(p,i,bindRig),entry,workSkinDetailedPoint);
      entry.joints=workSkinTags(mesh.length/10,labels);
@@ -34971,7 +34979,10 @@ function watchVillageLife(){
  const buyer=watchHouseholdErrand();
  if(buyer)return buyer;
  const work=watchLiveWorkday();
- if(!work)return null;
+ // Keep a night-time Watch village life request attached to an ORIGINAL
+ // farmer. The existing observer truthfully waits through rest or travel;
+ // it never creates a shift, production event or active-work documentary.
+ if(!work)return watchHarvestShift();
  villageDocumentary={citizen:people[selectedCitizen].name,stage:'observing',
   deliveryId:null,household:false,stagesSeen:[],cameraCuts:0,
   continuityTransitions:0,transitions:0};
