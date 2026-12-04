@@ -66,6 +66,9 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
   const target=new THREE.Vector3(),desiredTarget=new THREE.Vector3(),desiredCamera=new THREE.Vector3();
   const pose=new THREE.Vector3(),lastPose=new THREE.Vector3(),look=new THREE.Vector3(),lampPosition=new THREE.Vector3();
   const handTarget=new THREE.Vector3(),objectFocus=new THREE.Vector3();
+  const sightline=new THREE.Vector3(),cameraCandidate=new THREE.Vector3();
+  const cameraHorizontal=Math.hypot(7,12.2),cameraRadius=Math.hypot(cameraHorizontal,8.2),basePitch=Math.atan2(8.2,cameraHorizontal),maxPitch=1.13;
+  let cameraPitch=basePitch,clearanceLimited=false;
   const bounds=new THREE.Box3(),pieceBounds=new THREE.Box3(),projected=new THREE.Vector3();
   const frameTimes=[];let percentiles={},renderCpuMs=0,drawCpuMs=0;
   function point(cell,snapshot){const p=cellPosition(cell,snapshot.width,snapshot.height);return {x:p.x,y:groundHeight(cell,snapshot),z:p.z};}
@@ -96,7 +99,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     const reset=runToken!==s.runToken;
     if(reset){
       runToken=s.runToken;previous=null;first=true;lastActionTick=-1;frameTimes.length=0;percentiles={};
-      stanceX=0;stanceZ=0;
+      stanceX=0;stanceZ=0;cameraPitch=basePitch;
       for(const entry of wardens.values())removeWarden(entry);wardens.clear();
     }
     if(!previous||previous.tick!==s.tick||reset){
@@ -168,6 +171,20 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     }
     return {left,right,top,bottom,inFrame:left>=-.96&&right<=.96&&top<=.93&&bottom>=-.80};
   }
+  function bodyOccluded(eye,body){
+    // Three torso samples make a doorway post a real obstruction, while the
+    // cover plants still conceal Pip naturally. This reads public geometry.
+    for(const side of [-.24,0,.24]){
+      sightline.set(body.x+side*12.2/cameraHorizontal,body.y+.95,body.z-side*7/cameraHorizontal);
+      if(world.viewBlocked(eye,sightline))return true;
+    }
+    return false;
+  }
+  function cameraAtPitch(out,pitch,distance,recoveryLift=0){
+    const horizontal=Math.cos(pitch)*cameraRadius*distance;
+    return out.set(target.x+7/cameraHorizontal*horizontal,target.y+Math.sin(pitch)*cameraRadius*distance+recoveryLift,
+      target.z+12.2/cameraHorizontal*horizontal);
+  }
   function render(now){
     if(disposed||lost)return;
     const cpuStart=performance.now();
@@ -190,8 +207,6 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     lastPose.copy(pose);pose.set(sampled.x,sampled.y,sampled.z);
     const routeDisplacement=points.length>1?Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z):0;
     const approaching=points.length>1&&progress<1;
-    const resultPending=!!s.result&&progress<.98&&points.length>1;
-    const shownResult=resultPending?null:s.result;
     if(routeDisplacement>.00005)heading=sampled.heading;
     const guardian=visibleGuardianMode(s),danger=guardian?.mode==='pursue'?1:guardian?.mode==='investigate'?.65:guardian?.mode==='search'?.45:0;
     const interaction=significant&&['read','tune'].includes(lastActionKind)&&!approaching;
@@ -214,6 +229,11 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     if(interactionPose&&(lastActionKind==='tune'||beatPhase<.48)&&world.interactionAnchor(s.currentCell,handTarget))
       interactionPose.target=handTarget;
     pose.x+=stanceX;pose.z+=stanceZ;
+    const destination=points.at(-1);
+    // Authority may finish a step before its visible approach has arrived.
+    // All result cues use the same physical arrival, including the intent line.
+    const resultPending=!!s.result&&points.length>1&&(progress<1||Math.hypot(pose.x-destination.x,pose.z-destination.z)>.05);
+    const shownResult=resultPending?null:s.result;
     const displacement=relocated&&presentedFrames===0?0:Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z);
     const stanceMoving=Math.hypot(stanceX-oldStanceX,stanceZ-oldStanceZ)>.001;
     // The first image of an unfinished route can have zero displacement.
@@ -268,7 +288,20 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     cameraDistance=damp(cameraDistance,distance,1.3,presentationDelta);
     if(first){target.copy(desiredTarget);cameraDistance=distance;}
     else target.lerp(desiredTarget,1-Math.exp(-(settings.reducedMotion?10:2.5)*presentationDelta));
-    desiredCamera.set(target.x+7.0*cameraDistance,target.y+8.2*cameraDistance+(recovering?4*(1-.5*beatPhase):0),target.z+12.2*cameraDistance);
+    // Rise over disclosed construction without orbiting or shrinking the
+    // protagonist. The upcoming point belongs to the route already witnessed
+    // in this public frame, so this cannot anticipate an undiscovered exit.
+    const upcoming=approaching?sampleWitnessedPath(points,Math.min(1,progress+.75/motionDuration)):null;
+    const recoveryLift=recovering?4*(1-.5*beatPhase):0;
+    let requiredPitch=basePitch;
+    for(let step=0;step<=10;step++){
+      requiredPitch=basePitch+(maxPitch-basePitch)*step/10;
+      cameraAtPitch(cameraCandidate,requiredPitch,cameraDistance,recoveryLift);
+      if(!bodyOccluded(cameraCandidate,pose)&&(!upcoming||!bodyOccluded(cameraCandidate,upcoming))
+        &&(!encounter||!bodyOccluded(cameraCandidate,threatPosition)))break;
+    }
+    cameraPitch=first||settings.reducedMotion?requiredPitch:damp(cameraPitch,requiredPitch,requiredPitch>cameraPitch?5:.9,presentationDelta);
+    cameraAtPitch(desiredCamera,cameraPitch,cameraDistance,recoveryLift);
     if(first||settings.reducedMotion)camera.position.copy(desiredCamera);
     else camera.position.lerp(desiredCamera,1-Math.exp(-3*presentationDelta));
     camera.lookAt(target);camera.updateMatrixWorld(true);
@@ -278,6 +311,23 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     for(let fit=0;fit<12&&(!heroBounds.inFrame||(encounterBounds&&!encounterBounds.inFrame)||(propBounds&&!propBounds.inFrame));fit++){
       camera.position.sub(target).multiplyScalar(1.08).add(target);camera.lookAt(target);camera.updateMatrixWorld(true);
       heroBounds=physicalFrame(explorer.group);encounterBounds=encounter?physicalFrame(wardens.get(guardian.id).model.group):null;propBounds=prop?physicalFrame(prop):null;
+    }
+    // A slow renderer must not spend several presented images catching up to
+    // a blocked sightline. Clear the current body before drawing, keeping the
+    // bearing and fitted camera radius; anticipation normally avoids this step.
+    clearanceLimited=false;
+    if(bodyOccluded(camera.position,pose)){
+      const fittedDistance=camera.position.distanceTo(target)/cameraRadius;
+      let clear=false;
+      for(let step=0;step<=10;step++){
+        const pitch=basePitch+(maxPitch-basePitch)*step/10;
+        cameraAtPitch(cameraCandidate,pitch,fittedDistance,recoveryLift);
+        if(bodyOccluded(cameraCandidate,pose))continue;
+        camera.position.copy(cameraCandidate);cameraPitch=Math.max(cameraPitch,pitch);clear=true;break;
+      }
+      clearanceLimited=!clear;
+      camera.lookAt(target);camera.updateMatrixWorld(true);
+      heroBounds=physicalFrame(explorer.group);encounterBounds=encounter?physicalFrame(wardens.get(guardian.id).model.group):null;
     }
     moon.position.set(pose.x-17,26,pose.z-13);moon.target.position.set(pose.x,0,pose.z);
     if(!settings.reducedMotion)motes.position.y=Math.sin(time*.2)*.12;
@@ -313,7 +363,8 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
         explorerPosition:{x:pose.x,y:pose.y,z:pose.z},explorerPhysicalBounds:heroBounds,explorerModelFullyInFrame:heroBounds.inFrame,
         wardensInFrame:[...wardens.values()].filter(entry=>entry.active).length,
         guardianPhysicalBounds:[...wardens.values()].filter(entry=>entry.active).map(entry=>physicalFrame(entry.model.group)),
-        world:world.diagnostics(),rigBatches:explorer.batchStats,cameraMode,contextLost:false};
+        world:world.diagnostics(),rigBatches:explorer.batchStats,cameraMode,cameraPitch,clearanceLimited,
+        explorerStructuralSightlineBlocked:bodyOccluded(camera.position,pose),contextLost:false};
   }
   function setSettings(value){settings={...settings,...value};renderer.toneMappingExposure=settings.highContrast?1.24:1.10;}
   function setCameraMode(value){cameraMode=['follow','overview','detail'].includes(value)?value:'follow';}

@@ -116,3 +116,37 @@ test('the connected glove reaches the real moving wheel grip and inscription lat
     }
   }finally{global.document=savedDocument;}
 });
+
+test('disclosed structural sightlines detect the recorded conservatory obstruction and retain an open doorway',async()=>{
+  const savedDocument=global.document;
+  global.document={createElement:()=>({getContext:()=>({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+    putImageData(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}})})};
+  const THREE=await import(threeUrl),{createAdventureWorld,cellPosition}=await browserModule('adventure-world.js');
+  const {createSession,advance,ADVENTURE_CONFIG}=require('../../scripts/serve-maze-stream.cjs');
+  const session=createSession('resonance-first-light',ADVENTURE_CONFIG),world=createAdventureWorld({balanced:true});
+  try{
+    for(let i=0;i<69;i++)advance(session);
+    const snapshot=session.controller.frame().snapshot,copy=JSON.stringify(snapshot);
+    assert.equal(snapshot.currentCell,107,'this regression uses the actually recorded obstructed approach');
+    world.update(snapshot);world.animate(1,1,{reducedMotion:true});world.group.updateMatrixWorld(true);
+    const p=cellPosition(snapshot.currentCell,snapshot.width,snapshot.height),body=new THREE.Vector3(p.x,1.3,p.z),
+      oldEye=new THREE.Vector3(p.x+7,8.75,p.z+12.2),radius=Math.hypot(7,8.2,12.2),horizontal=Math.hypot(7,12.2),pitch=1.13;
+    const clearEye=new THREE.Vector3(p.x+7/horizontal*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,p.z+12.2/horizontal*Math.cos(pitch)*radius);
+    const hits=eye=>{
+      const delta=body.clone().sub(eye),distance=delta.length();
+      const ray=new THREE.Raycaster(eye,delta.normalize(),0,distance-.08);
+      return ray.intersectObject(world.group,true).filter(hit=>{
+        for(let object=hit.object;object;object=object.parent)if(!object.visible)return false;
+        return !hit.object.material?.transparent;
+      });
+    };
+    assert.ok(hits(oldEye).some(hit=>hit.object.name==='glazing'),'actual mesh triangles obstruct the old camera');
+    assert.equal(world.viewBlocked(oldEye,body),true);
+    assert.equal(world.viewBlocked(clearEye,body),false);
+    assert.equal(hits(clearEye).length,0,'the raised sightline clears actual geometry, independently of the box approximation');
+    const bridge=snapshot.adventure.bridge,a=cellPosition(bridge.a,snapshot.width,snapshot.height),b=cellPosition(bridge.b,snapshot.width,snapshot.height);
+    assert.equal(bridge.open,true);
+    assert.equal(world.viewBlocked(new THREE.Vector3(a.x,1.2,a.z),new THREE.Vector3(b.x,1.2,b.z)),false,'posts and lintel must leave the actual open threshold clear');
+    assert.equal(JSON.stringify(snapshot),copy,'camera geometry cannot rewrite public observations');
+  }finally{world.dispose();global.document=savedDocument;}
+});

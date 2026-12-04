@@ -275,6 +275,10 @@ export function createAdventureWorld({ balanced = false } = {}) {
     disclosedCoverCells:0,renderedCoverCells:0,structuralBoundaryRuns:0,architecturalBays:0};
   const fixtureMap = new Map();
   const landmarkAnchors = new Map();
+  // Only already disclosed solid construction participates in spectator
+  // sightlines. Cover plants and undiscovered rooms cannot steer the camera.
+  const cameraSolids=[],cameraDoorSolids=[];
+  const doorSolid=new THREE.Box3();
   const floorPatches=new Map(),floorAssignments=new Map();
   let renderedCells=[];
   const lampPositions = [];
@@ -470,6 +474,9 @@ export function createAdventureWorld({ balanced = false } = {}) {
       }
       return;
     }
+
+    cameraSolids.push({minX:x-(dx ? .62 : length*.5+.32),maxX:x+(dx ? .62 : length*.5+.32),
+      minZ:z-(dz ? .62 : length*.5+.32),maxZ:z+(dz ? .62 : length*.5+.32),minY:0,maxY:height+.18});
 
     place('masonry',0,height*.5,0,length,height,.56,'#b8beab');
     place('plaster',0,(height+.68)*.5,-.302,length-.06,height-.68,.075,plasterTint);
@@ -741,6 +748,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
 
   function rebuild(s) {
+    cameraSolids.length=0;
     for (const {mesh, parent} of pools.values()) if (parent === architecture) mesh.count = 0;
     stats.renderedWalls=0;stats.arches=0;stats.capacityDrops=0;stats.structuralBoundaryRuns=0;stats.architecturalBays=0;lampPositions.length=0;
     const known = new Map(s.cells.map(c => [c.cell, c]));
@@ -750,6 +758,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const p = cellPosition(c.cell, s.width, s.height), style = districtFor(c.cell, s.adventure);
       const colors=palette[style]||palette.landing,n=noise(c.cell+22);
       if (c.blocked) {
+        cameraSolids.push({minX:p.x-1.48,maxX:p.x+1.48,minZ:p.z-1.48,maxZ:p.z+1.48,minY:0,maxY:2.10});
         put('bedrock',p.x,.8,p.z,2.7,2.4,2.7,n*TAU,'#a0a893');
         put('ferns',p.x+.7,1.55,p.z-.35,1.2,1.1,1.2,n*TAU); continue;
       }
@@ -902,6 +911,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
 
   function syncFixtures(s) {
+    cameraDoorSolids.length=0;
     for(const r of fixtureMap.values())r.root.visible=false;
     for(const d of s.adventure?.dials||[]) {
       const r=newFixture(`dial:${d.id}`,root=>createDial(root,d.symbol));
@@ -934,6 +944,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
       if(!r.initialized){
         if(isBridge)r.moving.rotation.z=r.target;else r.moving.position.y=r.target;
         r.initialized=true;
+      }
+      r.root.updateWorldMatrix(true,true);
+      for(const child of r.root.children){
+        if(!child.isMesh||child.geometry!==geometries.box)continue;
+        if(!child.geometry.boundingBox)child.geometry.computeBoundingBox();
+        doorSolid.copy(child.geometry.boundingBox).applyMatrix4(child.matrixWorld);
+        cameraDoorSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
       }
     }
     if(Number.isInteger(s.exitCell)) {
@@ -1025,6 +1042,24 @@ export function createAdventureWorld({ balanced = false } = {}) {
       return r.target===0&&Math.abs(r.moving.rotation.z)>.035;
     return false;
   }
+  function viewBlocked(eye,subject){
+    // Segment/slab intersection avoids raycasting every decorative triangle.
+    // Individual gate posts and lintels preserve the real opening between them.
+    const intersects=box=>{
+      let near=0,far=1;
+      for(const axis of ['X','Y','Z']){
+        const key=axis.toLowerCase(),start=subject[key],delta=eye[key]-start;
+        if(Math.abs(delta)<1e-8){if(start<box['min'+axis]||start>box['max'+axis])return false;continue;}
+        let a=(box['min'+axis]-start)/delta,b=(box['max'+axis]-start)/delta;
+        if(a>b){const swap=a;a=b;b=swap;}
+        near=Math.max(near,a);far=Math.min(far,b);if(near>far)return false;
+      }
+      return far>.015&&near<.985;
+    };
+    for(const box of cameraSolids)if(intersects(box))return true;
+    for(const box of cameraDoorSolids)if(intersects(box))return true;
+    return false;
+  }
   function dispose() {
     if(disposed)return;disposed=true;
     for(const {mesh} of pools.values())mesh.dispose();
@@ -1032,7 +1067,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const g of Object.values(geometries))g.dispose();
     for(const m of Object.values(materials))m.dispose();
     for(const t of textures)t.dispose();
-    fixtureMap.clear();landmarkAnchors.clear();floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;
+    fixtureMap.clear();landmarkAnchors.clear();cameraSolids.length=0;cameraDoorSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;
   }
-  return{group,update,animate,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending};
+  return{group,update,animate,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked};
 }
