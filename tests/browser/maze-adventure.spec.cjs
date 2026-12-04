@@ -67,6 +67,51 @@ test('WebGL failure retains a readable live objective on a narrow viewport',asyn
   await page.waitForFunction(tick=>window.__MAZE_PUBLIC_STATE__?.tick>tick,result.tick);
   await save(page,'fallback-320',{bounds:result});
 });
+test('escape caption waits for visible arrival at the actual exit',async({page})=>{
+  const session=createSession('resonance-first-light',ADVENTURE_CONFIG);
+  let before=session.controller.frame(640,480),arrival;
+  for(let step=0;step<1800;step++){
+    advance(session);const next=session.controller.frame(640,480);
+    if(next.snapshot.result){arrival=next;break;}before=next;
+  }
+  expect(arrival?.snapshot.result?.reason).toBe('escape');
+  expect(before.snapshot.currentCell).not.toBe(arrival.snapshot.currentCell);
+  let active=before;
+  await page.route('**/maze/state*',route=>route.fulfill({json:{...active,stepDurationMs:1100}}));
+  // Observe after actual application draws without changing RAF, clocks,
+  // authority, animation progress, or the public frames delivered to the app.
+  await page.addInitScript(()=>{
+    window.__ARRIVAL_REVIEW__=[];const raf=requestAnimationFrame.bind(window);
+    window.requestAnimationFrame=callback=>raf(now=>{
+      callback(now);const d=window.__MAZE_3D__,s=window.__MAZE_PUBLIC_STATE__;
+      if(d&&s?.result&&window.__ARRIVAL_REVIEW__.length<120)
+        window.__ARRIVAL_REVIEW__.push({frame:d.frames,tick:d.renderedTick,progress:d.presentationProgress,
+          position:d.explorerPosition,caption:document.getElementById('caption')?.textContent,
+          captionActive:document.getElementById('caption-wrap')?.dataset.active,
+          intent:document.getElementById('intent')?.textContent,goal:document.getElementById('goal-title')?.textContent,
+          cardHidden:document.getElementById('scene-card')?.hidden});
+    });
+  });
+  await page.setViewportSize({width:640,height:480});await page.goto('/maze');
+  await page.waitForFunction(tick=>window.__MAZE_3D__?.renderedTick===tick&&window.__MAZE_3D__.presentedFrames>=5,before.snapshot.tick);
+  // Read the public exit marker's world position; do not classify approach
+  // from the same UI label whose timing this regression is meant to check.
+  const destination=await page.evaluate(async s=>{
+    const {cellPosition}=await import('/maze/adventure-world.js');
+    return cellPosition(s.exitCell,s.width,s.height);
+  },arrival.snapshot);
+  active=arrival;
+  await page.waitForFunction(p=>window.__ARRIVAL_REVIEW__?.some(s=>Math.hypot(s.position.x-p.x,s.position.z-p.z)>.05),destination);
+  await page.waitForFunction(p=>window.__ARRIVAL_REVIEW__?.some(s=>s.progress===1&&Math.hypot(s.position.x-p.x,s.position.z-p.z)<=.05),destination);
+  const samples=await page.evaluate(()=>window.__ARRIVAL_REVIEW__);
+  const unique=[...new Map(samples.map(s=>[s.frame,s])).values()];
+  const distance=s=>Math.hypot(s.position.x-destination.x,s.position.z-destination.z);
+  const pending=unique.filter(s=>distance(s)>.05);
+  expect(pending.length).toBeGreaterThan(0);
+  expect(pending.every(s=>!s.caption?.includes('Escape achieved')&&s.goal!=='The passage is open'&&s.intent!=='The expedition is complete'&&s.cardHidden)).toBe(true);
+  expect(unique.some(s=>distance(s)<=.05&&s.progress===1&&s.goal==='The passage is open'&&s.intent==='The expedition is complete'&&!s.cardHidden&&s.captionActive==='true'&&s.caption?.includes('Escape achieved'))).toBe(true);
+  await save(page,'arrival-caption',{method:'Focused delivery of the final two unmodified public frames from a real autonomous run. This is a presentation replay, not a fresh autonomous solving recording.',destination,samples});
+});
 test('six genuine expedition transitions release renderer resources and private geometry',async({page})=>{
   test.setTimeout(150000);
   const session=createSession('adventure-renderer-restart-corpus',ADVENTURE_CONFIG),frames=[];

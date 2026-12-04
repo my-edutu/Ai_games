@@ -1,4 +1,4 @@
-# Spectator sightline correction — candidate awaiting rendered review
+# Spectator sightline correction — scoped rendered improvement, commercial target unmet
 
 ## Observed failure
 
@@ -20,4 +20,22 @@ The UI action line now uses the same `resultPending` state as the objective and 
 
 Eight focused motion/contact tests pass. The added regression builds the real public snapshot at default run tick69/cell107, tests the old sightline against actual transformed world triangles, and finds the glazed-wall obstruction. The raised candidate clears those actual triangles independently of the architectural-bound calculation. The same check confirms that the opened bridge threshold is not incorrectly treated as a solid doorway, and the public snapshot remains byte-for-byte unchanged.
 
-This does not establish visual closure, long-run reliability, target-GPU frame pacing, sound quality, or commercial preference. The next ordinary autonomous recording is the required rendered evidence. No benchmark has been lowered and no earlier rejection is superseded by these tests.
+These tests do not establish visual closure, long-run reliability, target-GPU frame pacing, sound quality, or commercial preference. No benchmark has been lowered and no earlier rejection is superseded by these tests.
+
+## Round-six ordinary recording and independent verdict
+
+The actual ordinary run used commit `68d53c1aa0de0487ba9b05ca5e72bae7c172d816`, tree `8aa501589da1b789d454c8376fbe01413e3755ca`, and frozen capture helper `beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008`. Its silent full-page original is 152.400 seconds, 18,484,549 bytes, SHA-256 `88d6e35896e507ef309de4b9035236cf15e9dec938f96e5076c7668a599b5692`. The original manifest and recordings remain unchanged under `artifacts/maze-adventure/round-6-sightlines/` and in their returned original-archive receipts.
+
+A fresh critic locked an A/B preference before receiving the source mapping. The revised camera (B) kept Pip identifiable through the passage where the earlier version (A) hid him. The locked review SHA-256 is `83d40d965fe43d103cf37ea336f2322f4b19410a6ff38b7dec138795a98c2e2c`. This is a specific passage-clarity improvement, not a global visibility or cinematic-motion pass. The broader review still found Pip obscured by a foreground gauge and vegetation in cover, a cropped guardian, weak physical cause and effect, repeated architecture, empty floors, and inadequate material specificity. The commercial reference was preferred; its recognizable promotional excerpt and unmatched scene/cadence prevent a strict blind full-experience comparison.
+
+The manifest contains one actual escape at tick 79, one natural restart, and no recorded crash/page error in this bounded capture. Native media independently decodes completely. Render counters nevertheless show about 1.75 rendered frames per second in SwiftShader; neither nominal video FPS nor the completed recording qualifies animation, target hardware, audio listening, or endurance. Both earlier native renderer crashes remain unresolved.
+
+## Remaining premature caption corrected after round six
+
+The round-six recording still showed the generic controller caption “Escape achieved. The next maze begins soon.” before visible arrival, even though the objective and action line were pending correctly. The generic caption path bypassed `resultPending`. The subsequent one-line app change applies the same physical-arrival gate to that path, without changing authority, event generation, the renderer, or audio.
+
+A focused native 1280×720 replay delivered the unmodified final two public controller frames (ticks 78/79) from the actual default autonomous run using normal application RAF and the normal 1100 ms presentation duration. This is isolated presentation evidence, not an ordinary autonomous solving run. Its original silent recording is 2,000,010 bytes, SHA-256 `13fbc73c4f47c488e29865d405b455a0020fb44dbcef925ad3c74a771b7e8105`. The retained trace has five pending callbacks representing four distinct rendered frames 20–23, all without the success caption; frame 24 at the destination contains it. The critic independently observed no success toast during video 12.0–12.6s, physical arrival by 12.8–13.0s, and the success presentation by 13.2–13.4s. A brief late UI transition remains; natural acting and motion were not approved.
+
+The PNG requested during approach completed after arrival. Its before/after metadata is preserved, and its filename is not used as proof of the pictured phase. Actual temporal video samples and positions establish this narrow fix.
+
+The native browser regression checks every collected result-frame position against the public exit marker, independently of the UI label. Before physical arrival it forbids the success caption, completion objective/intent, and result card. After arrival it requires a visibly active success caption and result card. A separate critic identified and closed two possible false-positive assertions before the final native run passed (one test, 10.7 s; 12.4 s runner total). No broad quality or reliability gate is inferred from that result.

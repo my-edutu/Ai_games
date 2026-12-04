@@ -121,7 +121,7 @@ function update(value,status={}){
   if(previous?.adventure?.bridge&&!presentedBridgeOpen&&bridgeOpen)announce('The wheels align. A passage opens across the water.',6500);
   if(guardian?.mode==='pursue'&&visibleGuardianMode(previous)?.mode!=='pursue')announce('Thornback has seen the lantern.');
   const event=value.audio?.captions?.at(-1);
-  if(event&&event!==lastEvent){lastEvent=event;if(!a?.activity||a.activity.kind==='travel')announce(event);}
+  if(event&&event!==lastEvent&&!status.resultPending){lastEvent=event;if(!a?.activity||a.activity.kind==='travel')announce(event);}
   if(reset)announce(s.tick===0?'A new tide. An unfamiliar arrangement of the ruins.':'Following Pip’s expedition through the waterworks.');
   renderNotes(a?{...s,adventure:{...a,inscriptions:displayInscriptions}}:s);
   audio.update(value,soundStatus(status,value));
