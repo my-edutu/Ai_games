@@ -1,0 +1,7 @@
+# Geometry-derived solar depth experiment
+
+Status: experimental, not part of draft PR #64. Base: 9f61acb294a30c76e3d0ae1e6b760ab68ceafaab.
+
+The original ground atlas approximates projected building and forest footprints, but walls, people and crops have no matching actual architectural cast shadow. This branch adds a bounded 1024² light-space depth map derived from original retained architecture/forest buffers and four depth comparisons at receivers. The experiment affects direct solar irradiance only; the original ground/road atlas and lanterns remain. No actor, job, settlement or seed changes. Dynamic people are receivers, not additional shadow casters in this prototype. Additional shadow-pass submitted triangles are separately exposed, not counted as free work. Quarter-hour refresh may cause visible steps; shader cost, bias artifacts and native performance require examination.
+
+A local preliminary trial on the prior a640ea9 source launched the Canvas2D fallback and preserved the exact real harvest and freight checksums, but **did not exercise WebGL**. Local Chromium has no accessible WebGL context; no shadow image or visual win claimed. The new dedicated CI requires actual WebGL, complete world checksums, equal camera, active map, no GL errors and full-frame ON/OFF captures. A successful run still requires visual review, movement and Day 121 budget checks before integration. No merge or promotion without those checks.

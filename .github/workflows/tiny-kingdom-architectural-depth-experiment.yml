@@ -1,0 +1,31 @@
+name: Tiny Kingdom experimental geometry sun shadows
+on:
+  push:
+    branches: [experiment/tiny-kingdom-geometry-solar-depth-20261204]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-shadow-ab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Original saved-world WebGL light comparison
+        run: node scripts/tiny-kingdom-architectural-depth-evidence.cjs
+        timeout-minutes: 9
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiny-kingdom-architectural-depth-${{ github.sha }}
+          path: artifacts/tiny-kingdom-architectural-depth/
+          if-no-files-found: warn
+          retention-days: 14

@@ -5421,6 +5421,7 @@ uniform float harvestProgress;uniform float harvestFloor;uniform float villageSm
 uniform float commuterEnabled;uniform vec3 commuterOrigin;uniform vec4 commuterMotion;
 uniform float workSkinActive;uniform mat4 workBone[13];
 varying vec3 vColor;varying vec3 vWorld;varying vec3 vNormal;varying float vFog;varying float vMaterial;
+varying mediump vec3 vSolarDirectShare;
 void main(){
  // G064: deterministic GPU foliage drift, with no static-mesh rebuild.
  // Structural timber, stone, ground and citizens retain original positions.
@@ -5608,6 +5609,7 @@ void main(){
  vec3 direct=lit*.76*sunTint*sunStrength;
  vec3 coolBounce=vec3(.085,.108,.124)*bounce*sunStrength;
  vColor=surfaceColor*(ambient+direct+coolBounce);
+ vSolarDirectShare=direct/max(ambient+direct+coolBounce,vec3(.001));
  // Art-direction: an inexpensive form shadow separates plaster walls, eaves,
  // stone bases and roofs without adding geometry or another lighting pass.
  // This only changes presentation, never paths or authoritative resource use.
@@ -5641,10 +5643,28 @@ void main(){
 // Gauntlet 023 — world-space GPU materials. Original procedural detail; not full PBR.
 const fs=`precision mediump float;
 varying vec3 vColor;varying vec3 vWorld;varying vec3 vNormal;varying float vFog;varying float vMaterial;
+varying mediump vec3 vSolarDirectShare;
 uniform vec3 fogColor;uniform highp float sunStrength;uniform highp vec3 sunDirection;uniform highp vec3 eyePosition;uniform highp float worldTime;uniform float weatherWetness;
 uniform sampler2D groundAtlas;uniform float groundAtlasFast;
 uniform sampler2D architectureAtlas;
 uniform sampler2D solarShadowAtlas;uniform float solarShadowAtlasActive;
+uniform sampler2D architecturalDepthMap;uniform highp mat4 architecturalLightMatrix;
+uniform float architecturalShadowStrength;
+highp float architecturalDepth(highp vec2 uv){
+ highp vec2 packedDepth=texture2D(architecturalDepthMap,uv).rg;
+ return packedDepth.x+packedDepth.y/255.;
+}
+float architecturalOcclusion(vec3 normal){
+ highp vec3 point=(architecturalLightMatrix*vec4(vWorld,1.)).xyz*.5+.5;
+ if(point.x<.003||point.x>.997||point.y<.003||point.y>.997||point.z<0.||point.z>1.)return 0.;
+ highp float bias=.00065+.0010*(1.-max(0.,dot(normal,normalize(sunDirection))));
+ highp float receiver=point.z-bias;
+ highp vec2 d=vec2(.65/1024.);
+ return .25*(step(architecturalDepth(point.xy+vec2(-d.x,-d.y)),receiver)+
+  step(architecturalDepth(point.xy+vec2(d.x,-d.y)),receiver)+
+  step(architecturalDepth(point.xy+vec2(-d.x,d.y)),receiver)+
+  step(architecturalDepth(point.xy+vec2(d.x,d.y)),receiver));
+}
 uniform vec4 villageLanterns[4];
 uniform vec4 commuterLanterns[2];
 float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
@@ -5941,6 +5961,11 @@ void main(){
   vec3 baked=texture2D(architectureAtlas,atlasUV).rgb;
   c*=mix(vec3(1.),baked*1.27,.81);
  }
+ // Direct irradiance only. Ground/roads retain the existing atlas to avoid
+ // double-darkening; authentic local lantern lighting is still applied below.
+ if(architecturalShadowStrength>.001&&(vMaterial<.5||(vMaterial>3.5&&vMaterial<8.5))){
+  c*=vec3(1.)-vSolarDirectShare*architecturalShadowStrength*architecturalOcclusion(n);
+ }
  // W331: real post/wrist sources, deliberately short warm pools.
  // Ground and authentic street frontages receive local light from the true
  // direction. Elevated roofs and back-facing walls cannot become floodlit,
@@ -6116,6 +6141,7 @@ function getMaterialShaderTierAudit(){
 }
 const uniforms={viewProjection:gl.getUniformLocation(program,'viewProjection'),fogColor:gl.getUniformLocation(program,'fogColor'),sunDirection:gl.getUniformLocation(program,'sunDirection'),sunTint:gl.getUniformLocation(program,'sunTint'),sunStrength:gl.getUniformLocation(program,'sunStrength'),ambientBlend:gl.getUniformLocation(program,'ambientBlend'),worldTime:gl.getUniformLocation(program,'worldTime'),windmillRotor:gl.getUniformLocation(program,'windmillRotor'),weatherWetness:gl.getUniformLocation(program,'weatherWetness'),eyePosition:gl.getUniformLocation(program,'eyePosition'),groundAtlas:gl.getUniformLocation(program,'groundAtlas'),architectureAtlas:gl.getUniformLocation(program,'architectureAtlas'),
 solarShadowAtlas:gl.getUniformLocation(program,'solarShadowAtlas'),
+architecturalDepthMap:gl.getUniformLocation(program,'architecturalDepthMap'),architecturalLightMatrix:gl.getUniformLocation(program,'architecturalLightMatrix'),architecturalShadowStrength:gl.getUniformLocation(program,'architecturalShadowStrength'),
 solarShadowAtlasActive:gl.getUniformLocation(program,'solarShadowAtlasActive'),groundAtlasFast:gl.getUniformLocation(program,'groundAtlasFast'),forgeSmokeAnchor:gl.getUniformLocation(program,'forgeSmokeAnchor'),workLightPosition:gl.getUniformLocation(program,'workLightPosition'),workLightStrength:gl.getUniformLocation(program,'workLightStrength'),forgeBellowsCompression:gl.getUniformLocation(program,'forgeBellowsCompression'),harvestContact:gl.getUniformLocation(program,'harvestContact'),harvestProgress:gl.getUniformLocation(program,'harvestProgress'),harvestFloor:gl.getUniformLocation(program,'harvestFloor'),completedHarvestA:gl.getUniformLocation(program,'completedHarvestA'),completedHarvestB:gl.getUniformLocation(program,'completedHarvestB'),villageSmokeDensity:gl.getUniformLocation(program,'villageSmokeDensity'),commuterEnabled:gl.getUniformLocation(program,'commuterEnabled'),commuterOrigin:gl.getUniformLocation(program,'commuterOrigin'),commuterMotion:gl.getUniformLocation(program,'commuterMotion'),workSkinActive:gl.getUniformLocation(program,'workSkinActive'),workBone:gl.getUniformLocation(program,'workBone[0]'),shadowTransition:gl.getUniformLocation(program,'shadowTransition'),
  villageLanterns:gl.getUniformLocation(program,'villageLanterns[0]'),
  commuterLanterns:gl.getUniformLocation(program,'commuterLanterns[0]')};
@@ -6399,7 +6425,7 @@ if(gpuAvailable){
   const keys=['viewProjection','sunDirection','sunTint','sunStrength',
    'ambientBlend','worldTime','workLightPosition','workLightStrength','fogColor',
    'eyePosition','weatherWetness','groundAtlas','groundAtlasFast',
-   'architectureAtlas','solarShadowAtlas','solarShadowAtlasActive',
+   'architectureAtlas','solarShadowAtlas','solarShadowAtlasActive','architecturalDepthMap','architecturalLightMatrix','architecturalShadowStrength',
    'villageLanterns[0]','commuterLanterns[0]'];
   residentHomeUniforms=Object.fromEntries(keys.map(k=>
    [k.replace(/\[0\]$/,''),gl.getUniformLocation(candidate,k)]));
@@ -6492,6 +6518,7 @@ function bindRealResidentHomeMaterial(ctx){
  // original shader, or the full town would lose its grounded solar penumbrae.
  gl.uniform1i(u.solarShadowAtlas,2);
  gl.uniform1f(u.solarShadowAtlasActive,solarShadowAtlasEnabled()?1:0);
+ bindArchitecturalDepthUniforms(u);
  gl.uniform4fv(u.villageLanterns,compileAuthenticVillageLights());
  gl.uniform4fv(u.commuterLanterns,selectAuthenticCarriedLights());
 }
@@ -8403,6 +8430,102 @@ function getScenicCoherentReferenceAudit(){
  return {checkedChunks,missingChunks,extraChunks,activeClasses,
   geometryNeverDropped:missingChunks===0,authorityUnmodified:true,
   source:'actual-original-frustum-versus-conservative-resident-draw-ranges'};
+}
+
+// W556 EXPERIMENT: true light-space depth from original retained geometry.
+// Bounded one-map resource; refresh on quarter-hour light or actual mesh
+// replacement. This is a presentation experiment, not a quality-gate pass.
+const ARCHITECTURAL_SHADOW_SIZE=1024,ARCHITECTURAL_SHADOW_HALF=48;
+let architecturalDepthResource=null,architecturalDepthError=null,
+ architecturalDepthOverride=null,architecturalDepthKey=null,
+ architecturalDepthSources=[],architecturalDepthMatrix=new Float32Array(16),
+ architecturalDepthStrength=0,architecturalDepthBuilds=0,
+ architecturalDepthDrawCalls=0,architecturalDepthTriangles=0,
+ architecturalDepthLastBuildMs=0;
+function getArchitecturalDepthShadowAudit(){
+ return {enabled:architecturalDepthStrength>0,resourceReady:!!architecturalDepthResource,
+  error:architecturalDepthError,size:ARCHITECTURAL_SHADOW_SIZE,builds:architecturalDepthBuilds,
+  lastBuildDrawCalls:architecturalDepthDrawCalls,lastBuildSubmittedTriangles:architecturalDepthTriangles,
+  lastBuildCpuMs:architecturalDepthLastBuildMs,depthRange:[.1,160],halfExtent:ARCHITECTURAL_SHADOW_HALF,
+  source:'real retained architecture and forest triangles',excludesDynamicCasters:true,
+  groundUsesExistingAtlas:true,authorityChanged:false,hardwareFps:'NOT MEASURED'};
+}
+function setArchitecturalDepthShadowForTesting(value){
+ if(value!==null&&typeof value!=='boolean')return false;
+ architecturalDepthOverride=value;lastFrozenFrameKey=null;presentationEpoch++;
+ return true;
+}
+function bindArchitecturalDepthUniforms(u){
+ gl.uniform1i(u.architecturalDepthMap,architecturalDepthStrength>0?3:0);
+ gl.uniformMatrix4fv(u.architecturalLightMatrix,false,architecturalDepthMatrix);
+ gl.uniform1f(u.architecturalShadowStrength,architecturalDepthStrength);
+}
+function initArchitecturalDepthShadow(){
+ if(architecturalDepthResource||architecturalDepthError)return architecturalDepthResource;
+ let texture=null,depth=null,fbo=null,pass=null,v=null,f=null;
+ try{
+  v=shader(gl.VERTEX_SHADER,'attribute vec3 position;attribute float materialId; uniform mat4 lightMatrix;varying float casterMaterial; void main(){casterMaterial=materialId;gl_Position=lightMatrix*vec4(position,1.);}');
+  f=shader(gl.FRAGMENT_SHADER,'precision highp float;varying float casterMaterial; void main(){if(casterMaterial<3.5||casterMaterial>8.5)discard; float z=min(gl_FragCoord.z,.99999);vec2 packedDepth=fract(z*vec2(1.,255.));packedDepth.x-=packedDepth.y/255.;gl_FragColor=vec4(packedDepth,0.,1.);}');
+  pass=gl.createProgram();gl.attachShader(pass,v);gl.attachShader(pass,f);
+  for(const name of ['position','materialId'])gl.bindAttribLocation(pass,gl.getAttribLocation(program,name),name);
+  gl.linkProgram(pass);if(!gl.getProgramParameter(pass,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pass));
+  texture=gl.createTexture();depth=gl.createRenderbuffer();fbo=gl.createFramebuffer();
+  if(!texture||!depth||!fbo)throw Error('Cannot allocate architectural shadow map');
+  gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,ARCHITECTURAL_SHADOW_SIZE,ARCHITECTURAL_SHADOW_SIZE,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindRenderbuffer(gl.RENDERBUFFER,depth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,ARCHITECTURAL_SHADOW_SIZE,ARCHITECTURAL_SHADOW_SIZE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Architectural depth framebuffer incomplete');
+  architecturalDepthResource={texture,depth,fbo,pass,matrix:gl.getUniformLocation(pass,'lightMatrix')};
+ }catch(error){
+  architecturalDepthError=String(error);if(texture)gl.deleteTexture(texture);
+  if(depth)gl.deleteRenderbuffer(depth);if(fbo)gl.deleteFramebuffer(fbo);if(pass)gl.deleteProgram(pass);
+ }finally{
+  if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.activeTexture(gl.TEXTURE0);
+ }
+ return architecturalDepthResource;
+}
+function prepareArchitecturalDepthShadow(time,radiance){
+ architecturalDepthStrength=0;
+ if(architecturalDepthOverride===false||radiance.solar<.06){bindArchitecturalDepthUniforms(uniforms);return;}
+ const resource=initArchitecturalDepthShadow();
+ if(!resource){bindArchitecturalDepthUniforms(uniforms);return;}
+ const sources=[[landscapeBuffer,landscapeMeshCache],[settlementBuffer,scenicMeshCache],
+  [civicCoreBuffer,activeCivicCoreMesh()],[civicBuffer,activeCivicMesh()],
+  ...homeClusterActive.map(entry=>[entry.buffer,entry.mesh])].filter(row=>row[0]&&row[1]?.length);
+ const key=Math.floor(time*4),same=key===architecturalDepthKey&&
+  sources.length===architecturalDepthSources.length&&sources.every((row,i)=>
+   row[0]===architecturalDepthSources[i][0]&&row[1]===architecturalDepthSources[i][1]);
+ if(!same){
+  const buildStarted=performance.now(),centerTime=(key+.5)/4,
+   sun=[Math.cos(centerTime/24*6.283),.3+skyConditions(centerTime).daylight*.9,Math.sin(centerTime/24*6.283)],
+   length=Math.hypot(...sun),lightEye=[sun[0]*80/length,2+sun[1]*80/length,sun[2]*80/length];
+  const ortho=new Float32Array(16);ortho[0]=ortho[5]=1/ARCHITECTURAL_SHADOW_HALF;
+  ortho[10]=-2/159.9;ortho[14]=-160.1/159.9;ortho[15]=1;
+  architecturalDepthMatrix=mat4multiply(ortho,lookAt(lightEye,[0,2,0],[0,1,0]));
+  architecturalDepthDrawCalls=0;architecturalDepthTriangles=0;
+  const oldClear=gl.getParameter(gl.COLOR_CLEAR_VALUE);
+  try{
+   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,resource.fbo);gl.viewport(0,0,ARCHITECTURAL_SHADOW_SIZE,ARCHITECTURAL_SHADOW_SIZE);
+   gl.clearColor(1,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.disable(gl.CULL_FACE);gl.useProgram(resource.pass);gl.uniformMatrix4fv(resource.matrix,false,architecturalDepthMatrix);
+   for(const [target,mesh] of sources){bindGeometry(target);gl.drawArrays(gl.TRIANGLES,0,mesh.length/10);
+    architecturalDepthDrawCalls++;architecturalDepthTriangles+=mesh.length/30;}
+  }finally{
+   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);
+   gl.clearColor(...oldClear);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.useProgram(program);
+  }
+  architecturalDepthKey=key;architecturalDepthSources=sources;
+  architecturalDepthBuilds++;architecturalDepthLastBuildMs=performance.now()-buildStarted;
+ }
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,resource.texture);gl.activeTexture(gl.TEXTURE0);
+ architecturalDepthStrength=.90*Math.min(1,Math.max(0,(radiance.solar-.06)/.22));
+ bindArchitecturalDepthUniforms(uniforms);
 }
 
 function drawVisibleStaticChunks(target,ranges,planes){
@@ -37981,6 +38104,7 @@ let fieldLodDraw={drawCalls:0,driverCalls:0,multiDrawBatches:0,
 // The real six-plane visible ranges then set the crop draw-tier budget;
 // neither offscreen static triangles nor their cached CPU copies cost a draw.
 if(gpuAvailable){
+ prepareArchitecturalDepthShadow(state.t,radiance);
  const staticDistrictContext={matrix:m,atmosphere,radiance,eye,activeLight,time:state.t};
  scenicVisibilityStats.farmFields=fieldLodDraw;
  beginResidentStaticMaterialBatch();
@@ -38405,7 +38529,7 @@ drawForegroundResidentMesh();
     setCameraToolsExpanded(false);
   });
  }
- requestAnimationFrame(render);window.__tinyKingdom={getCanvasFallbackRasterAudit:()=>canvasFallbackRasterAudit(),getEconomicCourtyardAudit,getSolarShadowAtlasAudit,setSolarShadowAtlasForTesting,getOriginalMobileMarketArrivalAudit,planOriginalMobileMarketArrival,getOriginalLandscapePrewarmAudit,getOriginalLandscapeSourceHash,getOriginalHomePreflightAudit,getCooperativeFirstSceneAudit,getOriginalHomesSourceHash,getForgeBellowsResidentAudit,setForgeBellowsResidencyForTesting,getGroundBaseWorkerAudit,getRealHomeLaneNetworkAudit,getMarketTransitionCameraAudit,getState:()=>JSON.parse(JSON.stringify({state,people:people.map(({name,job,x,z,target})=>({name,job,x,z,target}))})),setSpeed:setSimulationSpeed,step,reset:start,renderer:()=>canvas.getContext('webgl')?'webgl':'software',metrics:()=>({citizens:people.length,buildings:city.length+2,day:Math.floor(state.t/24)+1,food:state.food,wood:state.wood,gold:state.gold,relationships:people.filter(p=>p.friend).length}),route:(a,b)=>routeBetween(a[0],a[1],b[0],b[1]),walkable:(p)=>walkable(p[0],p[1]),getHomeNavigationIndexAudit,getCitizenSocialIndexAudit,getNavNodeGridAudit,getNavSegmentMemoAudit,getNavigation:()=>people.map(p=>({name:p.name,position:[p.x,p.z],target:p.target,remaining:p.path?.length||0,path:p.path,activity:p.activity,hunger:p.hunger,energy:p.energy})),exportSnapshot,restoreSnapshot,saveWorld,restoreWorld,climateAt,skyConditions,getCitizenProfiles:()=>cloneData(people.map(({name,job,trait,friend,bonds,energy,hunger,activity})=>({name,job,trait,friend,bonds,energy,hunger,activity}))),getCitizenAnatomy,getCitizenEmbodiment,getEllipsoidShellAudit,getPopulationMotionAudit,getVillageClothAudit,getMedievalPopulationAudit,getRigPose:(index=0)=>Number.isInteger(index)&&index>=0&&index<people.length?cloneData(citizenRigPose(people[index])):null,getCitizenGaitAudit:(index=0)=>cloneData(getCitizenGaitAudit(index)),
+ requestAnimationFrame(render);window.__tinyKingdom={getArchitecturalDepthShadowAudit,setArchitecturalDepthShadowForTesting,getCanvasFallbackRasterAudit:()=>canvasFallbackRasterAudit(),getEconomicCourtyardAudit,getSolarShadowAtlasAudit,setSolarShadowAtlasForTesting,getOriginalMobileMarketArrivalAudit,planOriginalMobileMarketArrival,getOriginalLandscapePrewarmAudit,getOriginalLandscapeSourceHash,getOriginalHomePreflightAudit,getCooperativeFirstSceneAudit,getOriginalHomesSourceHash,getForgeBellowsResidentAudit,setForgeBellowsResidencyForTesting,getGroundBaseWorkerAudit,getRealHomeLaneNetworkAudit,getMarketTransitionCameraAudit,getState:()=>JSON.parse(JSON.stringify({state,people:people.map(({name,job,x,z,target})=>({name,job,x,z,target}))})),setSpeed:setSimulationSpeed,step,reset:start,renderer:()=>canvas.getContext('webgl')?'webgl':'software',metrics:()=>({citizens:people.length,buildings:city.length+2,day:Math.floor(state.t/24)+1,food:state.food,wood:state.wood,gold:state.gold,relationships:people.filter(p=>p.friend).length}),route:(a,b)=>routeBetween(a[0],a[1],b[0],b[1]),walkable:(p)=>walkable(p[0],p[1]),getHomeNavigationIndexAudit,getCitizenSocialIndexAudit,getNavNodeGridAudit,getNavSegmentMemoAudit,getNavigation:()=>people.map(p=>({name:p.name,position:[p.x,p.z],target:p.target,remaining:p.path?.length||0,path:p.path,activity:p.activity,hunger:p.hunger,energy:p.energy})),exportSnapshot,restoreSnapshot,saveWorld,restoreWorld,climateAt,skyConditions,getCitizenProfiles:()=>cloneData(people.map(({name,job,trait,friend,bonds,energy,hunger,activity})=>({name,job,trait,friend,bonds,energy,hunger,activity}))),getCitizenAnatomy,getCitizenEmbodiment,getEllipsoidShellAudit,getPopulationMotionAudit,getVillageClothAudit,getMedievalPopulationAudit,getRigPose:(index=0)=>Number.isInteger(index)&&index>=0&&index<people.length?cloneData(citizenRigPose(people[index])):null,getCitizenGaitAudit:(index=0)=>cloneData(getCitizenGaitAudit(index)),
  getCitizenRigCacheAudit:()=>({...getCitizenRigCacheAudit()}),getOriginalSoftwareWorldUploadAudit,
  getWorksiteSkinContinuityAudit,
  getAuthenticWorkdayAudit,getCourierCartGripAudit,
