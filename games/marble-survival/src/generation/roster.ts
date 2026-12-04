@@ -72,7 +72,11 @@ export function createMarbleRoster(config: MarbleConfig, rng: NamedRng): MarbleC
       lastProgressTick: 0,
       impactCount: 0,
       recoveryCount: 0,
-      overtakes: 0
+      overtakes: 0,
+      career: { tournaments: 0, championships: 0, qualifications: 0 },
+      forceRemainderX: 0,
+      forceRemainderY: 0,
+      finishCrossing: null
     };
   });
 }

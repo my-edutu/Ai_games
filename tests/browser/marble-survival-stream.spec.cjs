@@ -1,604 +1,186 @@
 'use strict';
+const {test,expect,PRODUCT_ACCEPTANCE,attachJson,observePage,submittedFrame,openNative,
+  graphicsState,captureCanvasClip,readNativeCanvas,readFallbackCanvas,installProbe,assertIdentity}=require('./helpers/marble-native.cjs');
 
-const fs = require('node:fs');
-const path = require('node:path');
-const { spawn } = require('node:child_process');
-const { test, expect } = require('@playwright/test');
+// Playwright trace/video settings are worker-scoped. Keep this whole spec free
+// of recording overhead so its live submission-cadence diagnostic is untouched.
+test.use({viewport:{width:1280,height:720},marbleSeed:'native-stream-v5',trace:'off',video:'off'});
 
-const base = 'http://127.0.0.1:4317';
-const VIEWPORT = Object.freeze({ width: 1920, height: 1080 });
-const artifacts = path.resolve(__dirname, '../../artifacts/marble-visual-rebuild');
-const serverScript = path.resolve(__dirname, '../../games/marble-survival/scripts/serve-visual-evidence.cjs');
-let serverProcess = null;
-
-async function waitForServer() {
-  let lastError = null;
-  for (let attempt = 0; attempt < 80; attempt += 1) {
-    try {
-      const response = await fetch(`${base}/api/health`, { cache: 'no-store' });
-      if (response.ok) return;
-    } catch (error) {
-      lastError = error;
-    }
-    await new Promise(resolve => setTimeout(resolve, 100));
+// The neon-biome/LED crowd/postprocess quantities and cinema distance attributes
+// were implementation artifacts of the retired renderer. Current native gates
+// use actual submitted Three frames, public course data and real controls.
+// Uninterrupted tournament/result coverage belongs to capture-tournament-gauntlet.cjs;
+// these explicitly held UI cases cannot establish autonomous tournament success.
+test('production Three broadcast shows public course state and read-only spectator controls',async({page,marbleServer},testInfo)=>{
+  test.setTimeout(120000);const observed=observePage(page);await installProbe(page,{readback:true});await openNative(page,marbleServer);
+  const shell=page.locator('.broadcast-shell'),before=await marbleServer.snapshot();
+  await expect(shell).toHaveAttribute('data-render-engine','three-0.186.0');
+  await expect(shell).toHaveAttribute('data-biome',before.arena.archetype);
+  await expect(page.locator('#arena-biome-title')).toHaveText(before.arena.course.title);
+  await expect(page.locator('#remaining-value')).toHaveText(String(before.round.remaining));
+  await expect(page.locator('#qualified-value')).toHaveText(String(before.round.qualified));
+  await expect(page.locator('#qualification-meter')).toHaveAttribute('role','progressbar');
+  await expect(shell).toHaveAttribute('data-hud-arena',before.arena.id);
+  await expect(shell).toHaveAttribute('data-hud-tick',String(before.tick));
+  for(let step=1;step<=5;step++){
+    const node=page.locator('[data-stage-step="'+step+'"]');
+    await expect(node).toHaveAttribute('data-state',step===before.round.number?'active':'locked');
+    if(step===before.round.number)await expect(node).toHaveAttribute('aria-current','step');
   }
-  throw lastError || new Error('Marble visual evidence server did not become ready');
-}
-
-test.beforeAll(async () => {
-  fs.mkdirSync(artifacts, { recursive: true });
-  serverProcess = spawn(process.execPath, [serverScript], {
-    cwd: path.resolve(__dirname, '../..'),
-    env: { ...process.env, PORT: '4317', GAME7_VISUAL_TICK_MS: '4' },
-    stdio: ['ignore', 'pipe', 'pipe'],
-  });
-  let startupLog = '';
-  serverProcess.stdout.on('data', chunk => { startupLog += chunk.toString(); });
-  serverProcess.stderr.on('data', chunk => { startupLog += chunk.toString(); });
-  serverProcess.once('exit', code => {
-    if (code && code !== 0) process.stderr.write(`Marble evidence server exited ${code}: ${startupLog}\n`);
-  });
-  await waitForServer();
-});
-
-test.afterAll(async () => {
-  if (!serverProcess || serverProcess.killed) return;
-  serverProcess.kill('SIGTERM');
-  await Promise.race([
-    new Promise(resolve => serverProcess.once('exit', resolve)),
-    new Promise(resolve => setTimeout(resolve, 2_000)),
-  ]);
-  if (!serverProcess.killed) serverProcess.kill('SIGKILL');
-});
-
-test('Marble WebGL broadcast renders authoritative tournament and captures runtime evidence', async ({ page, browser }) => {
-  test.setTimeout(180_000);
-  const failures = [];
-  page.on('console', message => {
-    if (message.type() === 'error') failures.push(`console: ${message.text()}`);
-  });
-  page.on('pageerror', error => failures.push(`page: ${error.message}`));
-
-  await page.setViewportSize(VIEWPORT);
-  await page.goto(base, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#arena-webgl')).toBeVisible();
-  const shell = page.locator('.broadcast-shell');
-  await expect(shell).toHaveAttribute('data-renderer', 'webgl2', { timeout: 20_000 });
-  await expect(shell).toHaveAttribute('data-identity', 'projected', { timeout: 20_000 });
-  const operator = async command => page.evaluate(async ({ command }) => {
-    const response = await fetch('/api/operator', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        authorization: 'Bearer visual-evidence-only',
-      },
-      body: JSON.stringify({ command, actor: 'visual-evidence-browser', at: 1 }),
+  await page.waitForFunction(()=>window.marbleRenderTelemetry?.drawCalls>0&&window.marbleRenderTelemetry?.triangles>0);
+  const frameEvidence=await page.evaluate(()=>{
+    const frame=window.marbleRenderFrame,{arena}=frame.snapshot,m=frame.viewProjection;
+    const points=frame.marbles.filter(body=>!['eliminated','qualified'].includes(body.status)).map(body=>{
+      const x=(body.x-arena.width/2)/1000,y=(body.elevation+body.radius)/1000,z=(body.y-arena.height/2)/1000;
+      const w=m[3]*x+m[7]*y+m[11]*z+m[15];return{id:body.id,w,
+        x:(m[0]*x+m[4]*y+m[8]*z+m[12])/w,y:(m[1]*x+m[5]*y+m[9]*z+m[13])/w,
+        z:(m[2]*x+m[6]*y+m[10]*z+m[14])/w};
     });
-    if (!response.ok) throw new Error(`operator ${command} ${response.status}`);
-    return response.json();
-  }, { command });
-  // The self-running test server advances every 4ms. Freeze its *existing*
-  // authority before interacting with live list buttons, then restart to a
-  // known round. Without this the top-ranked element can legitimately change
-  // between pointer-down and pointer-up, masking the real UX defect.
-  await operator('pause');
-  await operator('restart');
-  await expect(page.locator('#tick-value')).toHaveText('0', {timeout:3000});
-  // Native-browser framing gate: project ALL real active marble coordinates
-  // through the frame's actual WebGL matrix. Source checks alone cannot tell
-  // whether the opening shot crops racers out of the arena.
-  await expect(shell).toHaveAttribute('data-camera-framing','full-grid',{timeout:20_000});
-  await expect(page.locator('[data-stage-step="1"]')).toHaveAttribute('data-state','active');
-  await expect(page.locator('[data-stage-step="1"]')).toHaveAttribute('aria-current','step');
-  await expect(page.locator('[data-stage-step="5"]')).toHaveAttribute('data-state','locked');
-  await page.waitForFunction(() => {
-    const f=window.marbleRenderFrame;
-    return f?.snapshot?.tick===0&&f.snapshot.round.index===0&&
-      f.viewProjection?.length===16&&f.marbles?.length>=12;
-  },undefined,{timeout:20_000});
-  const gridFraming=await page.evaluate(()=>{
-    const {snapshot,marbles,viewProjection:m}=window.marbleRenderFrame;
-    const competitors=marbles.filter(v=>v.status!=='eliminated'&&v.status!=='qualified');
-    let visible=0;
-    for(const marble of competitors){
-      const x=(marble.x-snapshot.arena.width/2)/1000;
-      const y=(marble.elevation||0)/1000+.28;
-      const z=(marble.y-snapshot.arena.height/2)/1000;
-      const clipW=m[3]*x+m[7]*y+m[11]*z+m[15];
-      if(clipW<=0.08)continue;
-      const ndcX=(m[0]*x+m[4]*y+m[8]*z+m[12])/clipW;
-      const ndcY=(m[1]*x+m[5]*y+m[9]*z+m[13])/clipW;
-      if(Math.abs(ndcX)<=0.95&&Math.abs(ndcY)<=0.95)visible++;
-    }
-    return {visible,total:competitors.length};
+    return{tick:frame.snapshot.tick,arenaId:frame.arenaId,mode:frame.cameraMode,focusIds:frame.cameraFocusIds,points,
+      telemetry:window.marbleRenderTelemetry};
   });
-  expect(gridFraming.total).toBeGreaterThanOrEqual(12);
-  expect(gridFraming.visible).toBeGreaterThanOrEqual(Math.ceil(gridFraming.total*.9));
+  expect(frameEvidence.mode).toBe('opening');expect(frameEvidence.points.length).toBe(before.round.remaining);
+  const visible=frameEvidence.points.filter(p=>p.w>0&&Math.abs(p.x)<=.95&&Math.abs(p.y)<=.95&&p.z>=-1&&p.z<=1);
+  expect(visible.length).toBeGreaterThanOrEqual(Math.ceil(frameEvidence.points.length*.9));
+  expect(frameEvidence.focusIds.every(id=>before.marbles.some(m=>m.id===id&&m.status!=='eliminated'))).toBe(true);
+  const graphics=await graphicsState(page);expect(graphics.error).toBe(0);expect(graphics.lost).toBe(false);
+  expect(graphics.rect.width*graphics.rect.height/(1280*720)).toBeGreaterThan(.78);
+  const nativeOutput=await readNativeCanvas(page);
+  const openingClip=await captureCanvasClip(page,testInfo,'composited-coastal-opening');
 
-  await expect(page.locator('#view-toggle')).toBeVisible();
-  await expect(page.locator('#leaderboard .inspect-marble').first()).toBeVisible({timeout:15000});
-  // UI controls must never mutate the autonomous race or operator authority.
-  const selected = await page.locator('#leaderboard .inspect-marble').first().getAttribute('data-marble-id');
-  await page.locator(`#leaderboard .inspect-marble[data-marble-id="${selected}"]`).click();
+  await page.locator('#leaderboard .inspect-marble').first().click();
   await expect(page.locator('#spotlight-card')).toBeVisible();
-  await expect(page.locator(`#leaderboard .inspect-marble[data-marble-id="${selected}"]`)).toHaveAttribute('aria-pressed','true');
-  // Hold the clicked DOM node and prove a fresh server poll never swaps it.
-  const nodeStayedAttached=await page.evaluate(async id=>{
-    const button=document.querySelector(`#leaderboard .inspect-marble[data-marble-id="${id}"]`);
-    await new Promise(resolve=>setTimeout(resolve,400));
-    return button?.isConnected===true
-      &&button===document.querySelector(`#leaderboard .inspect-marble[data-marble-id="${id}"]`);
-  },selected);
-  expect(nodeStayedAttached).toBe(true);
-  const spotlight = await page.evaluate(async id => {
-    const state = await (await fetch('/api/snapshot')).json();
-    const marble = state.marbles.find(candidate => candidate.id === Number(id));
-    return { name: marble.name, number: marble.number, status: marble.status };
-  }, selected);
-  await expect(page.locator('#spotlight-name')).toHaveText(spotlight.name);
-  await expect(page.locator('#spotlight-number')).toHaveText(String(spotlight.number).padStart(2,'0'));
-  await page.screenshot({path:path.join(artifacts,'00c-competitor-dossier.png'),fullPage:true});
-  await page.locator('#spotlight-close').click();
-  await expect(page.locator('#spotlight-card')).toBeHidden();
-  await page.locator('#view-toggle').click();
-  await expect(shell).toHaveAttribute('data-view', 'cinematic');
-  await expect(page.locator('.leaderboard-panel.broadcast-overlay')).toBeHidden();
-  await expect(page.locator('#arena-webgl')).toBeVisible();
-  await expect(shell).toHaveAttribute('data-camera-cinema','pack-close',{timeout:5_000});
-  // Camera motion is deliberately eased; judge the settled composition rather
-  // than the first transitional frame after switching view modes.
-  await page.waitForFunction(()=>Number(document.querySelector('.broadcast-shell')?.dataset.cameraDistance)<17,
-    null,{timeout:5_000});
-  const cinemaFraming=await page.evaluate(()=>{
-    const frame=window.marbleRenderFrame,root=document.querySelector('.broadcast-shell');
-    const marbles=(frame?.marbles||[]).filter(m=>m.status!=='eliminated'&&m.status!=='qualified');
-    const matrix=frame?.viewProjection||[];
-    let visible=0;
-    for(const marble of marbles){
-      const x=(marble.x-frame.snapshot.arena.width/2)/1000;
-      const y=(marble.elevation||0)/1000+.28;
-      const z=(marble.y-frame.snapshot.arena.height/2)/1000;
-      const w=matrix[3]*x+matrix[7]*y+matrix[11]*z+matrix[15];
-      if(w<=.08)continue;
-      const nx=(matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12])/w;
-      const ny=(matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13])/w;
-      if(Math.abs(nx)<=.95&&Math.abs(ny)<=.95)visible++;
-    }
-    return {visible,total:marbles.length,distance:Number(root?.dataset.cameraDistance)};
+  const selected=await page.locator('#leaderboard .inspect-marble[aria-pressed="true"]').getAttribute('data-marble-id');
+  const racer=before.marbles.find(m=>String(m.id)===selected);expect(racer).toBeTruthy();
+  await expect(page.locator('#spotlight-name')).toHaveText(racer.name);
+  await expect(page.locator('#spotlight-number')).toHaveText(String(racer.number).padStart(2,'0'));
+  await page.evaluate(()=>{window.__heldStandingsNode=document.querySelector('#leaderboard .inspect-marble[aria-pressed="true"]');});
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(()=>window.__heldStandingsNode===document.querySelector('#leaderboard .inspect-marble[aria-pressed="true"]'))).toBe(true);
+  await page.keyboard.press('Escape');await expect(page.locator('#spotlight-card')).toBeHidden();
+  await page.keyboard.press('c');await expect(shell).toHaveAttribute('data-view','cinematic');
+  await expect(page.locator('#view-toggle')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#arena-webgl')).toBeVisible();
+  await page.keyboard.press('c');await expect(shell).toHaveAttribute('data-view','broadcast');
+  await expect(page.locator('#view-toggle')).toHaveAttribute('aria-pressed','false');
+  const sound=page.locator('#sound-toggle');await expect(sound).toHaveAttribute('aria-pressed','false');
+  await sound.click();await expect(shell).toHaveAttribute('data-audio','physical');await expect(sound).toHaveAttribute('aria-pressed','true');
+  const audio=await page.evaluate(()=>window.MarbleAudioDirector.getStatus());expect(audio.enabled).toBe(true);expect(audio.voices).toBeLessThanOrEqual(audio.maxVoices);
+  await sound.click();await expect(shell).toHaveAttribute('data-audio','off');await expect(sound).toHaveAttribute('aria-pressed','false');
+  const progress=page.getByRole('link',{name:'View recorded comparisons and independent reviews'});
+  const destination=await progress.getAttribute('href');expect(new URL(destination).protocol).toBe('https:');
+  await expect(progress).toHaveAttribute('rel','noopener');
+  const redirect=await (await page.request.get(marbleServer.url+'/gauntlet.html')).text();
+  expect(redirect).toContain('url='+destination);expect(redirect).toContain('href="'+destination+'"');
+  // External-site uptime and archived local A/B widgets are not current game UI gates.
+  expect(await marbleServer.snapshot()).toEqual(before);expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
+  await attachJson(testInfo,'native-broadcast-contract',{seed:marbleServer.seed,uiHold:true,frameEvidence,graphics,nativeOutput,openingClip,audio,
+    gpuDisplayCompletionMeasured:false,independentVisualAcceptance:false,uninterruptedTournamentObserved:false});
+});
+
+test('main renderer restores submission and native canvas output after context loss',async({page,marbleServer},testInfo)=>{
+  test.setTimeout(120000);const observed=observePage(page);await installProbe(page,{identity:true,fallback:true,readback:true});
+  await openNative(page,marbleServer);await expect.poll(()=>page.evaluate(()=>window.__marbleNativeContract.identity.length)).toBeGreaterThan(0);
+  const before=await submittedFrame(page),stateBefore=await graphicsState(page),authority=await marbleServer.snapshot();
+  const fallbackBefore=await page.evaluate(()=>window.__marbleNativeContract.fallbackPaints);
+  const shell=page.locator('.broadcast-shell');
+  const restored=await observed.withExpectedFault('context-loss',async()=>{
+    await page.evaluate(()=>{
+      const extension=document.getElementById('arena-webgl').getContext('webgl2').getExtension('WEBGL_lose_context');
+      if(!extension)throw Error('Native WEBGL_lose_context is required for this recovery gate');
+      window.__arenaLoss=extension;extension.loseContext();
+    });
+    await expect(shell).toHaveAttribute('data-renderer','context-lost');
+    await expect(shell).not.toHaveClass(/webgl-ready/);await expect(page.locator('#arena-canvas')).toBeVisible();
+    await expect(shell).toHaveAttribute('data-identity-source','unavailable');
+    await expect.poll(()=>page.evaluate(()=>window.__marbleNativeContract.fallbackPaints)).toBeGreaterThan(fallbackBefore);
+    expect(await page.evaluate(()=>window.__marbleNativeContract.identity.length)).toBe(0);
+    await page.screenshot({path:testInfo.outputPath('composited-context-loss-fallback.png')});
+    await page.evaluate(()=>window.__arenaLoss.restoreContext());
+    return submittedFrame(page,{after:before.renderedAt,tick:authority.tick,arenaId:authority.arena.id});
   });
-  expect(cinemaFraming.total).toBeGreaterThanOrEqual(12);
-  expect(cinemaFraming.visible).toBeGreaterThanOrEqual(Math.ceil(cinemaFraming.total*.9));
-  expect(cinemaFraming.distance).toBeLessThan(17);
-  await page.screenshot({path:path.join(artifacts,'00d-cinematic-view.png'),fullPage:true});
-  await page.locator('#view-toggle').click();
-  await expect(shell).toHaveAttribute('data-view', 'broadcast');
-  await expect(shell).toHaveAttribute('data-biome', 'seeding-sprint');
-  await expect(page.locator('#arena-biome-title')).toHaveText('AURORA SPEEDWAY');
-  await expect(page.locator('#qualification-meter')).toHaveAttribute('role', 'progressbar');
-  await page.evaluate(() => {
-    const root = document.querySelector('.broadcast-shell');
-    const palette = getComputedStyle(root);
-    if (!palette.getPropertyValue('--arena-accent').trim()) throw new Error('Vivid arena accent missing');
-    if (!document.querySelector('link[href="/arena-reborn.css"]')) throw new Error('Premium art-direction stylesheet missing');
+  await expect(page.locator('#arena-canvas')).toBeHidden();await expect(shell).toHaveAttribute('data-identity-source','webgl-frame');
+  await expect.poll(()=>page.evaluate(()=>window.__marbleNativeContract.identity.length)).toBeGreaterThan(0);
+  const samples=await page.evaluate(()=>window.__marbleNativeContract.identity);assertIdentity(samples);
+  const stateAfter=await graphicsState(page);expect(stateAfter.lost).toBe(false);expect(stateAfter.error).toBe(0);
+  const fallbackStopped=await page.evaluate(()=>window.__marbleNativeContract.fallbackPaints);
+  await page.waitForTimeout(350);expect(await page.evaluate(()=>window.__marbleNativeContract.fallbackPaints)).toBe(fallbackStopped);
+  const nativeOutput=await readNativeCanvas(page);
+  const restoredClip=await captureCanvasClip(page,testInfo,'composited-context-restored');
+  expect(await marbleServer.snapshot()).toEqual(authority);expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
+  await attachJson(testInfo,'native-context-recovery',{before,restored,stateBefore,stateAfter,samples,nativeOutput,restoredClip,
+    expectedConsoleErrors:observed.expectedConsoleErrors,nativeContextAndOutputRecovered:true,
+    gpuDisplayCompletionMeasured:false,longRunningResourceAcceptance:false});
+});
+
+test('unavailable main WebGL leaves the real 2D fallback and public HUD active',async({page,marbleServer},testInfo)=>{
+  const observed=observePage(page);await installProbe(page,{identity:true,fallback:true});
+  await page.addInitScript(()=>{
+    const original=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){return this.id==='arena-webgl'&&type==='webgl2'?null:Reflect.apply(original,this,[type,...args]);};
   });
-
-  // Critic gate: labels must be drawn from the exact frame's projection,
-  // not a separately moving presentation camera.
-  await expect(shell).toHaveAttribute('data-identity-source', 'webgl-frame', { timeout: 20_000 });
-  await page.waitForFunction(() => {
-    const shell = document.querySelector('.broadcast-shell');
-    return shell?.dataset.identitySource === 'webgl-frame' &&
-      shell.dataset.identityTick === shell.dataset.webglTick &&
-      shell.dataset.identityTick !== '';
-  }, undefined, { timeout: 15_000 });
-
-  const gauntletPage = await page.context().newPage();
-  try {
-    await gauntletPage.goto(`${base}/gauntlet.html`, { waitUntil: 'domcontentloaded' });
-    await expect(gauntletPage.locator('#iteration')).toContainText('Loop', { timeout: 10_000 });
-    await expect(gauntletPage.locator('#sync-status')).toContainText('connected', { timeout: 10_000 });
-    await expect(gauntletPage.locator('#comparison-status')).toContainText('NOT YET VERIFIED');
-    await gauntletPage.screenshot({ path: path.join(artifacts, '00-gauntlet-progress.png'), fullPage: true });
-  } finally {
-    await gauntletPage.close();
-  }
-
-
-  const gpu = await page.evaluate(() => {
-    const canvas = document.getElementById('arena-webgl');
-    const gl = canvas?.getContext('webgl2');
-    if (!gl) return null;
-    const debug = gl.getExtension('WEBGL_debug_renderer_info');
-    const vendor = debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR);
-    const renderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-    return {
-      vendor: String(vendor || 'unknown'),
-      renderer: String(renderer || 'unknown'),
-      drawingBufferWidth: gl.drawingBufferWidth,
-      drawingBufferHeight: gl.drawingBufferHeight,
-      devicePixelRatio: window.devicePixelRatio || 1,
-    };
+  const shell=page.locator('.broadcast-shell');
+  await observed.withExpectedFault('main-unavailable',async()=>{
+    await page.goto(marbleServer.url,{waitUntil:'domcontentloaded'});
+    await expect(shell).toHaveAttribute('data-renderer','unavailable');
+    await expect(shell).not.toHaveClass(/webgl-ready/);await expect(page.locator('#arena-canvas')).toBeVisible();
+    await expect(shell).toHaveAttribute('data-identity-source','unavailable');
+    await expect.poll(()=>page.evaluate(()=>window.__marbleNativeContract.fallbackPaints)).toBeGreaterThan(0);
   });
-  expect(gpu).not.toBeNull();
-  const softwareRenderer = /swiftshader|llvmpipe|software/i.test(`${gpu.vendor} ${gpu.renderer}`);
+  await expect(page.locator('#remaining-value')).toHaveText(String(marbleServer.held.round.remaining));
+  await expect(page.locator('#leaderboard .inspect-marble').first()).toBeVisible();
+  expect(await page.evaluate(()=>Boolean(window.marbleRenderFrame))).toBe(false);
+  const nativeOutput=await readFallbackCanvas(page);expect(nativeOutput.quantizedColors).toBeGreaterThan(8);
+  const fallbackClip=await captureCanvasClip(page,testInfo,'composited-2d-fallback','arena-canvas');
+  expect(await marbleServer.snapshot()).toEqual(marbleServer.held);expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
+  await attachJson(testInfo,'graphics-unavailable',{deniedContext:'arena-webgl webgl2',actualFallbackDrawn:true,nativeOutput,fallbackClip,
+    expectedConsoleErrors:observed.expectedConsoleErrors});
+});
 
-  const box = await page.locator('#arena-webgl').boundingBox();
-  expect(box.width).toBeGreaterThan(1000);
-  expect(box.height).toBeGreaterThan(500);
-  expect(box.x).toBeGreaterThanOrEqual(0);
-  expect(box.y).toBeGreaterThanOrEqual(0);
-  expect(box.x + box.width).toBeLessThanOrEqual(VIEWPORT.width + 1);
-  expect(box.y + box.height).toBeLessThanOrEqual(VIEWPORT.height + 1);
-  const visibleWidth = Math.max(0, Math.min(VIEWPORT.width, box.x + box.width) - Math.max(0, box.x));
-  const visibleHeight = Math.max(0, Math.min(VIEWPORT.height, box.y + box.height) - Math.max(0, box.y));
-  const viewportArea = VIEWPORT.width * VIEWPORT.height;
-  const visibleArenaCoverage = (visibleWidth * visibleHeight) / viewportArea;
-  expect(visibleArenaCoverage).toBeGreaterThan(0.78);
-
-  const soundToggle = page.locator('#sound-toggle');
-  await soundToggle.click();
-  await expect(soundToggle).toHaveAttribute('aria-pressed', 'true');
-  await expect(shell).toHaveAttribute('data-audio', 'semantic');
-  await page.waitForTimeout(250);
-  await soundToggle.click();
-  await expect(soundToggle).toHaveAttribute('aria-pressed', 'false');
-  await expect(shell).toHaveAttribute('data-audio', 'off');
-
-
-
-  const snapshot = async () => page.evaluate(async () => {
-    const response = await fetch('/api/snapshot', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`snapshot ${response.status}`);
-    return response.json();
-  });
-
-  const waitForHudRoundAtLeast = async roundNumber => {
-    await page.waitForFunction((minimum) => {
-      const text = document.getElementById('round-index')?.textContent || '';
-      const match = text.match(/Round\s+(\d+)/i);
-      return match && Number(match[1]) >= minimum;
-    }, roundNumber, { timeout: 5_000 });
-  };
-
-  // The evidence harness owns only start timing, never tournament rules or outcomes.
-  await operator('pause');
-  await operator('restart');
-  const resetState = await snapshot();
-  expect(resetState.round.index).toBe(0);
-  expect(resetState.lifecycle).toBe('active');
-  await expect(page.locator('#tick-value')).toHaveText('0', { timeout: 2_000 });
-  await expect(page.locator('#round-name')).toHaveText('Seeding Sprint', { timeout: 2_000 });
-
-  const captured = new Set();
-  const archetypes = new Set();
-  const biomeEvidence = new Set();
-  const visualPixelMetrics = {};
-  const measureActualVisualPixels = async () => {
-    // Decode actual Chromium-composited game canvas, never a concept image
-    // and never a source-palette guess. Explicitly distinguish this machine
-    // colour check from a blinded human A/B art critique.
-    const jpeg = await page.locator('#arena-webgl').screenshot({ type: 'jpeg', quality: 60 });
-    return page.evaluate(async encoded => {
-      const image = new Image();
-      image.src = 'data:image/jpeg;base64,' + encoded;
-      await image.decode();
-      const probe = document.createElement('canvas');
-      probe.width = Math.min(640, image.naturalWidth);
-      probe.height = Math.min(400, image.naturalHeight);
-      const ctx = probe.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(image, 0, 0, probe.width, probe.height);
-      const data = ctx.getImageData(0, 0, probe.width, probe.height).data;
-      let samples = 0, saturationSum = 0, brightnessSum = 0, colorful = 0, dark = 0;
-      let redSum=0,greenSum=0,blueSum=0;
-      for (let y = 0; y < probe.height; y += 9) {
-        for (let x = 0; x < probe.width; x += 9) {
-          const index = (y * probe.width + x) * 4;
-          const r = data[index], g = data[index + 1], b = data[index + 2];
-          const high = Math.max(r, g, b), low = Math.min(r, g, b);
-          const saturation = high ? (high - low) / high : 0;
-          samples++;
-          saturationSum += saturation;
-          redSum+=r;greenSum+=g;blueSum+=b;
-          brightnessSum += (r * 0.2126 + g * 0.7152 + b * 0.0722);
-          if (saturation >= 0.22 && high >= 74) colorful++;
-          if (high <= 8) dark++;
-        }
+test('live render-submission cadence retains the legacy diagnostic thresholds',async({page,marbleServer},testInfo)=>{
+  test.setTimeout(240000);const observed=observePage(page);await page.setViewportSize({width:1920,height:1080});
+  // No identity/portrait/RAF/readback wrappers, screenshots or video during this sample.
+  await openNative(page,marbleServer);const gpu=await graphicsState(page),quality=gpu.software?'low':'balanced';
+  await page.locator('#quality-select').selectOption(quality);await expect(page.locator('.broadcast-shell')).toHaveAttribute('data-quality',quality);
+  const start=await submittedFrame(page);await marbleServer.resume();
+  await page.waitForFunction(tick=>{const f=window.marbleRenderFrame;return f?.snapshot.tick>tick&&f.snapshot.round.introRemaining===0;},start.tick,{timeout:30000});
+  const sampling=await page.evaluate(()=>new Promise((resolve,reject)=>{
+    const intervals=[],ticks=new Set(),arenas=new Set();let previous=null,warmup=12;
+    function sample(){
+      if(document.hidden){reject(Error('Cannot measure a hidden native page'));return;}
+      const frame=window.marbleRenderFrame;
+      if(frame&&frame.renderedAt!==previous){
+        if(previous!==null){if(warmup>0)warmup--;else intervals.push(frame.renderedAt-previous);}
+        previous=frame.renderedAt;ticks.add(frame.snapshot.tick);arenas.add(frame.arenaId);
+        if(intervals.length>=90){resolve({intervals,distinctTicks:ticks.size,arenas:[...arenas],lastTick:frame.snapshot.tick});return;}
       }
-      return {
-        samples,
-        averageSaturation: Number((saturationSum / samples).toFixed(3)),
-        averageLuminance: Number((brightnessSum / samples).toFixed(1)),
-        meanRgb: [Math.round(redSum/samples),Math.round(greenSum/samples),Math.round(blueSum/samples)],
-        colorfulFraction: Number((colorful / samples).toFixed(3)),
-        nearBlackFraction: Number((dark / samples).toFixed(3)),
-        source: 'actual WebGL canvas captured and decoded by Chromium',
-        independentVisualParityVerified: false,
-      };
-    }, jpeg.toString('base64'));
-  };
-  const capture = async name => {
-    if (captured.has(name)) return;
-    // A frozen screenshot is not useful if the racing HUD and WebGL renderer
-    // represent different authority rounds. Wait for real projected parity.
-    await page.waitForFunction(() => {
-      const node=document.querySelector('.broadcast-shell');
-      if (!node) return false;
-      return Boolean(node.dataset.webglArena &&
-        node.dataset.webglArena===node.dataset.hudArena &&
-        node.dataset.webglArchetype===node.dataset.hudArchetype &&
-        node.dataset.webglTick===node.dataset.hudTick);
-    },undefined,{timeout:12_000});
-    captured.add(name);
-    await page.screenshot({ path: path.join(artifacts, `${name}.png`), fullPage: false });
-    if (name === '01-race-start' || name.startsWith('11-biome-')) {
-      const metric = await measureActualVisualPixels();
-      const proof=await page.evaluate(()=>{
-        const shell=document.querySelector('.broadcast-shell');
-        const gl=document.getElementById('arena-webgl')?.getContext('webgl2');
-        return {
-          biome:shell?.dataset.webglArchetype,
-          architecture:shell?.dataset.stadiumStyle,
-          landmark:shell?.dataset.landmarkStyle,
-          stadiumModules:Number(shell?.dataset.stadiumModules||0),
-          horizonTriangles:Number(shell?.dataset.horizonGeometry||0),
-          cinematicSpotlights:Number(shell?.dataset.spotlightVolumes||0),
-          activePostprocess:shell?.dataset.postprocess,
-          stadiumCrowd:Number(shell?.dataset.crowdCount||0),
-          renderer:shell?.dataset.renderer,
-          glError:gl?.getError(),
-          glNoError:gl?.NO_ERROR,
-        };
-      });
-      expect(proof.renderer).toBe('webgl2');
-      expect(proof.architecture).toBe(proof.biome);
-      expect(proof.landmark).toBe(proof.biome);
-      expect(proof.stadiumModules).toBeGreaterThan(300);
-      expect(proof.horizonTriangles).toBeGreaterThan(300);
-      expect(proof.cinematicSpotlights).toBeGreaterThan(0);
-      expect(proof.stadiumCrowd).toBeGreaterThanOrEqual(320);
-      expect(proof.activePostprocess).toBe('neon-glow');
-      expect(proof.glError).toBe(proof.glNoError);
-      visualPixelMetrics[name] = { ...metric, actualWebglProof:proof };
-      fs.writeFileSync(path.join(artifacts, 'visual-pixel-metrics.json'),JSON.stringify(visualPixelMetrics,null,2));
-      expect(metric.samples).toBeGreaterThan(100);
-      expect(metric.averageLuminance).toBeGreaterThan(30);
-      expect(metric.averageSaturation).toBeGreaterThan(0.16);
-      expect(metric.colorfulFraction).toBeGreaterThan(0.10);
-      expect(metric.nearBlackFraction).toBeLessThan(0.72);
-    }
-  };
-
-  // Always capture the normal Balanced presentation before any CI-only fallback benchmark tier.
-  await capture('01-race-start');
-  // Real mobile game capture, not a CSS concept mock-up. Reuse the same browser
-  // context and close this graphics surface before starting performance timing.
-  const mobileScene = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  try {
-    await mobileScene.goto(base, { waitUntil: 'domcontentloaded' });
-    await expect(mobileScene.locator('.broadcast-shell')).toHaveAttribute('data-renderer', 'webgl2', { timeout: 20_000 });
-    await expect(mobileScene.locator('#arena-biome-title')).toHaveText('AURORA SPEEDWAY', { timeout: 10_000 });
-    const mobileBounds = await mobileScene.evaluate(() => ({
-      client: document.documentElement.clientWidth,
-      scroll: document.documentElement.scrollWidth,
-    }));
-    expect(mobileBounds.scroll).toBeLessThanOrEqual(mobileBounds.client + 1);
-    const standingsPanel=mobileScene.locator('.leaderboard-panel.broadcast-overlay');
-    const toggle=mobileScene.locator('#mobile-standings-toggle');
-    await expect(toggle).toBeVisible();
-    await expect(toggle).toHaveAttribute('aria-expanded','false');
-    await expect(standingsPanel.locator('.leaderboard li').nth(3)).toBeHidden();
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded','true');
-    await expect(standingsPanel.locator('.leaderboard li').nth(3)).toBeVisible();
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded','false');
-    await mobileScene.screenshot({ path: path.join(artifacts, '01b-mobile-3d-arena.png'), fullPage: true });
-  } finally {
-    await mobileScene.close();
-  }
-
-  // Verify that the critic's file-based A/B tool operates on real captured pixels
-  // and never automatically turns a tie into a product-quality victory.
-  const criticPage = await page.context().newPage();
-  try {
-    await criticPage.goto(`${base}/gauntlet.html`, { waitUntil: 'domcontentloaded' });
-    const realCapture = path.join(artifacts, '01-race-start.png');
-    await criticPage.locator('#ab-candidate').setInputFiles(realCapture);
-    await criticPage.locator('#ab-reference').setInputFiles(realCapture);
-    await criticPage.locator('#ab-start').click();
-    await expect(criticPage.locator('#ab-voting')).toBeVisible();
-    await criticPage.locator('[data-ab-vote="tie"]').click();
-    await expect(criticPage.locator('#ab-result')).toContainText('No winner claimed.');
-    await criticPage.screenshot({ path: path.join(artifacts, '00b-blind-comparison-lab.png'), fullPage: true });
-  } finally {
-    await criticPage.close();
-  }
-
-  const qualitySelect = page.locator('#quality-select');
-  let benchmarkQuality = 'balanced';
-  if (softwareRenderer) {
-    benchmarkQuality = 'low';
-    await qualitySelect.selectOption('low');
-    await expect(shell).toHaveAttribute('data-render-scale', '0.3', { timeout: 2_000 });
-    await page.waitForTimeout(250);
-  } else {
-    await page.waitForFunction(() => {
-      const scale=Number(document.querySelector('.broadcast-shell')?.dataset.renderScale);
-      // Balanced can legitimately trade up to 18% pixel resolution for
-      // stability after slow real frames. Low/High/Ultra presets remain fixed.
-      return Number.isFinite(scale) && scale>=0.5900 && scale<=0.721;
-    },undefined,{timeout:3_000});
-  }
-
-  await operator('resume');
-  const frameDeltas = await page.evaluate(() => new Promise(resolve => {
-    const samples = [];
-    let previous = null;
-    function sample(now) {
-      if (previous !== null) samples.push(now - previous);
-      previous = now;
-      if (samples.length >= 90) resolve(samples);
-      else requestAnimationFrame(sample);
+      requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);
   }));
-  const sortedFrameDeltas = frameDeltas.slice().sort((left, right) => left - right);
-  const percentile = value => sortedFrameDeltas[Math.min(sortedFrameDeltas.length - 1, Math.floor(sortedFrameDeltas.length * value))];
-  const measuredBuffer = await page.evaluate(() => {
-    const gl = document.getElementById('arena-webgl')?.getContext('webgl2');
-    return gl ? { width: gl.drawingBufferWidth, height: gl.drawingBufferHeight } : null;
-  });
-  const performanceEvidence = {
-    renderer: 'webgl2',
-    benchmarkClass: softwareRenderer ? 'software-fallback' : 'hardware-webgl',
-    benchmarkQuality,
-    gpu,
-    drawingBuffer: measuredBuffer,
-    viewport: VIEWPORT,
-    visibleArenaCoverage,
-    sampleCount: sortedFrameDeltas.length,
-    frameMs: {
-      p50: percentile(0.50),
-      p95: percentile(0.95),
-      p99: percentile(0.99),
-      max: sortedFrameDeltas.at(-1),
-    },
-  };
-  fs.writeFileSync(path.join(artifacts, 'performance-evidence.json'), JSON.stringify(performanceEvidence, null, 2) + '\n');
-  expect(performanceEvidence.sampleCount).toBeGreaterThanOrEqual(90);
-  if (softwareRenderer) {
-    expect(performanceEvidence.frameMs.p95).toBeLessThan(140);
-  } else {
-    expect(performanceEvidence.frameMs.p95).toBeLessThan(100);
-  }
+  const sorted=[...sampling.intervals].sort((a,b)=>a-b),percentile=p=>sorted[Math.min(sorted.length-1,Math.floor(sorted.length*p))];
+  const frameMs={p50:percentile(.5),p95:percentile(.95),p99:percentile(.99),max:sorted.at(-1)};
+  const diagnostics={softwareLowP95StrictlyBelowMs:140,hardwareBalancedP95StrictlyBelowMs:100};
+  const evidence={seed:marbleServer.seed,rosterSize:marbleServer.rosterSize,clock:'production 60Hz authority; resumed before sampling',
+    graphics:await graphicsState(page),quality,sampleCount:sorted.length,distinctTicks:sampling.distinctTicks,arenas:sampling.arenas,
+    frameMs,intervals:sampling.intervals,meanObservedSubmissionFps:1000/(sampling.intervals.reduce((a,b)=>a+b,0)/sampling.intervals.length),
+    timestampSource:'production RAF timestamp recorded after renderer.render returns',gpuDisplayCompletionMeasured:false,
+    diagnosticThresholds:diagnostics,diagnosticClass:gpu.software?'software':'non-software-or-unclassified',productAcceptance:PRODUCT_ACCEPTANCE,
+    softwareDiagnosticRequested:process.env.MARBLE_NATIVE_SOFTWARE!=='0',
+    productAcceptanceVerified:false,physicsTimingMeasured:false,intendedDeviceVerified:false};
+  await attachJson(testInfo,'performance-evidence',evidence);
+  expect(sorted.length).toBeGreaterThanOrEqual(90);expect(sampling.distinctTicks).toBeGreaterThan(2);
+  expect(sorted.every(value=>Number.isFinite(value)&&value>0)).toBe(true);
+  expect(observed.errors).toEqual([]);expect(observed.writes).toEqual([]);
+  // A failure here remains a failed native test. Neither diagnostic threshold
+  // substitutes for sustained60fps, p95<=20ms/p99<=33.3ms, physics p99<=4ms on target.
+  expect(frameMs.p95,gpu.software?'Low software diagnostic':'Balanced hardware diagnostic').toBeLessThan(gpu.software?140:100);
+});
 
-  // All visual evidence below remains on the normal Balanced presentation tier.
-  if (benchmarkQuality !== 'balanced') {
-    await qualitySelect.selectOption('balanced');
-    await page.waitForFunction(() => {
-      const scale=Number(document.querySelector('.broadcast-shell')?.dataset.renderScale);
-      // Balanced can legitimately trade up to 18% pixel resolution for
-      // stability after slow real frames. Low/High/Ultra presets remain fixed.
-      return Number.isFinite(scale) && scale>=0.5900 && scale<=0.721;
-    },undefined,{timeout:3_000});
-    await page.waitForTimeout(250);
-  }
-
-  // Performance sampling is deliberately a separate deterministic tournament. It must never
-  // consume/freeze the tournament whose archetypes and decisive moments are under visual review.
-  await operator('pause');
-  await operator('restart');
-  const visualState = await snapshot();
-  expect(visualState.round.index).toBe(0);
-  expect(visualState.lifecycle).toBe('active');
-  expect(visualState.tick).toBe(0);
-  await expect(page.locator('#tick-value')).toHaveText('0', { timeout: 2_000 });
-  await expect(page.locator('#round-name')).toHaveText('Seeding Sprint', { timeout: 2_000 });
-  await operator('resume');
-
-  const startedAt = Date.now();
-  let championSeen = false;
-  while (Date.now() - startedAt < 145_000 && !championSeen) {
-    const state = await snapshot();
-    archetypes.add(state.arena.archetype);
-
-    const captures = [];
-    const biomeName = state.arena.archetype;
-    const biomeCapture = '11-biome-' + biomeName;
-    if (!biomeEvidence.has(biomeName)) {
-      captures.push(biomeCapture);
-    }
-    if (state.round.remaining >= 20 && !captured.has('02-large-marble-pack')) captures.push('02-large-marble-pack');
-    if (state.lifecycle === 'active' && state.arena.sweepers.length > 0 && !captured.has('03-moving-obstacle')) captures.push('03-moving-obstacle');
-    if (state.lifecycle === 'active' && state.arena.ramps.length > 0 && state.marbles.some(m => m.status !== 'eliminated' && Number(m.elevation) >= 120) && !captured.has('04-high-speed-ramp')) {
-      captures.push('04-high-speed-ramp');
-    }
-    if (state.lifecycle === 'active' && state.arena.hazards.length > 0 && !captured.has('04-hazard-arena')) captures.push('04-hazard-arena');
-    if ((state.camera.directive.mode === 'danger' || state.marbles.some(m => m.status === 'threatened' || m.status === 'recovering')) && !captured.has('05-near-elimination')) {
-      captures.push('05-near-elimination');
-    }
-    if (state.events.some(event => event.type === 'marble-eliminated') && !captured.has('06-actual-elimination')) captures.push('06-actual-elimination');
-    if (['hazard-circuit', 'final-four', 'championship'].includes(state.arena.archetype) && !captured.has('07-themed-arena')) captures.push('07-themed-arena');
-    if (state.round.index >= 3 && !captured.has('08-semifinal-final')) captures.push('08-semifinal-final');
-
-    // A screenshot can take hundreds of milliseconds on software WebGL. Freeze authority while
-    // recording evidence so expensive capture work cannot make Playwright skip entire legal rounds.
-    if (captures.length > 0 && state.lifecycle !== 'tournament-result') {
-      await operator('pause');
-      const frozenState=await snapshot();
-      // The authority can advance between the pre-pause read and the pause command.
-      // Evidence must never label a newer arena with an older round's name.
-      if (frozenState.arena.id!==state.arena.id ||
-          frozenState.round.index!==state.round.index ||
-          frozenState.lifecycle!==state.lifecycle) {
-        await operator('resume');
-        await page.waitForTimeout(10);
-        continue;
-      }
-      await page.waitForFunction(({arenaId,tick})=>{
-        const root=document.querySelector('.broadcast-shell');
-        return root?.dataset.webglArena===arenaId &&
-          Number(root?.dataset.webglTick)>=tick;
-      },{arenaId:frozenState.arena.id,tick:frozenState.tick},{timeout:5_000});
-      if (captures.includes('08-semifinal-final')) await waitForHudRoundAtLeast(4);
-      if (captures.includes('11-biome-' + biomeName)) {
-        await expect(shell).toHaveAttribute('data-biome', biomeName, { timeout: 3_000 });
-        await expect(page.locator('#arena-biome-title')).not.toBeEmpty();
-      }
-      if (biomeName==='hazard-circuit' && Array.isArray(frozenState.arena.windZones) && frozenState.arena.windZones.length>0){
-        await expect(shell).toHaveAttribute('data-public-wind-zones', String(frozenState.arena.windZones.length));
-      }
-      for (const name of captures) await capture(name);
-      if (captures.includes(biomeCapture)) biomeEvidence.add(biomeName);
-      await operator('resume');
-    }
-
-    if (state.lifecycle === 'tournament-result' && state.camera.championId !== null) {
-      championSeen = true;
-      await expect(page.locator('#champion-card')).toBeVisible({ timeout: 5_000 });
-      await expect(page.locator('#camera-value')).toContainText('Champion', { timeout: 5_000 });
-      const championBox = await page.locator('#champion-card').boundingBox();
-      expect(championBox.x).toBeGreaterThanOrEqual(0);
-      expect(championBox.y).toBeGreaterThanOrEqual(0);
-      expect(championBox.x + championBox.width).toBeLessThanOrEqual(VIEWPORT.width + 1);
-      expect(championBox.y + championBox.height).toBeLessThanOrEqual(VIEWPORT.height + 1);
-      await capture('09-tournament-winner');
-    }
-    await page.waitForTimeout(30);
-  }
-
-  const cleanPage = await browser.newPage({ viewport: VIEWPORT });
-  try {
-    await cleanPage.goto(`${base}/?clean=1`, { waitUntil: 'domcontentloaded' });
-    await expect(cleanPage.locator('.broadcast-shell')).toHaveAttribute('data-renderer', 'webgl2', { timeout: 20_000 });
-    await expect(cleanPage.locator('.topbar')).toBeHidden();
-    await cleanPage.screenshot({ path: path.join(artifacts, '10-hud-hidden.png'), fullPage: false });
-  } finally {
-    await cleanPage.close();
-  }
-
-  const stagePaletteSamples=Object.entries(visualPixelMetrics)
-    .filter(([name,metric])=>name.startsWith('11-biome-')&&Array.isArray(metric.meanRgb))
-    .map(([,metric])=>metric.meanRgb);
-  expect(stagePaletteSamples.length).toBeGreaterThanOrEqual(3);
-  let maximumPaletteDistance=0;
-  for(let i=0;i<stagePaletteSamples.length;i++){
-    for(let j=i+1;j<stagePaletteSamples.length;j++){
-      const difference=Math.hypot(...stagePaletteSamples[i].map((value,channel)=>
-        value-stagePaletteSamples[j][channel]));
-      maximumPaletteDistance=Math.max(maximumPaletteDistance,difference);
-    }
-  }
-  expect(maximumPaletteDistance).toBeGreaterThan(15);
-  fs.writeFileSync(path.join(artifacts,'visual-critic-summary.json'),
-    JSON.stringify({maximumPaletteDistance,stageCount:stagePaletteSamples.length,
-      independentVisualParityVerified:false,source:'actual desktop WebGL screenshots'},null,2));
-  expect(biomeEvidence.size).toBeGreaterThanOrEqual(3);
-  expect(archetypes.size).toBeGreaterThanOrEqual(3);
-  expect(captured.has('03-moving-obstacle')).toBe(true);
-  expect(captured.has('04-high-speed-ramp')).toBe(true);
-  expect(captured.has('07-themed-arena')).toBe(true);
-  expect(captured.has('08-semifinal-final')).toBe(true);
-  expect(championSeen).toBe(true);
-  expect(failures).toEqual([]);
+test('clean-feed URL keeps a submitted production frame without changing authority',async({page,marbleServer},testInfo)=>{
+  const observed=observePage(page);await openNative(page,marbleServer,{suffix:'?clean=1'});
+  await expect(page.locator('.broadcast-shell')).toHaveAttribute('data-clean','true');
+  await expect(page.locator('.topbar')).toBeHidden();await expect(page.locator('#arena-webgl')).toBeVisible();
+  const state=await graphicsState(page);expect(state.error).toBe(0);expect(state.rect.width*state.rect.height/(1280*720)).toBeGreaterThan(.78);
+  await page.screenshot({path:testInfo.outputPath('native-clean-feed.png')});
+  expect(await marbleServer.snapshot()).toEqual(marbleServer.held);expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
 });

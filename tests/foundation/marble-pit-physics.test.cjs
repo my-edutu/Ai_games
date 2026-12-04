@@ -19,6 +19,7 @@ function prepare(seed,kind='pit') {
   const runtime=MarbleRuntime.create({
     rosterSize:2,roundQuotas:[1,1,1,1,1],roundIntroTicks:0,
     frictionPermille:1000,
+    gravityPerTick:18,worldHeight:16_000,
   },seed);
   const state=structuredClone(runtime.state);
   state.arena.obstacles=[];
@@ -26,6 +27,13 @@ function prepare(seed,kind='pit') {
   state.arena.sweepers=[];
   state.arena.windZones=[];
   state.arena.ramps=[];
+  // The reactor cavity is a legacy flat-floor fixture, not a v5 open course.
+  delete state.arena.course;
+  state.arena.surfaces=[];
+  state.arena.rotors=[];
+  for(const marble of state.marbles){
+    marble.elevation=0;marble.verticalVelocity=0;marble.grounded=true;
+  }
   state.arena.hazards=[{...PIT,kind}];
   state.marbles[0].position={x:11_000,y:8_000};
   state.marbles[0].velocity={x:0,y:0};
@@ -147,26 +155,26 @@ test('the new descent event reaches the public stream without leaking internal s
   assert.equal(published.data.hazardId,'reactor-well');
 });
 
-test('v4 mid-fall checkpoints replay exactly and reject impossible negative altitudes',()=>{
+test('v5 legacy pit checkpoints replay exactly and reject a fall through a solid flat floor',()=>{
   const seed='pit-checkpoint-replay';
   const rt=MarbleRuntime.create({
     rosterSize:2,roundQuotas:[1,1,1,1,1],roundIntroTicks:0,frictionPermille:1000,
+    gravityPerTick:18,worldHeight:16_000,
   },seed);
   rt.state=prepare(seed);
   for(let i=0;i<6;i++)rt.state=advance(rt.state).state;
   assert.ok(rt.state.marbles[0].elevation<0);
   const saved=createMarbleSnapshot(rt);
-  assert.equal(saved.deterministicVersion,'marble-physics-v4');
+  assert.equal(saved.deterministicVersion,'marble-physics-v5');
   const restored=restoreMarbleSnapshot(saved);
   assert.equal(marbleStateChecksum(restored.state),marbleStateChecksum(rt.state));
 
   const invalid=structuredClone(rt.state);
   invalid.marbles[0].position={x:3_000,y:3_000};
   rt.state=invalid;
-  const forged=createMarbleSnapshot(rt);
   assert.throws(
-    ()=>restoreMarbleSnapshot(forged),
+    ()=>restoreMarbleSnapshot(createMarbleSnapshot(rt)),
     error=>error&&error.code==='state',
-    'negative altitude outside a real pit is an invalid saved state',
+    'negative altitude outside a pit is invalid in this explicitly solid flat-floor fixture',
   );
 });

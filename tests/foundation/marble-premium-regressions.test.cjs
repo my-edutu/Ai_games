@@ -14,6 +14,9 @@ function twoMarbleState(seed = 'premium-finish-order') {
     roundQuotas: [1, 1, 1, 1, 1],
     roundIntroTicks: 0,
     roundTimeoutTicks: 1_000,
+    worldHeight: 16_000,
+    gravityPerTick: 18,
+    frictionPermille: 992,
   }, seed);
   runtime.state.lifecycle = 'active';
   runtime.state.roundIntroRemaining = 0;
@@ -22,6 +25,15 @@ function twoMarbleState(seed = 'premium-finish-order') {
   runtime.state.arena.hazards = [];
   runtime.state.arena.windZones = [];
   runtime.state.arena.sweepers = [];
+  // These fixtures isolate contact, crossing and shield semantics on a flat
+  // bounded arena; the complete v5 course scenarios have separate coverage.
+  delete runtime.state.arena.course;
+  runtime.state.arena.surfaces = [];
+  runtime.state.arena.rotors = [];
+  runtime.state.arena.ramps = [];
+  for (const marble of runtime.state.marbles) {
+    marble.elevation = 0; marble.verticalVelocity = 0; marble.grounded = true;
+  }
   return runtime.state;
 }
 

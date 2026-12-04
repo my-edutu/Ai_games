@@ -1,0 +1,42 @@
+name: Marble rigid spiral architecture study
+
+on:
+  push:
+    branches: ['feat/marble-premium-gauntlet-20261204']
+    paths:
+      - 'games/marble-survival/experiments/rigid-spiral/**'
+      - '.github/workflows/marble-rigid-spiral.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marble-rigid-spiral-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  record-physical-course-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MARBLE_SPIRAL_OUTPUT: ${{ github.workspace }}/artifacts/marble-rigid-spiral
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix games/marble-survival/experiments/rigid-spiral --ignore-scripts --no-audit --no-fund
+      - run: node games/marble-survival/experiments/rigid-spiral/simulate.cjs
+      - run: npx playwright install --with-deps chromium
+      - run: node games/marble-survival/experiments/rigid-spiral/capture.cjs
+      - name: Retain unreviewed physics data and actual native rendering
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: marble-rigid-spiral-evidence
+          path: artifacts/marble-rigid-spiral/
+          if-no-files-found: error
+          retention-days: 30

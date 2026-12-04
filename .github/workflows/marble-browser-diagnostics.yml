@@ -1,0 +1,48 @@
+name: Marble browser failure diagnostics
+
+on:
+  push:
+    branches: ['feat/marble-premium-gauntlet-20261204']
+    paths:
+      - 'games/marble-survival/public/complete-runtime/**'
+      - 'games/marble-survival/scripts/diagnose-browser-v6.cjs'
+      - 'tests/browser/helpers/marble-browser-diagnostics.cjs'
+      - '.github/workflows/marble-browser-diagnostics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marble-browser-diagnostics-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [main-gl, portrait-gl, main-profile, portrait-profile]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Observe actual native GL operations or CPU/GPU queue behavior
+        run: node games/marble-survival/scripts/diagnose-browser-v6.cjs ${{ matrix.mode }} test-results/browser-v6-diagnostics
+        env:
+          MARBLE_NATIVE_SOFTWARE: '1'
+      - name: Retain diagnostic evidence; this instrumented run is not a performance acceptance test
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: marble-browser-diagnostic-${{ matrix.mode }}
+          path: test-results/browser-v6-diagnostics/
+          if-no-files-found: error
+          retention-days: 30

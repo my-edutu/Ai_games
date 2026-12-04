@@ -1,60 +1,103 @@
 'use strict';
-const fs = require('node:fs');
-const path = require('node:path');
-const { test, expect } = require('@playwright/test');
-const renderer = fs.readFileSync(path.resolve(__dirname,
-  '../../games/marble-survival/public/complete-runtime/renderer3d.js'), 'utf8');
-const vertex = renderer.match(/const SKY_VERTEX_SHADER\s*=\s*`([\s\S]*?)`;/)?.[1];
+const {test,expect,attachJson,observePage,submittedFrame,openNative,graphicsState,
+  captureCanvasClip,readNativeCanvas,installProbe,assertIdentity}=require('./helpers/marble-native.cjs');
 
-test('native WebGL fullscreen composite preserves the whole image, with a failing-old-shader control', async ({ page }) => {
-  expect(vertex).toBeTruthy();
-  await page.setContent('<canvas width="32" height="32"></canvas>');
-  const result = await page.evaluate(source => {
-    const gl = document.querySelector('canvas').getContext('webgl2', { antialias: false });
-    if (!gl) throw new Error('Actual WebGL2 is required; no mocked acceptance');
-    const fragment = `#version 300 es
-      precision highp float;
-      in vec2 vUV;
-      out vec4 outColor;
-      void main(){ outColor=vec4(vUV,0.0,1.0); }
-    `;
-    function sample(vertexSource) {
-      const program = gl.createProgram();
-      for (const [kind, code] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragment]]) {
-        const shader = gl.createShader(kind);
-        gl.shaderSource(shader, code); gl.compileShader(shader);
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-        gl.attachShader(program, shader); gl.deleteShader(shader);
-      }
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-      gl.useProgram(program);
-      const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
-      gl.viewport(0,0,32,32); gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES,0,3);
-      const points = [[0,0],[31,0],[0,31],[31,31],[16,16]].map(([x,y]) => {
-        const pixel = new Uint8Array(4);
-        gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
-        return { x,y,actual:Array.from(pixel),expected:[Math.round((x+.5)/32*255),Math.round((y+.5)/32*255),0,255] };
+// The bespoke sky/FXAA fullscreen triangle was retired. This spec exercises the
+// production Three page and submitted-frame record, not an unrelated replacement shader.
+for(const dpr of [1,2])test.describe('production viewport / identity at DPR '+dpr,()=>{
+  test.use({deviceScaleFactor:dpr,viewport:{width:1280,height:720},marbleSeed:'native-projection-v5'});
+  test('native canvas and identity stay aligned through a held submitted-frame record and resize',async({page,marbleServer},testInfo)=>{
+    test.setTimeout(120000);
+    const observed=observePage(page);await installProbe(page,{identity:true,readback:true});
+    await openNative(page,marbleServer);
+    await expect.poll(()=>page.evaluate(()=>window.__marbleNativeContract.identity.length)).toBeGreaterThan(0);
+    const initialLabels=await page.evaluate(()=>window.__marbleNativeContract.identity);
+    assertIdentity(initialLabels);
+    const initial=await graphicsState(page);
+    expect(initial.lost).toBe(false);expect(initial.error).toBe(0);
+    expect(initial.buffer).toEqual(initial.canvas);
+    expect(initial.viewportBuffer).toEqual([0,0,initial.buffer.width,initial.buffer.height]);
+    expect(initial.dpr).toBe(dpr);
+    expect(initial.rect).toEqual({x:0,y:0,width:1280,height:720});
+    expect(initial.buffer.width).toBeGreaterThanOrEqual(Math.floor(1280*Math.min(dpr,1.5)*.5));
+    expect(initial.buffer.width).toBeLessThanOrEqual(Math.ceil(1280*Math.min(dpr,1.5)));
+    expect(initial.buffer.height/initial.buffer.width).toBeCloseTo(720/1280,2);
+    const nativeOutput=await readNativeCanvas(page);
+    const openingClip=await captureCanvasClip(page,testInfo,'composited-opening-dpr-'+dpr);
+
+    // Hold only the real graphics callback. The production authority and polling
+    // continue, exposing any accidental use of newer positions by the overlay.
+    const held=await page.evaluate(()=>{
+      window.__marbleNativeContract.holdGraphics=true;
+      const f=window.marbleRenderFrame,canvas=document.getElementById('arena-webgl');
+      return{at:f.renderedAt,tick:f.snapshot.tick,arenaId:f.arenaId,buffer:{width:canvas.width,height:canvas.height},
+        matrix:f.viewProjection.slice(),targetId:window.__marbleNativeContract.identity[0]?.id};
+    });
+    expect(Number.isInteger(held.targetId)).toBe(true);
+    await page.waitForFunction(()=>window.__marbleNativeContract.heldRendererCallbacks>0);
+    await marbleServer.resume();
+    // A newer intro tick is insufficient: the real target must move at least a
+    // diameter and project 12px away even at the narrowest tested CSS viewport.
+    await page.waitForFunction(({targetId,arenaId})=>{
+      const probe=window.__marbleNativeContract,frame=window.marbleRenderFrame,live=window.marbleLatestSnapshot;
+      if(live?.arena.id!==arenaId||live.round.introRemaining!==0)return false;
+      const oldBody=frame.marbles.find(m=>m.id===targetId),newBody=live.marbles.find(m=>m.id===targetId);
+      if(!oldBody||!newBody)return false;
+      const oldLabel=probe.projectLabel(oldBody,frame,390,844),newLabel=probe.projectLabel(newBody,frame,390,844);
+      return Math.hypot(newBody.x-oldBody.x,newBody.y-oldBody.y,newBody.elevation-oldBody.elevation)>=oldBody.radius*2&&
+        Math.hypot(newLabel.x-oldLabel.x,newLabel.y-oldLabel.y)>=12;
+    },held,{timeout:30000});
+    await marbleServer.pause();
+    const divergent=await marbleServer.snapshot();
+    await page.waitForFunction(tick=>window.marbleLatestSnapshot?.tick===tick,divergent.tick);
+    const divergence=await page.evaluate(targetId=>{
+      const f=window.marbleRenderFrame,live=window.marbleLatestSnapshot;
+      const oldBody=f.marbles.find(m=>m.id===targetId),newBody=live.marbles.find(m=>m.id===targetId);
+      return{targetId,heldTick:f.snapshot.tick,liveTick:live.tick,introRemaining:live.round.introRemaining,
+        oldPose:{x:oldBody.x,y:oldBody.y,elevation:oldBody.elevation},newPose:{x:newBody.x,y:newBody.y,elevation:newBody.elevation},
+        diameterMm:oldBody.radius*2,displacementMm:Math.hypot(newBody.x-oldBody.x,newBody.y-oldBody.y,newBody.elevation-oldBody.elevation)};
+    },held.targetId);
+    expect(divergence.introRemaining).toBe(0);expect(divergence.liveTick).toBeGreaterThan(held.tick);
+    expect(divergence.displacementMm).toBeGreaterThanOrEqual(divergence.diameterMm);
+    const resized=[];
+    for(const viewport of [{width:960,height:600},{width:390,height:844}]){
+      await page.setViewportSize(viewport);
+      await page.waitForFunction(width=>window.__marbleNativeContract.identity.some(sample=>sample.cssWidth===width),viewport.width);
+      const labels=await page.evaluate(()=>window.__marbleNativeContract.identity);
+      assertIdentity(labels);
+      for(const sample of labels){expect(sample.frameAt).toBe(held.at);expect(sample.tick).toBe(held.tick);}
+      // Counterfactual oracle input only: keep the real fillText observations,
+      // but project the newer actual authority bodies through the held matrix.
+      // No canvas, frame, camera, competitor or outcome is modified here.
+      const wrongPoseLabels=await page.evaluate(()=>{
+        const probe=window.__marbleNativeContract,frame=window.marbleRenderFrame,live=window.marbleLatestSnapshot;
+        return probe.identity.map(sample=>({...sample,expected:probe.projectLabel(
+          live.marbles.find(m=>m.id===sample.id),frame,sample.cssWidth,sample.cssHeight)}));
       });
-      const error = gl.getError();
-      gl.deleteVertexArray(vao); gl.deleteProgram(program);
-      return { points,error };
+      const target=wrongPoseLabels.find(sample=>sample.id===held.targetId);expect(target).toBeTruthy();
+      const wrongPoseErrorPx=Math.hypot(target.actual.x-target.expected.x,target.actual.y-target.expected.y);
+      expect(wrongPoseErrorPx,'newer poses must be distinguishable from the held submission').toBeGreaterThan(8);
+      expect(()=>assertIdentity(wrongPoseLabels),'the same coordinate oracle must reject newer-pose expectations').toThrow();
+      const state=await graphicsState(page);
+      expect(state.buffer,'no renderer resize was submitted while its callback was held').toEqual(held.buffer);
+      expect(state.rect.width).toBe(viewport.width);expect(state.rect.height).toBe(viewport.height);
+      expect(await page.evaluate(()=>window.marbleRenderFrame.renderedAt)).toBe(held.at);
+      resized.push({viewport,state,labels,negativeControl:{wrongPoseLabels,wrongPoseErrorPx,oracleRejected:true}});
     }
-    const actual = sample(source);
-    const negativeControl = sample(source.replace(/vUV\s*=\s*p\s*;/,'vUV=p*0.5;'));
-    return { actual,negativeControl };
-  }, vertex);
-  const out = path.resolve(__dirname,'../../artifacts/marble-visual-rebuild');
-  fs.mkdirSync(out,{recursive:true});
-  fs.writeFileSync(path.join(out,'fullscreen-uv-regression.json'),JSON.stringify(result,null,2));
-  expect(result.actual.error).toBe(0);
-  for (const point of result.actual.points) {
-    for (let i=0;i<4;i++) expect(Math.abs(point.actual[i]-point.expected[i]),`pixel ${point.x},${point.y}, channel ${i}`).toBeLessThanOrEqual(2);
-  }
-  // Reproduce the removed bug on a real rasterizer: the far corner previously
-  // sampled near (0.5,0.5), not (1,1), magnifying one quarter of the arena.
-  expect(result.negativeControl.error).toBe(0);
-  expect(result.negativeControl.points[3].actual[0]).toBeLessThan(132);
-  expect(result.actual.points[3].actual[0]).toBeGreaterThan(248);
+    await captureCanvasClip(page,testInfo,'held-submitted-frame-portrait-dpr-'+dpr);
+    await page.evaluate(()=>{window.__marbleNativeContract.holdGraphics=false;});
+    await submittedFrame(page,{after:held.at,tick:divergent.tick});
+    await expect.poll(async()=>{const state=await graphicsState(page);return state.buffer.height/state.buffer.width;}).toBeGreaterThan(2);
+    const resumed=await graphicsState(page);
+    expect(resumed.viewportBuffer).toEqual([0,0,resumed.buffer.width,resumed.buffer.height]);
+    expect(resumed.buffer.width).toBeLessThanOrEqual(Math.ceil(390*Math.min(dpr,1.5)));
+    expect(resumed.buffer.height).toBeLessThanOrEqual(Math.ceil(844*Math.min(dpr,1.5)));
+    expect(await page.evaluate(()=>window.marbleRenderFrame.viewProjection)).not.toEqual(held.matrix);
+    await attachJson(testInfo,'projection-contract',{dpr,initial,initialLabels,nativeOutput,openingClip,held,divergence,resized,resumed,
+      authorityContinuedDuringGraphicsHold:true,nativeIdentityCoordinatesObserved:true,
+      relation:'actual identity fillText coordinates against the production submitted-frame record',
+      gpuDisplayCompletionMeasured:false,performanceOrVisualApproval:false});
+    expect(await marbleServer.snapshot()).toEqual(divergent);
+    expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
+  });
 });

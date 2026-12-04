@@ -8,7 +8,8 @@ const {
 }=require('../../dist/games/marble-survival/src/index.js');
 
 function physicsState(seed='physics-fixture',rosterSize=3){
-  const runtime=MarbleRuntime.create({rosterSize,roundQuotas:rosterSize===2?[1,1,1,1,1]:[2,1,1,1,1],roundTimeoutTicks:10000},seed);
+  const runtime=MarbleRuntime.create({rosterSize,roundQuotas:rosterSize===2?[1,1,1,1,1]:[2,1,1,1,1],roundTimeoutTicks:10000,
+    worldHeight:16_000,gravityPerTick:18,frictionPermille:992},seed);
   runtime.state.lifecycle='active';
   runtime.state.roundIntroRemaining=0;
   runtime.state.arena.obstacles=[];
@@ -16,6 +17,15 @@ function physicsState(seed='physics-fixture',rosterSize=3){
   runtime.state.arena.hazards=[];
   runtime.state.arena.windZones=[];
   runtime.state.arena.sweepers=[];
+  // These primitive collision tests use the original bounded flat floor.
+  // Generated v5 courses deliberately have open edges and sloped support.
+  delete runtime.state.arena.course;
+  runtime.state.arena.surfaces=[];
+  runtime.state.arena.rotors=[];
+  runtime.state.arena.ramps=[];
+  for(const marble of runtime.state.marbles){
+    marble.elevation=0;marble.verticalVelocity=0;marble.grounded=true;
+  }
   return runtime.state;
 }
 
