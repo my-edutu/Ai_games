@@ -3,13 +3,41 @@ const fs=require('node:fs');const http=require('node:http');const path=require('
 const{GUARDIAN_COURT_SEED,GUARDIAN_COURT_CONFIG}=require('./maze-flagship-chapter.cjs');
 const ROOT=path.resolve(__dirname,'..'),PUBLIC_ROOT=path.join(ROOT,'public','ai-maze-escape'),STREAM_CONFIG=Object.freeze({width:17,height:11,profile:'chambers',level:4,intermissionTicks:12,maxTicks:18000,visibilityRadius:3,loopChancePermille:170,keyCount:2,trapCount:5,threatCount:1,memoryTtl:400,noProgressTicks:3000,repairAttempts:3});
 function createSession(seed='maze-stream-reference',config=STREAM_CONFIG,policy='partial-observation'){const runtime=MazeRuntime.create(config,seed,{policy}),controller=new MazePresentationController({replayCapacity:360,maxEntities:2048,muted:false});controller.accept(buildMazeRenderSnapshot(runtime.state),runtime.drainEvents());return{runtime,controller}}
-function advance(session){session.runtime.step();const events=session.runtime.drainEvents();return session.controller.accept(buildMazeRenderSnapshot(session.runtime.state),events)}
+function advance(session){
+  if(session.halted)throw new Error('The expedition source is safely paused');
+  // A failed step can mutate several authority fields before throwing. Keep a
+  // validated checkpoint so retry cannot continue a half-applied adventure.
+  // The legacy stream retains its existing behavior and checksums.
+  const checkpoint=session.runtime.state.adventure?encodeMazeSnapshot(session.runtime):null;
+  const replay=checkpoint?session.controller.replayWindow(360):null;
+  try{
+    session.runtime.step();const events=session.runtime.drainEvents();
+    const accepted=session.controller.accept(buildMazeRenderSnapshot(session.runtime.state),events);
+    if(checkpoint&&!accepted.accepted)throw new Error('Adventure presentation rejected its authority frame');
+    if(accepted.accepted&&session.controller.diagnostic().failed)session.controller.rebuildFromLatest();
+    return accepted;
+  }catch(error){
+    if(checkpoint){
+      try{
+        session.runtime=restoreMazeRuntime(checkpoint);
+        // Rebuild only already accepted public history, without replaying old
+        // sounds. This also discards any partial failed presentation mutation.
+        const controller=new MazePresentationController({replayCapacity:360,maxEntities:2048,muted:false});
+        for(const snapshot of replay)if(!controller.accept(snapshot,[]).accepted)throw new Error('Safe public replay was rejected');
+        session.controller=controller;
+      }catch(recoveryError){session.halted=true;session.controller.failOutput('The expedition source is safely paused');throw recoveryError;}
+    }
+    session.controller.failOutput('The expedition source is recovering');
+    throw error;
+  }
+}
 function assets(){return PUBLIC_ASSETS.map(name=>path.join(PUBLIC_ROOT,name)).concat(['three.module.js','three.core.js'].map(name=>path.join(ROOT,'node_modules','three','build',name)))}
 function privacySafe(snapshot,seed){const text=JSON.stringify(snapshot);return!('seed'in snapshot)&&!('runId'in snapshot)&&!('world'in snapshot)&&!('passages'in snapshot)&&!text.includes(seed)&&!text.includes('shortestSolutionLength')}
 function verifyRestart(){const session=createSession('maze-restart-probe',{...STREAM_CONFIG,width:9,height:7,keyCount:0,trapCount:0,threatCount:0,intermissionTicks:1,maxTicks:2000},'oracle-test'),first=buildMazeRenderSnapshot(session.runtime.state);let guard=0;while(session.runtime.state.lifecycle==='running'&&guard++<2000)advance(session);if(session.runtime.state.result?.reason!=='escape')return false;advance(session);advance(session);const next=buildMazeRenderSnapshot(session.runtime.state);return next.runToken!==first.runToken&&next.tick===0&&session.controller.frame().scene==='normal'}
 function selfTest(){const seed='maze-phase3-self-test',first=createSession(seed),second=createSession(seed);let recoveryVerified=false;for(let i=0;i<500;i++){const accepted=advance(first);second.runtime.step();if(!accepted.accepted)throw new Error(`presentation rejection: ${accepted.reason}`);if(i===0){first.controller.failOutput('synthetic renderer fault');if(first.controller.frame().scene!=='recovery')throw new Error('recovery scene missing');recoveryVerified=first.controller.rebuildFromLatest().recovered}if(first.runtime.state.lifecycle!=='running'||second.runtime.state.lifecycle!=='running')break}const snapshot=buildMazeRenderSnapshot(first.runtime.state),browserAssets=assets().every(file=>fs.existsSync(file)&&fs.statSync(file).size>128),source=browserAssets?fs.readFileSync(path.join(PUBLIC_ROOT,'app.js'),'utf8'):'',boundedSource=source.includes('MAX_TRAIL=240')&&!source.includes('innerHTML'),restartObserved=verifyRestart(),authorityStable=checksum(first.runtime.state)===checksum(second.runtime.state),missingRoutes=unservedPublicImports(),report={ok:authorityStable&&browserAssets&&missingRoutes.length===0&&boundedSource&&privacySafe(snapshot,seed)&&recoveryVerified&&restartObserved,authorityStable,browserAssets,missingRoutes,boundedSource,snapshotPrivacySafe:privacySafe(snapshot,seed),recoveryVerified,restartObserved,finalTick:first.runtime.state.tick,finalRunToken:snapshot.runToken,authorityChecksum:snapshot.authorityChecksum,presentation:first.controller.diagnostic()};process.stdout.write(`${JSON.stringify(report)}\n`);process.exitCode=report.ok?0:1}
 const STEP_DURATION_MS = 360;
 const {ADVENTURE_CONFIG,adventurePresentationDelay,boundedMazeViewport}=require('./maze-adventure-config.cjs');
+const {encodeMazeSnapshot,restoreMazeRuntime}=require('../dist/games/ai-maze-escape/src/persistence/snapshot.js');
 // Host presentation cadence only: one deterministic runtime decision per
 // tick, with a longer visible warning and earned counter for this layout.
 function publicPresentationDelay(before,after){
