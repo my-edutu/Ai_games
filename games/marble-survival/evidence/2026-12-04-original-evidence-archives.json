@@ -1,0 +1,39 @@
+{
+  "scope": "Actual original native evidence; successful preservation, not acceptance.",
+  "files": [
+    {
+      "name": "marble-candidate04-original-evidence.tar.gz",
+      "library_file_id": "libfile_fde3_f-3b9bb71862348191b454ad6d576aa17f_f47f8c95325c819180d21eb4f4924fcb",
+      "version": 0,
+      "status": "succeeded",
+      "bytes": 71719145,
+      "sha256": "daf5dc7a8ede5ae752cef810d696285e5232303cab47df313f58b16e5216c32f",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3b9bb71862348191b454ad6d576aa17f_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+    },
+    {
+      "name": "marble-candidate05-original-evidence.tar.gz",
+      "library_file_id": "libfile_fde3_f-32b05e51bd9881918b5ce788e80f82e3_f47f8c95325c819180d21eb4f4924fcb",
+      "version": 0,
+      "status": "succeeded",
+      "bytes": 73647998,
+      "sha256": "1c45c23d5bcc25812e7c342cd1e8271cd7aaa3f53b59752bdbb6d047d1585f59",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-32b05e51bd9881918b5ce788e80f82e3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+    },
+    {
+      "name": "marble-candidate06-original-evidence.tar.gz",
+      "library_file_id": "libfile_fde3_f-558a3c5256388191b99b12426b804d91_f47f8c95325c819180d21eb4f4924fcb",
+      "version": 0,
+      "status": "succeeded",
+      "bytes": 128813066,
+      "sha256": "65531dde9c7bbe8d770dbb950a2ec2dfff78987d1c140f29c315ed2533da338c",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-558a3c5256388191b99b12426b804d91_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+    },
+    {
+      "name": "marble-original-evidence-preservation.json",
+      "library_file_id": "libfile_fde3_f-69673f1b71508191999c8ba16b9313ec_f47f8c95325c819180d21eb4f4924fcb",
+      "version": 0,
+      "status": "succeeded",
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-69673f1b71508191999c8ba16b9313ec_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+    }
+  ]
+}
