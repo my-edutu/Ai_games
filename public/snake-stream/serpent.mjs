@@ -62,9 +62,15 @@ export function sampleSerpentActing(distance,localDistance,remaining,bend,time,n
   const envelope=smooth(.55,1.55,localDistance)*smooth(0,2.3,remaining)
     *(1-Math.max(0,Math.min(1,neck)));
   const curve=Math.max(-1,Math.min(1,bend))*envelope;
-  const muscle=Math.sin(distance*1.65-time*2.8);
-  out[0]=1+.080*muscle*envelope+.070*Math.abs(curve);
-  out[1]=.067*muscle*envelope+.088*curve;
+  // Counter-propagating muscle contractions express travelling spinal motion
+  // without reading private AI intentions or altering authoritative positions.
+  // Bend-dependent phase stalls the wave inside a tight corner; a gentler
+  // secondary harmonic prevents every body ring expanding in lockstep.
+  const phase=distance*1.65-time*2.8 + curve*.38;
+  const muscle=Math.sin(phase);
+  const counter=Math.sin(distance*2.65+time*1.05);
+  out[0]=1+.065*muscle*envelope+.014*counter*envelope+.070*Math.abs(curve);
+  out[1]=(.051*muscle+.014*counter)*envelope+.088*curve;
   out[2]=(.011+.008*Math.sin(distance*2.1-time*3))*envelope;
   out[3]=.155*curve;
   return out;
