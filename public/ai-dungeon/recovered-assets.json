@@ -1,0 +1,99 @@
+{
+  "status": "RECOVERED_PREVIOUSLY_REJECTED_ASSETS_NOT_COMMERCIAL_PARITY",
+  "source": "December 4 original adult cast revision 2; previous environment source maps",
+  "review": "docs/reviews/dungeon-recovery-20261204",
+  "castProvenance": {
+    "generator": "games/ai-dungeon/assets/source/build_adult_cast.py",
+    "sourceRig": "public/ai-dungeon/models/player/player_swordsman.glb",
+    "sourceRigLicense": "CC0 KayKit",
+    "geometry": "original authoring",
+    "nativeUnits": "meters, +Y up, +Z forward"
+  },
+  "materialProvenance": [
+    {
+      "asset": "stone_floor",
+      "author": "Dimitrios Savva",
+      "source": "https://polyhaven.com/a/stone_floor",
+      "license": "CC0"
+    },
+    {
+      "asset": "stone_block_wall",
+      "author": "Amal Kumar",
+      "source": "https://polyhaven.com/a/stone_block_wall",
+      "license": "CC0"
+    }
+  ],
+  "license": "https://polyhaven.com/license",
+  "assets": [
+    {
+      "path": "authored/cultist.glb",
+      "gitBlob": "6b520885498aaaf88e1dd85524ef63f35ccde7ac",
+      "bytes": 582168
+    },
+    {
+      "path": "authored/mystic.glb",
+      "gitBlob": "f4e9753d5ba3fd2964fb9ff38a75f2ec1cf924a0",
+      "bytes": 631304
+    },
+    {
+      "path": "authored/ranger-longbow.glb",
+      "gitBlob": "e504f6d8271b6728a08a31d7d5fd55cb97595739",
+      "bytes": 589432
+    },
+    {
+      "path": "authored/ranger-recurve.glb",
+      "gitBlob": "d427f711b22a7af8e7825856f0128d150b44d83f",
+      "bytes": 589432
+    },
+    {
+      "path": "authored/ranger.glb",
+      "gitBlob": "522eea953e10ff8da658724ce875e290aa8ae2f1",
+      "bytes": 589384
+    },
+    {
+      "path": "authored/revenant.glb",
+      "gitBlob": "2d830cab2a476df7a6a685b3f0c0f0b038eb7ca4",
+      "bytes": 666812
+    },
+    {
+      "path": "authored/vanguard.glb",
+      "gitBlob": "ff842839e6502f327bdbc35fe5b876d3590f69aa",
+      "bytes": 707644
+    },
+    {
+      "path": "authored/warden.glb",
+      "gitBlob": "35357f4245e5803e540ae20577d6118ce9a77f51",
+      "bytes": 662616
+    },
+    {
+      "path": "materials/stone_block_wall_diff_1k.jpg",
+      "gitBlob": "ddb0ff962f2656b4fd95e3e71e6b0a12cbb6fa4c",
+      "bytes": 610046
+    },
+    {
+      "path": "materials/stone_block_wall_nor_gl_1k.jpg",
+      "gitBlob": "1a18327dfc9bd65839dd54f34f13120bd531ba70",
+      "bytes": 1233958
+    },
+    {
+      "path": "materials/stone_block_wall_rough_1k.jpg",
+      "gitBlob": "546f3c5ecb232eb4b28cabbf2fd6b0e7c554784a",
+      "bytes": 440405
+    },
+    {
+      "path": "materials/stone_floor_diff_1k.jpg",
+      "gitBlob": "824129e89b5739fd51f293a01fc7106f66f1c3fd",
+      "bytes": 911345
+    },
+    {
+      "path": "materials/stone_floor_nor_gl_1k.jpg",
+      "gitBlob": "ec9b53fa589f5a329bda5d21725f6e9521c55598",
+      "bytes": 1045705
+    },
+    {
+      "path": "materials/stone_floor_rough_1k.jpg",
+      "gitBlob": "65f87124404d5a717f0ca3c478411f09203c3955",
+      "bytes": 469683
+    }
+  ]
+}

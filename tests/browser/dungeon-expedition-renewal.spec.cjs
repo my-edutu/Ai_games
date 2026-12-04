@@ -16,13 +16,15 @@ test('rule 3 genuine autonomous HTTP expedition produces actual WebGL footage an
   await page.goto(url+'/dungeon',{waitUntil:'domcontentloaded'});
   await expect.poll(()=>page.evaluate(()=>window.__DUNGEON_PUBLIC_STATE__?.rulesVersion),{timeout:60000}).toBe(3);
   await expect.poll(()=>page.evaluate(()=>window.__DUNGEON_RENDER_DIAGNOSTICS__?.triangles??0),{timeout:60000}).toBeGreaterThan(100);
+  await expect.poll(()=>page.evaluate(()=>window.__DUNGEON_RENDER_DIAGNOSTICS__?.authored3D?.adventureCast?.loadedActors??0),{timeout:90000}).toBeGreaterThan(0);
+  await expect.poll(()=>page.evaluate(()=>window.__DUNGEON_RENDER_DIAGNOSTICS__?.adventureMaterialStatus?.status??''),{timeout:90000}).toBe('loaded');
   const start=Date.now(),before=await page.evaluate(()=>({run:window.__DUNGEON_PUBLIC_STATE__.run,tick:window.__DUNGEON_PUBLIC_STATE__.tick}));
   await page.screenshot({path:'artifacts/dungeon-renewal-live-start.png',timeout:60000});
   // Sample genuine authority and the rendered client independently. No mocked transport, forced outcome, or retiming.
   while(Date.now()-start<45000){
    const server=await request.get(url+'/dungeon/state');expect(server.ok()).toBe(true);const s=await server.json();
    serverSamples.push({elapsedMs:Date.now()-start,run:s.run,tick:s.tick,floor:s.floor,checksum:s.checksum,gear:s.units.filter(u=>u.faction==='party').map(u=>({id:u.id,gear:u.gear,hp:u.hp})),last:s.gearMemory?.last});
-   samples.push(await page.evaluate(()=>{const s=window.__DUNGEON_PUBLIC_STATE__,d=window.__DUNGEON_RENDER_DIAGNOSTICS__;return {run:s?.run,tick:s?.tick,floor:s?.floor,frame:d?.frame,triangles:d?.triangles,delivery:d?.frameDelivery,softwareWebGL:d?.softwareWebGL}}));
+   samples.push(await page.evaluate(()=>{const s=window.__DUNGEON_PUBLIC_STATE__,d=window.__DUNGEON_RENDER_DIAGNOSTICS__;return {run:s?.run,tick:s?.tick,floor:s?.floor,frame:d?.frame,triangles:d?.triangles,delivery:d?.frameDelivery,softwareWebGL:d?.softwareWebGL,cast:d?.authored3D?.adventureCast,materials:d?.adventureMaterialStatus,resources:d?.gpuResourceCounts}}));
    await new Promise(r=>setTimeout(r,1500));
   }
   const end=await page.evaluate(()=>({run:window.__DUNGEON_PUBLIC_STATE__.run,tick:window.__DUNGEON_PUBLIC_STATE__.tick}));
