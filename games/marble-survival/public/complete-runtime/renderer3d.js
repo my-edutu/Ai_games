@@ -182,10 +182,13 @@ catch(error){console.error('Marble 3D renderer unavailable',error);shell.dataset
 if(renderer) start();
 
 function start(){
+  const profile=window.__marbleBrowserProfile;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
   const scene=new THREE.Scene();scene.background=new THREE.Color(0xa7c9d6);scene.fog=new THREE.Fog(0xa7c9d6,115,285);
-  const environment=makeEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.72;
+  const environmentStarted=profile?performance.now():0;
+  let environment=makeEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.72;
+  profile?.record('main.environment',{durationMs:performance.now()-environmentStarted,restored:false});
   const hemisphere=new THREE.HemisphereLight(0xd4edf4,0x405650,.58);scene.add(hemisphere);
   const sun=new THREE.DirectionalLight(0xffedd0,3.0);sun.position.set(-22,32,15);sun.castShadow=true;
   sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=.5;sun.shadow.camera.far=120;
@@ -216,7 +219,7 @@ function start(){
   function accept(next){
     if(!next||next.version!==1||!next.arena||!next.camera)return;
     if(latest&&next.tick===latest.tick&&next.arena.id===latest.arena.id&&next.lifecycle===latest.lifecycle)return;
-    const now=performance.now();interval=Math.max(30,Math.min(220,now-receivedAt));
+    const now=performance.now(),acceptStarted=profile?now:0;interval=Math.max(30,Math.min(220,now-receivedAt));
     previous=latest&&latest.arena.id===next.arena.id&&next.tick>=latest.tick?latest:null;
     latest=next;receivedAt=now;
     if(next.arena.id!==arenaId){
@@ -239,6 +242,7 @@ function start(){
       }
       lastEvent=Math.max(lastEvent,event.seq);
     }
+    profile?.record('main.accept',{durationMs:performance.now()-acceptStarted,tick:next.tick,arena:next.arena.id,racers:racers.size});
   }
   window.addEventListener('marble-snapshot',event=>accept(event.detail));
   if(window.marbleLatestSnapshot)accept(window.marbleLatestSnapshot);
@@ -247,9 +251,12 @@ function start(){
     const rect=canvas.getBoundingClientRect();if(rect.width<1||rect.height<1)return;
     quality=qualitySelect?.value||'balanced';const factor=qualityFactors[quality]||1;
     const pixelRatio=Math.min(window.devicePixelRatio||1,quality==='ultra'?2:1.5)*factor*adaptive;
-    const key=`${Math.round(rect.width)}-${Math.round(rect.height)}-${pixelRatio.toFixed(2)}-${quality}`;
+    const bufferWidth=Math.max(1,Math.floor(rect.width*pixelRatio)),bufferHeight=Math.max(1,Math.floor(rect.height*pixelRatio));
+    const key=`${rect.width}-${rect.height}-${bufferWidth}-${bufferHeight}-${quality}`;
     if(key===lastSize)return;lastSize=key;viewport={width:rect.width,height:rect.height};
-    renderer.setPixelRatio(pixelRatio);renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
+    // Canvas allocation and GL viewport use the same integer extent. Keep
+    // Three's internal pixel ratio at1; CSS dimensions still define projection.
+    renderer.setSize(bufferWidth,bufferHeight,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
     renderer.shadowMap.enabled=quality!=='low';const shadowSize=quality==='ultra'?2048:quality==='high'?1536:software?512:1024;
     sun.shadow.mapSize.set(shadowSize,shadowSize);
     for(const marble of racers.values())configureMarbleQuality(marble,quality,{software});
@@ -307,6 +314,7 @@ function start(){
   }
   function frame(now){
     requestAnimationFrame(frame);if(document.hidden||contextLost||renderer.getContext().isContextLost())return;
+    const frameStarted=profile?performance.now():0;
     const dt=frameTime?Math.min(.25,(now-frameTime)/1000):1/60;
     if(frameTime){frameDeltas.push(now-frameTime);if(frameDeltas.length>1800)frameDeltas.shift();}frameTime=now;
     if(!latest)return;resize();
@@ -341,18 +349,53 @@ function start(){
       group.userData.body.castShadow=bodyVisible||shadowVisible;
     }
     for(const p of particlePool){const age=(now-p.start)/1400;p.mesh.visible=age>=0&&age<1&&!reduced.matches;if(p.mesh.visible){p.mesh.scale.setScalar(1+age*3);p.mesh.material.opacity=(1-age)*.5;}}
+    profile?.record('main.prepare',{durationMs:performance.now()-frameStarted,tick:latest.tick,arena:arenaId});
+    profile?.beforeRender('arena-webgl');
+    const renderStarted=profile?performance.now():0;
     renderer.render(scene,camera);
+    const renderDuration=profile?performance.now()-renderStarted:0;
+    profile?.afterRender('arena-webgl');
+    profile?.record('main.render',{durationMs:renderDuration,tick:latest.tick,arena:arenaId,
+      drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
+      textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software});
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds};
     if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));
     shell.classList.add('webgl-ready');shell.dataset.renderer='webgl2';shell.dataset.renderEngine='three-0.186.0';shell.dataset.renderTick=String(latest.tick);shell.dataset.renderArena=arenaId;
     frameCount++;if(now-fpsStart>=1000){const fps=frameCount*1000/(now-fpsStart);frameCount=0;fpsStart=now;
-      shell.dataset.renderFps=fps.toFixed(1);window.marbleRenderTelemetry={renderer:'Three.js WebGL2',fps,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,tick:latest.tick,arena:arenaId,measuredAt:now,adaptiveResolution:adaptive,effectivePixelScale:renderer.getPixelRatio(),softwareRenderer:software,shot,cameraPosition:camera.position.toArray(),cameraTarget:previousTarget.toArray(),visibleBodies:marbles.filter(m=>m.status!=='eliminated').map(m=>{const p=world(latest.arena,m.x,m.y,m.elevation+(m.radius??280)).project(camera);return{id:m.id,x:p.x,y:p.y,inFrame:Math.abs(p.x)<.98&&Math.abs(p.y)<.94}}),frameDeltas:frameDeltas.slice(-300)};
+      shell.dataset.renderFps=fps.toFixed(1);window.marbleRenderTelemetry={renderer:'Three.js WebGL2',fps,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,tick:latest.tick,arena:arenaId,measuredAt:now,adaptiveResolution:adaptive,effectivePixelScale:canvas.width/viewport.width,softwareRenderer:software,shot,cameraPosition:camera.position.toArray(),cameraTarget:previousTarget.toArray(),visibleBodies:marbles.filter(m=>m.status!=='eliminated').map(m=>{const p=world(latest.arena,m.x,m.y,m.elevation+(m.radius??280)).project(camera);return{id:m.id,x:p.x,y:p.y,inFrame:Math.abs(p.x)<.98&&Math.abs(p.y)<.94}}),frameDeltas:frameDeltas.slice(-300)};
     }
     latest=liveLatest;previous=livePrevious;
   }
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';});
-  canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;cameraReady=false;lastSize='';frameTime=0;});
+  function releaseLostContextResources(){
+    // Release old-context listeners/handles while deletion is a no-op in the
+    // lost context. Geometry arrays and canvas-backed texture sources survive.
+    // GPU-generated PMREM/shadow targets require regeneration after restoration.
+    scene.environment=null;environment?.dispose();environment=null;
+    const geometries=new Set(),materials=new Set(),textures=new Set();
+    scene.traverse(object=>{
+      if(object.isInstancedMesh)object.dispose();
+      if(object.geometry)geometries.add(object.geometry);
+      for(const material of Array.isArray(object.material)?object.material:[object.material])if(material)materials.add(material);
+      if(object.shadow){object.shadow.map?.dispose();object.shadow.mapPass?.dispose();object.shadow.map=null;object.shadow.mapPass=null;}
+    });
+    for(const material of materials)for(const value of Object.values(material))if(value?.isTexture)textures.add(value);
+    for(const geometry of geometries)geometry.dispose();
+    for(const material of materials)material.dispose();
+    for(const texture of textures)texture.dispose();
+  }
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();contextLost=true;shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';
+    releaseLostContextResources();
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    // Three registered its restoration listener first. Its caches are fresh
+    // before this application-owned generated environment is rebuilt.
+    const restoredStarted=profile?performance.now():0;
+    environment=makeEnvironment(renderer);scene.environment=environment.texture;
+    profile?.record('main.environment',{durationMs:performance.now()-restoredStarted,restored:true});
+    contextLost=false;cameraReady=false;lastSize='';frameTime=0;
+  });
   qualitySelect?.addEventListener('change',()=>{lastSize='';adaptive=software?.65:1;});
   window.addEventListener('resize',()=>{lastSize='';},{passive:true});
   requestAnimationFrame(frame);

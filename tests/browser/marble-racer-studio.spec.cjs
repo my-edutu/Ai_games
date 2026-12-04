@@ -29,7 +29,6 @@ for(const rosterSize of [32,64])test.describe('public roster '+rosterSize,()=>{
     const portraits=[];
     for(const number of [1,13,25]){
       const racer=before.marbles.find(m=>m.number===number);expect(racer).toBeTruthy();
-      const readbackId=await armNativeReadback(page,'studio-canvas',racer.id);
       await page.locator('#studio-roster button[data-id="'+racer.id+'"]').click();
       await expect(page.locator('#studio-canvas')).toHaveAttribute('data-character-id',String(racer.id));
       await expect(page.locator('#studio-name')).toHaveText(racer.name);
@@ -38,6 +37,11 @@ for(const rosterSize of [32,64])test.describe('public roster '+rosterSize,()=>{
       expect(drawn.id).toBe(racer.id);
       await expect(page.locator('#studio-material')).toHaveText(drawn.design.patternName+' · '+drawn.design.finishName);
       expect((await graphicsState(page,'studio-canvas')).error).toBe(0);
+      // Selection commits before readback is armed. Re-selecting the actual
+      // current racer requests another real draw with the same viewing angle.
+      // Pixel correctness is distinct from the uninstrumented latency spec.
+      const readbackId=await armNativeReadback(page,'studio-canvas',racer.id);
+      await page.locator('#studio-roster button[data-id="'+racer.id+'"]').click();
       const nativeOutput=await readNativeCanvas(page,'studio-canvas',readbackId);expect(nativeOutput.characterId).toBe(racer.id);
       const portraitClip=await captureCanvasClip(page,testInfo,'composited-racer-'+number,'studio-canvas');
       portraits.push({number,id:racer.id,design:drawn.design,nativeOutput,portraitClip});
@@ -149,5 +153,6 @@ test('studio recovers from actual WebGL context loss and preserves data when por
   await expect(page.locator('#studio-name')).toHaveText(last.name);
   expect(await marbleServer.snapshot()).toEqual(before);expect(observed.writes).toEqual([]);expect(observed.errors).toEqual([]);
   await attachJson(testInfo,'portrait-context-contract',{nativeOutput,restoredClip,expectedConsoleErrors:observed.expectedConsoleErrors,
-    nativeContextAndOutputRecovered:true,unavailablePortraitRetainedRoster:true,gpuDisplayCompletionMeasured:false});
+    nativeContextAndOutputRecovered:true,unavailablePortraitRetainedRoster:true,gpuDisplayCompletionMeasured:false,
+    consoleWarnings:observed.consoleWarnings});
 });

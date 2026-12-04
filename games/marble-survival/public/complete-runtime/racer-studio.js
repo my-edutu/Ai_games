@@ -6,11 +6,13 @@
   if(!dialog||!canvas||!model)return;
   const roster=document.getElementById('studio-roster'),fallback=document.getElementById('studio-fallback');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const profile=window.__marbleBrowserProfile;let requestedAt=null;
   let selectedId=null,characters=[],renderer=null,failed=false,lost=false,raf=null,lastTime=0,lastDraw=0,angle=.18,autoRotate=!reduced.matches,lastCharacterKey='',lastRosterKey='';
   const setText=(id,value)=>{const node=document.getElementById(id);if(node.textContent!==value)node.textContent=value;};
   function select(id,focus=false){
     if(!characters.some(c=>c.id===id))return;
     selectedId=id;lastCharacterKey='';lastDraw=0;
+    if(profile){requestedAt=performance.now();profile.record('studio.request',{id,requestedAt});}
     for(const button of roster.children){const chosen=Number(button.dataset.id)===id;button.setAttribute('aria-pressed',String(chosen));button.tabIndex=chosen?0:-1;if(chosen&&focus)button.focus();}
   }
   function reconcileRoster(next){
@@ -55,7 +57,10 @@
       fallback.textContent=lost?'3D preview interrupted. Waiting for graphics recovery.':failed?'3D preview unavailable on this device. Racer data remains available.':'Loading 3D portrait…';
       if(renderer&&!lost){
         if(autoRotate)angle+=Math.min(100,Math.max(0,now-(lastTime||now)))*.00020;
-        if(changed||!lastDraw||(autoRotate&&now-lastDraw>1000/24)){renderer.draw(character,angle);lastDraw=now;}
+        if(changed||!lastDraw||(autoRotate&&now-lastDraw>1000/24)){
+          renderer.draw(character,angle);lastDraw=now;
+          if(profile&&requestedAt!==null){profile.record('studio.selection',{id:character.id,durationMs:performance.now()-requestedAt});requestedAt=null;}
+        }
       }
     }else{canvas.hidden=true;fallback.hidden=false;fallback.textContent='Waiting for the real race roster…';}
     lastTime=now;raf=requestAnimationFrame(frame);
@@ -92,8 +97,14 @@
   spin.addEventListener('click',()=>{autoRotate=!autoRotate;spinState();lastDraw=0;});
   for(const [id,direction] of [['studio-left',-1],['studio-right',1]])document.getElementById(id).addEventListener('click',()=>{autoRotate=false;angle+=direction*.35;lastDraw=0;spinState();});
   reduced.addEventListener('change',()=>{autoRotate=!reduced.matches;spinState();lastDraw=0;});spinState();
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;canvas.dataset.renderer='context-lost';});
-  canvas.addEventListener('webglcontextrestored',()=>{renderer?.dispose();renderer=null;lost=false;failed=false;lastDraw=0;});
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();lost=true;canvas.dataset.renderer='context-lost';
+    // This listener predates Three's listener. Release this context generation
+    // now, while the context is lost, including its old restoration listener.
+    // Never delete old GL handles after the restored context becomes active.
+    renderer?.dispose();renderer=null;lastDraw=0;
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false;failed=false;lastDraw=0;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   window.addEventListener('pagehide',()=>{stop();renderer?.dispose();renderer=null;});
   window.addEventListener('pageshow',start);

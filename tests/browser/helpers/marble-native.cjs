@@ -58,10 +58,16 @@ async function attachJson(testInfo, name, value) {
 }
 
 function observePage(page) {
-  const errors = [], writes = [], consoleErrors = [], expectedConsoleErrors = [];
+  const errors = [], writes = [], consoleErrors = [], consoleWarnings = [], expectedConsoleErrors = [];
   let fault = null;
   page.on('pageerror', error => errors.push('pageerror: ' + error.message));
   page.on('console', message => {
+    if (message.type() === 'warning') {
+      const entry = { text: message.text(), location: message.location() }; consoleWarnings.push(entry);
+      if (/^WebGL:\s*(?:INVALID_OPERATION|INVALID_VALUE|INVALID_ENUM|INVALID_FRAMEBUFFER_OPERATION|OUT_OF_MEMORY):/.test(entry.text))
+        errors.push('WebGL warning: ' + entry.text);
+      return;
+    }
     if (message.type() !== 'error') return;
     const entry = { text: message.text(), location: message.location() };
     consoleErrors.push(entry);
@@ -70,7 +76,7 @@ function observePage(page) {
     else errors.push('console.error: ' + entry.text);
   });
   page.on('request', request => { if (!['GET', 'HEAD'].includes(request.method())) writes.push({ method: request.method(), url: request.url() }); });
-  return { errors, writes, consoleErrors, expectedConsoleErrors,
+  return { errors, writes, consoleErrors, consoleWarnings, expectedConsoleErrors,
     async withExpectedFault(kind, action) {
       if (fault) throw new Error('Nested graphics-fault allowances are forbidden');
       const patterns = kind === 'main-unavailable' ? [

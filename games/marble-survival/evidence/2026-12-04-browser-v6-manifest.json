@@ -1,0 +1,162 @@
+{
+  "recordedAt": "2026-12-04T21:06:58.120Z",
+  "baseCommit": "5cfb03387799d554572bdcc0f65c6aa1e944ca0a",
+  "isolatedSource": "/tmp/marble-browser-v6-source",
+  "baseSource": "/tmp/marble-candidate05-source",
+  "critic": {
+    "path": "/tmp/marble-candidate05-native-critic-review.json",
+    "sha256": "ce1beb60e768b4ce5828e9070b281e556941a733039710f089d23015b1ca6f81",
+    "verdict": "candidate05 rejected; this correction not yet independently reviewed or executed natively"
+  },
+  "files": [
+    "games/marble-survival/public/complete-runtime/renderer3d.js",
+    "games/marble-survival/public/complete-runtime/racer-portrait3d.js",
+    "games/marble-survival/public/complete-runtime/racer-studio.js",
+    "tests/browser/helpers/marble-native.cjs",
+    "tests/browser/marble-racer-studio.spec.cjs",
+    "tests/browser/marble-racer-latency.spec.cjs",
+    "tests/browser/helpers/marble-browser-diagnostics.cjs",
+    "games/marble-survival/scripts/diagnose-browser-v6.cjs",
+    "tests/foundation/marble-browser-contract.test.cjs"
+  ],
+  "sourceHashes": {
+    "games/marble-survival/public/complete-runtime/renderer3d.js": "826ab138dcd0266cd170d7666d893057cd5b929e284906439f6917f01854ae12",
+    "games/marble-survival/public/complete-runtime/racer-portrait3d.js": "e6aa0f22f8e584d7e0607f9e50c9f18dd8ea7299bff6458e8290ea1ac3e82b77",
+    "games/marble-survival/public/complete-runtime/racer-studio.js": "a680e2585f4a220aafeb00c531ac06a9ddbff35e4e830e801d76d99d61ed195f",
+    "tests/browser/helpers/marble-native.cjs": "49c8afe11369253e745760d5a3fa8f9789abc3bb6f849a65bb759febba716015",
+    "tests/browser/marble-racer-studio.spec.cjs": "ce224c590dd9d5bda254b12d79a53be83054a387ee13afdcd70a7377c691647b",
+    "tests/browser/marble-racer-latency.spec.cjs": "fec931ae67afaa3e7ddd9fd1825df9b9a7964da856a33e08705bf911e9a8d776",
+    "tests/browser/helpers/marble-browser-diagnostics.cjs": "e954b4e84fe3fe1dea4c79dd5346c9bfb9dbf1e35e6d45defc554cf3272ddee5",
+    "games/marble-survival/scripts/diagnose-browser-v6.cjs": "c70ba48b3cbdc6f206d03d13749f002180ce0192e2244d0f34550413147fc29e",
+    "tests/foundation/marble-browser-contract.test.cjs": "b41a51d0577da047af47f1b5d57267f3c3b294057c5128c8bb2dae22e5c93e02"
+  },
+  "syntax": [
+    {
+      "file": "games/marble-survival/public/complete-runtime/renderer3d.js",
+      "exit": 0
+    },
+    {
+      "file": "games/marble-survival/public/complete-runtime/racer-portrait3d.js",
+      "exit": 0
+    },
+    {
+      "file": "games/marble-survival/public/complete-runtime/racer-studio.js",
+      "exit": 0
+    },
+    {
+      "file": "tests/browser/helpers/marble-native.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/browser/marble-racer-studio.spec.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/browser/marble-racer-latency.spec.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/browser/helpers/marble-browser-diagnostics.cjs",
+      "exit": 0
+    },
+    {
+      "file": "games/marble-survival/scripts/diagnose-browser-v6.cjs",
+      "exit": 0
+    },
+    {
+      "file": "tests/foundation/marble-browser-contract.test.cjs",
+      "exit": 0
+    }
+  ],
+  "cameraProof": {
+    "prefixUnchanged": true,
+    "prefixSha256": "7b72c1d74b89fcb6f507bdf9109d0c7675e1e7095901d529b64d8b0534d0e845",
+    "functions": {
+      "createCameraMemory": {
+        "unchanged": true,
+        "sha256": "7dd5f32d3067a2082a020ac4b446d2c884d65af56ffd7b12c9513751204c1300"
+      },
+      "planBroadcastCamera": {
+        "unchanged": true,
+        "sha256": "69cbd944b3505d2c292113d696e5d34484e74e0912905a0d9e600509f5f722e0"
+      },
+      "directCamera": {
+        "unchanged": true,
+        "sha256": "391e7383b4c828eefa325ada0479acc98bbfc3eaf16e6799cdf50048c9690a42"
+      },
+      "updateMachines": {
+        "unchanged": true,
+        "sha256": "e96c9a07c463fbad333dff7757b7ea9e64ff9f30755a187c8e9e2c2bfc595dd7"
+      }
+    }
+  },
+  "mirror": {
+    "rendererMirrored": false,
+    "reason": "Active worktree camera v6c is separately owned; renderer patch supplied for root merge.",
+    "rendererPatch": "/tmp/marble-browser-v6-renderer.patch",
+    "otherOwnedFilesMirrored": true
+  },
+  "checks": {
+    "foundation": {
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --test --test-reporter=tap tests/foundation/marble-browser-contract.test.cjs tests/foundation/marble-render-smoke.test.cjs",
+      "log": "games/marble-survival/evidence/2026-12-04-browser-v6-focused.tap"
+    },
+    "nativeCollection": {
+      "tests": 14,
+      "specs": 5,
+      "executed": 0,
+      "log": "games/marble-survival/evidence/2026-12-04-browser-v6-collection.txt"
+    },
+    "resizeArithmetic": {
+      "productionResizeFunctionExecuted": true,
+      "cases": 16,
+      "scope": "integer API size arguments and CSS camera aspect; no GL execution"
+    }
+  },
+  "corrections": {
+    "integerExtent": "One integer backing extent; Three internal pixel ratio remains1; camera aspect remains CSS width/height. Exact viewport/buffer native assertion retained.",
+    "portraitLifetime": "Dispose adapter/resources while context is lost; remove its old Three restoration listener then rebuild one adapter on the next actual frame after restore.",
+    "mainLifetime": "Release scene geometry, instance buffers, materials, texture listeners and generated environment/shadow targets while lost. Regenerate environment after Three restoration. Exact prior GL1282 source is still unproved.",
+    "portraitReuse": "Four-entry LRU of real meshes/materials/maps, with evicted entries disposed and inactive groups hidden; same factory, quality, mesh and material values.",
+    "latency": "New uninstrumented32/64 roster tests keep10s from host click request to real post-render character-ID commit. Correctness readback is armed only after selection commits, then another real draw is requested.",
+    "diagnostics": "Four dedicated modes for first GL operation/error-generation audit, CPU profiles, preparation/render timings and optional GPU timer/fence observations. Unexpected GL errors remain sticky and available to application getError; injected context-loss notice alone is counted separately."
+  },
+  "diagnosticCommands": [
+    "node games/marble-survival/scripts/diagnose-browser-v6.cjs main-gl test-results/browser-v6-diagnostics",
+    "node games/marble-survival/scripts/diagnose-browser-v6.cjs portrait-gl test-results/browser-v6-diagnostics",
+    "node games/marble-survival/scripts/diagnose-browser-v6.cjs main-profile test-results/browser-v6-diagnostics",
+    "node games/marble-survival/scripts/diagnose-browser-v6.cjs portrait-profile test-results/browser-v6-diagnostics"
+  ],
+  "limits": {
+    "nativeBrowserExecuted": false,
+    "nativeServerExecuted": false,
+    "sharedBuildExecuted": false,
+    "indexChanged": false,
+    "performanceOrVisualApproval": false,
+    "materialValuesChanged": false,
+    "authorityOrGeometryChanged": false
+  },
+  "acceptance": {
+    "diagnostic": {
+      "softwareLowP95StrictlyBelowMs": 140,
+      "hardwareBalancedP95StrictlyBelowMs": 100
+    },
+    "product": {
+      "sustainedFps": 60,
+      "frameP95Ms": 20,
+      "frameP99Ms": 33.3,
+      "physicsP99Ms": 4,
+      "intendedDeviceRequired": true,
+      "verified": false
+    }
+  },
+  "unresolved": [
+    "Exact original main GL1282 generating operation remains unproved until native operation audit.",
+    "Candidate05 uninstrumented p95=1849.9ms and mean1.357859fps remain failed baseline; no speedup is claimed.",
+    "Portrait latency/cache benefit, repeated native recovery and zero stale-handle warnings require CI.",
+    "Intended hardware has not been provided; native occlusion/material/visual acceptance is separate."
+  ]
+}

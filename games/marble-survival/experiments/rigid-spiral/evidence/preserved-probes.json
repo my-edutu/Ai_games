@@ -1,0 +1,105 @@
+{
+  "status": "Unreviewed engine suitability, including rejected configurations",
+  "files": [
+    {
+      "file": "suitability-v1-frozen.cjs",
+      "sha256": "05d36fe6103f46e1b3e6dc1c3204e23116399f064b7b515869fc2c0a1c88f514",
+      "bytes": 7676
+    },
+    {
+      "file": "pair-phase-audit.cjs",
+      "sha256": "cdda31bc7d53b6d6307fbcfbfe86862dd3cea966afefd8d2df3cc84dfd704ef9",
+      "bytes": 2480
+    },
+    {
+      "file": "pair-phase-soft015.cjs",
+      "sha256": "329286411e619ac07ba8d18779e59fc258bcdb4ce5f4dcf56af4abd2a4010504",
+      "bytes": 2536
+    },
+    {
+      "file": "pair-phase-soft015-hz120.cjs",
+      "sha256": "b281c19b9b46dc3d3b619ae78224b85126cb843c7d0cc78d7aa2803754bfcece",
+      "bytes": 2602
+    },
+    {
+      "file": "suitability-soft015-hz120.cjs",
+      "sha256": "98523284257df4c6b0c56a6b5cbb506710d3239964cae234fbe04c886e1ef6f3",
+      "bytes": 8098
+    },
+    {
+      "file": "curved-course-v1-rejected.cjs",
+      "sha256": "42df636ea218b8ba59305d317766c961bd2bf7af82bd9b72cc6214325508787b",
+      "bytes": 8327
+    },
+    {
+      "file": "curved-course-v2.cjs",
+      "sha256": "5c80096d26a6f3e38246b3419beb7cf1dcb21d802bd9ee984f39255accd14805",
+      "bytes": 8707
+    },
+    {
+      "file": "curved-course-v3.cjs",
+      "sha256": "1a9868fcbebc1ef45641b2ff152d93618acbbf8ecea15a59468daba9caa534f9",
+      "bytes": 9383
+    },
+    {
+      "file": "curved-course-v4.cjs",
+      "sha256": "e3021fb734d93d9ad9201a46e249174431f1226df726e3a2746acc19fecbb08f",
+      "bytes": 9753
+    },
+    {
+      "file": "curved-course-v5.cjs",
+      "sha256": "cfde659e961248bd1ea964189052ded37767da48292cdbb8828f135c226b87d1",
+      "bytes": 10548
+    },
+    {
+      "file": "suitability-v1-result.json",
+      "sha256": "a2d4501cbdd2895780ebdc34e43adef89b20b11641d217f936a043f960185588",
+      "bytes": 52412
+    },
+    {
+      "file": "pair-phase-result.json",
+      "sha256": "45ebf6c023b58265e71670fa7aa4db1e9b7056d7c7a32aea9bf04977274c2a38",
+      "bytes": 80949
+    },
+    {
+      "file": "pair-phase-soft015-result.json",
+      "sha256": "2305505be6502ae8ecbe634d250644f6cce221f9f6d758803d44f7aba7850abe",
+      "bytes": 79387
+    },
+    {
+      "file": "pair-phase-soft015-hz120-result.json",
+      "sha256": "fa163cefa00922062d14c68ff5d0495041ae23352f3e222dc442e085826ea0c0",
+      "bytes": 79425
+    },
+    {
+      "file": "suitability-soft015-hz120-substeps-8-result.json",
+      "sha256": "9130297364626c82f59e4c7a8e7c89534104a790e8b5817eaf10253e6d743760",
+      "bytes": 52962
+    },
+    {
+      "file": "curved-course-v1-rejected-result.json",
+      "sha256": "1346dda9b10888e39657310bba17815904556fa0a0da84af1a531d2ae3472ec2",
+      "bytes": 32554
+    },
+    {
+      "file": "curved-course-v2-result.json",
+      "sha256": "38c9288496c846e927a22e6a19cfed53e277817bb65697273b9c394f0db72dfa",
+      "bytes": 32449
+    },
+    {
+      "file": "curved-course-v3-result.json",
+      "sha256": "f5c2ea0120f2f51531787b89c56a48ae5f1f70d6e9010bfe0259e244fae750af",
+      "bytes": 30879
+    },
+    {
+      "file": "curved-course-v4-result.json",
+      "sha256": "64b08ee3c917128520aa5d2ed2676147a52919c00f5bed0a50df1124ebc53412",
+      "bytes": 20698
+    },
+    {
+      "file": "curved-course-v5-result.json",
+      "sha256": "bd6652e6bb762bbdbcef58f62a3a2b8146e4b12163482ca84375be94fde29300",
+      "bytes": 23876
+    }
+  ]
+}

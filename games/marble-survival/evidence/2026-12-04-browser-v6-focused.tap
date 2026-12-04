@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: active page wires real Three modules, fallback and accessible spectator controls
+ok 1 - active page wires real Three modules, fallback and accessible spectator controls
+  ---
+  duration_ms: 829.888343
+  type: 'test'
+  ...
+# Subtest: current coastal stylesheet declares shared canvas bounds and readiness-gated fallback
+ok 2 - current coastal stylesheet declares shared canvas bounds and readiness-gated fallback
+  ---
+  duration_ms: 0.432
+  type: 'test'
+  ...
+# Subtest: actual snapshot adapter shares one immutable public frame and rejects stale or invalid input
+ok 3 - actual snapshot adapter shares one immutable public frame and rejects stale or invalid input
+  ---
+  duration_ms: 40.407089
+  type: 'test'
+  ...
+# Subtest: presentation modules have no network mutation or authority imports (static boundary check)
+ok 4 - presentation modules have no network mutation or authority imports (static boundary check)
+  ---
+  duration_ms: 71.877855
+  type: 'test'
+  ...
+# Subtest: audio adapter is optional, bounded and fails closed when a real context is unavailable
+ok 5 - audio adapter is optional, bounded and fails closed when a real context is unavailable
+  ---
+  duration_ms: 1.677775
+  type: 'test'
+  ...
+# Subtest: actual context handlers clear readiness and reset recovery state without fabricating a frame
+ok 6 - actual context handlers clear readiness and reset recovery state without fabricating a frame
+  ---
+  duration_ms: 41.657129
+  type: 'test'
+  ...
+# Subtest: actual frame preflight stops on document/context loss before reaching render work
+ok 7 - actual frame preflight stops on document/context loss before reaching render work
+  ---
+  duration_ms: 3.184714
+  type: 'test'
+  ...
+# Subtest: completed-frame publication and readiness follow the real render call (static ordering)
+ok 8 - completed-frame publication and readiness follow the real render call (static ordering)
+  ---
+  duration_ms: 2.277518
+  type: 'test'
+  ...
+# Subtest: generated public stage 1 constructs finite bounded Three geometry and a framed opening
+ok 9 - generated public stage 1 constructs finite bounded Three geometry and a framed opening
+  ---
+  duration_ms: 158.103233
+  type: 'test'
+  ...
+# Subtest: generated public stage 2 constructs finite bounded Three geometry and a framed opening
+ok 10 - generated public stage 2 constructs finite bounded Three geometry and a framed opening
+  ---
+  duration_ms: 23.635741
+  type: 'test'
+  ...
+# Subtest: generated public stage 3 constructs finite bounded Three geometry and a framed opening
+ok 11 - generated public stage 3 constructs finite bounded Three geometry and a framed opening
+  ---
+  duration_ms: 18.702475
+  type: 'test'
+  ...
+# Subtest: generated public stage 4 constructs finite bounded Three geometry and a framed opening
+ok 12 - generated public stage 4 constructs finite bounded Three geometry and a framed opening
+  ---
+  duration_ms: 23.28307
+  type: 'test'
+  ...
+# Subtest: generated public stage 5 constructs finite bounded Three geometry and a framed opening
+ok 13 - generated public stage 5 constructs finite bounded Three geometry and a framed opening
+  ---
+  duration_ms: 21.577954
+  type: 'test'
+  ...
+# Subtest: quality selection changes actual sphere work and optical properties
+ok 14 - quality selection changes actual sphere work and optical properties
+  ---
+  duration_ms: 12.70737
+  type: 'test'
+  ...
+# Subtest: software and unspecified devices keep opaque bounded materials at every quality
+ok 15 - software and unspecified devices keep opaque bounded materials at every quality
+  ---
+  duration_ms: 3.726771
+  type: 'test'
+  ...
+# Subtest: ordinary enamel stays opaque on hardware; glass core is reused through quality changes
+ok 16 - ordinary enamel stays opaque on hardware; glass core is reused through quality changes
+  ---
+  duration_ms: 6.651433
+  type: 'test'
+  ...
+# Subtest: appearance refresh disposes replaced maps and updates only changed public identity/career
+ok 17 - appearance refresh disposes replaced maps and updates only changed public identity/career
+  ---
+  duration_ms: 2.518341
+  type: 'test'
+  ...
+# Subtest: racer teardown signals owned resource disposal and preserves shared geometry
+ok 18 - racer teardown signals owned resource disposal and preserves shared geometry
+  ---
+  duration_ms: 7.259769
+  type: 'test'
+  ...
+# Subtest: course teardown releases private geometry/materials while persistent textures remain owned by renderer
+ok 19 - course teardown releases private geometry/materials while persistent textures remain owned by renderer
+  ---
+  duration_ms: 8.394918
+  type: 'test'
+  ...
+# Subtest: venue disposal is idempotent and releases every owned Three resource
+ok 20 - venue disposal is idempotent and releases every owned Three resource
+  ---
+  duration_ms: 313.784973
+  type: 'test'
+  ...
+# Subtest: stale/eliminated focus falls back to real live entrants, and relevant favourite is honored
+ok 21 - stale/eliminated focus falls back to real live entrants, and relevant favourite is honored
+  ---
+  duration_ms: 0.879033
+  type: 'test'
+  ...
+# Subtest: actual high-impulse contact takes narrative priority over an unrelated favourite
+ok 22 - actual high-impulse contact takes narrative priority over an unrelated favourite
+  ---
+  duration_ms: 0.550559
+  type: 'test'
+  ...
+# Subtest: ramp narrative holds the actual approach, airborne ascent/apex/descent and landing
+ok 23 - ramp narrative holds the actual approach, airborne ascent/apex/descent and landing
+  ---
+  duration_ms: 1.20276
+  type: 'test'
+  ...
+# Subtest: a grounded lower-floor passage reads as underpass and exit without invented flight
+ok 24 - a grounded lower-floor passage reads as underpass and exit without invented flight
+  ---
+  duration_ms: 0.537279
+  type: 'test'
+  ...
+# Subtest: recorded elimination highlight frames its actual available pre-roll body
+ok 25 - recorded elimination highlight frames its actual available pre-roll body
+  ---
+  duration_ms: 0.289976
+  type: 'test'
+  ...
+# Subtest: survival duel uses published rotor context and resets encounter memory for a new heat
+ok 26 - survival duel uses published rotor context and resets encounter memory for a new heat
+  ---
+  duration_ms: 0.27867
+  type: 'test'
+  ...
+# Subtest: empty public field returns a finite idle pose without creating competitors
+ok 27 - empty public field returns a finite idle pose without creating competitors
+  ---
+  duration_ms: 0.217898
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1419.188135

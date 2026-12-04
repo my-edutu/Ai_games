@@ -1,0 +1,15 @@
+{
+  "status": "Root builder reproducibility check; independent review pending",
+  "sourceScriptSha256": "3274fceb67718723a09fdb4ba01caf76742cd483f990cd39321596b85b5f75f6",
+  "previousProbeScriptSha256": "cfde659e961248bd1ea964189052ded37767da48292cdbb8828f135c226b87d1",
+  "newProbeScriptSha256": "3274fceb67718723a09fdb4ba01caf76742cd483f990cd39321596b85b5f75f6",
+  "geometryEqual": true,
+  "allFramesEqual": true,
+  "allFinishEventsEqual": true,
+  "recordedFrames": 1191,
+  "frameStreamSha256": "455cc8f3207de303b71a869c9a6d20a518709a7189937b3022a2281ae9b82a40",
+  "geometrySha256": "2a4ed2a100d26b141026bccf209ef8899f6d3600f365f28c6428b8a484dbb304",
+  "note": "Only output-path management changed between root v5 and repository source. Runtime timing and script identity differ; physical state stream does not.",
+  "frameStreamJavaScriptSha256": "17acccde4a63c61a10a1422467ed7c2d7565594952469fba6dfe1f5f755cf905",
+  "frameStreamSha256Encoding": "Python json.dumps with compact separators; JavaScript digest also recorded for native cross-host comparison"
+}

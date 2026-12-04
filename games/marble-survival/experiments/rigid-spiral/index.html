@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tidal Observatory · Physics study</title><link rel="stylesheet" href="/study.css"></head>
+<body>
+  <canvas id="spiral-view" aria-label="Recorded physical marble run through the Tidal Observatory spiral"></canvas>
+  <header><div class="crest" aria-hidden="true">M</div><div><p class="eyebrow">MARBLE SURVIVAL TOURNAMENT</p><h1>Tidal Observatory</h1><p class="subtitle">The Meridian Spiral</p></div><div class="study-label">RECORDED PHYSICS STUDY<span>Experimental course · no championship awarded</span></div></header>
+  <aside class="classification"><p class="eyebrow">COURSE ORDER</p><ol id="positions"></ol></aside>
+  <section class="event"><div class="event-rule"></div><p class="eyebrow" id="phase-label">GRAVITY RUN</p><h2 id="phase-title">A turn above the tide</h2><p id="phase-description">32 rigid bodies · banked descent · one rotating gate</p></section>
+  <footer><div><span class="label">PHYSICAL TIME</span><strong id="time">00.00</strong></div><div><span class="label">CROSSED THE END</span><strong id="crossings">0 / 32</strong></div><div class="progress"><div id="progress-fill"></div></div><p>Actual simulated positions and rotations<br>Recorded at 30 Hz · interpolated for display</p></footer>
+  <p id="loading">Preparing the recorded course…</p>
+  <script type="module" src="/viewer.js"></script>
+</body>
+</html>

@@ -103,18 +103,49 @@ test('audio adapter is optional, bounded and fails closed when a real context is
   assert.equal(JSON.stringify(snapshot), before);
 });
 
-test('actual context handlers clear readiness and reset recovery state without fabricating a frame', () => {
+test('actual context handlers clear readiness and reset recovery state without fabricating a frame', async () => {
+  const THREE = await import('three'), lifecycle = [];
+  const scene = new THREE.Scene(), geometry = new THREE.BoxGeometry(1,1,1);
+  const texture = new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+  const material = new THREE.MeshStandardMaterial({ map: texture, roughnessMap: texture });
+  const instanced = new THREE.InstancedMesh(geometry,material,2);
+  scene.add(new THREE.Mesh(geometry,material),instanced);
+  const light = new THREE.DirectionalLight();light.shadow.map = new THREE.WebGLRenderTarget(16,16);scene.add(light);
+  const oldEnvironment = new THREE.WebGLRenderTarget(16,16), nextEnvironment = new THREE.WebGLRenderTarget(16,16);
+  scene.environment = oldEnvironment.texture;
   const bindings = { contextLost: false, cameraReady: true, lastSize: '1280-720', frameTime: 123,
+    scene, environment: oldEnvironment, profile: null, renderer: { dependencyIdentity: 'original-renderer' },
     shell: { dataset: { renderer: 'webgl2' }, classList: classList(['webgl-ready']) } };
+  for (const [name,resource] of [['environment',oldEnvironment],['instances',instanced],['shadow',light.shadow.map],['geometry',geometry],['material',material],['texture',texture]]) {
+    resource.addEventListener('dispose',()=>{
+      assert.equal(bindings.contextLost,true,'release occurs while application rendering is guarded');
+      assert.equal(bindings.shell.classList.contains('webgl-ready'),false);
+      lifecycle.push('release:'+name);
+    });
+  }
+  // Execute the actual release function over real Three resource objects. This
+  // factory boundary observes regeneration order; it does not fake a GL render
+  // or assert that a native PMREM target has recovered.
+  bindings.releaseLostContextResources = productionFunction('releaseLostContextResources',bindings);
+  bindings.makeEnvironment = renderer => {
+    assert.strictEqual(renderer,bindings.renderer);assert.equal(bindings.contextLost,true);
+    assert.equal(bindings.environment,null);assert.equal(scene.environment,null);
+    assert.equal(lifecycle.length,6);lifecycle.push('regenerate');return nextEnvironment;
+  };
   let prevented = 0;
   eventHandler('webglcontextlost', bindings)({ preventDefault() { prevented++; } });
   assert.equal(prevented, 1); assert.equal(bindings.contextLost, true);
   assert.equal(bindings.shell.classList.contains('webgl-ready'), false);
   assert.equal(bindings.shell.dataset.renderer, 'context-lost');
+  assert.deepEqual(lifecycle.slice().sort(),['release:environment','release:geometry','release:instances','release:material','release:shadow','release:texture']);
+  assert.equal(light.shadow.map,null);assert.equal(light.shadow.mapPass,null);
   eventHandler('webglcontextrestored', bindings)();
   assert.equal(bindings.contextLost, false); assert.equal(bindings.cameraReady, false);
   assert.equal(bindings.lastSize, ''); assert.equal(bindings.frameTime, 0);
+  assert.equal(lifecycle.at(-1),'regenerate');assert.strictEqual(bindings.environment,nextEnvironment);
+  assert.strictEqual(scene.environment,nextEnvironment.texture);
   assert.equal(bindings.shell.classList.contains('webgl-ready'), false, 'restoration alone is not render readiness');
+  nextEnvironment.dispose();
 });
 
 test('actual frame preflight stops on document/context loss before reaching render work', () => {
