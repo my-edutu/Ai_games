@@ -636,3 +636,28 @@ test('source-witnessed pulse recoil deforms original airborne forearm without in
   assert.ok(still.every((point,i)=>point.distanceTo(baseline[i])<.01),
     'reduced-motion users receive no sudden forearm throw');
 });
+
+test('expedition climber uses a functional compact helmet and reinforced human-proportioned suit while retaining the exact contact rig', async t => {
+  const [api,THREE]=await loadCharacters();
+  const model=api.createClimber();t.after(()=>model.dispose());
+  const head=posedRegion(model,'expressive-helmet',THREE,()=>true);
+  const helmetBounds=new THREE.Box3().setFromPoints(head);
+  const helmetWidth=helmetBounds.max.x-helmetBounds.min.x;
+  assert.ok(helmetWidth<=1.04 && helmetWidth>=.72,
+    'replace the oversized square toy helmet with a compact protective shell');
+  assert.ok(helmetBounds.max.y>=2.60 && helmetBounds.max.y<=2.85,
+    'preserve the actual native vertical envelope for host placement');
+  const upper=joint(model,'-1-shoulder'),elbow=joint(model,'-1-elbow');
+  const hip=joint(model,'-1-hip'),knee=joint(model,'-1-knee'),foot=joint(model,'-1-ankle');
+  assert.deepEqual(upper.position.toArray(),[-.66,1.79,0]);
+  assert.deepEqual(elbow.position.toArray(),[0,-.38,0]);
+  assert.deepEqual(hip.position.toArray(),[-.29,1,0]);
+  assert.deepEqual(knee.position.toArray(),[0,-.4,0]);
+  assert.deepEqual(foot.position.toArray(),[0,-.39,.055]);
+  const body=posedRegion(model,'articulated-body',THREE,p=>p.y>1.1 && p.y<1.9 && p.z>0);
+  assert.ok(body.length>100,'the suit is actual skinned geometry, not a flat image');
+  const materialColors=new Set();
+  model.group.traverse(o=>{if(o.isSkinnedMesh)materialColors.add(o.material.color.getHex());});
+  assert.ok(materialColors.has(0xbd985f) && materialColors.has(0x314850),
+    'worn sandstone and expedition slate replace bright white/plastic blue');
+});
