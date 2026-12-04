@@ -5,6 +5,7 @@ on:
     paths:
       - public/tiny-kingdom/index.html
       - scripts/tiny-kingdom-neck-continuity-contract.cjs
+      - scripts/tiny-kingdom-wardrobe-surface-contract.cjs
       - scripts/tiny-kingdom-human-geometry-evidence.cjs
       - tests/fixtures/tiny-kingdom-human-worlds.json
       - .github/workflows/tiny-kingdom-human-geometry.yml
@@ -38,6 +39,7 @@ jobs:
         timeout-minutes: 2
         run: |
           node --test scripts/tiny-kingdom-neck-continuity-contract.cjs
+          node scripts/tiny-kingdom-wardrobe-surface-contract.cjs
           node --check scripts/tiny-kingdom-human-geometry-evidence.cjs
           node scripts/tiny-kingdom-human-geometry-evidence.cjs --verify-fixtures
       - name: Fetch exact pre-geometry source
