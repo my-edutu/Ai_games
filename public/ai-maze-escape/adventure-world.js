@@ -679,8 +679,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>{
         // Every grounded element fits the disclosed boundary strip. Its centre
         // never migrates when another part of the room becomes observable.
-        const offset=clamp(v,-.50,.12),depth=Math.min(sz,.56);
-        put(key,x+(a.dx?0:u)+a.dx*offset,y,z+(a.dx?u:0)+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
+        const offset=clamp(v,-.60,.12),depth=Math.min(sz,.56);
+        put(key,x+(a.dx?0:u)+a.dx*offset,y,z+(a.dx?-u:0)+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
       };
       if(landmark.style==='orrery') {
         // A human-scale tide recorder is built into the pump-hall wall. The
@@ -690,11 +690,11 @@ export function createAdventureWorld({ balanced = false } = {}) {
         place('recesses',0,1.86,-.50,1.45,2.30,.035,'#c1c6ae');
         for(const side of [-1,1])place('cornices',side*.96,1.85,-.15,.16,2.87,.53,'#c3cbb1');
         place('cornices',0,3.30,-.15,2.14,.20,.55,'#c7c8aa');
-        place('glazing',-.31,.83,-.50,.29,1.91,.18,'#a1c5b7');
+        place('glazing',-.31,.83,-.56,.29,1.91,.18,'#a1c5b7');
         for(const y of [.82,2.73])place('ironwork',-.31,y,-.50,.46,.11,.16,'#b5ba9c');
-        for(let mark=0;mark<10;mark++)place('ironwork',.16,1.02+mark*.17,-.50,mark%2?.20:.33,.026,.035,'#c5c2a1');
-        place('landmark-rings',.39,2.87,-.50,.56,.56,.34,'#c6b98f');
-        place('ironwork',.39,2.87,-.50,.025,.33,.055,'#b6c0a6',0,.47);
+        for(let mark=0;mark<10;mark++)place('ironwork',.16,1.02+mark*.17,-.555,mark%2?.20:.33,.026,.035,'#c5c2a1');
+        place('landmark-rings',.39,2.87,-.55,.56,.56,.34,'#c6b98f');
+        place('ironwork',.39,2.87,-.59,.025,.33,.055,'#b6c0a6',0,.47);
         place('metalwork',-.84,.43,-.28,.19,.78,.19,'#b1ad8c');
         place('metalwork',.84,.43,-.28,.19,.78,.19,'#b1ad8c');
       } else if(landmark.style==='landing') {
@@ -718,10 +718,10 @@ export function createAdventureWorld({ balanced = false } = {}) {
         for(const side of [-1,1])place('woodwork',side*1.03,2.20,-.50,.065,2.11,.07,'#807b68');
         const stars=[[-.59,2.63],[-.23,2.80],[.26,2.50],[.61,2.68],[.42,1.94],[-.21,1.67],[-.58,1.98]];
         for(let i=0;i<stars.length;i++) {
-          const [u,y]=stars[i];place('ironwork',u,y,-.50,.045,.045,.025,'#7c8d7b');
+          const [u,y]=stars[i];place('ironwork',u,y,-.535,.045,.045,.025,'#7c8d7b');
           if(i>0) {
             const [pu,py]=stars[i-1],du=u-pu,dy=y-py;
-            place('ironwork',(u+pu)*.5,(y+py)*.5,-.50,Math.hypot(du,dy),.013,.022,'#a4ae92',0,Math.atan2(dy,du));
+            place('ironwork',(u+pu)*.5,(y+py)*.5,-.535,Math.hypot(du,dy),.013,.022,'#a4ae92',0,Math.atan2(dy,du));
           }
         }
         for(let row=0;row<3;row++) {

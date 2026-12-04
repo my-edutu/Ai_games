@@ -216,7 +216,10 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     pose.x+=stanceX;pose.z+=stanceZ;
     const displacement=relocated&&presentedFrames===0?0:Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z);
     const stanceMoving=Math.hypot(stanceX-oldStanceX,stanceZ-oldStanceZ)>.001;
-    const moving=routeDisplacement>.00005||stanceMoving;
+    // The first image of an unfinished route can have zero displacement.
+    // It is still an approach, so a future concealed destination must not
+    // crouch Pip or label him hidden while he remains beside the inscription.
+    const moving=approaching||routeDisplacement>.00005||stanceMoving;
     const recovering=significant&&lastActionKind==='recover'&&beatPhase<1;
     const threatPosition=guardian?(wardens.get(guardian.id)?.model.group.position??point(guardian.cell,s)):null;
     const attentionHeading=threatPosition?Math.atan2(threatPosition.x-pose.x,threatPosition.z-pose.z):undefined;

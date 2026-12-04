@@ -44,3 +44,15 @@ A canvas-stub ownership check applied the same 113 authentic public snapshots to
 Potential mesh submissions are an object count, not `renderer.info` or a GPU measurement. Fewer triangles and six additional object submissions do **not** establish a frame-time improvement. Native shader compilation, actual pixels, actor/recovery sightlines, rendered resource measurements, and independent artistic criticism remain pending.
 
 Full machine-readable source-check summary: `/workspace/scratch/8fc9c3a71c3f/critic-evidence/world-architecture-candidate/source-checks.json`. The source is frozen while the root captures it. The builder cannot approve this work.
+
+## First native capture and shallow-layer correction
+
+The root recorded the frozen first candidate in `artifacts/maze-adventure/world-architecture-smoke-1/`. Its manifest reports 45 requested seconds, a silent native browser recording, zero page errors, zero server errors and no source changes; it records the same world SHA above. This establishes that the new material shaders render. ReadPixels warnings remain in the software renderer. I directly inspected all five original PNGs and read the manifest; I did not claim native-rate audiovisual review.
+
+The actual archive frames show a mostly blank survey sheet and the recorder appears as a dark backing. A focused Three ray-intersection check on authentic disclosed room geometry confirms both defects: before repair, a ray through the recorder glass first hits `recesses`, and a ray through a survey dot first hits `plaster`.
+
+The permitted shallow correction brings the recorder glass/marks and survey strokes in front of those backing surfaces. It also makes west-wall survey lines use the same local horizontal orientation as their endpoints. The same geometric rays now first hit `glazing` and `ironwork` respectively. Syntax, whitespace and all seven existing motion/contact tests pass. No resource, instance count, wall, floor, camera, light, character, cover, public interaction or authority change accompanies this correction.
+
+Corrected world SHA-256: `0ee41a186c800721ffcfe2f71e08bce65f3b8f9be41a8772c3bc9864d0ba3441`. The original recorded candidate remains preserved at local checkpoint `f23895ab60fd3fc8b3338d450f1254fefc0cead8`. The corrected layers need a new actual render; the old video cannot verify them. Full repair details are in `/workspace/scratch/8fc9c3a71c3f/critic-evidence/world-architecture-candidate/layer-repair-checks.json`.
+
+**This remains a builder candidate, not an artistic pass.** The broad floor, finite setting, material repetition, foreground obstruction and spatial depth must be assessed from the new native frames by the independent critic. No commercial quality equivalence is claimed.

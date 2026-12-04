@@ -9,7 +9,7 @@ const settings={reducedMotion:query.get('reducedMotion')==='1'||matchMedia('(pre
 const audio=createAdventureAudio();
 let canvas=$('maze'),scene=null,frame=null,latestSource=null,previous=null,stopped=false,raf=0,pollTimer=0,request=null,presentationStatus={},lastPresentationKey='';
 let failed=0,initialising=false,fallback=null,renderState='loading',cameraMode=query.get('camera')??'follow',sourceWorker=null,sourceFault='',sceneGeneration=0;
-let captionUntil=0,lastEvent='',lastAction=-1,lastRun='',revealed=new Set(),revealTimer=0,networkMessage='',captionKind='',presentedBridgeOpen=false;
+let captionUntil=0,lastEvent='',lastAction=-1,lastRun='',revealed=new Set(),revealTimer=0,networkMessage='',captionKind='',captionAction=null,presentedBridgeOpen=false;
 const roman=['I','II','III'];
 function soundStatus(status,value=frame){return{...status,rendererGeneration:sceneGeneration,
   sourcePaused:!!sourceFault||failed>0||renderState!=='ready'||value?.scene==='recovery'};}
@@ -26,7 +26,21 @@ function applySettings(){
   for(const [id,key]of [['motion-toggle','reducedMotion'],['contrast-toggle','highContrast'],['feed-toggle','cleanFeed']])pressed(id,settings[key]);
   pressed('sound-toggle',!settings.muted,settings.muted?'Enable sound':'Mute sound');scene?.setSettings(settings);scene?.resize();
 }
-function announce(value,duration=5600,kind='event'){if(!value)return;text('caption',value);captionKind=kind;captionUntil=performance.now()+duration;$('caption-wrap').dataset.active='true';}
+function announce(value,duration=5600,kind='event',actionTick=null){if(!value)return;text('caption',value);captionKind=kind;captionAction=actionTick;captionUntil=performance.now()+duration;$('caption-wrap').dataset.active='true';}
+function clearCaption(){captionUntil=0;captionKind='';captionAction=null;text('caption','');}
+function completedActionCaption(activity,adventure){
+  if(activity.kind==='tune'){
+    const dial=adventure.dials.find(item=>item.cell===activity.cell);
+    if(dial)return `The ${dial.symbol==='tide'?'tide':'sun'} wheel settles at ${roman[dial.setting]??dial.setting}.`;
+  }
+  if(activity.kind==='read'){
+    const inscription=adventure.inscriptions.find(item=>item.cell===activity.cell&&item.read);
+    if(inscription)return `Pip has studied ${inscription.title.toLowerCase()}.`;
+  }
+  if(activity.kind==='hide')return 'Pip waits behind the reeds.';
+  if(activity.kind==='recover')return 'Pip returns to the last safe lantern.';
+  return activity.label;
+}
 function showCard(kicker,title,message){text('scene-kicker',kicker);text('scene-title',title);text('scene-message',message);$('scene-card').hidden=false;}
 function refreshCard(){
   if(sourceFault||frame?.scene==='recovery'){showCard('EXPEDITION PAUSED','Holding the last safe view',sourceFault||'The expedition source has paused. Its last accepted view is retained.');return;}
@@ -95,11 +109,15 @@ function update(value,status={}){
   text('clue-count',clues.length?`${clues.length} inscription${clues.length===1?'':'s'} understood`:knownClues?'An unread inscription is nearby':'No inscriptions read');
   text('mechanism-state',bridgeOpen?'The tide bridge is open':status.bridgePending?'The tide bridge is lowering':dials.length?dials.map(d=>`${d.symbol==='tide'?'Tide':'Sun'} ${status.tuningPending&&d.cell===s.currentCell?'turning':roman[d.setting]??d.setting}`).join(' · '):'The mechanisms are silent');
   text('tick',s.tick);text('progress',`${Math.floor(s.progressPermille/10)}%`);
+  // A completed interaction is not the instruction for the next one. In
+  // particular, consecutive turns must not retain the previous wheel setting
+  // beneath the new physical turn and its current objective.
+  if(captionAction!==null&&a?.activity?.tick!==captionAction)clearCaption();
   if(a?.activity&&a.activity.tick!==lastAction&&!status.readingPending&&!status.tuningPending){
     lastAction=a.activity.tick;
-    if(a.activity.kind!=='travel'&&!(a.activity.kind==='hide'&&status.moving))announce(a.activity.label,5600,a.activity.kind);
+    if(a.activity.kind!=='travel'&&!(a.activity.kind==='hide'&&status.moving))announce(completedActionCaption(a.activity,a),5600,a.activity.kind,a.activity.tick);
   }
-  if(captionKind==='hide'&&(!a?.hidden||status.moving)){captionUntil=0;text('caption','');}
+  if(captionKind==='hide'&&(!a?.hidden||status.moving))clearCaption();
   if(previous?.adventure?.bridge&&!presentedBridgeOpen&&bridgeOpen)announce('The wheels align. A passage opens across the water.',6500);
   if(guardian?.mode==='pursue'&&visibleGuardianMode(previous)?.mode!=='pursue')announce('Thornback has seen the lantern.');
   const event=value.audio?.captions?.at(-1);
