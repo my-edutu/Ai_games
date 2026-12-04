@@ -2,38 +2,38 @@
 
 ## Current status
 
-**The commercial-quality goal has not been achieved.** Source
-[`0b17626`](https://github.com/my-edutu/Ai_games/commit/0b17626e4181fd77dc635dad1890ff9161449a42)
-contains the camera, GPU bind and idle-follow repairs. Seven focused workflows
-succeeded, and the final matched comparison also completed **SUCCESS**:
-[run 47371319112](https://github.com/my-edutu/Ai_games/actions/runs/47371319112),
-[artifact 15862041927](https://github.com/my-edutu/Ai_games/actions/runs/47371319112/artifacts/15862041927).
+**The overall goal has not been achieved.** The current tested source is
+[`c6f6a78`](https://github.com/my-edutu/Ai_games/commit/c6f6a788b5bd12dd6e44733128e832dcb42801a3).
+It preserves the concurrent closed footwear, shared headwear and draped mantle,
+and adds operating-shutter camera checks and correct human material scoping.
+All 37 focused local contracts and the wardrobe surface contract pass. The
+[unpaused mobile/desktop worker workflow](https://github.com/my-edutu/Ai_games/actions/runs/47394687847)
+also passes on this source.
 
-That comparison covers four real saved scenes at 390px and 1024px, with
-identical authority before camera actions and identical subsequent replay.
-The harvest fixture actually exercises the retained detailed skin path in
-both versions. The quiet-world click changes from a lost observation to
-following an existing farmer, without creating employment or changing state.
+The [strict matched visibility run](https://github.com/my-edutu/Ai_games/actions/runs/47394688166)
+completed **FAIL**, with **nine real visibility violations**. All occur in the
+unchanged initial freight pose: the courier's neck and head intersect an actual
+market shutter. Every later candidate freight sample (1–8) at both 390px and
+1024px clears the tested shutter rays; harvest has no violations. The improved
+mobile ending visibly shows the original worker and cart where the baseline
+shutter hides them, but the initial physical intersection remains unacceptable. A fresh blinded
+still-frame review also prefers the baseline desktop start, where the
+candidate's plank/person overlap is worse.
 
-The rendered comparison still shows disconnected-looking necks, crude human
-forms, crop/prop overlap and difficult task readability. The fixes above are
-technical progress; **LOOK / FEEL / PLAY transformation acceptance remains
-FAIL / NOT PROVEN**. The G088/commercial-reference comparison and physical
-hardware performance have not been accepted. PR #64 remains open and draft.
+All 72 full pose screenshots and four videos were captured before failure
+([artifact 15872068618](https://github.com/my-edutu/Ai_games/actions/runs/47394688166/artifacts/15872068618)).
+All matched authority, rig, embodiment, shutter-geometry and real body-path
+checks pass, with zero page, console or GL errors. These are fixed-step
+Chromium SwiftShader captures, not consumer-hardware FPS or proof of real-time
+smoothness. The separate four-world replay run was still running when this
+checkpoint was recorded; repository-wide CI is not claimed green.
 
-Repository-wide CI remains non-green: the W125 camera integrity step passes,
-but its wider workflow stops at the existing W297 harness's missing
-`nearBuildingScreenCoverage` dependency. Historical pending statuses below
-describe submission time; this section records the later observed outcome.
-
-Source [`a640ea9`](https://github.com/my-edutu/Ai_games/commit/a640ea93de334f569176b194aeef744a24cc7301)
-repairs the emitted neck, collar and sleeve attachments. Its geometry
-contracts, independent animated-mesh review and both matched browser runs
-pass. A fresh blind visual review prefers the candidate's upper torso, but
-calls the improvement modest and rejects a complete presentation win. Actual
-mobile freight still becomes hidden by an operating market shutter that the
-camera does not model. A further observer repair is in preparation; the
-full quality goal remains unachieved.
+**LOOK / FEEL / PLAY transformation: FAIL / NOT PROVEN. Manor Lords reference
+quality: FAIL.** Physical market/citizen clearance, readable harvesting and
+freight, coherent human appearance, and measured hardware performance remain
+open. The official G088 acceptance baseline remains unchanged. PR #64 remains
+open, draft and unmerged. Historical pending statuses below describe submission
+time; the terminal result is recorded here and in the dedicated section below.
 
 ## Requirement and scope
 
@@ -523,6 +523,104 @@ emitter cases and 115,884 vertices: 28,116 material IDs change, with zero
 position, normal, colour, joint-tag or triangle-count differences. The body
 scope still ends before the live cart and lantern, and original deformation
 and facing remain unchanged.
+
+
+## Terminal shutter-visibility result on c6f6a78
+
+The exact-source browser run
+[47394688166](https://github.com/my-edutu/Ai_games/actions/runs/47394688166)
+finished with a strict **FAIL** after completing every planned capture.
+The baseline is `3b909890450db6253d025e89f568685b35b63731`; the candidate is
+`c6f6a788b5bd12dd6e44733128e832dcb42801a3`. Immutable original saved worlds
+and the separate G088 acceptance baseline were retained.
+
+The downloaded
+[artifact 15872068618](https://github.com/my-edutu/Ai_games/actions/runs/47394688166/artifacts/15872068618)
+was verified by its SHA-256 and ZIP integrity. It contains 72 full PNGs and
+four named videos, exact before/after source files, saved fixtures and
+`evidence.json`. Capture completed in 200.931 seconds. No scenery was hidden,
+no output frames were cropped and no clocks were overridden. Each scene
+advances 24 real steps of 1/30 of an in-game hour: 0.8 **in-game hours**, not
+0.8 real seconds. This fixed-step sequence cannot establish real-time
+animation smoothness or physical-hardware performance.
+
+### Integrity passes and strict failure
+
+All 72 recorded rows preserve matched authority, articulated rig, embodiment,
+shutter geometry and rendering paths. Each citizen has one actual body path:
+Bram uses `resident-sculpted`; Isolde uses `original-cpu-detailed`. Drawn
+triangles range from 64,324 to 116,426, below the 160,000 limit in these views.
+Screenshot state/camera consistency, body-anchor framing and page-width
+checks pass. Page, console and GL error counts are zero.
+
+| Candidate view | Violations | Actual remaining defect |
+| --- | ---: | --- |
+| 390px freight, sample 0 | 5 | Neck and head inside shutter leaf 6; neck, head and observed-aim rays blocked |
+| 1024px freight, sample 0 | 4 | Neck and head inside shutter leaf 6; neck and head rays blocked |
+| Both widths, freight samples 1–8 | 0 | All tested shutter rays clear |
+| Both widths, harvest samples 0–8 | 0 | No shutter visibility violations |
+
+Neck and head target penetration is 7.3515 mm and 25.5838 mm respectively.
+The retained original physical intersection causes the strict gate to fail.
+It cannot be fixed by changing the observer position while keeping that
+person inside the plank. The gate was not relaxed to accept it.
+
+### Visible improvement and its limit
+
+| Freight width | Baseline samples with blocked shutter rays | Candidate samples with blocked shutter rays |
+| --- | --- | --- |
+| 390px | 0, 1, 2, 6, 7, 8 | 0 |
+| 1024px | 0 | 0 |
+
+Direct inspection of the uncropped mobile end pair confirms a practical
+improvement: the baseline presents a screen-filling shutter, while the
+candidate shows the same courier and loaded cart. The candidate initial
+mobile frame still shows an apparent separation between head and torso
+where real wood intersects the neck. Harvest remains visually difficult:
+crop stems conceal the hands and tool contact. Zero shutter-ray hits do not
+mean that every aspect of work readability or character appearance passes.
+
+The separate
+[unpaused mobile/desktop worker workflow 47394687847](https://github.com/my-edutu/Ai_games/actions/runs/47394687847)
+passes on the same source, including build, actual worker recording and
+artifact upload. It does not override the strict visibility failure.
+The larger repository suite still has failing workflows; no all-green CI
+claim is made. The four-world replay comparison remained in progress at
+this checkpoint.
+
+
+### Fresh blinded still-frame critique
+
+A second fresh-context assistant reviewer inspected eight uncropped freight
+start/end images at both widths, under neutral X/Y labels with no source or
+metadata access. X was the candidate `c6f6a78`; Y was baseline `3b90989`.
+The reviewer decisively prefers X at the mobile ending, where Y hides the
+person and cart. Both mobile starts and desktop endings are approximately
+equal. The reviewer prefers Y at the desktop start: in X a vertical plank
+covers more of the main person's head and torso, while a second person and
+cart compound the overlap. Direct inspection of that pair confirms this
+remaining composition problem.
+
+The review identifies crowded freight silhouettes, rigid-looking arm/cart
+relationships and competing timber structures. It concludes that these
+stills show a targeted visibility improvement, **not** a convincing overall
+commercial-quality transformation. This is one fresh-context assistant
+critique of eight stills, not an external human panel, motion-quality verdict
+or the required multi-reviewer G088 acceptance.
+
+
+### Next acceptance work
+
+Resolve real market/citizen clearance with a coherent physical/navigation
+change, preserving original actors, real trade and deterministic replay.
+Make crop work and freight handling legible across full mobile and desktop
+sequences. Investigate the recorded warm scenery stalls with frame-indexed
+measurements before choosing a caching change. Then verify the complete
+initial-village, citizen-workday and grown-settlement experience against
+pinned G088 and the commercial reference, with genuine independent critique
+and consumer-hardware performance measurements. None of those broader
+acceptance gates is passed by this focused observer/material repair.
+
 
 ## Remaining frame-stall investigation
 
