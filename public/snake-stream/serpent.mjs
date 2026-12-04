@@ -705,6 +705,14 @@ export function createSerpent(THREE) {
     return true;
   }
 
+  // Pure public-world contact sampling: the optional surface field is a
+  // presentation adapter, not a collision authority. Clamp invalid values to
+  // the authored baseline so a stale terrain tile cannot launch the serpent.
+  function surfaceLift(surfaceHeightAt, x, z) {
+    if (typeof surfaceHeightAt !== 'function') return 0;
+    const elevation = surfaceHeightAt(x, z);
+    return Number.isFinite(elevation) ? clamp(elevation, -0.12, 0.75) : 0;
+  }
   function update(paths, options = {}) {
     if (disposed) return;
     const requestedLow = options.detail === 'low' || options.detail === 'overview' || options.detail === 0 || options.quality === 'low';
@@ -805,8 +813,12 @@ export function createSerpent(THREE) {
           const groundedHeight=radius*Math.hypot(.88,acting[3])+bellyClearance;
           const neckHeight=fullBodyHeight+.02+eaten*.08;
           const centreHeight=groundedHeight+(neckHeight-groundedHeight)*neckBlend;
+          // The spine occupies the same continuous public surface as the
+          // surrounding terrain. No new geometry, physics tick, AI input or
+          // body buffer is allocated to follow its changing elevation.
+          const contactY = surfaceLift(options.surfaceHeightAt, sample.x, sample.z);
           if(!writeRing(sample.x,sample.z,sample.dx,sample.dz,radius,
-            distance,centreHeight+acting[2],connected,acting[1],acting[3]))break;
+            distance,centreHeight+acting[2]+contactY,connected,acting[1],acting[3]))break;
           connected = true;
         }
         if (truncated) break;
@@ -910,7 +922,8 @@ export function createSerpent(THREE) {
     // This is presentation-only: no public route, scoring or physics changes.
     const headGroundingLift = (head.scale.y - 1) * 0.38;
     head.position.set(first.x, fullBodyHeight + 0.065 + headGroundingLift +
-      (reduced ? 0 : eaten * 0.065 + Math.sin(time * 3.1) * 0.015), first.z);
+      (reduced ? 0 : eaten * 0.065 + Math.sin(time * 3.1) * 0.015) +
+      surfaceLift(options.surfaceHeightAt, first.x, first.z), first.z);
     head.rotation.y = heading;
     headPose.rotation.x = reduced ? 0 : -eaten * 0.11 + dangerEase * 0.025;
     headPose.rotation.z = reduced ? 0 : clamp(curveLean - angleDifference * 0.055, -0.105, 0.105);
