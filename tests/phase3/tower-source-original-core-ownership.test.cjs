@@ -78,3 +78,80 @@ test('the actual F8 core is independently rigid-batched then hoisted only with a
   assert.match(world,/originalCoreMeshCount:/);
   assert.doesNotMatch(world,/platforms\.set\(['"]SourceOriginalClockworkCentralCore/);
 });
+
+
+test('clockwork cathedral arcade has real vaulted openings behind the source-owned climbing lane',async()=>{
+  const THREE=await import('three');
+  const os=require('node:os');
+  const {pathToFileURL}=require('node:url');
+  const {resolveTowerWorldFixtureImports}=require('../helpers/tower-world-fixture-imports.cjs');
+  const root=path.resolve(__dirname,'../..');
+  const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tower-cathedral-arcade-'));
+  let geometry,world;
+  try{
+    const src=fs.readFileSync(path.join(root,'public/infinite-tower-climb/visuals/world.mjs'),'utf8')
+      .replace("'/tower/vendor/three.module.js'",JSON.stringify(pathToFileURL(path.join(root,'node_modules/three/build/three.module.js')).href));
+    const worldFile=path.join(scratch,'world.mjs');
+    fs.writeFileSync(worldFile,resolveTowerWorldFixtureImports(src,{root,fixtureDir:scratch}));
+    const {createClockworkArcadeGeometry,createTowerWorld}=await import(pathToFileURL(worldFile).href);
+    geometry=createClockworkArcadeGeometry(THREE,36);
+    assert.ok(geometry.isBufferGeometry);
+    const positions=geometry.getAttribute('position');
+    assert.ok(positions.count>1000 && positions.count<=6000,'bounded architectural detail');
+    assert.equal(geometry.getAttribute('normal').count,positions.count);
+    assert.equal(geometry.getAttribute('uv').count,positions.count);
+    geometry.computeBoundingBox();
+    assert.ok(geometry.boundingBox.min.y<=8.0&&geometry.boundingBox.max.y>=47,
+      'foundation and crown meet the genuine core drums');
+    for(let i=0;i<positions.count;i++){
+      assert.ok(Math.hypot(positions.getX(i),positions.getZ(i))<=19.8,
+        'no new stone may enter the radius 22.4..27.18 walkable route');
+    }
+    const material=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});
+    const arcade=new THREE.Mesh(geometry,material);
+    const point=(angle,r,y)=>new THREE.Vector3(Math.sin(angle)*r,y,Math.cos(angle)*r);
+    const ray=(a,y)=>{
+      const eye=point(a,31,y),target=point(a,13,y);
+      return new THREE.Raycaster(eye,target.clone().sub(eye).normalize(),0,18)
+        .intersectObject(arcade,false);
+    };
+    try {
+      for(const center of [-.93,-.31,.31,.93]){
+        assert.equal(ray(center,24).length,0,'actual arched bay is empty, not a painted arch');
+        assert.ok(ray(center,45).length>0,'vault above the aperture carries load');
+      }
+      for(const pier of [-1.24,-.62,0,.62,1.24]){
+        assert.ok(ray(pier,24).length>0,'each adjacent bay is separated by a grounded pier');
+      }
+      const actualRays=[
+        [[-1.44,43.13,41.25],[5.891,40.251,24.296]],
+        [[13,37.28,43.26],[6.3,35.8,24.193]]
+      ];
+      for(const [eye,body] of actualRays){
+        const p=new THREE.Vector3(...eye),delta=new THREE.Vector3(...body).sub(p),length=delta.length();
+        assert.equal(new THREE.Raycaster(p,delta.normalize(),0,length-.05).intersectObject(arcade,false).length,0,
+          'new arcade remains behind recorded actual F8 body rays');
+      }
+    }finally{material.dispose();}
+    world=createTowerWorld();
+    const snap={runToken:'cathedral-arcade',floor:8,theme:'clockwork',tick:1,
+      lifecycle:'running',chunkBaseY:2880000,chunkHeight:360000,worldWidth:480000,
+      platforms:[],hazards:[],enemies:[]};
+    const unchanged=JSON.stringify(snap);
+    world.update(snap,0,0,{quality:'low',reducedMotion:true});
+    const original=world.group.getObjectByName('SourceOriginalClockworkCentralCore');
+    assert.ok(original?.isGroup);
+    let painted=false;
+    original.traverse(o=>{
+      if(o.isMesh && o.geometry?.userData?.originalTriangleOwners?.some?.(r=>
+        r.authoringPath?.includes('ClockworkCathedralBearingArcade')))painted=true;
+      if(o.name==='ClockworkCathedralBearingArcade')painted=true;
+    });
+    assert.ok(painted,'the actual original retained F8 core owns the new architecture');
+    assert.equal(JSON.stringify(snap),unchanged);
+    assert.ok(world.diagnostics().meshes+world.diagnostics().shadowCasterMeshes<=100,
+      'retain existing low-tier world submission budget');
+  }finally{
+    world?.dispose();geometry?.dispose();fs.rmSync(scratch,{recursive:true,force:true});
+  }
+});
