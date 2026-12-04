@@ -325,13 +325,13 @@ export interface MarbleRoundResult {
   roundNumber: number;
   qualifierIds: number[];
   eliminatedIds: number[];
-  resolution: 'quota' | 'timeout' | 'last-standing' | 'no-survivors';
+  resolution: 'quota' | 'timeout' | 'last-standing' | 'no-survivors' | 'deadheat-timeout';
   durationTicks: number;
 }
 
 export type MarbleResult =
   | { kind: 'champion'; championId: number; tournamentTicks: number; recordCategory: RecordCategory }
-  | { kind: 'no-winner'; reason: 'no-survivors'; tournamentTicks: number; recordCategory: RecordCategory }
+  | { kind: 'no-winner'; reason: 'no-survivors' | 'unresolved-deadheat'; tournamentTicks: number; recordCategory: RecordCategory }
   | { kind: 'technical'; reason: string; tournamentTicks: number; recordCategory: RecordCategory };
 
 export interface MarbleSeasonResult {
@@ -376,6 +376,10 @@ export interface MarbleState {
   roundTick: number;
   lifecycle: MarbleLifecycle;
   roundIndex: number;
+  championshipHeat: 1 | 2;
+  championshipPriorHeatTicks: number;
+  /** Durable reason and actual entrants for the single declared extra title heat. */
+  championshipTiebreak: { reason: 'finish' | 'timeout'; entrantIds: number[] } | null;
   roundNumber: number;
   currentQuota: number;
   roundIntroRemaining: number;

@@ -1,7 +1,7 @@
 'use strict';
 
-// Records the production server and renderer. The harness controls start timing
-// only; it never supplies actions, edits competitors, or selects a winner.
+// Records the production server and renderer. The harness holds the observation
+// start/end; it never supplies actions, edits competitors, or selects a winner.
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
@@ -11,20 +11,33 @@ const { createServer } = require('./serve-complete-runtime.cjs');
 const root = path.resolve(__dirname, '../../..');
 const out = path.resolve(process.env.MARBLE_CAPTURE_DIR || path.join(root, 'artifacts/marble-tournament-gauntlet'));
 const seed = process.env.MARBLE_CAPTURE_SEED || 'marble-gauntlet-20261204';
+function integerSetting(name, fallback, minimum, maximum) {
+  const value=process.env[name]===undefined?fallback:Number(process.env[name]);
+  if(!Number.isInteger(value)||value<minimum||value>maximum)throw new RangeError(name);
+  return value;
+}
+const viewport={width:integerSetting('MARBLE_CAPTURE_WIDTH',1280,640,3840),height:integerSetting('MARBLE_CAPTURE_HEIGHT',720,360,2160)};
+const rosterSize=integerSetting('MARBLE_CAPTURE_ROSTER',32,2,64);
+const targetTournaments=integerSetting('MARBLE_CAPTURE_TOURNAMENTS',2,1,10);
+const timeoutMs=integerSetting('MARBLE_CAPTURE_TIMEOUT_MS',660000,60000,3600000);
+const quality=process.env.MARBLE_CAPTURE_QUALITY||'balanced';
+if(!['low','balanced','high','ultra'].includes(quality))throw new RangeError('MARBLE_CAPTURE_QUALITY');
+const allowSoftware=process.env.MARBLE_CAPTURE_SOFTWARE!=='0';
+const headless=process.env.MARBLE_CAPTURE_HEADLESS!=='0';
 
 async function main() {
   fs.mkdirSync(out, { recursive: true });
-  const { server, runtime } = createServer({ seed, operatorToken: 'isolated-evidence-only' });
+  const { server, runtime } = createServer({ seed, config:{rosterSize}, operatorToken: 'isolated-evidence-only' });
   runtime.state.paused = true;
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const browser = await chromium.launch({
-    headless: true,
+    headless,
     ...(process.env.MARBLE_CHROMIUM_PATH ? { executablePath: process.env.MARBLE_CHROMIUM_PATH } : {}),
-    args: ['--disable-dev-shm-usage', '--enable-unsafe-swiftshader'],
+    args: ['--disable-dev-shm-usage', ...(allowSoftware?['--enable-unsafe-swiftshader']:[])],
   });
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 720 },
-    recordVideo: { dir: path.join(out, 'video'), size: { width: 1280, height: 720 } },
+    viewport,
+    recordVideo: { dir: path.join(out, 'video'), size: viewport },
   });
   const page = await context.newPage();
   const errors = [];
@@ -73,6 +86,7 @@ async function main() {
       requestAnimationFrame(sampleFrame);
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
+    await page.selectOption('#quality-select',quality);
     await page.waitForFunction(() => window.marbleRenderFrame, undefined, { timeout: 60000 });
     await page.screenshot({ path: path.join(out, 'opening-grid.png') });
     const device = await page.evaluate(() => {
@@ -95,6 +109,7 @@ async function main() {
     const renderedCompletions = [];
     const renderedRunIds = new Set();
     let wasRenderedTerminal = false;
+    let finalPresentationObserved = false;
     runtime.state.paused = false;
     sampler = setInterval(() => {
       const state = runtime.authority.state;
@@ -112,15 +127,19 @@ async function main() {
       console.log(JSON.stringify(row));
       if (state.result && ['champion','no-winner'].includes(state.result.kind)) completed.add(state.runIndex);
     }, 50);
-    while (Date.now() - started < 660000 && renderedCompletions.length < 2) {
+    while (Date.now() - started < timeoutMs && !finalPresentationObserved) {
       const rendered = await page.evaluate(() => {
         const s=window.marbleRenderFrame?.snapshot;
-        return s ? {tick:s.tick,arena:s.arena.id,runIndex:s.runIndex,replay:Boolean(window.marbleRenderFrame.replay),lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments} : null;
+        return s ? {tick:s.tick,arena:s.arena.id,runIndex:s.runIndex,replay:Boolean(window.marbleRenderFrame.replay),lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments,shot:document.querySelector('.broadcast-shell').dataset.cameraFraming} : null;
       });
       const terminal=rendered && !rendered.replay && ['tournament-result','intermission'].includes(rendered.lifecycle);
       const runKey=rendered?.runIndex??rendered?.season;
       if (terminal && (runKey!==undefined?!renderedRunIds.has(runKey):!wasRenderedTerminal)) {renderedCompletions.push({atMs:Date.now()-started,...rendered});if(runKey!==undefined)renderedRunIds.add(runKey);}
       wasRenderedTerminal=Boolean(terminal);
+      const lastConclusion=renderedCompletions.at(-1);
+      if(renderedCompletions.length>=targetTournaments&&terminal&&rendered.runIndex===lastConclusion.runIndex&&
+        Date.now()-started-lastConclusion.atMs>=1600&&(rendered.shot==='champion'||rendered.championId===null))finalPresentationObserved=true;
+      if(rendered?.lifecycle==='quarantined')break;
       if (Date.now() - lastShot > 4000) {
         const name = `rendered-frame-${String(samples.length).padStart(3, '0')}.png`;
         await page.screenshot({ path: path.join(out, name) });
@@ -152,9 +171,10 @@ async function main() {
     delete audioCapture.base64;
     report = {
       sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-      seed, viewport: { width: 1280, height: 720 }, quality: 'balanced', device,
+      sourceDirty:execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim().length>0,
+      seed, viewport, rosterSize, targetTournaments, quality, device, headless, allowSoftware,
       host: { platform: os.platform(), cpu: os.cpus()[0]?.model, cpuCount: os.cpus().length, totalMemory: os.totalmem() },
-      elapsedMs, completedTournaments: completed.size, renderedCompletions, resultState, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
+      elapsedMs, completedTournaments: completed.size, renderedCompletions, finalPresentationObserved, resultState, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
       audio:{...audioCapture,authorityStartedAtPageMs,file:'tournament-audio.webm',source:'Actual final WebAudio master output; separate capture, not muxed or claimed frame-synchronized.'},
       limitations: ['Browser capture is not an intended-device performance benchmark.', 'Screenshot and audio-encoding overhead are included in live timings.', 'No commercial-reference victory or spectator engagement result is inferred.'],
     };
@@ -163,6 +183,16 @@ async function main() {
     await page.click('#open-racer-studio');
     await page.waitForFunction(()=>document.querySelector('#studio-canvas')?.dataset.renderer==='three-pbr',undefined,{timeout:60000});
     await page.screenshot({path:path.join(out,'competitor-portrait.png')});
+    report.portraits=[];
+    for(const number of [1,13,25].filter(number=>number<=rosterSize)){
+      const id=number-1;
+      await page.click(`#studio-roster button[data-id="${id}"]`);
+      await page.waitForFunction(id=>document.querySelector('#studio-canvas')?.dataset.characterId===String(id),id,{timeout:30000});
+      const file=`competitor-${String(number).padStart(2,'0')}-portrait.png`;
+      await page.screenshot({path:path.join(out,file)});
+      report.portraits.push(await page.evaluate(({id,number,file})=>({id,number,file,
+        name:document.getElementById('studio-name').textContent,material:document.getElementById('studio-material').textContent}),{id,number,file}));
+    }
     await page.click('#studio-close');
     report.portraitCaptured=true;
     fs.writeFileSync(path.join(out,'capture-report.json'),JSON.stringify(report,null,2));
@@ -172,7 +202,7 @@ async function main() {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
-  if (!report || report.renderedCompletions.length < 2 || errors.length) throw new Error('Capture did not complete two clean rendered tournaments; inspect evidence.');
+  if (!report || report.renderedCompletions.length < targetTournaments || !report.finalPresentationObserved || errors.length) throw new Error('Capture did not complete the requested rendered tournaments and a settled final presentation; inspect evidence.');
   console.log(`Recorded ${report.renderedCompletions.length} rendered tournament conclusions (${report.completedTournaments} authoritative results) in ${elapsedMs}ms at ${out}`);
 }
 

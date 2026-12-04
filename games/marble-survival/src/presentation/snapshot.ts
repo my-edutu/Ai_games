@@ -1,5 +1,5 @@
 import type { MarbleCompetitor, MarbleEvent, MarbleState } from '../state/types';
-import { courseLiveTick, rotorTransform, surfaceIsActive, surfaceSupportAt } from '../physics/course';
+import { courseLiveTick, rotorTransform, roundTimeLimitTicks, surfaceIsActive, surfaceSupportAt } from '../physics/course';
 import { triangleWave } from '../physics/fixed';
 import type {
   MarblePresentationCompetitor,
@@ -9,7 +9,7 @@ import type {
 } from './types';
 
 const PRESENTATION_EVENT_FIELDS: Record<string, readonly string[]> = {
-  'round-started': ['roundIndex', 'quota', 'arena', 'mode'],
+  'round-started': ['roundIndex', 'quota', 'arena', 'mode', 'heatNumber', 'isTiebreak'],
   'round-live': ['roundIndex'],
   'checkpoint-reached': ['marbleId', 'checkpointIndex'],
   'physics-contact': ['kind', 'marbleId', 'otherMarbleId', 'colliderId', 'impulse'],
@@ -20,7 +20,8 @@ const PRESENTATION_EVENT_FIELDS: Record<string, readonly string[]> = {
   'marble-qualified': ['marbleId', 'finishRank', 'crossingFraction', 'tieBreakRank'],
   'photo-finish-tie': ['marbleId', 'otherMarbleId', 'rule'],
   'qualification-deadheat': ['tiedIds', 'qualifierIds', 'tieBreakApplied', 'policy', 'mode', 'crossingFraction'],
-  'round-resolved': ['roundIndex', 'resolution'],
+  'championship-deadheat': ['tiedIds', 'heatNumber', 'nextHeatNumber', 'reason'],
+  'round-resolved': ['roundIndex', 'resolution', 'heatNumber'],
   'tournament-champion': ['championId', 'tournamentTicks', 'recordCategory'],
   'tournament-no-winner': ['reason', 'roundIndex'],
   'intermission-started': ['championId']
@@ -48,7 +49,7 @@ function presentationStatus(state: MarbleState, marble: MarbleCompetitor): Marbl
   if (marble.status === 'eliminated' || marble.roundStatus === 'out') return 'eliminated';
   if (marble.status === 'qualified' || marble.roundStatus === 'finished') return 'qualified';
   if ((marble.recoveryUntilTick ?? -1) >= state.tick) return 'recovering';
-  if (state.arena.course && !surfaceSupportAt(state.arena, marble.position, courseLiveTick(state))) return 'threatened';
+  if (state.arena.course && !surfaceSupportAt(state.arena, marble.position, courseLiveTick(state), marble.elevation + 12)) return 'threatened';
   if (insideHazard(state, marble)) return 'threatened';
   if (state.arena.course?.mode !== 'survival' && marble.progressPermille >= 850) return 'near-finish';
   return 'racing';
@@ -105,7 +106,7 @@ function toPresentationMarble(state: MarbleState, marble: MarbleCompetitor): Mar
     verticalVelocity: marble.verticalVelocity,
     grounded: marble.grounded,
     radius: state.config.marbleRadius,
-    supportElevation: surfaceSupportAt(state.arena, marble.position, courseLiveTick(state))?.elevation ?? null,
+    supportElevation: surfaceSupportAt(state.arena, marble.position, courseLiveTick(state), marble.elevation + 12)?.elevation ?? null,
     career: { ...(marble.career ?? { tournaments: 0, championships: 0, qualifications: 0 }) },
     progressPermille: marble.progressPermille,
     finishRank: marble.finishRank,
@@ -165,6 +166,7 @@ export function createMarblePresentationSnapshot(state: MarbleState, recentEvent
       closestFinishGapMilliticks: state.records.closestFinishGap, championStreak: state.records.championStreak,
       lastChampionId: state.records.lastChampionId },
     tournamentTicks: state.tournamentTick,
+    tournamentFormat: { entrants: state.config.rosterSize, quotas: [...state.config.roundQuotas] },
     season: { ...state.season, recentResults: state.season.recentResults.map(result => ({ ...result })) },
     result: state.result ? { kind: state.result.kind,
       championId: state.result.kind === 'champion' ? state.result.championId : null,
@@ -173,12 +175,16 @@ export function createMarblePresentationSnapshot(state: MarbleState, recentEvent
       index: state.roundIndex,
       number: state.roundNumber,
       quota: state.currentQuota,
+      entrantCount: state.roundIndex === 4 && state.championshipHeat === 2
+        ? (state.championshipTiebreak?.entrantIds.length ?? state.roundEntrantIds.length) : state.roundEntrantIds.length,
       remaining: state.activeIds.length,
       qualified: state.qualifiedIds.length
       ,mode: state.arena.course?.mode ?? 'race',
       roundTick: state.roundTick, elapsedTicks: courseLiveTick(state),
       introRemaining: state.roundIntroRemaining, resultRemaining: state.roundResultRemaining,
-      timeoutTicks: state.config.roundTimeoutTicks,
+      timeoutTicks: roundTimeLimitTicks(state), heatNumber: state.roundIndex === 4 ? state.championshipHeat : 1,
+      isTiebreak: state.roundIndex === 4 && state.championshipHeat === 2,
+      tiebreakReason: state.roundIndex === 4 ? state.championshipTiebreak?.reason ?? null : null,
     },
     arena: {
       id: state.arena.id,
@@ -187,7 +193,7 @@ export function createMarblePresentationSnapshot(state: MarbleState, recentEvent
       height: state.arena.height,
       finishY: state.arena.finishY,
       course: state.arena.course ? { ...state.arena.course, elapsedTicks: courseLiveTick(state),
-        timeLimitTicks: Math.max(0, state.config.roundTimeoutTicks - state.config.roundIntroTicks) } : undefined,
+        timeLimitTicks: Math.max(0, roundTimeLimitTicks(state) - state.config.roundIntroTicks) } : undefined,
       surfaces: (state.arena.surfaces ?? []).map(surface => ({ ...surface, active: surfaceIsActive(surface, courseLiveTick(state)) })),
       rotors: (state.arena.rotors ?? []).map(rotor => ({ ...rotor, ...rotorTransform(rotor, courseLiveTick(state)) })),
       hazards: state.arena.hazards.map(hazard => ({ ...hazard })),

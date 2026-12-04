@@ -77,12 +77,30 @@ const CAMERA_LABELS = Object.freeze({
   danger: 'Danger watch',
   finish: 'Finish camera',
   victory: 'Champion camera',
+  opening: 'Starting field',
+  contenders: 'Contenders',
+  contest: 'Race camera',
+  duel: 'Final duel',
+  'ramp-approach': 'Ramp approach',
+  underpass: 'Underpass',
+  'ramp-exit': 'Ramp exit',
+  airborne: 'Airborne',
+  landing: 'Landing',
+  contact: 'Collision camera',
+  'mechanism-approach': 'Mechanical section',
+  'finish-line': 'Finish camera',
+  survival: 'Survival arena',
+  'survival-duel': 'Survival duel',
+  fall: 'Edge camera',
+  'replay-fall': 'Elimination replay',
+  champion: 'Champion camera',
+  empty: 'Arena view',
 });
 
 const IMPORTANT_EVENTS = new Set([
   'round-started', 'round-live', 'shield-recovery', 'marble-launched', 'marble-pit-falling', 'marble-eliminated',
   'marble-qualified', 'round-resolved', 'tournament-champion', 'intermission-started',
-  'tournament-no-winner', 'qualification-deadheat',
+  'tournament-no-winner', 'qualification-deadheat', 'championship-deadheat',
 ]);
 
 let snapshot = null;
@@ -577,7 +595,7 @@ function renderSpotlight(next) {
   const altitude = Math.max(0, (marble.elevation || 0) / 1000);
   document.getElementById('spotlight-number').textContent = String(marble.number).padStart(2, '0');
   document.getElementById('spotlight-name').textContent = marble.name;
-  document.getElementById('spotlight-archetype').textContent = marble.archetype.replaceAll('-', ' ').toUpperCase() + ' / ' + marble.pattern.toUpperCase();
+  document.getElementById('spotlight-archetype').textContent = marble.archetype.replaceAll('-', ' ').toUpperCase();
   document.getElementById('spotlight-status').textContent = statusLabel(marble.status).toUpperCase();
   document.getElementById('spotlight-percent').textContent = percent + '%';
   document.getElementById('spotlight-elevation').textContent = altitude.toFixed(2) + 'm';
@@ -589,15 +607,17 @@ function renderSpotlight(next) {
 }
 
 function renderHud(next) {
+  const orderFeed=document.getElementById('race-order-feed');if(orderFeed)orderFeed.textContent=window.MarbleReplayDirector?.getFrame(performance.now())?'REPLAY':'LIVE';
   const directive = next.camera.directive || { mode: 'overview', focusIds: [], zoomPermille: 1000 };
-  focusIds = new Set(directive.focusIds || []);
-  roundName.textContent = ROUND_LABELS[next.arena.archetype] || next.arena.archetype;
-  roundIndex.textContent = `EVENT ${next.round.index + 1} OF 5`;
+  const renderedCamera=shell.classList.contains('webgl-ready')?window.marbleRenderFrame:null;
+  focusIds = new Set(renderedCamera?.cameraFocusIds || directive.focusIds || []);
+  roundName.textContent = next.round.isTiebreak?'Sudden-death final':ROUND_LABELS[next.arena.archetype] || next.arena.archetype;
+  roundIndex.textContent = next.round.isTiebreak?'CHAMPIONSHIP / HEAT 2':`EVENT ${next.round.index + 1} OF 5`;
   remainingValue.textContent = String(next.round.remaining);
   qualifiedValue.textContent = String(next.round.qualified);
   const survival = next.arena.course?.mode === 'survival';
-  qualificationValue.textContent = survival ? `Last ${next.round.quota} survive` : `First ${next.round.quota} advance`;
-  if (next.round.introRemaining > 0) qualificationValue.textContent += ` · ${Math.ceil(next.round.introRemaining / 60)}`;
+  qualificationValue.textContent = next.round.isTiebreak?'Last marble standing':survival ? `Last ${next.round.quota} survive` : `First ${next.round.quota} advance`;
+  if (next.round.introRemaining > 0) qualificationValue.textContent += ` · ${Math.ceil(next.round.introRemaining / (next.tickRate||60))}`;
   if (next.lifecycle === 'round-result') qualificationValue.textContent = 'Round complete';
   if (next.lifecycle === 'tournament-result' || next.lifecycle === 'intermission') qualificationValue.textContent = 'Championship complete';
   const qualificationPercent = Math.round(Math.min(1, next.round.qualified / Math.max(1, next.round.quota)) * 100);
@@ -620,14 +640,21 @@ function renderHud(next) {
     },1350);
   }
   if (arenaBiomeTitle) arenaBiomeTitle.textContent = next.arena.course?.title || biome.title;
-  if (arenaBiomeSubtitle) arenaBiomeSubtitle.textContent = biome.subtitle;
+  if (arenaBiomeSubtitle) arenaBiomeSubtitle.textContent = next.round.isTiebreak
+    ?next.round.tiebreakReason==='finish'?'An exact dead heat. One physical decider.'
+      :next.round.tiebreakReason==='timeout'?'The clock expired. One physical decider.':'One physical decider for the championship.'
+    :biome.subtitle;
   if (arenaStageNumber) arenaStageNumber.textContent = String(next.round.number).padStart(2, '0');
   // Live tournament phase is read-only official data. Never infer completion
   // from time, animation, user votes, or the local renderer's own progression.
   for (const element of stageJourneySteps) {
     const step = Number(element.dataset.stageStep);
+    const entrants=step===next.round.number?next.round.entrantCount
+      :step===1?next.tournamentFormat?.entrants:next.tournamentFormat?.quotas?.[step-2];
+    element.querySelector('b').textContent=Number.isInteger(entrants)?String(entrants).padStart(2,'0'):'—';
+    if(step===5)element.querySelector('span').textContent=next.round.isTiebreak?'Decider':'Final';
     const state = step < next.round.number || (step===next.round.number &&
-      next.lifecycle==='tournament-result') ? 'complete' :
+      ['tournament-result','intermission'].includes(next.lifecycle)) ? 'complete' :
       step === next.round.number ? 'active' : 'locked';
     element.dataset.state = state;
     if (state==='active') element.setAttribute('aria-current','step');
@@ -638,8 +665,8 @@ function renderHud(next) {
     const windStrength = Math.round(Math.max(0,...(next.arena.windZones||[]).map(zone =>
       Math.hypot(zone.forceX||0,zone.forceY||0))));
     shell.dataset.windStrength=String(windStrength);
-    arenaThreat.textContent = next.lifecycle === 'tournament-result'
-      ? 'THE CHAMPION IS CROWNED'
+    arenaThreat.textContent = ['tournament-result','intermission'].includes(next.lifecycle)
+      ? next.result?.kind==='no-winner'?(next.result.reason==='unresolved-deadheat'?'DEAD HEAT / NO TITLE AWARDED':'NO SURVIVORS / NO TITLE AWARDED'):'THE CHAMPION IS CROWNED'
       : threatened > 0 ? `DANGER / ${threatened} COMPETITOR${threatened === 1 ? '' : 'S'} AT RISK`
       : next.round.remaining <= 4 ? 'FINAL FOUR / HIGH PRESSURE'
       : windStrength>0 ? `WIND CURRENT / FORCE ${windStrength}`
@@ -649,7 +676,8 @@ function renderHud(next) {
   shell.dataset.hudTick = String(next.tick);
   shell.dataset.hudArena = String(next.arena.id);
   shell.dataset.hudArchetype = String(next.arena.archetype);
-  cameraValue.textContent = CAMERA_LABELS[directive.mode] || directive.mode;
+  const cameraMode=renderedCamera?.cameraMode||directive.mode;
+  cameraValue.textContent = CAMERA_LABELS[cameraMode] || cameraMode;
   feedValue.textContent = shell.dataset.playback==='replay'?'REPLAY':next.lifecycle === 'quarantined' ? 'EVENT PAUSED' : 'LIVE';
 
   // The broadcast refreshes ~10x/second. Replacing every <li> on every
@@ -739,7 +767,7 @@ function renderHud(next) {
   } else {
     const noWinner=next.result?.kind==='no-winner'&&['tournament-result','intermission'].includes(next.lifecycle);
     championCard.hidden = !noWinner;
-    if(noWinner){championCard.querySelector('span').textContent='CHAMPIONSHIP RESULT';championName.textContent='No survivors';document.getElementById('champion-record').textContent='No title awarded · next event follows';}
+    if(noWinner){championCard.querySelector('span').textContent='CHAMPIONSHIP RESULT';championName.textContent=next.result.reason==='unresolved-deadheat'?'Unresolved dead heat':'No survivors';document.getElementById('champion-record').textContent='No title awarded · next event follows';}
   }
   if(championId!==null)championCard.querySelector('span').textContent='Champion';
   const seasonContext=document.getElementById('season-context');
@@ -748,19 +776,20 @@ function renderHud(next) {
 
 function describeEvent(event, next) {
   const data = event.data || {};
+  if(event.type==='championship-deadheat')return data.reason==='timeout'?'Time expired · unfinished finalists advance to sudden death.':'Exact dead heat · finalists advance to sudden death.';
   if(event.type==='qualification-deadheat')return 'Exact dead heat · declared seeded tie-break applied for the final place.';
-  if(event.type==='tournament-no-winner')return 'No survivors · championship ends without a winner.';
+  if(event.type==='tournament-no-winner')return data.reason==='unresolved-deadheat'?'Sudden-death time expired · no title awarded.':'No survivors · championship ends without a winner.';
   const marble = Number.isInteger(data.marbleId) ? next.marbles.find((candidate) => candidate.id === data.marbleId) : null;
   const identity = marble ? `#${marble.number} ${marble.name}` : 'Marble';
   if (event.type === 'marble-qualified') return `${identity} officially qualified in P${data.finishRank}.`;
   if (event.type === 'marble-eliminated') return `${identity} eliminated · ${String(data.cause || 'hazard')}.`;
   if (event.type === 'shield-recovery') return `${identity} survived a hazard with shield recovery.`;
-  if (event.type === 'marble-launched') return `${identity} blasted skyward from an electric spring bumper.`;
-  if (event.type === 'marble-pit-falling') return `${identity} plunged into the reactor shaft!`; 
+  if (event.type === 'marble-launched') return `${identity} is airborne.`;
+  if (event.type === 'marble-pit-falling') return `${identity} fell below the course.`;
   if (event.type === 'round-started') return `Round ${Number(data.roundIndex || 0) + 1} is live.`;
-  if (event.type === 'round-resolved') return `Round result locked by authority · ${String(data.resolution || 'resolved')}.`;
-  if (event.type === 'tournament-champion') return `Champion result locked: marble #${Number(data.championId) + 1}.`;
-  if (event.type === 'intermission-started') return 'Official result complete · intermission.';
+  if (event.type === 'round-resolved') return data.resolution==='quota'?'Qualification places filled.':'Round complete.';
+  if (event.type === 'tournament-champion') {const winner=next.marbles.find(m=>m.id===data.championId);return winner?`#${winner.number} ${winner.name} wins the championship.`:'Championship complete.';}
+  if (event.type === 'intermission-started') return 'Championship complete · next event shortly.';
   return event.type.replaceAll('-', ' ');
 }
 
@@ -796,7 +825,8 @@ function playNewAudio(events) {
 
 function acceptSnapshot(next) {
   if (!next || next.version !== 1 || !next.round || !next.arena || !Array.isArray(next.marbles) || !next.camera?.directive) throw new Error('invalid presentation snapshot');
-  if (snapshot && next.tick < snapshot.tick && next.lifecycle !== 'active') return;
+  if (snapshot && next.season?.id === snapshot.season?.id &&
+      (next.runIndex < snapshot.runIndex || next.runIndex === snapshot.runIndex && next.tick < snapshot.tick)) return;
   const discontinuity = snapshot && (next.tick < snapshot.tick || next.arena.id !== snapshot.arena.id);
   if (discontinuity) {
     previousSnapshot = null;
@@ -814,9 +844,12 @@ function acceptSnapshot(next) {
   playNewAudio(next.events || []);
 }
 
+let snapshotRequestPending = false;
 async function refreshSnapshot() {
+  if(snapshotRequestPending)return;
+  snapshotRequestPending=true;
   try {
-    const response = await fetch('/api/snapshot', { cache: 'no-store' });
+    const response = await fetch('/api/snapshot', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
     if (!response.ok) throw new Error(`snapshot ${response.status}`);
     const next = await response.json();
     acceptSnapshot(next);
@@ -825,6 +858,8 @@ async function refreshSnapshot() {
   } catch {
     connection.textContent = 'Connection lost';
     connection.className = 'status-pill error';
+  } finally {
+    snapshotRequestPending=false;
   }
 }
 

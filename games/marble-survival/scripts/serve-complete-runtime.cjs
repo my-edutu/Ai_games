@@ -4,13 +4,14 @@ const crypto = require('node:crypto');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const STATIC_ROOT = path.resolve(__dirname, '../public/complete-runtime');
 const THREE_BUILD_ROOT = path.dirname(require.resolve('three'));
 const VENDOR_MODULES = new Set(['three.module.js', 'three.core.js']);
 const COMPILED_RUNTIME = path.resolve(__dirname, '../../../dist/games/marble-survival/src/index.js');
 const DEFAULT_CHECKPOINT_PATH = path.resolve(__dirname, '../.runtime/season.json');
-const REPLAY_SAMPLE_TICKS = 4;
+const REPLAY_SAMPLE_TICKS = 1;
 const SECURITY_HEADERS = Object.freeze({
   'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
   'cross-origin-opener-policy': 'same-origin',
@@ -51,6 +52,35 @@ function json(response, status, payload, extraHeaders = {}) {
     'content-type': 'application/json; charset=utf-8',
   });
   response.end(JSON.stringify(payload));
+}
+
+const replayDeliveryCache = new WeakMap();
+function deliverReplay(request, response, replay) {
+  if (!replay.available) return json(response, 200, replay);
+  let encoded = replayDeliveryCache.get(replay);
+  if (!encoded) {
+    // Retain the full source ring on the server. Deliver the real event and its
+    // immediate approach, not sixteen seconds the director cannot play.
+    const eventIndex = replay.frames.findIndex(frame => frame.tick > replay.highlight.tick);
+    if(eventIndex<0)return json(response,200,{...replay,available:false,firstTick:null,lastTick:null,highlight:null,frames:[],reason:'missing-post-event-frame'});
+    let lastIndex = eventIndex;
+    while (lastIndex + 1 < replay.frames.length && replay.frames[lastIndex + 1].tick <= replay.highlight.tick + 12) lastIndex += 1;
+    const clipFrameBudget = Math.ceil(replay.tickRate * 1.75 / replay.sampleEveryTicks) + 1;
+    const frames = replay.frames.slice(Math.max(0, lastIndex - clipFrameBudget + 1), lastIndex + 1);
+    if(replay.highlight.type==='marble-eliminated'&&replay.highlight.tick-frames[0].tick<Math.ceil(replay.tickRate*.4))
+      return json(response,200,{...replay,available:false,firstTick:null,lastTick:null,highlight:null,frames:[],reason:'insufficient-elimination-preroll'});
+    const payload = { ...replay, sourceFirstTick: replay.firstTick, sourceLastTick: replay.lastTick,
+      recordedFrameCount: replay.frames.length, firstTick: frames[0].tick, lastTick: frames.at(-1).tick, frames };
+    const plain = Buffer.from(JSON.stringify(payload));
+    encoded = { plain, gzip: zlib.gzipSync(plain, { level: 1 }) };
+    replayDeliveryCache.set(replay, encoded);
+  }
+  const gzip = /(?:^|,)\s*gzip(?:\s*;\s*q=(?!0(?:\.0*)?(?:\s|,|$))[\d.]+)?\s*(?:,|$)/i.test(String(request.headers['accept-encoding'] || ''));
+  const data = gzip ? encoded.gzip : encoded.plain;
+  response.writeHead(200, { ...SECURITY_HEADERS, 'cache-control': 'no-store',
+    'content-type': 'application/json; charset=utf-8', 'content-length': data.length,
+    vary: 'Accept-Encoding', ...(gzip ? { 'content-encoding': 'gzip' } : {}) });
+  response.end(data);
 }
 
 function text(response, status, payload, contentType = 'text/plain; charset=utf-8') {
@@ -246,7 +276,7 @@ function createRuntime(options = {}) {
   }
 
   function roundKey() {
-    return `${authority.state.season.id}:${authority.state.runIndex}:${authority.state.roundIndex}`;
+    return `${authority.state.season.id}:${authority.state.runIndex}:${authority.state.roundIndex}:${authority.state.championshipHeat ?? 1}`;
   }
 
   function resetReplay() {
@@ -267,10 +297,12 @@ function createRuntime(options = {}) {
       const finish = event.type === 'marble-qualified' && snapshot.round.mode === 'race'
         && Number.isFinite(event.data?.crossingFraction);
       const contact = event.type === 'physics-contact' && Number(event.data?.impulse) >= 80;
-      if (!finish && !contact) continue;
+      const elimination = event.type === 'marble-eliminated' && ['fell-off','pit','kill-zone'].includes(event.data?.cause)
+        && replayFrames.length > 1 && replayFrames[0].tick <= event.tick - Math.ceil(authority.config.tickRate * 0.4);
+      if (!finish && !contact && !elimination) continue;
       // A small allowlist keeps the replay envelope as public as its frames.
       const data = {};
-      for (const key of ['marbleId', 'otherMarbleId', 'colliderId', 'kind', 'impulse', 'finishRank', 'crossingFraction']) {
+      for (const key of ['marbleId', 'otherMarbleId', 'colliderId', 'kind', 'impulse', 'finishRank', 'crossingFraction', 'cause', 'hazardId']) {
         const value = event.data?.[key];
         if (typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value))) data[key] = value;
       }
@@ -285,8 +317,9 @@ function createRuntime(options = {}) {
     const firstTick = replayFrames[0]?.tick;
     while (replayHighlights.length && replayHighlights[0].tick < firstTick) replayHighlights.shift();
     if (replayWindowOpen() && replayFrames.length >= 2) {
-      const eligible = replayHighlights.filter(event => event.tick >= firstTick && event.tick <= snapshot.tick);
-      const highlight = eligible.findLast(event => event.type === 'marble-qualified')
+      const eligible = replayHighlights.filter(event => event.tick >= firstTick && event.tick <= snapshot.tick
+        && (event.type!=='marble-eliminated'||event.tick-firstTick>=Math.ceil(authority.config.tickRate*.4)));
+      const highlight = eligible.findLast(event => event.type === 'marble-qualified' || event.type === 'marble-eliminated')
         ?? eligible.slice().sort((left, right) => right.data.impulse - left.data.impulse || right.tick - left.tick)[0];
       if (!highlight) return;
       sealedReplay = Object.freeze({
@@ -297,6 +330,7 @@ function createRuntime(options = {}) {
         championId: snapshot.camera.championId,
         runIndex: authority.state.runIndex,
         roundIndex: authority.state.roundIndex,
+        heatNumber: authority.state.championshipHeat ?? 1,
         tickRate: authority.config.tickRate,
         sampleEveryTicks: REPLAY_SAMPLE_TICKS,
         firstTick,
@@ -362,6 +396,7 @@ function createRuntime(options = {}) {
       seasonId: authority.state.season.id,
       runIndex: authority.state.runIndex,
       roundIndex: authority.state.roundIndex,
+      heatNumber: authority.state.championshipHeat ?? 1,
       tickRate: authority.config.tickRate,
       sampleEveryTicks: REPLAY_SAMPLE_TICKS,
       firstTick: null,
@@ -485,7 +520,7 @@ function createServer(options = {}) {
     const url = new URL(request.url || '/', origin);
     try {
       if (request.method === 'GET' && url.pathname === '/api/snapshot') return json(response, 200, runtime.currentSnapshot());
-      if (request.method === 'GET' && url.pathname === '/api/replay') return json(response, 200, runtime.currentReplay());
+      if (request.method === 'GET' && url.pathname === '/api/replay') return deliverReplay(request, response, runtime.currentReplay());
       if (request.method === 'GET' && url.pathname === '/api/events') return json(response, 200, { events: runtime.publicEvents() });
       if (request.method === 'GET' && url.pathname === '/api/health') return json(response, 200, runtime.health());
       if (request.method === 'GET' && url.pathname === '/api/metrics') {

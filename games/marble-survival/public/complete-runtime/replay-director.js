@@ -8,6 +8,7 @@
   if (!root.document || typeof root.addEventListener !== 'function') return;
   const director = api.createReplayDirector({
     now: () => root.performance.now(),
+    canPlay: () => Boolean(root.document.querySelector('.broadcast-shell.webgl-ready')),
     fetchReplay: async signal => {
       const response = await root.fetch('/api/replay', { cache: 'no-store', signal });
       if (!response.ok) throw new Error('Replay unavailable');
@@ -36,22 +37,24 @@
   }
 
   function identity(snapshot) {
-    return `${snapshot?.season?.id ?? ''}:${snapshot?.runIndex}:${snapshot?.round?.index}`;
+    return `${snapshot?.season?.id ?? ''}:${snapshot?.runIndex}:${snapshot?.round?.index}:${snapshot?.round?.heatNumber ?? 1}`;
   }
 
   function validSource(replay, live) {
     if (!replay || replay.version !== 1 || replay.available !== true
       || replay.runIndex !== live.runIndex || replay.roundIndex !== live.round.index
+      || (replay.heatNumber ?? 1) !== (live.round.heatNumber ?? 1)
       || replay.seasonId !== live.season?.id || !Number.isInteger(replay.tickRate)
-      || replay.tickRate < 20 || replay.tickRate > 120 || replay.sampleEveryTicks !== 4
+      || replay.tickRate < 20 || replay.tickRate > 120 || ![1,4].includes(replay.sampleEveryTicks)
       || !Array.isArray(replay.frames) || replay.frames.length < 2 || replay.frames.length > 240) return false;
     const event = replay.highlight;
     if (!event || !Number.isSafeInteger(event.tick) || !Number.isSafeInteger(event.seq)
       || !(event.type === 'marble-qualified' && Number.isFinite(event.data?.crossingFraction)
-        || event.type === 'physics-contact' && Number(event.data?.impulse) >= 80)) return false;
+        || event.type === 'physics-contact' && Number(event.data?.impulse) >= 80
+        || event.type === 'marble-eliminated' && ['fell-off','pit','kill-zone'].includes(event.data?.cause))) return false;
     const frames = replay.frames;
     if (replay.firstTick !== frames[0].tick || replay.lastTick !== frames.at(-1).tick
-      || event.tick < replay.firstTick || event.tick > replay.lastTick) return false;
+      || event.tick < replay.firstTick || event.tick >= replay.lastTick) return false;
     let previousTick = -1;
     for (const frame of frames) {
       if (!frame || frame.version !== 1 || identity(frame) !== identity(live)
@@ -67,23 +70,35 @@
     const tickBudget = Math.floor(durationBudget * replay.tickRate / 1000) - replay.sampleEveryTicks;
     if (tickBudget <= 0) return null;
     const eventTick = replay.highlight.tick;
-    const eventFrame = replay.frames.findIndex(frame => frame.tick >= eventTick);
+    // A physics/rules event stamped T is reflected in the completed state T+1.
+    // A short clip must show that actual post-event state, not stop on T.
+    const eventFrame = replay.frames.findIndex(frame => frame.tick > eventTick);
     if (eventFrame < 0) return null;
     let lastIndex = eventFrame;
     while (lastIndex + 1 < replay.frames.length && replay.frames[lastIndex + 1].tick <= eventTick + 12) lastIndex += 1;
+    const minimumPreRollTicks=replay.highlight.type==='marble-eliminated'?Math.ceil(replay.tickRate*.4):0;
+    if(minimumPreRollTicks){
+      const requiredIndex=replay.frames.findLastIndex(frame=>frame.tick<=eventTick-minimumPreRollTicks);
+      if(requiredIndex<0)return null;
+      // The shown clip must retain the physical approach. Give up post-roll
+      // before shortening that approach to fit the remaining result window.
+      const latestAllowedTick=replay.frames[requiredIndex].tick+tickBudget;
+      while(lastIndex>eventFrame&&replay.frames[lastIndex].tick>latestAllowedTick)lastIndex--;
+      if(replay.frames[lastIndex].tick>latestAllowedTick)return null;
+    }
     const lastTick = replay.frames[lastIndex].tick;
     const firstIndex = replay.frames.findIndex(frame => frame.tick >= lastTick - tickBudget);
     const frames = replay.frames.slice(firstIndex, lastIndex + 1);
     const firstTick = frames[0]?.tick;
-    if (frames.length < 2 || firstTick > eventTick) return null;
+    if (frames.length < 2 || firstTick > eventTick || eventTick-firstTick<minimumPreRollTicks) return null;
     const durationMs = (lastTick - firstTick + replay.sampleEveryTicks) * 1000 / replay.tickRate;
     if (durationMs < MIN_CLIP_MS || durationMs > durationBudget + 0.001) return null;
     freezeTree(frames);
-    return { frames, firstTick, lastTick, durationMs, tickRate: replay.tickRate,
+    return { frames, firstTick, lastTick, durationMs, tickRate: replay.tickRate, highlight: freezeTree(replay.highlight),
       runIndex: replay.runIndex, roundIndex: replay.roundIndex };
   }
 
-  function createReplayDirector({ now = () => performance.now(), fetchReplay, onState = () => {} } = {}) {
+  function createReplayDirector({ now = () => performance.now(), fetchReplay, canPlay = () => true, onState = () => {} } = {}) {
     let live = null;
     let liveKey = null;
     let attemptedKey = null;
@@ -112,7 +127,7 @@
 
     function getFrame(at = now()) {
       if (!clip) return null;
-      if (!live || !HOLD_LIFECYCLES.has(live.lifecycle) || at >= clip.endsAt || at >= deadline - RETURN_MARGIN_MS) {
+      if (!canPlay() || !live || !HOLD_LIFECYCLES.has(live.lifecycle) || at >= clip.endsAt || at >= deadline - RETURN_MARGIN_MS) {
         cancel('returned-live');
         return null;
       }
@@ -123,7 +138,7 @@
         if (frame.tick > targetTick) break;
         snapshot = frame;
       }
-      return Object.freeze({ snapshot, label: 'REPLAY', runIndex: clip.runIndex, roundIndex: clip.roundIndex,
+      return Object.freeze({ snapshot, label: 'REPLAY', highlight: clip.highlight, runIndex: clip.runIndex, roundIndex: clip.roundIndex,
         sourceTick: snapshot.tick, firstTick: clip.firstTick, lastTick: clip.lastTick,
         progress: Math.min(1, elapsed / clip.durationMs) });
     }
@@ -138,6 +153,7 @@
         liveKey = key;
       }
       live = snapshot;
+      if (!canPlay()) { cancel('renderer-unavailable'); return; }
       const remaining = Number(snapshot.broadcast?.playbackRemainingTicks);
       const tickRate = Number(snapshot.broadcast?.tickRate);
       if (!HOLD_LIFECYCLES.has(snapshot.lifecycle) || snapshot.round.introRemaining > 0
@@ -158,7 +174,7 @@
       pendingRequest = request;
       try {
         const replay = await fetchReplay(request.signal);
-        if (requestGeneration !== generation || key !== liveKey || !HOLD_LIFECYCLES.has(live.lifecycle)
+        if (!canPlay() || requestGeneration !== generation || key !== liveKey || !HOLD_LIFECYCLES.has(live.lifecycle)
           || !validSource(replay, live)) return;
         const startedAt = now();
         const selected = chooseClip(replay, deadline - startedAt - RETURN_MARGIN_MS);

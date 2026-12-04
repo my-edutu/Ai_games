@@ -66,7 +66,7 @@ test('server attaches one deterministic camera directive to the presentation sna
 });
 
 test('presentation replay seals only after official champion adjudication and never mutates live authority', () => {
-  const runtime = createRuntime({ seed: 'server-replay-v5', replayFrameCap: 6,
+  const runtime = createRuntime({ seed: 'server-replay-v5', replayFrameCap: 240,
     config: { rosterSize: 8, roundQuotas: [4, 3, 2, 2, 1], roundIntroTicks: 0,
       roundResultTicks: 0, roundTimeoutTicks: 1800, intermissionTicks: 3 } });
 
@@ -90,9 +90,9 @@ test('presentation replay seals only after official champion adjudication and ne
   assert.equal(finalSnapshot.camera.championId, champion.id);
   assert.equal(replay.available, true);
   assert.equal(replay.championId, champion.id);
-  assert.ok(replay.frames.length >= 2 && replay.frames.length <= 6);
+  assert.ok(replay.frames.length >= 2 && replay.frames.length <= 240);
   assert.equal(replay.frames.at(-1).camera.championId, champion.id, 'sealed replay must end on the official champion snapshot');
-  assert.ok(replay.highlight.type === 'marble-qualified' || replay.highlight.type === 'physics-contact');
+  assert.ok(['marble-qualified','physics-contact','marble-eliminated'].includes(replay.highlight.type));
   assert.equal(JSON.stringify(replay).includes('server-replay-v5'), false, 'replay payload must contain presentation data only');
   assert.equal(JSON.stringify(runtime.authority.state), authorityBeforeReplayRead, 'reading/sealing replay must not mutate authority state');
 

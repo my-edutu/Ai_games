@@ -1,0 +1,1501 @@
+{
+  "sourceCommit": "25a278d75959358784dbd0aa88925b1f4d8cf36c",
+  "sourceDirty": true,
+  "compiledHashes": {
+    "physics/solver.js": "513724c255ccde6bae8b19ab86d5fd3077cdc78774fd927d86e15270f908dbdb",
+    "physics/continuous.js": "3cb591f4143db4a38742c128929786b9f4cec05bf82a05278c4b8fb49b1374fb",
+    "physics/collision-geometry.js": "bbbb51dd5e8ab9d13538567ca8e5608f763e02ab9dc044c288bc74c295102a6f",
+    "physics/course.js": "7bf34f014afc2f720042990104ff0142e45f83d64b54815652c420ce697d0dcf",
+    "rules/tournament.js": "1e4b6108fa80cab6b46aa8ef1cfddf3787de173e5d695925a68fbc711658eeed",
+    "runtime/run.js": "9af470331c2f2420db7953f39facc4b429157f780b48033fc7002e4e3094a53e",
+    "generation/arena.js": "4160db789d62f3fc3e3f8d0431f21384f90b1a24fbda88234217f8ea36b62dac"
+  },
+  "host": {
+    "platform": "linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpuCount": 9,
+    "memoryBytes": 10451402752,
+    "node": "v24.22.3"
+  },
+  "method": {
+    "clock": "performance.now()",
+    "percentiles": "nearest rank",
+    "profile": "unchanged production configuration except requested roster size",
+    "physics": "Duration of the real stepMarblePhysics call, including its validation and contact resolution.",
+    "authority": "Duration of MarbleRuntime.step for active physics intervals, including policy, physics and rules.",
+    "memory": "Process memory includes this measurement harness, duration arrays and any retained evidence.",
+    "concurrency": "Background activity is not controlled by this script; record it separately for a target-host benchmark."
+  },
+  "limitations": [
+    "No renderer or browser is measured.",
+    "One tournament per population is diagnostic, not a fairness campaign or unattended soak.",
+    "A completed result does not establish collision correctness or visual quality."
+  ],
+  "rows": [
+    {
+      "rosterSize": 8,
+      "seed": "marble-candidate04-host-cpu-20261204:8",
+      "config": {
+        "rosterSize": 8,
+        "tickRate": 60,
+        "roundQuotas": [
+          4,
+          2,
+          1,
+          1,
+          1
+        ],
+        "roundIntroTicks": 180,
+        "roundResultTicks": 150,
+        "roundTimeoutTicks": 3600,
+        "intermissionTicks": 240,
+        "worldWidth": 24000,
+        "worldHeight": 96000,
+        "marbleRadius": 280,
+        "maxSpeed": 360,
+        "baseAcceleration": 24,
+        "gravityPerTick": 3,
+        "maxVerticalSpeed": 480,
+        "frictionPermille": 999,
+        "worldRestitutionPermille": 820,
+        "marbleRestitutionPermille": 860,
+        "penetrationTolerance": 4,
+        "maxSubsteps": 4,
+        "collisionIterations": 2,
+        "maxContactsPerTick": 512,
+        "maxColliders": 96,
+        "maxEventHistory": 2048,
+        "noProgressTicks": 600,
+        "decisionInterval": 4,
+        "profile": "standard"
+      },
+      "steps": 5957,
+      "wallMs": 2154.3995659999996,
+      "lifecycle": "tournament-result",
+      "result": {
+        "kind": "champion",
+        "championId": 5,
+        "tournamentTicks": 5353,
+        "recordCategory": "standard"
+      },
+      "issue": null,
+      "completed": true,
+      "physicsMs": {
+        "count": 4453,
+        "p50": 0.22264500000005683,
+        "p95": 1.1840730000000121,
+        "p99": 2.548567000000048,
+        "max": 20.367511000000007,
+        "mean": 0.41198347136761726
+      },
+      "authorityMs": {
+        "count": 4453,
+        "p50": 0.27862999999979365,
+        "p95": 1.299876999999924,
+        "p99": 2.788878000000011,
+        "max": 25.26550900000001,
+        "mean": 0.47914815966763974
+      },
+      "eventCounts": {
+        "initialized": 1,
+        "round-started": 5,
+        "round-live": 5,
+        "physics-contact": 6584,
+        "checkpoint-reached": 42,
+        "marble-qualified": 6,
+        "round-resolved": 5,
+        "marble-eliminated": 1,
+        "tournament-champion": 1
+      },
+      "stages": [
+        {
+          "round": 0,
+          "heat": 1,
+          "title": "Harbour Descent",
+          "entrants": 8,
+          "startedAtTick": 0
+        },
+        {
+          "round": 1,
+          "heat": 1,
+          "title": "Clockwork Causeway",
+          "entrants": 4,
+          "startedAtTick": 1675
+        },
+        {
+          "round": 2,
+          "heat": 1,
+          "title": "Tidal Observatory",
+          "entrants": 2,
+          "startedAtTick": 3827
+        },
+        {
+          "round": 3,
+          "heat": 1,
+          "title": "Skybridge Knockout",
+          "entrants": 1,
+          "startedAtTick": 4991
+        },
+        {
+          "round": 4,
+          "heat": 1,
+          "title": "Crown Confluence",
+          "entrants": 1,
+          "startedAtTick": 5172
+        }
+      ],
+      "rounds": [
+        {
+          "roundIndex": 0,
+          "roundNumber": 1,
+          "qualifierIds": [
+            4,
+            1,
+            2,
+            5
+          ],
+          "eliminatedIds": [
+            0,
+            3,
+            6,
+            7
+          ],
+          "resolution": "quota",
+          "durationTicks": 1675
+        },
+        {
+          "roundIndex": 1,
+          "roundNumber": 2,
+          "qualifierIds": [
+            5,
+            1
+          ],
+          "eliminatedIds": [
+            2,
+            4
+          ],
+          "resolution": "quota",
+          "durationTicks": 2152
+        },
+        {
+          "roundIndex": 2,
+          "roundNumber": 3,
+          "qualifierIds": [
+            5
+          ],
+          "eliminatedIds": [
+            1
+          ],
+          "resolution": "last-standing",
+          "durationTicks": 1164
+        },
+        {
+          "roundIndex": 3,
+          "roundNumber": 4,
+          "qualifierIds": [
+            5
+          ],
+          "eliminatedIds": [],
+          "resolution": "last-standing",
+          "durationTicks": 181
+        },
+        {
+          "roundIndex": 4,
+          "roundNumber": 5,
+          "qualifierIds": [
+            5
+          ],
+          "eliminatedIds": [],
+          "resolution": "last-standing",
+          "durationTicks": 181
+        }
+      ],
+      "checksum": "ab591cf8",
+      "memory": [
+        {
+          "step": 600,
+          "active": 8,
+          "rss": 73826304,
+          "heapTotal": 29937664,
+          "heapUsed": 19797880,
+          "external": 4109355,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 1200,
+          "active": 8,
+          "rss": 92532736,
+          "heapTotal": 48025600,
+          "heapUsed": 27555632,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 1800,
+          "active": 0,
+          "rss": 93188096,
+          "heapTotal": 48287744,
+          "heapUsed": 22667232,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 2400,
+          "active": 4,
+          "rss": 94461952,
+          "heapTotal": 48287744,
+          "heapUsed": 17364992,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 3000,
+          "active": 4,
+          "rss": 96186368,
+          "heapTotal": 48812032,
+          "heapUsed": 25124512,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 3600,
+          "active": 4,
+          "rss": 96174080,
+          "heapTotal": 49074176,
+          "heapUsed": 21955616,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 4200,
+          "active": 2,
+          "rss": 96305152,
+          "heapTotal": 49598464,
+          "heapUsed": 22035920,
+          "external": 4109395,
+          "arrayBuffers": 212151
+        },
+        {
+          "step": 4800,
+          "active": 2,
+          "rss": 109936640,
+          "heapTotal": 50647040,
+          "heapUsed": 31445768,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 5400,
+          "active": 0,
+          "rss": 111378432,
+          "heapTotal": 50909184,
+          "heapUsed": 30278360,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        }
+      ],
+      "checkpointRestored": true,
+      "continuationMatches": true,
+      "ledgerReconciles": true
+    },
+    {
+      "rosterSize": 16,
+      "seed": "marble-candidate04-host-cpu-20261204:16",
+      "config": {
+        "rosterSize": 16,
+        "tickRate": 60,
+        "roundQuotas": [
+          8,
+          4,
+          2,
+          1,
+          1
+        ],
+        "roundIntroTicks": 180,
+        "roundResultTicks": 150,
+        "roundTimeoutTicks": 3600,
+        "intermissionTicks": 240,
+        "worldWidth": 24000,
+        "worldHeight": 96000,
+        "marbleRadius": 280,
+        "maxSpeed": 360,
+        "baseAcceleration": 24,
+        "gravityPerTick": 3,
+        "maxVerticalSpeed": 480,
+        "frictionPermille": 999,
+        "worldRestitutionPermille": 820,
+        "marbleRestitutionPermille": 860,
+        "penetrationTolerance": 4,
+        "maxSubsteps": 4,
+        "collisionIterations": 2,
+        "maxContactsPerTick": 512,
+        "maxColliders": 96,
+        "maxEventHistory": 2048,
+        "noProgressTicks": 600,
+        "decisionInterval": 4,
+        "profile": "standard"
+      },
+      "steps": 10228,
+      "wallMs": 10606.594256,
+      "lifecycle": "tournament-result",
+      "result": {
+        "kind": "champion",
+        "championId": 3,
+        "tournamentTicks": 9624,
+        "recordCategory": "standard"
+      },
+      "issue": null,
+      "completed": true,
+      "physicsMs": {
+        "count": 8724,
+        "p50": 0.30418699999972887,
+        "p95": 4.107183000000077,
+        "p99": 8.852126000000226,
+        "max": 68.06626400000096,
+        "mean": 1.081699822099953
+      },
+      "authorityMs": {
+        "count": 8724,
+        "p50": 0.38374800000019604,
+        "p95": 4.4368899999999485,
+        "p99": 9.578298999999788,
+        "max": 68.26969300000019,
+        "mean": 1.2114435935350627
+      },
+      "eventCounts": {
+        "initialized": 1,
+        "round-started": 5,
+        "round-live": 5,
+        "physics-contact": 19485,
+        "checkpoint-reached": 85,
+        "marble-qualified": 12,
+        "round-resolved": 5,
+        "marble-eliminated": 2,
+        "tournament-champion": 1
+      },
+      "stages": [
+        {
+          "round": 0,
+          "heat": 1,
+          "title": "Harbour Descent",
+          "entrants": 16,
+          "startedAtTick": 0
+        },
+        {
+          "round": 1,
+          "heat": 1,
+          "title": "Clockwork Causeway",
+          "entrants": 8,
+          "startedAtTick": 2572
+        },
+        {
+          "round": 2,
+          "heat": 1,
+          "title": "Tidal Observatory",
+          "entrants": 4,
+          "startedAtTick": 4447
+        },
+        {
+          "round": 3,
+          "heat": 1,
+          "title": "Skybridge Knockout",
+          "entrants": 2,
+          "startedAtTick": 5843
+        },
+        {
+          "round": 4,
+          "heat": 1,
+          "title": "Crown Confluence",
+          "entrants": 1,
+          "startedAtTick": 9443
+        }
+      ],
+      "rounds": [
+        {
+          "roundIndex": 0,
+          "roundNumber": 1,
+          "qualifierIds": [
+            3,
+            12,
+            15,
+            11,
+            5,
+            0,
+            7,
+            1
+          ],
+          "eliminatedIds": [
+            2,
+            4,
+            6,
+            8,
+            9,
+            10,
+            13,
+            14
+          ],
+          "resolution": "quota",
+          "durationTicks": 2572
+        },
+        {
+          "roundIndex": 1,
+          "roundNumber": 2,
+          "qualifierIds": [
+            5,
+            11,
+            7,
+            3
+          ],
+          "eliminatedIds": [
+            0,
+            1,
+            12,
+            15
+          ],
+          "resolution": "quota",
+          "durationTicks": 1875
+        },
+        {
+          "roundIndex": 2,
+          "roundNumber": 3,
+          "qualifierIds": [
+            3,
+            5
+          ],
+          "eliminatedIds": [
+            7,
+            11
+          ],
+          "resolution": "last-standing",
+          "durationTicks": 1396
+        },
+        {
+          "roundIndex": 3,
+          "roundNumber": 4,
+          "qualifierIds": [
+            3
+          ],
+          "eliminatedIds": [
+            5
+          ],
+          "resolution": "timeout",
+          "durationTicks": 3600
+        },
+        {
+          "roundIndex": 4,
+          "roundNumber": 5,
+          "qualifierIds": [
+            3
+          ],
+          "eliminatedIds": [],
+          "resolution": "last-standing",
+          "durationTicks": 181
+        }
+      ],
+      "checksum": "2790bf34",
+      "memory": [
+        {
+          "step": 600,
+          "active": 16,
+          "rss": 140566528,
+          "heapTotal": 87347200,
+          "heapUsed": 32240096,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1200,
+          "active": 16,
+          "rss": 141238272,
+          "heapTotal": 87871488,
+          "heapUsed": 48114720,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1800,
+          "active": 16,
+          "rss": 141369344,
+          "heapTotal": 88395776,
+          "heapUsed": 42793240,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 2400,
+          "active": 10,
+          "rss": 141598720,
+          "heapTotal": 88395776,
+          "heapUsed": 28375440,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3000,
+          "active": 8,
+          "rss": 141410304,
+          "heapTotal": 88657920,
+          "heapUsed": 35729552,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3600,
+          "active": 8,
+          "rss": 141410304,
+          "heapTotal": 88920064,
+          "heapUsed": 33023424,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4200,
+          "active": 7,
+          "rss": 141545472,
+          "heapTotal": 88920064,
+          "heapUsed": 42071496,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4800,
+          "active": 4,
+          "rss": 141623296,
+          "heapTotal": 88920064,
+          "heapUsed": 44288608,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 5400,
+          "active": 4,
+          "rss": 142016512,
+          "heapTotal": 89444352,
+          "heapUsed": 29342984,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6000,
+          "active": 3,
+          "rss": 142147584,
+          "heapTotal": 89444352,
+          "heapUsed": 34021232,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6600,
+          "active": 2,
+          "rss": 142278656,
+          "heapTotal": 89444352,
+          "heapUsed": 50348744,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7200,
+          "active": 2,
+          "rss": 142659584,
+          "heapTotal": 89706496,
+          "heapUsed": 36455008,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7800,
+          "active": 2,
+          "rss": 143925248,
+          "heapTotal": 89968640,
+          "heapUsed": 39771328,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 8400,
+          "active": 2,
+          "rss": 143126528,
+          "heapTotal": 89968640,
+          "heapUsed": 32787048,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9000,
+          "active": 2,
+          "rss": 165408768,
+          "heapTotal": 157339648,
+          "heapUsed": 76821048,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9600,
+          "active": 2,
+          "rss": 210759680,
+          "heapTotal": 157339648,
+          "heapUsed": 75080224,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 10200,
+          "active": 1,
+          "rss": 210759680,
+          "heapTotal": 157339648,
+          "heapUsed": 74923808,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        }
+      ],
+      "checkpointRestored": true,
+      "continuationMatches": true,
+      "ledgerReconciles": true
+    },
+    {
+      "rosterSize": 32,
+      "seed": "marble-candidate04-host-cpu-20261204:32",
+      "config": {
+        "rosterSize": 32,
+        "tickRate": 60,
+        "roundQuotas": [
+          16,
+          8,
+          4,
+          2,
+          1
+        ],
+        "roundIntroTicks": 180,
+        "roundResultTicks": 150,
+        "roundTimeoutTicks": 3600,
+        "intermissionTicks": 240,
+        "worldWidth": 24000,
+        "worldHeight": 96000,
+        "marbleRadius": 280,
+        "maxSpeed": 360,
+        "baseAcceleration": 24,
+        "gravityPerTick": 3,
+        "maxVerticalSpeed": 480,
+        "frictionPermille": 999,
+        "worldRestitutionPermille": 820,
+        "marbleRestitutionPermille": 860,
+        "penetrationTolerance": 4,
+        "maxSubsteps": 4,
+        "collisionIterations": 2,
+        "maxContactsPerTick": 512,
+        "maxColliders": 96,
+        "maxEventHistory": 2048,
+        "noProgressTicks": 600,
+        "decisionInterval": 4,
+        "profile": "standard"
+      },
+      "steps": 10271,
+      "wallMs": 34368.628417,
+      "lifecycle": "tournament-result",
+      "result": {
+        "kind": "champion",
+        "championId": 16,
+        "tournamentTicks": 9667,
+        "recordCategory": "standard"
+      },
+      "issue": null,
+      "completed": true,
+      "physicsMs": {
+        "count": 8767,
+        "p50": 0.803780000002007,
+        "p95": 14.853240000000369,
+        "p99": 32.283831000000646,
+        "max": 150.25639099999535,
+        "mean": 3.6252417953690026
+      },
+      "authorityMs": {
+        "count": 8767,
+        "p50": 1.0532850000017788,
+        "p95": 15.50059500000134,
+        "p99": 33.39540300000044,
+        "max": 154.2041539999991,
+        "mean": 3.9143957027489487
+      },
+      "eventCounts": {
+        "initialized": 1,
+        "round-started": 5,
+        "round-live": 5,
+        "physics-contact": 38045,
+        "checkpoint-reached": 178,
+        "marble-qualified": 25,
+        "round-resolved": 5,
+        "marble-eliminated": 6,
+        "marble-pit-falling": 2,
+        "tournament-champion": 1
+      },
+      "stages": [
+        {
+          "round": 0,
+          "heat": 1,
+          "title": "Harbour Descent",
+          "entrants": 32,
+          "startedAtTick": 0
+        },
+        {
+          "round": 1,
+          "heat": 1,
+          "title": "Clockwork Causeway",
+          "entrants": 16,
+          "startedAtTick": 2532
+        },
+        {
+          "round": 2,
+          "heat": 1,
+          "title": "Tidal Observatory",
+          "entrants": 8,
+          "startedAtTick": 4949
+        },
+        {
+          "round": 3,
+          "heat": 1,
+          "title": "Skybridge Knockout",
+          "entrants": 4,
+          "startedAtTick": 5935
+        },
+        {
+          "round": 4,
+          "heat": 1,
+          "title": "Crown Confluence",
+          "entrants": 2,
+          "startedAtTick": 7515
+        }
+      ],
+      "rounds": [
+        {
+          "roundIndex": 0,
+          "roundNumber": 1,
+          "qualifierIds": [
+            14,
+            25,
+            11,
+            3,
+            18,
+            28,
+            12,
+            22,
+            16,
+            15,
+            23,
+            4,
+            7,
+            0,
+            30,
+            21
+          ],
+          "eliminatedIds": [
+            1,
+            2,
+            5,
+            6,
+            8,
+            9,
+            10,
+            13,
+            17,
+            19,
+            20,
+            24,
+            26,
+            27,
+            29,
+            31
+          ],
+          "resolution": "quota",
+          "durationTicks": 2532
+        },
+        {
+          "roundIndex": 1,
+          "roundNumber": 2,
+          "qualifierIds": [
+            15,
+            18,
+            4,
+            3,
+            16,
+            22,
+            21,
+            7
+          ],
+          "eliminatedIds": [
+            0,
+            11,
+            12,
+            14,
+            23,
+            25,
+            28,
+            30
+          ],
+          "resolution": "quota",
+          "durationTicks": 2417
+        },
+        {
+          "roundIndex": 2,
+          "roundNumber": 3,
+          "qualifierIds": [
+            4,
+            18,
+            21,
+            16
+          ],
+          "eliminatedIds": [
+            3,
+            7,
+            15,
+            22
+          ],
+          "resolution": "last-standing",
+          "durationTicks": 986
+        },
+        {
+          "roundIndex": 3,
+          "roundNumber": 4,
+          "qualifierIds": [
+            16,
+            21
+          ],
+          "eliminatedIds": [
+            4,
+            18
+          ],
+          "resolution": "last-standing",
+          "durationTicks": 1580
+        },
+        {
+          "roundIndex": 4,
+          "roundNumber": 5,
+          "qualifierIds": [
+            16
+          ],
+          "eliminatedIds": [
+            21
+          ],
+          "resolution": "quota",
+          "durationTicks": 2152
+        }
+      ],
+      "checksum": "d8cba547",
+      "memory": [
+        {
+          "step": 600,
+          "active": 32,
+          "rss": 213987328,
+          "heapTotal": 159961088,
+          "heapUsed": 76340016,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1200,
+          "active": 32,
+          "rss": 214126592,
+          "heapTotal": 160747520,
+          "heapUsed": 35346312,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1800,
+          "active": 26,
+          "rss": 214712320,
+          "heapTotal": 161271808,
+          "heapUsed": 44424408,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 2400,
+          "active": 18,
+          "rss": 214712320,
+          "heapTotal": 162058240,
+          "heapUsed": 71171776,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3000,
+          "active": 16,
+          "rss": 215269376,
+          "heapTotal": 162320384,
+          "heapUsed": 71467464,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3600,
+          "active": 16,
+          "rss": 215662592,
+          "heapTotal": 162320384,
+          "heapUsed": 68260744,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4200,
+          "active": 15,
+          "rss": 215662592,
+          "heapTotal": 162320384,
+          "heapUsed": 50248096,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4800,
+          "active": 13,
+          "rss": 215834624,
+          "heapTotal": 162320384,
+          "heapUsed": 63506928,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 5400,
+          "active": 8,
+          "rss": 216096768,
+          "heapTotal": 162582528,
+          "heapUsed": 53335848,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6000,
+          "active": 8,
+          "rss": 216227840,
+          "heapTotal": 162582528,
+          "heapUsed": 63358848,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6600,
+          "active": 4,
+          "rss": 216358912,
+          "heapTotal": 163106816,
+          "heapUsed": 73256240,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7200,
+          "active": 4,
+          "rss": 216358912,
+          "heapTotal": 163106816,
+          "heapUsed": 92608912,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7800,
+          "active": 3,
+          "rss": 216489984,
+          "heapTotal": 163106816,
+          "heapUsed": 74454936,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 8400,
+          "active": 2,
+          "rss": 216752128,
+          "heapTotal": 163368960,
+          "heapUsed": 37638280,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9000,
+          "active": 2,
+          "rss": 217014272,
+          "heapTotal": 163368960,
+          "heapUsed": 49072240,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9600,
+          "active": 2,
+          "rss": 217014272,
+          "heapTotal": 163368960,
+          "heapUsed": 45938552,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 10200,
+          "active": 2,
+          "rss": 217800704,
+          "heapTotal": 163368960,
+          "heapUsed": 49765048,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        }
+      ],
+      "checkpointRestored": true,
+      "continuationMatches": true,
+      "ledgerReconciles": true
+    },
+    {
+      "rosterSize": 64,
+      "seed": "marble-candidate04-host-cpu-20261204:64",
+      "config": {
+        "rosterSize": 64,
+        "tickRate": 60,
+        "roundQuotas": [
+          32,
+          16,
+          8,
+          4,
+          1
+        ],
+        "roundIntroTicks": 180,
+        "roundResultTicks": 150,
+        "roundTimeoutTicks": 3600,
+        "intermissionTicks": 240,
+        "worldWidth": 24000,
+        "worldHeight": 96000,
+        "marbleRadius": 280,
+        "maxSpeed": 360,
+        "baseAcceleration": 24,
+        "gravityPerTick": 3,
+        "maxVerticalSpeed": 480,
+        "frictionPermille": 999,
+        "worldRestitutionPermille": 820,
+        "marbleRestitutionPermille": 860,
+        "penetrationTolerance": 4,
+        "maxSubsteps": 4,
+        "collisionIterations": 2,
+        "maxContactsPerTick": 512,
+        "maxColliders": 96,
+        "maxEventHistory": 2048,
+        "noProgressTicks": 600,
+        "decisionInterval": 4,
+        "profile": "standard"
+      },
+      "steps": 10802,
+      "wallMs": 108243.50399499999,
+      "lifecycle": "tournament-result",
+      "result": {
+        "kind": "champion",
+        "championId": 61,
+        "tournamentTicks": 10198,
+        "recordCategory": "standard"
+      },
+      "issue": null,
+      "completed": true,
+      "physicsMs": {
+        "count": 9298,
+        "p50": 0.8522729999967851,
+        "p95": 58.25488600000972,
+        "p99": 114.14818899999955,
+        "max": 391.3343530000129,
+        "mean": 11.11142641191658
+      },
+      "authorityMs": {
+        "count": 9298,
+        "p50": 1.0243830000108574,
+        "p95": 60.184651000003214,
+        "p99": 116.1226319999987,
+        "max": 394.76999499998055,
+        "mean": 11.632163733921196
+      },
+      "eventCounts": {
+        "initialized": 1,
+        "round-started": 5,
+        "round-live": 5,
+        "physics-contact": 70249,
+        "checkpoint-reached": 370,
+        "marble-qualified": 53,
+        "round-resolved": 5,
+        "marble-eliminated": 11,
+        "marble-pit-falling": 2,
+        "marble-launched": 3,
+        "tournament-champion": 1
+      },
+      "stages": [
+        {
+          "round": 0,
+          "heat": 1,
+          "title": "Harbour Descent",
+          "entrants": 64,
+          "startedAtTick": 0
+        },
+        {
+          "round": 1,
+          "heat": 1,
+          "title": "Clockwork Causeway",
+          "entrants": 32,
+          "startedAtTick": 2257
+        },
+        {
+          "round": 2,
+          "heat": 1,
+          "title": "Tidal Observatory",
+          "entrants": 16,
+          "startedAtTick": 4561
+        },
+        {
+          "round": 3,
+          "heat": 1,
+          "title": "Skybridge Knockout",
+          "entrants": 7,
+          "startedAtTick": 5687
+        },
+        {
+          "round": 4,
+          "heat": 1,
+          "title": "Crown Confluence",
+          "entrants": 4,
+          "startedAtTick": 9159
+        }
+      ],
+      "rounds": [
+        {
+          "roundIndex": 0,
+          "roundNumber": 1,
+          "qualifierIds": [
+            14,
+            43,
+            54,
+            61,
+            42,
+            63,
+            30,
+            20,
+            8,
+            29,
+            60,
+            51,
+            9,
+            35,
+            11,
+            33,
+            48,
+            31,
+            59,
+            44,
+            17,
+            41,
+            28,
+            21,
+            45,
+            22,
+            13,
+            47,
+            18,
+            0,
+            39,
+            1
+          ],
+          "eliminatedIds": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            12,
+            15,
+            16,
+            19,
+            23,
+            24,
+            25,
+            26,
+            27,
+            32,
+            34,
+            36,
+            37,
+            38,
+            40,
+            46,
+            49,
+            50,
+            52,
+            53,
+            55,
+            56,
+            57,
+            58,
+            62
+          ],
+          "resolution": "quota",
+          "durationTicks": 2257
+        },
+        {
+          "roundIndex": 1,
+          "roundNumber": 2,
+          "qualifierIds": [
+            42,
+            54,
+            63,
+            41,
+            8,
+            43,
+            11,
+            31,
+            29,
+            18,
+            61,
+            14,
+            17,
+            21,
+            48,
+            51
+          ],
+          "eliminatedIds": [
+            0,
+            1,
+            9,
+            13,
+            20,
+            22,
+            28,
+            30,
+            33,
+            35,
+            39,
+            44,
+            45,
+            47,
+            59,
+            60
+          ],
+          "resolution": "quota",
+          "durationTicks": 2304
+        },
+        {
+          "roundIndex": 2,
+          "roundNumber": 3,
+          "qualifierIds": [
+            11,
+            61,
+            21,
+            42,
+            17,
+            8,
+            51
+          ],
+          "eliminatedIds": [
+            14,
+            18,
+            29,
+            31,
+            41,
+            43,
+            48,
+            54,
+            63
+          ],
+          "resolution": "last-standing",
+          "durationTicks": 1126
+        },
+        {
+          "roundIndex": 3,
+          "roundNumber": 4,
+          "qualifierIds": [
+            17,
+            8,
+            11,
+            61
+          ],
+          "eliminatedIds": [
+            21,
+            42,
+            51
+          ],
+          "resolution": "quota",
+          "durationTicks": 3472
+        },
+        {
+          "roundIndex": 4,
+          "roundNumber": 5,
+          "qualifierIds": [
+            61
+          ],
+          "eliminatedIds": [
+            8,
+            11,
+            17
+          ],
+          "resolution": "quota",
+          "durationTicks": 1039
+        }
+      ],
+      "checksum": "c3ee8a78",
+      "memory": [
+        {
+          "step": 600,
+          "active": 64,
+          "rss": 230809600,
+          "heapTotal": 174379008,
+          "heapUsed": 31972864,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1200,
+          "active": 62,
+          "rss": 275677184,
+          "heapTotal": 164417536,
+          "heapUsed": 73199416,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 1800,
+          "active": 48,
+          "rss": 276201472,
+          "heapTotal": 176476160,
+          "heapUsed": 53215440,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 2400,
+          "active": 0,
+          "rss": 276201472,
+          "heapTotal": 177524736,
+          "heapUsed": 59418448,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3000,
+          "active": 32,
+          "rss": 276201472,
+          "heapTotal": 181719040,
+          "heapUsed": 74722232,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 3600,
+          "active": 32,
+          "rss": 276201472,
+          "heapTotal": 181719040,
+          "heapUsed": 94373184,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4200,
+          "active": 26,
+          "rss": 276201472,
+          "heapTotal": 181719040,
+          "heapUsed": 61985280,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 4800,
+          "active": 0,
+          "rss": 276201472,
+          "heapTotal": 181719040,
+          "heapUsed": 92446568,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 5400,
+          "active": 16,
+          "rss": 276332544,
+          "heapTotal": 181981184,
+          "heapUsed": 100378192,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6000,
+          "active": 0,
+          "rss": 276226048,
+          "heapTotal": 181981184,
+          "heapUsed": 47686520,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 6600,
+          "active": 7,
+          "rss": 281993216,
+          "heapTotal": 181981184,
+          "heapUsed": 58991952,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7200,
+          "active": 7,
+          "rss": 276410368,
+          "heapTotal": 181981184,
+          "heapUsed": 73853920,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 7800,
+          "active": 5,
+          "rss": 276549632,
+          "heapTotal": 182243328,
+          "heapUsed": 106380968,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 8400,
+          "active": 5,
+          "rss": 276971520,
+          "heapTotal": 182767616,
+          "heapUsed": 50351232,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9000,
+          "active": 4,
+          "rss": 276971520,
+          "heapTotal": 182767616,
+          "heapUsed": 100139816,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 9600,
+          "active": 2,
+          "rss": 276971520,
+          "heapTotal": 182767616,
+          "heapUsed": 51030976,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 10200,
+          "active": 4,
+          "rss": 276971520,
+          "heapTotal": 182767616,
+          "heapUsed": 56825736,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        },
+        {
+          "step": 10800,
+          "active": 4,
+          "rss": 277102592,
+          "heapTotal": 182767616,
+          "heapUsed": 52706392,
+          "external": 4109359,
+          "arrayBuffers": 212115
+        }
+      ],
+      "checkpointRestored": true,
+      "continuationMatches": true,
+      "ledgerReconciles": true
+    }
+  ]
+}

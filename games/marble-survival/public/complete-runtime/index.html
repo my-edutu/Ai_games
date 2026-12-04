@@ -106,7 +106,7 @@
             <span class="panel-label">Live standings</span>
             <h2>Race order</h2>
           </div>
-          <span class="live-dot">LIVE</span>
+          <span id="race-order-feed" class="live-dot">LIVE</span>
         </div>
         <ol id="leaderboard" class="leaderboard"></ol>
         <button id="mobile-standings-toggle" class="mobile-standings-toggle" type="button"
@@ -146,12 +146,12 @@
         <canvas id="studio-canvas" width="640" height="480" aria-label="Rotatable three-dimensional marble character preview"></canvas>
         <p id="studio-fallback" role="status">Loading 3D portrait…</p>
         <div class="studio-controls"><button id="studio-left" type="button" aria-label="Rotate racer left">↶</button><button id="studio-spin" type="button" aria-pressed="true">Pause rotation</button><button id="studio-right" type="button" aria-label="Rotate racer right">↷</button></div>
-        <span class="studio-caption">COMPETITOR PORTRAIT</span>
+        <span id="studio-material" class="studio-caption">COMPETITOR PORTRAIT</span>
       </section>
       <section class="studio-details" aria-label="Competitor data and roster">
-        <div class="studio-live"><span id="studio-feed">Public race snapshot</span><strong id="studio-status">—</strong></div>
+        <div class="studio-live"><span id="studio-feed">Career record</span><strong id="studio-status">—</strong></div>
         <div class="studio-stats"><div><span>Championships</span><strong id="studio-distance">—</strong></div><div><span>Appearances</span><strong id="studio-altitude">—</strong></div></div>
-        <div id="studio-progress" role="progressbar" aria-label="Selected racer course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <div id="studio-progress" role="progressbar" aria-label="Championship win rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <div class="studio-roster-heading"><h3 id="studio-roster-title">Choose your racer</h3><span id="studio-roster-count">0 racers</span></div>
         <button id="favourite-racer" type="button" class="favourite-racer" aria-pressed="false">Follow this marble</button>
         <p id="studio-career-note" class="studio-career-note">Series history begins with the first completed event.</p>

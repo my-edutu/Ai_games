@@ -1,6 +1,177 @@
 import * as THREE from '/vendor/three.module.js';
-import {SCALE,world,supportHeight,makeEnvironment,materials,buildCourse,makeMarble,refreshMarbleAppearance,disposeGroup} from './coastal-art.js';
+import {SCALE,world,supportHeight,makeEnvironment,materials,buildCourse,makeMarble,refreshMarbleAppearance,configureMarbleQuality,disposeGroup} from './coastal-art.js';
 import {buildCoastalVenue} from './coastal-environment.js';
+
+/** Presentation-only camera memory. Holds an observed encounter through its
+ * outcome instead of choosing a new unrelated rank on every snapshot. */
+export function createCameraMemory(){return {key:'',anchorId:null,anchorUntil:0,narrative:null,lastSeq:-1,lastTick:-1,mode:'',winnerStarted:0};}
+
+function cameraFeature(arena,id){
+  for(const kind of ['obstacles','bumpers','sweepers','rotors']){
+    const feature=arena[kind]?.find(o=>o.id===id);if(feature)return {...feature,featureKind:kind};
+  }
+  return null;
+}
+
+/** Pure pose planning over public snapshots; no physics, timers, or invented
+ * trajectories. Exported so framing can be checked against captured snapshots. */
+export function planBroadcastCamera(snapshot,marbles,memory,{aspect=16/9,favouriteId=null,replay=false,highlight=null,now=0,reducedMotion=false}={}){
+  const arena=snapshot.arena,tick=snapshot.tick,round=snapshot.round||{},width=arena.width*SCALE;
+  const key=`${arena.id}:${round.heatNumber||1}:${replay}`;
+  if(memory.key!==key||tick<memory.lastTick){Object.assign(memory,createCameraMemory(),{key});}
+  memory.lastTick=tick;
+  const visible=marbles.filter(m=>m.status!=='eliminated'),racing=visible.filter(m=>m.status!=='qualified');
+  const active=racing.length?racing:visible,byId=new Map(visible.map(m=>[m.id,m]));
+  const directive=snapshot.camera?.directive||{},survival=arena.course?.mode==='survival';
+  const champion=byId.get(snapshot.camera?.championId),stage=round.index??0;
+  const result=['intermission','tournament-result'].includes(snapshot.lifecycle);
+  const intro=(round.introRemaining??0)>0||snapshot.lifecycle==='round-intro';
+  const order=(snapshot.leaderboard||[]).map(r=>byId.get(r.id)).filter(m=>m&&m.status!=='qualified');
+  const favourite=active.find(m=>m.id===favouriteId);
+  const replayIds=replay?[highlight?.data?.marbleId,highlight?.data?.otherMarbleId].filter(Number.isInteger):[];
+  const replayBody=active.find(m=>replayIds.includes(m.id))||visible.find(m=>replayIds.includes(m.id));
+  let anchor=active.find(m=>m.id===memory.anchorId);
+  if(replayBody)anchor=replayBody;
+  if(directive.mode==='danger'&&!replayBody)anchor=active.find(m=>directive.focusIds?.includes(m.id))||anchor;
+  if(!anchor||tick>=memory.anchorUntil){
+    anchor=replayBody||favourite||active.find(m=>m.id===directive.focusIds?.[0])||active.find(m=>m.id===snapshot.camera?.leaderId)||order[0]||active[0];
+    memory.anchorId=anchor?.id??null;memory.anchorUntil=tick+180;
+  }
+  const nearest=(body,max=6)=>active.slice().sort((a,b)=>Math.hypot(a.x-body.x,(a.y-body.y)*.72)-Math.hypot(b.x-body.x,(b.y-body.y)*.72))
+    .filter((m,i)=>i===0||Math.hypot(m.x-body.x,(m.y-body.y)*.72)<5600).slice(0,max);
+  let encounter=memory.narrative;
+  if(encounter){
+    let lead=byId.get(encounter.ids[0]);
+    if(!lead||lead.status==='qualified'||tick>encounter.expires)encounter=null;
+    else if(encounter.kind==='ramp'){
+      const flying=encounter.ids.map(id=>byId.get(id)).find(m=>m&&!m.grounded&&m.elevation>(m.supportElevation??0)+35);
+      if(flying&&!encounter.airborne){lead=flying;encounter.ids=[flying.id,...encounter.ids.filter(id=>id!==flying.id)];}
+      if(!lead.grounded&&lead.elevation>(lead.supportElevation??0)+35){encounter.airborne=true;encounter.lastAir=tick;}
+      if(encounter.airborne&&lead.grounded&&!encounter.landedAt)encounter.landedAt=tick;
+      const r=arena.ramps?.find(v=>v.id===encounter.featureId);
+      if(r){const along=r.axis==='x'?lead.x:lead.y,start=r.axis==='x'?r.x:r.y,end=start+(r.axis==='x'?r.width:r.height);
+        const top=r.startElevation+(r.endElevation-r.startElevation)*(along-start)/(end-start);
+        encounter.underpass=lead.grounded&&along>=start&&along<=end&&top-lead.elevation-(lead.radius??280)*2>5;
+        if(!encounter.airborne&&lead.grounded&&along<start-600&&!encounter.clearedAt)encounter.clearedAt=tick;
+      }
+      if((encounter.landedAt&&tick>encounter.landedAt+95)||(encounter.clearedAt&&tick>encounter.clearedAt+60))encounter=null;
+    }else if(tick>encounter.holdUntil)encounter=null;
+  }
+  if(!intro&&!result&&!survival&&!encounter){
+    const candidates=[];
+    for(const ramp of arena.ramps||[])for(const m of racing){
+      if(replayIds.length&&!replayIds.includes(m.id))continue;
+      const along=ramp.axis==='x'?m.x:m.y,entrance=ramp.axis==='x'?ramp.x+ramp.width:ramp.y+ramp.height;
+      const lateral=ramp.axis==='x'?m.y:m.x,lo=ramp.axis==='x'?ramp.y:ramp.x,hi=lo+(ramp.axis==='x'?ramp.height:ramp.width);
+      if(lateral>lo-350&&lateral<hi+350&&along<entrance+8500&&along>(ramp.axis==='x'?ramp.x:ramp.y)-3500)
+        candidates.push({m,ramp,score:Math.max(0,along-entrance)+(m.id===favouriteId?-900:0)});
+    }
+    candidates.sort((a,b)=>a.score-b.score);
+    if(candidates.length){const {m,ramp}=candidates[0];encounter={kind:'ramp',ids:nearest(m,active.length<=4?4:5).map(v=>v.id),featureId:ramp.id,started:tick,expires:tick+450,airborne:false,landedAt:0};}
+  }
+  const fresh=(snapshot.events||[]).filter(e=>e.seq>memory.lastSeq&&e.tick>=tick-22);
+  for(const event of snapshot.events||[])memory.lastSeq=Math.max(memory.lastSeq,event.seq);
+  if(!intro&&!result&&encounter?.kind!=='ramp'){
+    const falling=fresh.find(e=>e.type==='marble-pit-falling'&&active.some(m=>m.id===e.data.marbleId));
+    if(falling&&!encounter){const m=byId.get(falling.data.marbleId);encounter={kind:'fall',ids:nearest(m,3).map(v=>v.id),started:tick,holdUntil:tick+135,expires:tick+160};}
+    const hit=fresh.find(e=>e.type==='physics-contact'&&e.data.kind!=='surface'&&e.data.impulse>=22
+      &&active.some(m=>m.id===e.data.marbleId)&&(active.length<=4||!anchor||Math.hypot(byId.get(e.data.marbleId).x-anchor.x,byId.get(e.data.marbleId).y-anchor.y)<8000));
+    if(hit&&(!encounter||encounter.featureId===hit.data.colliderId)){
+      const m=byId.get(hit.data.marbleId),ids=[m.id,...(Number.isInteger(hit.data.otherMarbleId)?[hit.data.otherMarbleId]:[]),...nearest(m,3).map(v=>v.id)];
+      encounter={kind:'contact',ids:[...new Set(ids)],featureId:hit.data.colliderId,started:tick,holdUntil:tick+120,expires:tick+160};
+    }
+  }
+  if(!intro&&!result&&!survival&&!encounter&&anchor){
+    const ahead=[];
+    for(const kind of ['obstacles','bumpers','sweepers'])for(const f of arena[kind]||[]){
+      if(f.slopeYPermille||String(f.id).includes('rail'))continue;
+      const x=f.x+(f.width||0)/2,y=f.y+(f.height||0)/2,delta=anchor.y-y;
+      if(delta>600&&delta<7800&&Math.abs(anchor.x-x)<(f.width||f.radius*2||0)/2+2100)ahead.push({...f,delta});
+    }
+    ahead.sort((a,b)=>a.delta-b.delta);
+    if(ahead.length)encounter={kind:'approach',ids:nearest(anchor,4).map(m=>m.id),featureId:ahead[0].id,started:tick,holdUntil:tick+165,expires:tick+220};
+  }
+  memory.narrative=encounter;
+  let mode,subjects;
+  if(champion&&result&&!replay){mode='champion';subjects=[champion];}
+  else if(replayBody&&highlight?.type==='marble-eliminated'){
+    mode='replay-fall';subjects=[replayBody,...active.filter(m=>m.id!==replayBody.id&&Math.hypot(m.x-replayBody.x,m.y-replayBody.y)<3500).slice(0,2)];
+  }
+  else if(intro){mode=active.length<=4?'contenders':'opening';subjects=active;}
+  else if(encounter){
+    mode=encounter.kind==='ramp'?(encounter.landedAt?'landing':encounter.clearedAt?'ramp-exit':encounter.airborne?'airborne':encounter.underpass?'underpass':'ramp-approach'):encounter.kind==='contact'?'contact':encounter.kind==='fall'?'fall':'mechanism-approach';
+    subjects=encounter.ids.map(id=>byId.get(id)).filter(m=>m&&m.status!=='eliminated');
+    const first=subjects[0];if(first)subjects=subjects.filter((m,i)=>i===0||Math.hypot(m.x-first.x,m.y-first.y)<7500);
+  }else if(!survival&&active.some(m=>m.y-arena.finishY<6200)){
+    mode='finish-line';const first=active.slice().sort((a,b)=>a.y-b.y)[0];subjects=active.length<=3?active:nearest(first,4);
+  }else if(survival){mode=active.length<=3?'survival-duel':'survival';subjects=active.length<=3?active:nearest(anchor||active[0],4);}
+  else if(active.length<=4){
+    mode=active.length<=2?'duel':'contenders';subjects=active;
+    if(active.length>2&&Math.max(...active.map(m=>m.y))-Math.min(...active.map(m=>m.y))>11000)subjects=nearest(anchor||active[0],3);
+  }
+  else {mode='contest';subjects=anchor?nearest(anchor,6):active.slice(0,6);}
+  if(!subjects?.length)subjects=visible.length?visible.slice(0,1):marbles.slice(0,1);
+  if(!subjects.length)return {mode:'empty',position:new THREE.Vector3(8,9,18),target:new THREE.Vector3(),fov:42,subjects:[]};
+  const bodyPoints=subjects.map(m=>world(arena,m.x,m.y,m.elevation+(m.radius??280)));
+  const center=new THREE.Box3().setFromPoints(bodyPoints).getCenter(new THREE.Vector3()),points=bodyPoints.slice();
+  if(mode==='champion'){
+    if(memory.mode!=='champion')memory.winnerStarted=now;
+    const pan=reducedMotion?0:THREE.MathUtils.clamp((now-memory.winnerStarted)/7000,0,1)*.40;
+    memory.mode=mode;
+    const distance=2.55,angle=.61-pan,position=new THREE.Vector3(center.x+Math.sin(angle)*distance,center.y+.74,center.z+Math.cos(angle)*distance);
+    return {mode,position,target:center.clone().add(new THREE.Vector3(0,.065,0)),fov:33,subjects:subjects.map(m=>m.id),phase:'result'};
+  }
+  let direction,fov=41,minimum=6.5,padding=1.05;
+  if(mode==='opening'){direction=new THREE.Vector3(stage%2?-.34:.35,.40,1);fov=43;minimum=15;padding=1.1;center.z-=1.5;}
+  else if(['ramp-approach','airborne','landing','underpass','ramp-exit'].includes(mode)){
+    const r=arena.ramps.find(v=>v.id===encounter.featureId),side=center.x>1?-1:center.x<-1?1:stage===3?1:-1;
+    direction=new THREE.Vector3(side,.32,.27);fov=42;minimum=8.8;padding=.7;
+    if(r){const px=THREE.MathUtils.clamp(subjects[0].x,r.x,r.x+r.width);
+      const context=mode==='ramp-approach'||mode==='underpass'?[[r.y+r.height+250,r.endElevation],[r.y,r.startElevation],[r.y-3200,supportHeight(arena,px,r.y-3200)]]
+        :mode==='airborne'?[[r.y,r.startElevation],[r.y-3200,supportHeight(arena,px,r.y-3200)]]
+          :Math.abs(subjects[0].y-r.y)<5000?[[r.y,r.startElevation]]:[];
+      for(const [y,h] of context)points.push(world(arena,px,y,h+280));}
+  }else if(mode==='replay-fall'||mode==='fall'){
+    direction=new THREE.Vector3(.82,.47,.60);fov=40;minimum=7.2;padding=.75;
+    points.push(world(arena,subjects[0].x,subjects[0].y,supportHeight(arena,subjects[0].x,subjects[0].y)+250));
+  }else if(mode==='finish-line'){direction=new THREE.Vector3(stage%2?-.62:.62,.38,-.78);fov=39;minimum=6.2;padding=.75;
+    points.push(world(arena,subjects[0].x,arena.finishY,supportHeight(arena,subjects[0].x,arena.finishY)+180));}
+  else if(mode==='survival'||mode==='survival-duel'){
+    direction=new THREE.Vector3(.62,mode==='survival'?.80:.62,.76);fov=40;minimum=mode==='survival'?8.4:6.2;padding=1.0;
+    for(const rotor of arena.rotors||[])if([rotor.ax,rotor.ay,rotor.bx,rotor.by].every(Number.isFinite)){
+      const dx=rotor.bx-rotor.ax,dy=rotor.by-rotor.ay,body=subjects[0];
+      const t=THREE.MathUtils.clamp(((body.x-rotor.ax)*dx+(body.y-rotor.ay)*dy)/(dx*dx+dy*dy||1),0,1);
+      points.push(world(arena,rotor.ax+dx*t,rotor.ay+dy*t,rotor.centerElevation));
+    }
+  }
+  else if(mode==='duel'||mode==='contenders'){direction=new THREE.Vector3(stage%2?-.82:.82,.36,.57);fov=39;minimum=6.4;padding=.85;}
+  else if(mode==='contact'||mode==='mechanism-approach'){
+    direction=new THREE.Vector3(stage%2?-.70:.70,.39,.72);fov=40;minimum=6.1;padding=.8;
+    const f=cameraFeature(arena,encounter?.featureId);if(f){const x=f.x+(f.width||0)/2,y=f.y+(f.height||0)/2;
+      if(Number.isFinite(x)&&Number.isFinite(y))points.push(world(arena,x,y,(f.baseElevation??supportHeight(arena,x,y))+(f.collisionHeight??500)/2));}
+  }else {direction=new THREE.Vector3(stage%2?-.43:.43,.40,.91);minimum=7.0;fov=40;padding=1.2;}
+  direction.normalize();
+  const fitCenter=new THREE.Box3().setFromPoints(points).getCenter(new THREE.Vector3());
+  if(mode!=='opening')center.lerp(fitCenter,.60);
+  const right=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),direction).normalize(),up=new THREE.Vector3().crossVectors(direction,right).normalize();
+  const tan=Math.tan(THREE.MathUtils.degToRad(fov*.5));let distance=minimum;
+  for(const p of points){const relative=p.clone().sub(center),depth=relative.dot(direction);
+    distance=Math.max(distance,depth+(Math.abs(relative.dot(right))+padding)/(tan*aspect*.76),depth+(Math.abs(relative.dot(up))+.75)/(tan*.67));}
+  // The selected cohort sets the shot's scope. Preserve its computed fit on
+  // narrow viewports too; a fixed distance cap clips real opening entrants.
+  const position=center.clone().addScaledVector(direction,distance);
+  // Ramp coverage uses the opposite flank of its focused cohort, keeping the
+  // nearer real rail clear of those bodies while exposing the ramp's profile.
+  const aim=center.clone().addScaledVector(right,distance*tan*aspect*.095).addScaledVector(up,distance*tan*.02);
+  if(mode==='contest'||mode==='duel'||mode==='contenders'){
+    const vy=subjects.reduce((sum,m)=>sum+(m.velocityY||0),0)/subjects.length;
+    aim.z+=vy*(snapshot.tickRate||60)*SCALE*.13;
+  }
+  const cameraX=THREE.MathUtils.clamp(position.x/SCALE+arena.width/2,0,arena.width),cameraY=THREE.MathUtils.clamp(position.z/SCALE+arena.height/2,0,arena.height);
+  position.y=Math.max(position.y,supportHeight(arena,cameraX,cameraY)*SCALE+1.4);
+  memory.mode=mode;
+  return {mode,position,target:aim,fov,subjects:subjects.map(m=>m.id),phase:encounter?.kind||'race'};
+}
 
 // Presentation consumes public snapshots. No simulation action or result is produced here.
 const canvas=document.getElementById('arena-webgl'),shell=document.querySelector('.broadcast-shell');
@@ -11,29 +182,31 @@ catch(error){console.error('Marble 3D renderer unavailable',error);shell.dataset
 if(renderer) start();
 
 function start(){
-  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
-  const scene=new THREE.Scene();scene.background=new THREE.Color(0xbddde6);scene.fog=new THREE.Fog(0xbddde6,70,190);
-  const environment=makeEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.8;
-  const hemisphere=new THREE.HemisphereLight(0xd5edf3,0x8f8168,1.25);scene.add(hemisphere);
-  const sun=new THREE.DirectionalLight(0xffe7ba,2.6);sun.position.set(-24,40,18);sun.castShadow=true;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0xa7c9d6);scene.fog=new THREE.Fog(0xa7c9d6,115,285);
+  const environment=makeEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.72;
+  const hemisphere=new THREE.HemisphereLight(0xd4edf4,0x405650,.58);scene.add(hemisphere);
+  const sun=new THREE.DirectionalLight(0xffedd0,3.0);sun.position.set(-22,32,15);sun.castShadow=true;
   sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=.5;sun.shadow.camera.far=120;
   sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;
   sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
-  const fill=new THREE.DirectionalLight(0x9bdae7,.75);fill.position.set(20,15,-20);scene.add(fill);
-  const camera=new THREE.PerspectiveCamera(42,16/9,.08,250),target=new THREE.Vector3();
+  const fill=new THREE.DirectionalLight(0x8dccdf,.32);fill.position.set(20,15,-20);scene.add(fill);
+  const camera=new THREE.PerspectiveCamera(42,16/9,.08,310),target=new THREE.Vector3();
   const vp=new THREE.Matrix4(),axis=new THREE.Vector3(),quaternion=new THREE.Quaternion();
+  const shadowProbe=new THREE.Vector3();
   const mats=materials();mats.stone.map.name='persistent-stone';
   const racers=new Map(),particlePool=[];let venue=null,course=null;
   let latest=null,previous=null,receivedAt=0,interval=100,arenaId='',lastTick=-1,frameTime=0,quality='';
   let previousPosition=new THREE.Vector3(),previousTarget=new THREE.Vector3(),cameraReady=false,shot='establishing',shotStarted=0;
+  const cameraMemory=createCameraMemory();let cameraFocusIds=[];
   let viewport={width:1280,height:720},lastSize='',lastEvent=-1,frameCount=0,fpsStart=performance.now();
   const software=(()=>{const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');return /swiftshader|llvmpipe|software/i.test(String(gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER)));})();
   const frameDeltas=[];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const qualityFactors={low:.65,balanced:1,high:1.25,ultra:1.5};
   let adaptive=software?.65:1,slowFrames=0,goodFrames=0;
-  let wasReplay=false;
+  let wasReplay=false,contextLost=false;
   renderer.transmissionResolutionScale=.5;
 
   const effectMaterial=new THREE.MeshBasicMaterial({color:0xf4cf7d,transparent:true,opacity:.65,depthWrite:false});
@@ -51,9 +224,9 @@ function start(){
       arenaId=next.arena.id;venue=buildCoastalVenue(next.arena,mats,{world,supportHeight,SCALE});course=buildCourse(next.arena,mats);scene.add(venue,course.group);
       for(const group of racers.values())group.userData.previous=null;
       cameraReady=false;shot='establishing';shotStarted=now;lastEvent=-1;
-      scene.fog.color.set(next.arena.course?.mode==='survival'?0xb8d2d5:0xbddde6);scene.background.copy(scene.fog.color);
+      scene.fog.color.set(next.arena.course?.mode==='survival'?0xa6c6cf:0xa7c9d6);scene.background.copy(scene.fog.color);
     }
-    for(const marble of next.marbles){if(!racers.has(marble.id)){const mesh=makeMarble(marble,quality||'balanced');racers.set(marble.id,mesh);scene.add(mesh);}else refreshMarbleAppearance(racers.get(marble.id),marble);}
+    for(const marble of next.marbles){if(!racers.has(marble.id)){const mesh=makeMarble(marble,quality||'balanced',{software});racers.set(marble.id,mesh);scene.add(mesh);}else refreshMarbleAppearance(racers.get(marble.id),marble);}
     for(const surface of next.arena.surfaces||[]){const mesh=course.surfaces.get(surface.id);if(mesh){mesh.visible=surface.active!==false;
       if(surface.deactivatesAtRoundTick!==undefined){const until=surface.deactivatesAtRoundTick-(next.round.elapsedTicks??0);mesh.material.emissive.setHex(until>0&&until<=180?0xc36f29:0);mesh.material.emissiveIntensity=until>0&&until<=180?.16+.12*Math.sin(next.tick*.11):0;}
     }}
@@ -79,6 +252,7 @@ function start(){
     renderer.setPixelRatio(pixelRatio);renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
     renderer.shadowMap.enabled=quality!=='low';const shadowSize=quality==='ultra'?2048:quality==='high'?1536:software?512:1024;
     sun.shadow.mapSize.set(shadowSize,shadowSize);
+    for(const marble of racers.values())configureMarbleQuality(marble,quality,{software});
     shell.dataset.quality=quality;
   }
   function interpolated(now){
@@ -111,53 +285,28 @@ function start(){
       group.getObjectByName('cap-a').position.copy(a);group.getObjectByName('cap-b').position.copy(b);group.getObjectByName('cap-a').scale.setScalar(rad);group.getObjectByName('cap-b').scale.setScalar(rad);
     }
   }
-  function directCamera(marbles,now,dt){
-    const active=marbles.filter(m=>m.status!=='eliminated'),byId=new Map(active.map(m=>[m.id,m]));
-    const directive=latest.camera.directive||{},live=latest.lifecycle==='active';
-    const champion=byId.get(latest.camera.championId);const elapsed=now-shotStarted;
-    let desired='pack';
-    if(wasReplay)desired='finish';
-    else if(champion&&(latest.lifecycle==='intermission'||latest.lifecycle==='tournament-result'))desired='winner';
-    else if(latest.lifecycle==='round-intro'||latest.round.introRemaining>0||(latest.round.introRemaining===undefined&&latest.tick<60)||!cameraReady)desired='establishing';
-    else if(directive.mode==='finish')desired='finish';
-    else if(directive.mode==='danger')desired='danger';
-    else if(active.length<=4)desired='duel';
-    else if(directive.mode==='cut-line')desired='cut-line';
-    if(desired!==shot&&(elapsed>4500||desired==='winner'||!cameraReady)){shot=desired;shotStarted=now;}
-    let subjects=active;
-    if(shot==='winner'&&champion)subjects=[champion];
-    else if(['danger','cut-line','finish'].includes(shot)){
-      const focused=(directive.focusIds||[]).map(id=>byId.get(id)).filter(Boolean);if(focused.length)subjects=focused;
-    } else if(shot==='pack'&&active.length>8){
-      const ids=latest.leaderboard.filter(e=>e.status!=='qualified'&&e.status!=='eliminated').slice(0,8).map(e=>e.id);subjects=ids.map(id=>byId.get(id)).filter(Boolean);
+  function directCamera(marbles,now,dt,highlight){
+    const pose=planBroadcastCamera(latest,marbles,cameraMemory,{aspect:camera.aspect,
+      favouriteId:window.marbleFavouriteId??null,replay:wasReplay,highlight,now,reducedMotion:reduced.matches});
+    const changed=pose.mode!==shot;
+    if(changed){shot=pose.mode;shotStarted=now;window.dispatchEvent(new CustomEvent('marble-camera-shot',{detail:{mode:shot,focusIds:pose.subjects}}));}
+    const previousFov=camera.fov;camera.fov=pose.fov;
+    if(!cameraReady){camera.position.copy(pose.position);previousTarget.copy(pose.target);cameraReady=true;}
+    else {
+      const transition=now-shotStarted<650;
+      const positionRate=reduced.matches?5.5:transition?3.5:7.5;
+      camera.position.lerp(pose.position,1-Math.exp(-dt*positionRate));
+      previousTarget.lerp(pose.target,1-Math.exp(-dt*(transition?4.5:10)));
     }
-    if(!subjects.length)subjects=active.length?active:marbles.slice(0,1);
-    const points=subjects.map(m=>world(latest.arena,m.x,m.y,m.elevation+(m.radius??280)));
-    const bounds=new THREE.Box3().setFromPoints(points),center=bounds.getCenter(new THREE.Vector3()),span=bounds.getSize(new THREE.Vector3());
-    let distance,position;
-    if(shot==='winner'){
-      // The actual winning marble, at its true finish location. No obstructing trophy sculpture.
-      distance=3.0;target.copy(center);position=new THREE.Vector3(center.x+1.7,center.y+1.2,center.z+2.5);camera.fov=36;
-    }else{
-      camera.fov=42;
-      const spread=Math.max(span.x/camera.aspect,span.z*.68,span.y*.9,shot==='establishing'?8:5.7);
-      distance=Math.max(11,spread/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))*1.4);
-      distance=Math.min(45,distance);
-      target.copy(center);target.z-=shot==='establishing'?4.3:1.3;
-      const side=shot==='duel'?distance*.22:shot==='danger'?-distance*.2:distance*.12;
-      position=new THREE.Vector3(center.x+side,Math.max(center.y+distance*.52,3.5),center.z+distance*1.02);
-      // Widen the shot to keep racing bodies out of the right standings exclusion zone.
-      target.x+=Math.min(2.4,distance*.08);
-    }
-    if(!cameraReady){camera.position.copy(position);previousTarget.copy(target);cameraReady=true;}
-    else {const damping=reduced.matches?Math.min(1,dt*4):1-Math.exp(-dt*2.2);camera.position.lerp(position,damping);previousTarget.lerp(target,damping);}
-    camera.lookAt(previousTarget);camera.updateProjectionMatrix();camera.updateMatrixWorld();
-    const lightFocus=new THREE.Vector3(center.x,center.y,center.z);
-    sun.target.position.lerp(lightFocus,Math.min(1,dt*3));sun.position.copy(sun.target.position).add(new THREE.Vector3(-24,40,18));
-    shell.dataset.cameraFraming=shot;shell.dataset.cameraFocusCount=String(subjects.length);
+    camera.lookAt(previousTarget);if(previousFov!==camera.fov)camera.updateProjectionMatrix();camera.updateMatrixWorld();
+    const focus=pose.subjects.map(id=>marbles.find(m=>m.id===id)).filter(Boolean);
+    const lightFocus=focus.length?focus.reduce((sum,m)=>sum.add(world(latest.arena,m.x,m.y,m.elevation)),new THREE.Vector3()).multiplyScalar(1/focus.length):pose.target;
+    sun.target.position.lerp(lightFocus,Math.min(1,dt*7));sun.position.copy(sun.target.position).add(new THREE.Vector3(-22,32,15));
+    shell.dataset.cameraFraming=shot;shell.dataset.cameraFocusCount=String(pose.subjects.length);
+    cameraFocusIds=pose.subjects;
   }
   function frame(now){
-    requestAnimationFrame(frame);if(document.hidden)return;
+    requestAnimationFrame(frame);if(document.hidden||contextLost||renderer.getContext().isContextLost())return;
     const dt=frameTime?Math.min(.25,(now-frameTime)/1000):1/60;
     if(frameTime){frameDeltas.push(now-frameTime);if(frameDeltas.length>1800)frameDeltas.shift();}frameTime=now;
     if(!latest)return;resize();
@@ -179,11 +328,22 @@ function start(){
       }
       mesh.position.copy(p);mesh.userData.previous=p.clone();
     }
-    updateMachines(now);directCamera(marbles,now,dt);
+    updateMachines(now);directCamera(marbles,now,dt,replay?.highlight);
+    // V5's software capture spent work shadowing the entire dispersed field.
+    // Keep a guard band around both the actual body and its ground projection;
+    // off-screen racers cannot add a shadow pass unless that shadow is visible.
+    for(const m of marbles){const group=racers.get(m.id);if(!group)continue;
+      shadowProbe.copy(group.position).project(camera);
+      const bodyVisible=Math.abs(shadowProbe.x)<1.2&&Math.abs(shadowProbe.y)<1.2&&shadowProbe.z<1;
+      const elevation=Math.max(0,group.position.y-(m.supportElevation??m.elevation)*SCALE);
+      shadowProbe.set(group.position.x+elevation*22/32,group.position.y-elevation,group.position.z-elevation*15/32).project(camera);
+      const shadowVisible=Math.abs(shadowProbe.x)<1.2&&Math.abs(shadowProbe.y)<1.2&&shadowProbe.z<1;
+      group.userData.body.castShadow=bodyVisible||shadowVisible;
+    }
     for(const p of particlePool){const age=(now-p.start)/1400;p.mesh.visible=age>=0&&age<1&&!reduced.matches;if(p.mesh.visible){p.mesh.scale.setScalar(1+age*3);p.mesh.material.opacity=(1-age)*.5;}}
     renderer.render(scene,camera);
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay)};
+    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds};
     if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));
     shell.classList.add('webgl-ready');shell.dataset.renderer='webgl2';shell.dataset.renderEngine='three-0.186.0';shell.dataset.renderTick=String(latest.tick);shell.dataset.renderArena=arenaId;
     frameCount++;if(now-fpsStart>=1000){const fps=frameCount*1000/(now-fpsStart);frameCount=0;fpsStart=now;
@@ -191,8 +351,8 @@ function start(){
     }
     latest=liveLatest;previous=livePrevious;
   }
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';});
-  canvas.addEventListener('webglcontextrestored',()=>{cameraReady=false;lastSize='';});
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();contextLost=true;shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';});
+  canvas.addEventListener('webglcontextrestored',()=>{contextLost=false;cameraReady=false;lastSize='';frameTime=0;});
   qualitySelect?.addEventListener('change',()=>{lastSize='';adaptive=software?.65:1;});
   window.addEventListener('resize',()=>{lastSize='';},{passive:true});
   requestAnimationFrame(frame);

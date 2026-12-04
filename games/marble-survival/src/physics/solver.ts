@@ -13,8 +13,10 @@ import type {
   Vec2
 } from '../state/types';
 import { FIXED_SCALE, clampInteger, clampMagnitude, divideRound, dotPermille, integerSqrt, normalizePermille, triangleWave } from './fixed';
-import { courseLiveTick, pointInRectangle, rotorTransform, surfaceSupportAt, type SurfaceSupport } from './course';
+import { courseLiveTick, pointInRectangle, rotorTransform, spherePlaneContactFoot, sphereSurfaceSupportAt,
+  surfaceSupportAt, type SurfaceSupport } from './course';
 import { advanceContinuousMotion } from './continuous';
+import { spherePrismOverlap, sphereCylinderOverlap, sphereCapsuleOverlap } from './collision-geometry';
 
 const POSITION_LIMIT = 10_000_000;
 const VELOCITY_PREFILTER_MULTIPLIER = 8;
@@ -99,6 +101,20 @@ function gravityDelta(config: MarbleConfig, substep: number, substeps: number): 
   return after - before;
 }
 
+function clampContinuousVelocity(value: number, maximum: number): number {
+  return Math.max(-maximum, Math.min(maximum, value));
+}
+
+function commitTickCoordinates(marble: MarbleCompetitor): void {
+  // The durable v5 state uses one millimetre and one millimetre/tick units.
+  // Internal event paths retain fractional positions and impulse velocities;
+  // nearest-integer publication happens once, with at most 0.5 error per axis.
+  marble.position.x = Math.round(marble.position.x); marble.position.y = Math.round(marble.position.y);
+  marble.elevation = Math.round(marble.elevation);
+  marble.velocity.x = Math.round(marble.velocity.x); marble.velocity.y = Math.round(marble.velocity.y);
+  marble.verticalVelocity = Math.round(marble.verticalVelocity);
+}
+
 function advanceVertical(
   marble: MarbleCompetitor,
   previousSupport: number | null,
@@ -118,9 +134,8 @@ function advanceVertical(
       marble.verticalVelocity = Math.min(0, marble.verticalVelocity);
     }
     marble.elevation = Math.max(-PIT_FLOOR_DEPTH, marble.elevation);
-    marble.verticalVelocity = clampInteger(
+    marble.verticalVelocity = clampContinuousVelocity(
       marble.verticalVelocity - gravityDelta(config, substep, substeps),
-      -config.maxVerticalSpeed,
       config.maxVerticalSpeed
     );
     return;
@@ -128,7 +143,7 @@ function advanceVertical(
   if (marble.grounded) {
     if (nextSupport !== null) {
       marble.elevation = nextSupport;
-      marble.verticalVelocity = clampInteger((nextSupport - previousElevation) * substeps, -config.maxVerticalSpeed, config.maxVerticalSpeed);
+      marble.verticalVelocity = clampContinuousVelocity((nextSupport - previousElevation) * substeps, config.maxVerticalSpeed);
       marble.grounded = true;
       return;
     }
@@ -141,9 +156,8 @@ function advanceVertical(
     marble.grounded = false;
   }
 
-  marble.verticalVelocity = clampInteger(
+  marble.verticalVelocity = clampContinuousVelocity(
     marble.verticalVelocity - gravityDelta(config, substep, substeps),
-    -config.maxVerticalSpeed,
     config.maxVerticalSpeed
   );
   const landingElevation = nextSupport ?? 0;
@@ -235,86 +249,30 @@ function resolveWorld(marble: MarbleCompetitor, state: MarbleState): PhysicsCont
 }
 
 function resolveRectangle(marble: MarbleCompetitor, rectangle: Rectangle, radius: number): PhysicsContact | null {
-  const base = rectangle.baseElevation + divideRound((marble.position.y - rectangle.y) * rectangle.slopeYPermille, 1000);
-  if (marble.elevation + radius * 2 <= base) return null;
-  // A marble flying completely above the body must not be knocked sideways
-  // by its ground-plane silhouette.
-  const colliderTop = base + rectangle.collisionHeight;
-  if (marble.elevation >= colliderTop) return null;
-  const closestX = Math.max(rectangle.x, Math.min(marble.position.x, rectangle.x + rectangle.width));
-  const closestY = Math.max(rectangle.y, Math.min(marble.position.y, rectangle.y + rectangle.height));
-  const dx = marble.position.x - closestX;
-  const dy = marble.position.y - closestY;
-  const distanceSquared = dx * dx + dy * dy;
-  if (distanceSquared >= radius * radius) return null;
-  let normal: Vec2;
-  let penetration: number;
-  if (distanceSquared === 0) {
-    const left = Math.abs(marble.position.x - rectangle.x);
-    const right = Math.abs(rectangle.x + rectangle.width - marble.position.x);
-    const top = Math.abs(marble.position.y - rectangle.y);
-    const bottom = Math.abs(rectangle.y + rectangle.height - marble.position.y);
-    const minimum = Math.min(left, right, top, bottom);
-    if (minimum === left) normal = { x: -FIXED_SCALE, y: 0 };
-    else if (minimum === right) normal = { x: FIXED_SCALE, y: 0 };
-    else if (minimum === top) normal = { x: 0, y: -FIXED_SCALE };
-    else normal = { x: 0, y: FIXED_SCALE };
-    penetration = radius + minimum;
-  } else {
-    const distance = integerSqrt(distanceSquared);
-    normal = normalizePermille({ x: dx, y: dy });
-    penetration = radius - distance;
-  }
-  marble.position.x += divideRound(normal.x * penetration, FIXED_SCALE);
-  marble.position.y += divideRound(normal.y * penetration, FIXED_SCALE);
-  const relativeVelocity = {
-    x: marble.velocity.x - rectangle.velocity.x,
-    y: marble.velocity.y - rectangle.velocity.y
-  };
-  const reflected = reflect(relativeVelocity, normal, rectangle.restitutionPermille);
-  marble.velocity = {
-    x: reflected.velocity.x + rectangle.velocity.x,
-    y: reflected.velocity.y + rectangle.velocity.y
-  };
-  return {
-    key: `${rectangle.kind}:${rectangle.id}:${marble.id}`,
-    kind: rectangle.kind,
-    marbleId: marble.id,
-    colliderId: rectangle.id,
-    impulse: reflected.impulse
-  };
+  const overlap = spherePrismOverlap({ x: marble.position.x, y: marble.position.y, z: marble.elevation + radius }, radius, rectangle);
+  if (!overlap) return null;
+  marble.position.x += Math.round(overlap.normal.x * overlap.penetration);
+  marble.position.y += Math.round(overlap.normal.y * overlap.penetration);
+  marble.elevation += Math.round(overlap.normal.z * overlap.penetration);
+  const kind = overlap.feature === 'top' ? 'surface' : rectangle.kind;
+  // Initial overlap is a positional correction; the continuous solver applies
+  // any approaching impulse at its true zero-time contact immediately afterward.
+  return { key: `${kind}:${rectangle.id}:${marble.id}`, kind, marbleId: marble.id, colliderId: rectangle.id, impulse: 0 };
 }
 
-function resolveBumper(marble: MarbleCompetitor, bumper: ArenaBumper, marbleRadius: number, stateMaxVerticalSpeed: number): PhysicsContact | null {
-  const base = bumper.baseElevation ?? 0;
-  if (marble.elevation + marbleRadius * 2 <= base) return null;
-  // Electric spring tops are physically taller than ordinary bumpers;
-  // the collision envelope tracks the actual 3D crest rather than its base.
-  const top = base + (bumper.collisionHeight ?? ((bumper.launchSpeed ?? 0) > 0 ? 1_050 : BUMPER_COLLIDER_TOP));
-  if (marble.elevation >= top) return null;
-  const dx = marble.position.x - bumper.x;
-  const dy = marble.position.y - bumper.y;
-  const minimum = marbleRadius + bumper.radius;
-  const distanceSquared = dx * dx + dy * dy;
-  if (distanceSquared >= minimum * minimum) return null;
-  const normal = distanceSquared === 0 ? { x: marble.id % 2 === 0 ? FIXED_SCALE : -FIXED_SCALE, y: 0 } : normalizePermille({ x: dx, y: dy });
-  const distance = distanceSquared === 0 ? 0 : integerSqrt(distanceSquared);
-  const penetration = minimum - distance;
-  marble.position.x += divideRound(normal.x * penetration, FIXED_SCALE);
-  marble.position.y += divideRound(normal.y * penetration, FIXED_SCALE);
-  const reflected = reflect(marble.velocity, normal, bumper.restitutionPermille);
-  marble.velocity = reflected.velocity;
-  const launched = reflected.impulse > 0 && marble.grounded && (bumper.launchSpeed ?? 0) > 0;
-  if (launched) {
-    // Physical launch only after an approaching, authoritative contact; not
-    // from an arbitrary renderer animation or spectator event.
-    marble.verticalVelocity = Math.min(stateMaxVerticalSpeed, bumper.launchSpeed ?? 0);
-    marble.grounded = false;
-  }
-  return { key: `bumper:${bumper.id}:${marble.id}`, kind: 'bumper', marbleId: marble.id, colliderId: bumper.id, impulse: reflected.impulse, launchSpeed: launched ? marble.verticalVelocity : undefined };
+function resolveBumper(marble: MarbleCompetitor, bumper: ArenaBumper, marbleRadius: number, _stateMaxVerticalSpeed: number): PhysicsContact | null {
+  const cylinder = { ...bumper, baseElevation: bumper.baseElevation ?? 0,
+    collisionHeight: bumper.collisionHeight ?? ((bumper.launchSpeed ?? 0) > 0 ? 1050 : BUMPER_COLLIDER_TOP) };
+  const overlap = sphereCylinderOverlap({ x: marble.position.x, y: marble.position.y, z: marble.elevation + marbleRadius }, marbleRadius, cylinder);
+  if (!overlap) return null;
+  marble.position.x += Math.round(overlap.normal.x * overlap.penetration);
+  marble.position.y += Math.round(overlap.normal.y * overlap.penetration);
+  marble.elevation += Math.round(overlap.normal.z * overlap.penetration);
+  const kind = overlap.feature === 'top' ? 'surface' : 'bumper';
+  return { key: `${kind}:${bumper.id}:${marble.id}`, kind, marbleId: marble.id, colliderId: bumper.id, impulse: 0 };
 }
 
-function resolveMarblePair(first: MarbleCompetitor, second: MarbleCompetitor, state: MarbleState): PhysicsContact | null {
+function resolveMarblePair(first: MarbleCompetitor, second: MarbleCompetitor, state: MarbleState, respondImpulse = false): PhysicsContact | null {
   const radius = state.config.marbleRadius;
   const minimum = radius * 2;
   const heightDelta = second.elevation - first.elevation;
@@ -371,7 +329,7 @@ function resolveMarblePair(first: MarbleCompetitor, second: MarbleCompetitor, st
       FIXED_SCALE
     );
     let impulse = 0;
-    if (relative < 0) {
+    if (relative < 0 && respondImpulse) {
       const numerator = -(FIXED_SCALE + state.config.marbleRestitutionPermille) * relative;
       const firstShare = divideRound(numerator * second.traits.massPermille, FIXED_SCALE * totalMass);
       const secondShare = divideRound(numerator * first.traits.massPermille, FIXED_SCALE * totalMass);
@@ -400,7 +358,7 @@ function resolveMarblePair(first: MarbleCompetitor, second: MarbleCompetitor, st
 
   const relative = dotPermille({ x: second.velocity.x - first.velocity.x, y: second.velocity.y - first.velocity.y }, normal);
   let impulse = 0;
-  if (relative < 0) {
+  if (relative < 0 && respondImpulse) {
     const restitution = state.config.marbleRestitutionPermille;
     const numerator = -(FIXED_SCALE + restitution) * relative;
     const firstShare = divideRound(numerator * second.traits.massPermille, FIXED_SCALE * totalMass);
@@ -457,29 +415,44 @@ function sphereSupportHeight(support: SurfaceSupport, radius: number): number {
   return support.elevation + divideRound(radius * (length - 1000), 1000);
 }
 
-function projectOntoSurface(marble: MarbleCompetitor, support: SurfaceSupport, restitution = 0): number {
+function projectOntoSurface(marble: MarbleCompetitor, support: SurfaceSupport, restitution = 0, continuous = false): number {
   const sx = support.slopeXPermille;
   const sy = support.slopeYPermille;
   const denominator = 1000000 + sx * sx + sy * sy;
   const normalVelocity = marble.verticalVelocity * 1000 - sx * marble.velocity.x - sy * marble.velocity.y;
   if (normalVelocity >= 0 && restitution > 0) return 0;
   const multiplier = 1000 + restitution;
-  marble.velocity.x += divideRound(normalVelocity * sx * multiplier, denominator * 1000);
-  marble.velocity.y += divideRound(normalVelocity * sy * multiplier, denominator * 1000);
-  marble.verticalVelocity -= divideRound(normalVelocity * multiplier, denominator);
+  const divide = continuous ? (numerator: number, divisor: number) => numerator / divisor : divideRound;
+  marble.velocity.x += divide(normalVelocity * sx * multiplier, denominator * 1000);
+  marble.velocity.y += divide(normalVelocity * sy * multiplier, denominator * 1000);
+  marble.verticalVelocity -= divide(normalVelocity * multiplier, denominator);
   return Math.abs(divideRound(normalVelocity, integerSqrt(denominator)));
 }
 
 function courseSupport(state: MarbleState, marble: MarbleCompetitor, previousElevation: number): SurfaceSupport | null {
-  let support = surfaceSupportAt(state.arena, marble.position, courseLiveTick(state), Math.max(previousElevation, marble.elevation) + 12);
+  let support = sphereSurfaceSupportAt(state.arena, marble.position, state.config.marbleRadius,
+    courseLiveTick(state), Math.max(previousElevation, marble.elevation) + 12);
   // Tops of solid machines support an airborne ball only when approached from
   // above. Their side silhouettes cannot secretly lift a grounded marble.
   for (const block of state.arena.obstacles) {
-    if (!pointInRectangle(marble.position, block)) continue;
+    if (!pointInRectangle(spherePlaneContactFoot(marble.position, 0, block.slopeYPermille ?? 0, state.config.marbleRadius), block)) continue;
     const top = (block.baseElevation ?? 0) + (block.collisionHeight ?? BLOCK_COLLIDER_TOP)
       + divideRound((marble.position.y - block.y) * (block.slopeYPermille ?? 0), 1000);
     if (previousElevation + 4 < top || (support && support.elevation >= top)) continue;
     support = { elevation: top, slopeXPermille: 0, slopeYPermille: block.slopeYPermille ?? 0, surfaceId: block.id };
+  }
+  for (const bumper of state.arena.bumpers) {
+    if ((marble.position.x - bumper.x) ** 2 + (marble.position.y - bumper.y) ** 2 > bumper.radius ** 2) continue;
+    const top = (bumper.baseElevation ?? 0) + (bumper.collisionHeight ?? ((bumper.launchSpeed ?? 0) > 0 ? 1050 : BUMPER_COLLIDER_TOP));
+    if (Math.max(previousElevation, marble.elevation) + 4 < top || (support && support.elevation >= top)) continue;
+    support = { elevation: top, slopeXPermille: 0, slopeYPermille: 0, surfaceId: bumper.id };
+  }
+  for (const sweeper of state.arena.sweepers) {
+    const rectangle = sweeperRectangle(sweeper, state.arena.course ? courseLiveTick(state) : state.tick, 0, 1);
+    if (!pointInRectangle(marble.position, rectangle)) continue;
+    const top = rectangle.baseElevation + rectangle.collisionHeight;
+    if (Math.max(previousElevation, marble.elevation) + 4 < top || (support && support.elevation >= top)) continue;
+    support = { elevation: top, slopeXPermille: 0, slopeYPermille: 0, surfaceId: sweeper.id };
   }
   return support;
 }
@@ -495,22 +468,22 @@ function advanceCourseVertical(marble: MarbleCompetitor, state: MarbleState,
     const outgoingNormal = marble.verticalVelocity * 1000 - nextSupport.slopeXPermille * marble.velocity.x
       - nextSupport.slopeYPermille * marble.velocity.y;
     if (Math.abs(floor - marble.elevation) <= 12 && outgoingNormal <= 4000) {
-      projectOntoSurface(marble, nextSupport);
+      projectOntoSurface(marble, nextSupport, 0, true);
       marble.elevation = floor;
-      marble.verticalVelocity = divideRound(marble.velocity.x * nextSupport.slopeXPermille
-        + marble.velocity.y * nextSupport.slopeYPermille, 1000);
+      marble.verticalVelocity = (marble.velocity.x * nextSupport.slopeXPermille
+        + marble.velocity.y * nextSupport.slopeYPermille) / 1000;
       return null;
     }
   }
   marble.grounded = false;
-  marble.verticalVelocity = clampInteger(marble.verticalVelocity
-    - gravityDelta(state.config, substep, substeps), -state.config.maxVerticalSpeed, state.config.maxVerticalSpeed);
+  marble.verticalVelocity = clampContinuousVelocity(marble.verticalVelocity
+    - gravityDelta(state.config, substep, substeps), state.config.maxVerticalSpeed);
   if (nextSupport && floor !== null && previousElevation >= floor - 12 && marble.elevation <= floor) {
     const incoming = marble.verticalVelocity * 1000 - nextSupport.slopeXPermille * marble.velocity.x
       - nextSupport.slopeYPermille * marble.velocity.y;
     if (incoming <= 0) {
       marble.elevation = floor;
-      const impulse = projectOntoSurface(marble, nextSupport, Math.abs(incoming) > 18000 ? 220 : 0);
+      const impulse = projectOntoSurface(marble, nextSupport, Math.abs(incoming) > 18000 ? 220 : 0, true);
       const outgoingNormal = marble.verticalVelocity * 1000 - nextSupport.slopeXPermille * marble.velocity.x
         - nextSupport.slopeYPermille * marble.velocity.y;
       marble.grounded = outgoingNormal < 4000;
@@ -543,42 +516,16 @@ function resolvePitWalls(marble: MarbleCompetitor, previousPosition: Vec2, state
     colliderId: pit.id, impulse: reflected.impulse };
 }
 
-function resolveRotor(marble: MarbleCompetitor, rotor: ArenaRotor, state: MarbleState,
-  substep: number, substeps: number): PhysicsContact | null {
+function resolveRotorOverlap(marble: MarbleCompetitor, rotor: ArenaRotor, state: MarbleState): PhysicsContact | null {
   const transform = rotorTransform(rotor, courseLiveTick(state));
-  const fraction = (substep + 1) / substeps;
-  const ax = transform.ax + transform.velocityAX * fraction;
-  const ay = transform.ay + transform.velocityAY * fraction;
-  const bx = transform.bx + transform.velocityBX * fraction;
-  const by = transform.by + transform.velocityBY * fraction;
-  const dx = bx - ax; const dy = by - ay;
-  const along = Math.max(0, Math.min(1, ((marble.position.x - ax) * dx + (marble.position.y - ay) * dy) / (dx * dx + dy * dy || 1)));
-  const closestX = ax + dx * along; const closestY = ay + dy * along;
-  const offset = { x: marble.position.x - closestX, y: marble.position.y - closestY,
-    z: marble.elevation + state.config.marbleRadius - rotor.centerElevation };
-  const distance = Math.sqrt(offset.x ** 2 + offset.y ** 2 + offset.z ** 2);
-  const minimum = state.config.marbleRadius + rotor.radius;
-  if (distance >= minimum) return null;
-  const normal = distance > 0 ? { x: offset.x / distance, y: offset.y / distance, z: offset.z / distance }
-    : { x: 1, y: 0, z: 0 };
-  const penetration = minimum - distance;
-  marble.position.x += Math.round(normal.x * penetration);
-  marble.position.y += Math.round(normal.y * penetration);
-  marble.elevation += Math.round(normal.z * penetration);
-  const machineVX = transform.velocityAX + (transform.velocityBX - transform.velocityAX) * along;
-  const machineVY = transform.velocityAY + (transform.velocityBY - transform.velocityAY) * along;
-  const relative = (marble.velocity.x - machineVX) * normal.x + (marble.velocity.y - machineVY) * normal.y
-    + marble.verticalVelocity * normal.z;
-  if (relative < 0) {
-    const impulse = -relative * 1.65;
-    marble.velocity.x += Math.round(normal.x * impulse);
-    marble.velocity.y += Math.round(normal.y * impulse);
-    marble.verticalVelocity = clampInteger(marble.verticalVelocity + Math.round(normal.z * impulse),
-      -state.config.maxVerticalSpeed, state.config.maxVerticalSpeed);
-    if (normal.z * impulse > 1) marble.grounded = false;
-  }
-  return { key: `rotor:${rotor.id}:${marble.id}`, kind: 'rotor', marbleId: marble.id,
-    colliderId: rotor.id, impulse: Math.round(Math.max(0, -relative)) };
+  const overlap = sphereCapsuleOverlap({ x: marble.position.x, y: marble.position.y, z: marble.elevation + state.config.marbleRadius },
+    state.config.marbleRadius, { x: transform.ax, y: transform.ay, z: rotor.centerElevation },
+    { x: transform.bx, y: transform.by, z: rotor.centerElevation }, rotor.radius);
+  if (!overlap) return null;
+  marble.position.x += Math.round(overlap.normal.x * overlap.penetration);
+  marble.position.y += Math.round(overlap.normal.y * overlap.penetration);
+  marble.elevation += Math.round(overlap.normal.z * overlap.penetration);
+  return { key: `rotor:${rotor.id}:${marble.id}`, kind: 'rotor', marbleId: marble.id, colliderId: rotor.id, impulse: 0 };
 }
 
 function applyCourseForces(marble: MarbleCompetitor, state: MarbleState, action: MarbleAction | undefined): void {
@@ -666,6 +613,8 @@ export function stepMarblePhysics(state: MarbleState, actions: MarbleAction[]): 
   const maximumMotion = Math.max(maximumMarbleVelocity, maximumSweeperVelocity, maximumRotorVelocity);
   const substeps = Math.max(1, Math.min(next.config.maxSubsteps, Math.ceil(maximumMotion / Math.max(1, next.config.marbleRadius))));
   const contacts = new Map<string, PhysicsContact>();
+  const lethalIds = new Set<number>();
+  const continuousBudget = { used: 0 };
   const rectangles = next.arena.obstacles.map(blockRectangle);
 
   for (let substep = 0; substep < substeps; substep++) {
@@ -673,46 +622,49 @@ export function stepMarblePhysics(state: MarbleState, actions: MarbleAction[]): 
     // positional corrections are not travelled paths and cannot score a finish.
     const sweepers = next.arena.sweepers.map(sweeper => sweeperRectangle(sweeper,
       next.arena.course ? courseLiveTick(next) : next.tick, substep - 1, substeps));
-    for (const marble of active) {
+    if (substep === 0) for (const marble of active) {
       for (const contact of resolveWorld(marble, next)) addContact(contacts, contact, next.config.maxContactsPerTick);
       for (const rectangle of [...rectangles, ...sweepers]) addContact(contacts,
         resolveRectangle(marble, rectangle, next.config.marbleRadius), next.config.maxContactsPerTick);
       for (const bumper of next.arena.bumpers) addContact(contacts,
         resolveBumper(marble, bumper, next.config.marbleRadius, next.config.maxVerticalSpeed), next.config.maxContactsPerTick);
+      for (const rotor of next.arena.rotors ?? []) addContact(contacts, resolveRotorOverlap(marble, rotor, next), next.config.maxContactsPerTick);
     }
-    for (let iteration = 0; iteration < next.config.collisionIterations; iteration++) {
+    if (substep === 0) for (let iteration = 0; iteration < next.config.collisionIterations; iteration++) {
       for (let first = 0; first < active.length; first++) for (let second = first + 1; second < active.length; second++)
         addContact(contacts, resolveMarblePair(active[first], active[second], next), next.config.maxContactsPerTick);
     }
     const previous = new Map(active.map(marble => [marble.id, { position: { ...marble.position }, elevation: marble.elevation,
       support: supportElevation(next, marble.position), courseSupport: next.arena.course ? courseSupport(next, marble, marble.elevation) : null }]));
-    const continuousIssue = advanceContinuousMotion(next, active, [...rectangles, ...sweepers], substep, substeps,
-      contact => addContact(contacts, contact, next.config.maxContactsPerTick));
-    if (continuousIssue) return { state: next, contacts: [...contacts.values()], integrityIssue: continuousIssue };
+    const continuousIssue = advanceContinuousMotion(next, active.filter(marble => !lethalIds.has(marble.id)), [...rectangles, ...sweepers], substep, substeps,
+      contact => { addContact(contacts, contact, next.config.maxContactsPerTick); if (contact.lethal) lethalIds.add(contact.marbleId); }, continuousBudget);
+    if (continuousIssue) {
+      for (const marble of active) commitTickCoordinates(marble);
+      return { state: next, contacts: [...contacts.values()], integrityIssue: continuousIssue };
+    }
     for (const marble of active) {
+      if (lethalIds.has(marble.id)) continue;
       const before = previous.get(marble.id)!;
       addContact(contacts, resolvePitWalls(marble, before.position, next), next.config.maxContactsPerTick);
-      // The survival rotor uses the published endpoint capsule at bounded
-      // substeps. It cannot decide a race finish; its angular CCD remains a
-      // separately bounded approximation to the event-driven translating shapes.
-      for (const rotor of next.arena.rotors ?? []) addContact(contacts,
-        resolveRotor(marble, rotor, next, substep, substeps), next.config.maxContactsPerTick);
       const pitOpen = isInsideOpenPit(next, marble.position) && marble.recoveryUntilTick < next.tick;
       if (next.arena.course) addContact(contacts,
         advanceCourseVertical(marble, next, before.courseSupport, substep, substeps, before.elevation), next.config.maxContactsPerTick);
       else advanceVertical(marble, before.support, supportElevation(next, marble.position), next.config,
         substep, substeps, pitOpen, before.elevation);
     }
-    // Millimetre rounding can create a small overlap. End-time separation is
-    // intentionally excluded from travelled finish segments.
-    for (let iteration = 0; iteration < next.config.collisionIterations; iteration++) {
-      for (let first = 0; first < active.length; first++) for (let second = first + 1; second < active.length; second++)
-        addContact(contacts, resolveMarblePair(active[first], active[second], next), next.config.maxContactsPerTick);
-    }
+  }
+
+  for (const marble of active) commitTickCoordinates(marble);
+  // One integer commit per fixed tick. Substeps never rewrite close finishes.
+  for (let iteration = 0; iteration < next.config.collisionIterations; iteration++) {
+    for (let first = 0; first < active.length; first++) for (let second = first + 1; second < active.length; second++)
+      if (!lethalIds.has(active[first].id) && !lethalIds.has(active[second].id)) addContact(contacts,
+        resolveMarblePair(active[first], active[second], next), next.config.maxContactsPerTick);
   }
 
   const contacted = new Set<number>();
   for (const contact of contacts.values()) {
+    if (contact.lethal) continue;
     contacted.add(contact.marbleId);
     if (contact.otherMarbleId !== undefined) contacted.add(contact.otherMarbleId);
   }

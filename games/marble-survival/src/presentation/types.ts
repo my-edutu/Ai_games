@@ -72,12 +72,14 @@ export interface MarblePresentationSnapshot {
   readonly records: Readonly<{ fastestTournamentTicks: number | null; closestFinishGapMilliticks: number | null;
     championStreak: number; lastChampionId: number | null }>;
   readonly tournamentTicks: number;
+  readonly tournamentFormat: Readonly<{ entrants: number; quotas: ReadonlyArray<number> }>;
   readonly season: Readonly<MarbleSeason>;
   readonly result: Readonly<{ kind: 'champion' | 'no-winner' | 'technical'; championId: number | null; reason: string | null }> | null;
   readonly round: Readonly<{
     index: number;
     number: number;
     quota: number;
+    entrantCount: number;
     remaining: number;
     qualified: number;
     mode: 'race' | 'survival';
@@ -86,6 +88,9 @@ export interface MarblePresentationSnapshot {
     introRemaining: number;
     resultRemaining: number;
     timeoutTicks: number;
+    heatNumber: number;
+    isTiebreak: boolean;
+    tiebreakReason: 'finish' | 'timeout' | null;
   }>;
   readonly arena: MarblePresentationArena;
   readonly marbles: ReadonlyArray<MarblePresentationCompetitor>;

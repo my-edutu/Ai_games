@@ -23,7 +23,7 @@
     const seen=new Set(),result=[];
     for(const m of snapshot.marbles.slice(0,256)){
       if(!m||!Number.isSafeInteger(m.id)||m.id<0||seen.has(m.id))continue;
-      seen.add(m.id);result.push(appearance(m));if(result.length===32)break;
+      seen.add(m.id);result.push(appearance(m));if(result.length===64)break;
     }
     return result.sort((a,b)=>a.number-b.number||a.id-b.id);
   }

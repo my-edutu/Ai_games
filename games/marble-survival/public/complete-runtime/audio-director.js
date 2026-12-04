@@ -102,19 +102,23 @@
     function ensureGraph() {
       if (!context) {
         context = contextFactory();
+        // The first genuine capture peaked at -31.6 dBFS. Raise the original
+        // source mix before compression, preserving room for contact clusters.
+        const inputGain = context.createGain(); inputGain.gain.value = 32;
         compressor = context.createDynamicsCompressor();
-        compressor.threshold.value = -14;
-        compressor.knee.value = 12;
-        compressor.ratio.value = 3;
-        compressor.attack.value = 0.006;
-        compressor.release.value = 0.12;
-        master = context.createGain(); master.gain.value = 0.52;
+        compressor.threshold.value = -6;
+        compressor.knee.value = 6;
+        compressor.ratio.value = 8;
+        compressor.attack.value = 0.003;
+        compressor.release.value = 0.18;
+        master = context.createGain(); master.gain.value = 0.75;
+        inputGain.connect(compressor);
         compressor.connect(master).connect(context.destination);
         buses = {};
         for (const name of ['movement', 'impact', 'cue']) {
           buses[name] = context.createGain();
           buses[name].gain.value = name === 'movement' ? 0.7 : 1;
-          buses[name].connect(compressor);
+          buses[name].connect(inputGain);
         }
       }
       if (context.state === 'closed') throw new Error('Audio device closed');
@@ -266,10 +270,12 @@
     function consume(snapshot, source) {
       if (!snapshot || snapshot.version !== 1 || !Array.isArray(snapshot.marbles) || !Array.isArray(snapshot.events)
         || !Number.isSafeInteger(snapshot.tick)) return;
-      if (source === 'live') latestLive = snapshot;
       const cursor = cursors[source];
+      if (cursor.key === runKey(snapshot) && snapshot.tick < cursor.tick) return;
+      if (source === 'live' && latestLive?.season?.id === snapshot.season?.id && snapshot.runIndex < latestLive.runIndex) return;
+      if (source === 'live') latestLive = snapshot;
       const firstLiveSnapshot = source === 'live' && cursor.key === null;
-      const changedRun = cursor.key !== runKey(snapshot) || snapshot.tick < cursor.tick;
+      const changedRun = cursor.key !== runKey(snapshot);
       const visible = source === (replayActive ? 'replay' : 'live');
       if (changedRun) {
         cursor.key = runKey(snapshot); cursor.seq = -1;

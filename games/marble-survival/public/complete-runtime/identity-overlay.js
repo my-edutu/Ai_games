@@ -45,11 +45,12 @@
     return true;
   }
 
-  function selectedMarbles(marbles, activeSnapshot) {
+  function selectedMarbles(marbles, activeSnapshot, cameraFocusIds) {
     if (!activeSnapshot) return [];
     const visible = marbles.filter((marble) => marble.status !== 'eliminated');
     const selectedIds = new Set((activeSnapshot.leaderboard || []).filter(entry => !['eliminated','qualified'].includes(entry.status)).slice(0, 3).map((entry) => entry.id));
-    for (const id of activeSnapshot.camera.directive?.focusIds || []) selectedIds.add(id);
+    for (const id of cameraFocusIds || activeSnapshot.camera.directive?.focusIds || []) selectedIds.add(id);
+    if(Number.isInteger(window.marbleFavouriteId))selectedIds.add(window.marbleFavouriteId);
     if (activeSnapshot.camera.championId !== null) selectedIds.add(activeSnapshot.camera.championId);
     if (activeSnapshot.round.remaining <= 2) for (const marble of visible) selectedIds.add(marble.id);
     return visible.filter((marble) => selectedIds.has(marble.id));
@@ -168,13 +169,13 @@
     if (frame === lastFrame && paintKey === lastPaintKey) return;
     context.clearRect(0, 0, width, height);
     const activeSnapshot = frame.snapshot;
-    const selected = selectedMarbles(frame.marbles, activeSnapshot).sort((a,b)=>(b.id===window.marbleFavouriteId?1:0)-(a.id===window.marbleFavouriteId?1:0)||(b.id===activeSnapshot.camera.leaderId?1:0)-(a.id===activeSnapshot.camera.leaderId?1:0)).slice(0,4);
+    const focusIds = new Set(frame.cameraFocusIds || activeSnapshot.camera.directive.focusIds || []);
+    const selected = selectedMarbles(frame.marbles, activeSnapshot, frame.cameraFocusIds).sort((a,b)=>Number(focusIds.has(b.id))-Number(focusIds.has(a.id))||(b.id===window.marbleFavouriteId?1:0)-(a.id===window.marbleFavouriteId?1:0)||(b.id===activeSnapshot.camera.leaderId?1:0)-(a.id===activeSnapshot.camera.leaderId?1:0)).slice(0,4);
     const occupied=[];
-    const focusIds = new Set(activeSnapshot.camera.directive.focusIds || []);
     const lateRound = activeSnapshot.round.index >= 3;
     for (const marble of selected) {
       const world = toWorld(marble.x, marble.y, activeSnapshot.arena);
-      world[1] = (marble.elevation || 0) * WORLD_SCALE + 0.56;
+      world[1] = ((marble.elevation || 0) + (marble.radius || 280) * 2) * WORLD_SCALE;
       const position = projectWithWebglMatrix(world, frame.viewProjection);
       if (position && !occupied.some(p=>Math.abs(p.x-position.x)<80&&Math.abs(p.y-position.y)<42)) {drawIdentity(marble, position, focusIds.has(marble.id), lateRound, activeSnapshot);occupied.push(position);}
     }

@@ -196,13 +196,13 @@ function venueMaterials() {
     copper: make('copper', .52, .44),
     terrain: make('terrain', 1),
     foliage: make('foliage', .96),
-    water: make('water', .30, .32),
+    water: make('water', .38, .27),
     foam: new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true, side: THREE.DoubleSide }),
     canvas: make('canvas', .92),
   };
   materials.foam.name = 'foam';
   materials.water.normalMap = waterNormals();
-  materials.water.normalScale = new THREE.Vector2(.42, .30);
+  materials.water.normalScale = new THREE.Vector2(.18, .12);
   materials.canvas.side = THREE.DoubleSide;
   return materials;
 }

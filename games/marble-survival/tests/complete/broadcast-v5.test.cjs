@@ -8,7 +8,7 @@ const path = require('node:path');
 const { createRuntime, createServer } = require('../../scripts/serve-complete-runtime.cjs');
 const { marbleStateChecksum, restoreMarbleSnapshot } = require('../../../../dist/games/marble-survival/src/index.js');
 
-function reachResult(runtime, limit = 2200) {
+function reachResult(runtime, limit = runtime.authority.config.roundTimeoutTicks + 2) {
   for (let index = 0; index < limit && runtime.authority.state.lifecycle === 'active'; index += 1) runtime.advance();
   assert.equal(runtime.authority.state.lifecycle, 'round-result');
 }
@@ -18,18 +18,19 @@ function recordedBody(state) {
     elevation: marble.elevation, velocityX: marble.velocity.x, velocityY: marble.velocity.y }));
 }
 
-test('replay samples authority every four ticks and seals an actual finish with no viewer polling', () => {
+test('replay samples every authority tick and seals an actual finish with no viewer polling', () => {
   const runtime = createRuntime({ seed: 'broadcast-recording', replayFrameCap: 12,
-    config: { rosterSize: 8, roundIntroTicks: 0, roundTimeoutTicks: 1600 } });
+    config: { rosterSize: 8, roundIntroTicks: 0, roundTimeoutTicks: 3600 } });
   const actual = new Map([[runtime.authority.state.tick, recordedBody(runtime.authority.state)]]);
-  for (let index = 0; index < 1800 && runtime.authority.state.lifecycle === 'active'; index += 1) {
+  for (let index = 0; index <= runtime.authority.config.roundTimeoutTicks && runtime.authority.state.lifecycle === 'active'; index += 1) {
     runtime.advance();
     actual.set(runtime.authority.state.tick, recordedBody(runtime.authority.state));
   }
   const replay = runtime.currentReplay();
+  assert.equal(runtime.authority.state.roundResults.at(-1)?.resolution, 'quota', 'the authored race must actually finish within its declared time limit');
   assert.equal(replay.available, true, 'capture and sealing must happen in advance(), without currentSnapshot()');
   assert.equal(replay.version, 1);
-  assert.equal(replay.sampleEveryTicks, 4);
+  assert.equal(replay.sampleEveryTicks, 1);
   assert.equal(replay.tickRate, 60);
   assert.equal(replay.runIndex, 0);
   assert.equal(replay.roundIndex, 0);
@@ -43,7 +44,7 @@ test('replay samples authority every four ticks and seals an actual finish with 
     assert.equal(frame.round.index, replay.roundIndex);
     assert.deepEqual(frame.marbles.map(({ id, x, y, elevation, velocityX, velocityY }) =>
       ({ id, x, y, elevation, velocityX, velocityY })), actual.get(frame.tick));
-    if (index < replay.frames.length - 1) assert.equal(frame.tick % 4, 0, 'regular frames use the four-tick clock');
+    if (index > 0) assert.equal(frame.tick-replay.frames[index-1].tick, 1, 'every consecutive physical step is retained');
     assert.ok(frame.camera.directive, 'camera is recorded alongside the actual state');
     assert.ok(Object.isFrozen(frame));
   }
@@ -71,6 +72,32 @@ test('recording is bounded to 240 frames and cannot carry a previous round or ru
   assert.equal(runtime.currentReplay().runIndex, 1);
   assert.equal(runtime.currentReplay().available, false);
   assert.deepEqual(runtime.currentReplay().frames, []);
+});
+
+test('HTTP replay sends a compact exact event clip while retaining the full recording ring', async () => {
+  const created = createServer({ seed: 'broadcast-1', tickIntervalMs: 1000000000,
+    config: { rosterSize: 8, roundIntroTicks: 0, roundTimeoutTicks: 1600 } });
+  await new Promise(resolve => created.server.listen(0, '127.0.0.1', resolve));
+  try {
+    reachResult(created.runtime);
+    const source = created.runtime.currentReplay();
+    const before = JSON.stringify(source);
+    const base = `http://127.0.0.1:${created.server.address().port}`;
+    const compressed = await fetch(`${base}/api/replay`, { headers: { 'accept-encoding': 'gzip' } });
+    assert.equal(compressed.headers.get('content-encoding'), 'gzip');
+    assert.equal(compressed.headers.get('vary'), 'Accept-Encoding');
+    const clip = await compressed.json();
+    assert.ok(clip.frames.length >= 2 && clip.frames.length <= 106);
+    assert.ok(clip.lastTick-clip.firstTick <= 105);
+    assert.equal(clip.recordedFrameCount, source.frames.length);
+    assert.ok(clip.firstTick <= clip.highlight.tick && clip.lastTick >= clip.highlight.tick);
+    for (const frame of clip.frames) assert.deepEqual(frame, JSON.parse(JSON.stringify(source.frames.find(actual => actual.tick === frame.tick))));
+    const plain = await fetch(`${base}/api/replay`, { headers: { 'accept-encoding': 'gzip;q=0, identity' } });
+    assert.equal(plain.headers.get('content-encoding'), null);
+    assert.deepEqual(await plain.json(), clip);
+    assert.ok(Number(compressed.headers.get('content-length')) < Number(plain.headers.get('content-length')) / 5);
+    assert.equal(JSON.stringify(created.runtime.currentReplay()), before, 'delivery cannot crop or mutate the retained recording');
+  } finally { await new Promise(resolve => created.server.close(resolve)); }
 });
 
 test('an all-out result without a recorded contact or finish does not invent a replay', () => {
@@ -228,6 +255,40 @@ test('a new live intro/run aborts replay and invalidates an older in-flight clip
   assert.equal(immediate.getFrame(100), null);
 });
 
+test('replay expiry permits observers to query the displayed frame without recursive notifications', async () => {
+  const { createReplayDirector } = require('../../public/complete-runtime/replay-director.js');
+  const replay = replayFixture(); let now = 1000; let depth = 0; let maximumDepth = 0;
+  const notifications = [];
+  const director = createReplayDirector({ now: () => now, fetchReplay: async () => replay,
+    onState: status => {
+      depth += 1; maximumDepth = Math.max(maximumDepth, depth); notifications.push(status);
+      if (!status.active) assert.equal(director.getFrame(now), null);
+      depth -= 1;
+    } });
+  await director.acceptLiveSnapshot(liveFor(replay));
+  const firstTick = director.getFrame(now).firstTick;
+  now = 4000;
+  assert.equal(director.getFrame(now), null);
+  assert.equal(notifications.length, 2);
+  assert.equal(maximumDepth, 1);
+  assert.equal(notifications.at(-1).firstTick, firstTick, 'expiry keeps real clip provenance');
+});
+
+test('replay remains live when the current display adapter cannot show recorded frames', async () => {
+  const { createReplayDirector } = require('../../public/complete-runtime/replay-director.js');
+  const replay = replayFixture(); let canPlay = false; let requests = 0;
+  const director = createReplayDirector({ now: () => 1000, canPlay: () => canPlay,
+    fetchReplay: async () => { requests += 1; return replay; } });
+  await director.acceptLiveSnapshot(liveFor(replay));
+  assert.equal(requests, 0); assert.equal(director.getStatus().active, false);
+  canPlay = true;
+  await director.acceptLiveSnapshot(liveFor(replay));
+  assert.ok(director.getFrame(1000));
+  canPlay = false;
+  assert.equal(director.getFrame(1000), null);
+  assert.equal(director.getStatus().active, false, 'context loss also clears replay audio and labels');
+});
+
 test('client skips insufficient time, absent evidence, and mixed-run or out-of-range source frames', async () => {
   const { createReplayDirector } = require('../../public/complete-runtime/replay-director.js');
   for (const change of [
@@ -320,6 +381,22 @@ test('audio event cursor resets across tournaments and repeats never replay old 
   now = 1000; context.advance(1);
   audio.acceptLiveSnapshot(audibleSnapshot(1, 1, [{ seq: 0, tick: 0, type: 'round-live', data: { roundIndex: 0 } }]));
   assert.equal(audio.getStatus().cuesPlayed, played + 1, 'a lower genuine sequence in the new tournament is audible');
+});
+
+test('delayed same-run and previous-run feeds cannot repeat a finish cue or rewind rolling audio', () => {
+  const { createAudioDirector } = require('../../public/complete-runtime/audio-director.js');
+  const context = fakeAudioContext(); let now = 0;
+  const audio = createAudioDirector({ contextFactory: () => context, now: () => now });
+  audio.acceptLiveSnapshot(audibleSnapshot(1)); audio.setEnabled(true);
+  const qualification = audibleSnapshot(41, 0, [{ seq: 101, tick: 40, type: 'marble-qualified', data: { marbleId: 0 } }]);
+  now = 1000; audio.acceptLiveSnapshot(qualification);
+  const played = audio.getStatus().cuesPlayed;
+  now = 1200; audio.acceptLiveSnapshot(audibleSnapshot(60));
+  now = 1250; audio.acceptLiveSnapshot(qualification);
+  assert.equal(audio.getStatus().cuesPlayed, played);
+  audio.acceptLiveSnapshot(audibleSnapshot(1, 1));
+  audio.acceptLiveSnapshot(qualification);
+  assert.equal(audio.getStatus().cuesPlayed, played);
 });
 
 test('audio caps contact storms, separates replay from live events, and cleans up on mute or device failure', () => {

@@ -5,8 +5,13 @@ export const SCALE = .001;
 export const COLORS = {aurora:'#32ae93',coral:'#ed765f',cyan:'#299fc4',gold:'#d3a646',lime:'#8da83b',magenta:'#be427d',orchid:'#8e68c4',ruby:'#bb3550',sky:'#5689bc',violet:'#6159ae',amber:'#dc8639',mint:'#59bfa7'};
 const box = new THREE.BoxGeometry(1,1,1);
 const cylinder = new THREE.CylinderGeometry(1,1,1,24);
-const sphere = new THREE.SphereGeometry(1,40,28);
+const sphere = new THREE.SphereGeometry(1,32,20);
+const sphereLow = new THREE.SphereGeometry(1,24,16);
+const sphereHigh = new THREE.SphereGeometry(1,48,32);
+const sphereUltra = new THREE.SphereGeometry(1,64,40);
+const crystalCore = new THREE.TorusKnotGeometry(.54,.095,56,6,2,3);
 const rock = new THREE.IcosahedronGeometry(1,1);
+const sharedGeometry = new Set([box,cylinder,sphere,sphereLow,sphereHigh,sphereUltra,crystalCore,rock]);
 const tmp = new THREE.Object3D();
 
 export function world(arena,x,y,elevation=0) {return new THREE.Vector3((x-arena.width/2)*SCALE,elevation*SCALE,(y-arena.height/2)*SCALE);}
@@ -26,25 +31,46 @@ export function makeEnvironment(renderer) {
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const theta=x/w*Math.PI*2,phi=y/h*Math.PI;
     const d=new THREE.Vector3(Math.sin(phi)*Math.cos(theta),Math.cos(phi),Math.sin(phi)*Math.sin(theta));
-    const upper=Math.max(0,d.y),lower=Math.max(0,-d.y),horizon=Math.exp(-Math.abs(d.y)*8);
-    const glow=Math.pow(Math.max(0,d.dot(sun)),160)*8+Math.pow(Math.max(0,d.dot(sun)),1600)*28;
+    const upper=Math.max(0,d.y),lower=Math.max(0,-d.y),horizon=Math.exp(-Math.abs(d.y)*18);
+    const glow=Math.pow(Math.max(0,d.dot(sun)),440)*5+Math.pow(Math.max(0,d.dot(sun)),2600)*45;
     const i=(y*w+x)*4;
-    data[i]=.3+upper*.24+lower*.19+horizon*.55+glow;
-    data[i+1]=.43+upper*.39+lower*.08+horizon*.50+glow*.82;
-    data[i+2]=.48+upper*.57+lower*.03+horizon*.36+glow*.59;
-    // The bronze venue's long bright canopy reflections define a polished sphere.
-    const strip=Math.abs(d.z+.28)<.065&&d.y>.1&&d.y<.62?2.2:0;
-    data[i]+=strip;data[i+1]+=strip*.95;data[i+2]+=strip*.83;data[i+3]=1;
+    // Original HDR radiance: dark sea/stone below, cool sky, a warm horizon,
+    // and narrow architectural highlights. The dark zones are essential to
+    // seeing polished metal and the clear coat instead of a diffuse painted ball.
+    data[i]=.035+upper*.24+lower*.018+horizon*.72+glow;
+    data[i+1]=.060+upper*.39+lower*.035+horizon*.65+glow*.87;
+    data[i+2]=.074+upper*.64+lower*.042+horizon*.49+glow*.70;
+    const key=Math.abs(d.x+.43)<.038&&d.y>.12&&d.y<.86&&d.z>.12?5.8:0;
+    const rim=Math.abs(d.z-.58)<.033&&d.y>.06&&d.y<.62&&d.x>-.5&&d.x<.6?2.7:0;
+    data[i]+=key+rim*.79;data[i+1]+=key*.95+rim*.92;data[i+2]+=key*.82+rim;data[i+3]=1;
   }
   const hdr=new THREE.DataTexture(data,w,h,THREE.RGBAFormat,THREE.FloatType);hdr.mapping=THREE.EquirectangularReflectionMapping;hdr.needsUpdate=true;
   const generator=new THREE.PMREMGenerator(renderer);const target=generator.fromEquirectangular(hdr);hdr.dispose();generator.dispose();return target;
 }
 
 function stoneTexture() {
-  const[c,g]=canvas(512,512),rng=random(81733);g.fillStyle='#d9d2bd';g.fillRect(0,0,512,512);
-  for(let i=0;i<28000;i++){const shade=Math.round(162+rng()*64);g.fillStyle=`rgba(${shade},${shade-4},${shade-11},.14)`;g.fillRect(rng()*512,rng()*512,1+rng()*3,.5+rng());}
-  g.strokeStyle='rgba(83,90,80,.15)';g.lineWidth=1;g.strokeRect(1,1,510,510);
-  const t=texture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,1);return t;
+  const[c,g]=canvas(512,512),rng=random(81733);
+  g.fillStyle='#495454';g.fillRect(0,0,512,512);
+  const face=g.createLinearGradient(0,0,512,512);face.addColorStop(0,'#c5cecb');face.addColorStop(.6,'#b7c4c2');face.addColorStop(1,'#a9b6b5');
+  g.fillStyle=face;g.fillRect(7,7,498,498);
+  g.strokeStyle='#e0e4da';g.lineWidth=2;g.strokeRect(12,12,488,488);
+  g.strokeStyle='#83938f';g.lineWidth=3;g.strokeRect(23,23,466,466);
+  g.strokeStyle='rgba(232,236,224,.48)';g.lineWidth=1;g.strokeRect(27,27,458,458);
+  for(let i=0;i<10000;i++){const v=140+rng()*78;g.fillStyle=`rgba(${v},${v},${v},.095)`;g.fillRect(31+rng()*450,31+rng()*450,.5+rng()*1.8,.5+rng()*1.8);}
+  for(const x of [18,494])for(const y of [18,494]){g.fillStyle='#697b78';g.beginPath();g.arc(x,y,2.1,0,Math.PI*2);g.fill();}
+  const t=texture(c);t.name='persistent-track-enamel';t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+function machineTexture(ramp=false){
+  const[c,g]=canvas(512,512);g.fillStyle=ramp?'#546267':'#d07e40';g.fillRect(0,0,512,512);
+  for(let y=0;y<512;y+=64){g.fillStyle=ramp?'#263c46':'#bd6d35';g.fillRect(0,y,512,ramp?6:2);g.fillStyle='rgba(237,225,184,.35)';g.fillRect(0,y+6,512,1);}
+  if(ramp){
+    g.strokeStyle='#e7c57e';g.lineWidth=18;g.lineJoin='miter';
+    for(const y of [76,276]){g.beginPath();g.moveTo(100,y);g.lineTo(256,y+108);g.lineTo(412,y);g.stroke();}
+    g.fillStyle='#a7b9b7';g.fillRect(7,0,5,512);g.fillRect(500,0,5,512);
+  }else{
+    g.fillStyle='#233e42';for(let x=-256;x<768;x+=180){g.beginPath();g.moveTo(x,0);g.lineTo(x+74,0);g.lineTo(x+330,512);g.lineTo(x+256,512);g.closePath();g.fill();}
+  }
+  const t=texture(c);t.name=ramp?'persistent-ramp-tread':'persistent-mechanism-stripes';t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
 }
 function waterNormal() {
   const size=128,data=new Uint8Array(size*size*4);
@@ -58,13 +84,16 @@ function waterNormal() {
 }
 export function materials() {
   return {
-    stone:new THREE.MeshStandardMaterial({color:0xf0e6cc,map:stoneTexture(),roughness:.76,metalness:.04}),
-    edge:new THREE.MeshStandardMaterial({color:0x264f55,roughness:.38,metalness:.5}),
-    bronze:new THREE.MeshStandardMaterial({color:0xb59357,roughness:.27,metalness:.78}),
-    dark:new THREE.MeshStandardMaterial({color:0x192e35,roughness:.47,metalness:.44}),
-    white:new THREE.MeshStandardMaterial({color:0xf4edd7,roughness:.32,metalness:.17}),
-    rubber:new THREE.MeshStandardMaterial({color:0x377a79,roughness:.63,metalness:.06}),
-    coral:new THREE.MeshStandardMaterial({color:0xc96548,roughness:.48,metalness:.2}),
+    stone:new THREE.MeshStandardMaterial({color:0x547d88,map:stoneTexture(),roughness:.43,metalness:.24,vertexColors:true}),
+    edge:new THREE.MeshStandardMaterial({color:0x183b43,roughness:.34,metalness:.46,vertexColors:true}),
+    bronze:new THREE.MeshStandardMaterial({color:0xb49358,roughness:.29,metalness:.8,vertexColors:true}),
+    dark:new THREE.MeshStandardMaterial({color:0x132e35,roughness:.49,metalness:.24}),
+    white:new THREE.MeshStandardMaterial({color:0xe0ded1,roughness:.42,metalness:.12}),
+    paving:new THREE.MeshStandardMaterial({color:0xc8c6b0,roughness:.64,metalness:.08,vertexColors:true}),
+    rubber:new THREE.MeshStandardMaterial({color:0x348782,roughness:.35,metalness:.24}),
+    ramp:new THREE.MeshStandardMaterial({color:0xffffff,map:machineTexture(true),roughness:.38,metalness:.48,vertexColors:true}),
+    warning:new THREE.MeshStandardMaterial({color:0xffffff,map:machineTexture(false),roughness:.51,metalness:.08,vertexColors:true}),
+    coral:new THREE.MeshStandardMaterial({color:0xd76e42,roughness:.34,metalness:.28}),
     foliage:new THREE.MeshStandardMaterial({color:0x46634e,roughness:.95}),
     cliff:new THREE.MeshStandardMaterial({color:0x8e9b86,roughness:1}),
     glow:new THREE.MeshStandardMaterial({color:0xf2ddaf,emissive:0xf2d49b,emissiveIntensity:.55,roughness:.3}),
@@ -90,13 +119,19 @@ function slab(arena,s,material,thickness=.38) {
   const positions=[],indices=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7];
   for(const p of verts)positions.push(p.x,p.y,p.z);for(const p of verts)positions.push(p.x,p.y-thickness,p.z);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);
-  geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,w/3000,0,w/3000,h/3000,0,h/3000,0,0,1,0,1,1,0,1],2));geo.computeVertexNormals();
-  const mesh=new THREE.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
+  // World anchored 2.4m modules remain continuous across published slabs and
+  // cut-outs; a 560mm marble now has a readable scale against its racing surface.
+  const u=x/2400,v=y/2400,du=w/2400,dv=h/2400;
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute([u,v,u+du,v,u+du,v+dv,u,v+dv,u,v,u+du,v,u+du,v+dv,u,v+dv],2));
+  const flat=geo.toNonIndexed();geo.dispose();flat.computeVertexNormals();
+  const colors=[];for(let i=0;i<flat.attributes.position.count;i++){const shade=i<6?1:i<12?.48:.72;colors.push(shade,shade,shade);}
+  flat.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  const mesh=new THREE.Mesh(flat,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
 }
 function supportedSlab(arena,s,material) {
   const parts=window.MarbleArenaGeometry.surfaceLayout(arena,s).map(piece=>slab(arena,piece,material));
-  const attributes={position:[],normal:[],uv:[]};
-  for(const mesh of parts){const unindexed=mesh.geometry.toNonIndexed();for(const name of Object.keys(attributes))attributes[name].push(...unindexed.attributes[name].array);mesh.geometry.dispose();unindexed.dispose();}
+  const attributes={position:[],normal:[],uv:[],color:[]};
+  for(const mesh of parts){for(const name of Object.keys(attributes))attributes[name].push(...mesh.geometry.attributes[name].array);mesh.geometry.dispose();}
   const geo=new THREE.BufferGeometry();for(const [name,values] of Object.entries(attributes))geo.setAttribute(name,new THREE.Float32BufferAttribute(values,name==='uv'?2:3));
   const mesh=new THREE.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
 }
@@ -107,94 +142,78 @@ function sign(text,sub,color='#f0dfb6') {
   return new THREE.MeshBasicMaterial({map:texture(c),side:THREE.DoubleSide});
 }
 
-export function buildVenue(arena,m) {
-  const group=new THREE.Group(),batch=new Batches(group,false),w=arena.width*SCALE,d=arena.height*SCALE;
-  const race=arena.course?.mode!=='survival';const centerHeight=supportHeight(arena,arena.width/2,arena.height/2)*SCALE;
-  const waterY=-10;
-  // Quiet sea and distant land provide scale beyond the engineered course.
-  batch.add(box,m.water,[0,waterY,-20],[420,.15,420]);
-  const rng=random(4814+arena.archetype.length);
-  for(let i=0;i<30;i++){
-    const side=i%2?-1:1,x=side*(w*.65+35+rng()*65),z=(rng()-.5)*(d+160),height=5+rng()*17;
-    batch.add(rock,m.cliff,[x,waterY+height*.25,z],[8+rng()*12,height,8+rng()*14],[rng()*.3,rng()*6,rng()*.3]);
+function mergeStaticCourse(group,dynamic){
+  const dynamicMeshes=new Set(dynamic.values()),bins=new Map();
+  for(const mesh of [...group.children]){
+    if(!mesh.isMesh||mesh.isInstancedMesh||mesh.userData.authoritativeSurface||dynamicMeshes.has(mesh))continue;
+    let b=bins.get(mesh.material.uuid);if(!b){b={material:mesh.material,position:[],normal:[],uv:[],color:[]};bins.set(mesh.material.uuid,b);}
+    mesh.updateMatrix();const normalMatrix=new THREE.Matrix3().getNormalMatrix(mesh.matrix),p=new THREE.Vector3(),n=new THREE.Vector3();
+    const g=mesh.geometry,a=g.attributes,index=g.index,count=index?index.count:a.position.count;
+    for(let k=0;k<count;k++){const i=index?index.getX(k):k;p.fromBufferAttribute(a.position,i).applyMatrix4(mesh.matrix);n.fromBufferAttribute(a.normal,i).applyNormalMatrix(normalMatrix);
+      b.position.push(p.x,p.y,p.z);b.normal.push(n.x,n.y,n.z);b.uv.push(a.uv?.getX(i)||0,a.uv?.getY(i)||0);b.color.push(a.color?.getX(i)??1,a.color?.getY(i)??1,a.color?.getZ(i)??1);}
+    group.remove(mesh);if(!sharedGeometry.has(g))g.dispose();
   }
-  // Terrace architecture is placed outside the collision volume and below the sight line.
-  const segments=Math.max(3,Math.min(10,Math.ceil(d/14)));
-  for(let j=0;j<=segments;j++){
-    const py=arena.height*j/segments,h=supportHeight(arena,arena.width/2,py)*SCALE,z=(py-arena.height/2)*SCALE;
-    for(const side of [-1,1]){
-      const x=side*(w/2+2.0);
-      batch.add(box,m.stone,[x,h-1.1,z],[2.7,.45,6.5]);
-      batch.add(cylinder,m.stone,[x,(h+waterY)*.5,z],[.48,h-waterY, .48]);
-      batch.add(box,m.bronze,[x,h-.85,z],[2.9,.09,6.7]);
-      batch.add(cylinder,m.dark,[x,h-1.8,z],[.74,.13,.74]);
-      // Tall narrow cypress shapes, deliberate sparse gardens.
-      for(let k=0;k<2;k++){
-        const tx=x+side*.7,tz=z-1.8+k*3.6;
-        batch.add(cylinder,m.bronze,[tx,h-.1,tz],[.07,1.4,.07]);
-        batch.add(sphere,m.foliage,[tx,h+1.35,tz],[.44,1.3,.44]);
-      }
-      // Tapered masonry buttress repeats an architectural rhythm, not course obstacles.
-      batch.add(box,m.edge,[side*(w/2+.2),h-2,z],[.34,3.3,2.2],[0,0,side*.12]);
-    }
+  for(const b of bins.values()){const g=new THREE.BufferGeometry();for(const name of ['position','normal','uv','color'])g.setAttribute(name,new THREE.Float32BufferAttribute(b[name],name==='uv'?2:3));g.computeBoundingSphere();
+    const mesh=new THREE.Mesh(g,b.material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='published-course-detail';group.add(mesh);}
+}
+
+function paintSurfaceRect(group,arena,s,rect,material){
+  const pieces=window.MarbleArenaGeometry.surfaceLayout(arena,s);
+  for(const piece of pieces){const x=Math.max(rect.x,piece.x),y=Math.max(rect.y,piece.y),w=Math.min(rect.x+rect.width,piece.x+piece.width)-x,h=Math.min(rect.y+rect.height,piece.y+piece.height)-y;
+    if(w<=0||h<=0)continue;
+    const paint={...s,x,y,width:w,height:h,baseElevation:surfaceHeight(s,x,y)+2};group.add(slab(arena,paint,material,.002));
   }
-  // Recognizable observatory pavilion, offset beyond finish, never in the action sightline.
-  const finishZ=-d/2-10,finishH=supportHeight(arena,arena.width/2,0)*SCALE;
-  batch.add(cylinder,m.stone,[0,finishH-1.5,finishZ],[7,.9,7]);
-  batch.add(cylinder,m.bronze,[0,finishH-.98,finishZ],[7.1,.12,7.1]);
-  batch.add(cylinder,m.edge,[0,finishH-2.4,finishZ],[5.5,1.3,5.5]);
-  for(let i=0;i<12;i++){
-    const angle=i*Math.PI/6,x=Math.sin(angle)*6,z=finishZ+Math.cos(angle)*6;
-    batch.add(cylinder,m.stone,[x,finishH+1.8,z],[.18,5.8,.18]);
-  }
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(6.5,32,12,0,Math.PI*2,0,Math.PI/2),m.bronze);dome.position.set(0,finishH+4.5,finishZ);group.add(dome);
-  const archGeo=ringGeometry(1,.027,Math.PI);
-  for(let i=0;i<3;i++)batch.add(archGeo,m.stone,[0,finishH+4.1+i*.08,finishZ],[6.8,4.3,1],[Math.PI/2,0,i*Math.PI/3]);
-  if(!race){
-    // Amphitheatre tiers read as a venue; none is a false playable platform.
-    for(let t=0;t<4;t++)for(const side of [-1,1])batch.add(box,m.stone,[side*(w/2+4+t*1.2),centerHeight-.2+t*.55,0],[.9,.4,d*.85]);
-  }
-  batch.finish();
-  const banner=new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),sign('MARBLE SURVIVAL','THE COASTAL CHAMPIONSHIP'));
-  banner.position.set(-w/2-4,centerHeight+1,-d*.15);banner.rotation.y=.4;group.add(banner);
-  group.userData.waterY=waterY;return group;
 }
 
 export function buildCourse(arena,m) {
   const group=new THREE.Group(),dynamic=new Map(),surfaces=new Map(),batch=new Batches(group);
   const published=arena.surfaces?.length?arena.surfaces:null;
   const tiles=published||window.MarbleArenaGeometry.deckLayout(arena).tiles.map((t,i)=>({...t,id:`legacy-${i}`,baseElevation:0,slopeXPermille:0,slopeYPermille:0}));
-  for(const s of tiles){const surfaceMaterial=s.deactivatesAtRoundTick!==undefined?m.stone.clone():m.stone;
-    if(surfaceMaterial!==m.stone)surfaceMaterial.userData.ownedByCourse=true;
-    const mesh=published?supportedSlab(arena,s,surfaceMaterial):slab(arena,s,surfaceMaterial);mesh.visible=s.active!==false;group.add(mesh);surfaces.set(s.id,mesh);
-    // Fine border inlay follows the same slope. No rail is drawn on an open edge.
-    const bounds=[[s.x,s.y,s.x,s.y+s.height],[s.x+s.width,s.y,s.x+s.width,s.y+s.height]];
-    for(const [x1,y1,x2,y2] of bounds){const a=world(arena,x1,y1,surfaceHeight(s,x1,y1)+9),b=world(arena,x2,y2,surfaceHeight(s,x2,y2)+9);const inlay=tubeBetween(group,a,b,.025,m.bronze);inlay.userData.surfaceId=s.id;}
+  const floor=m.stone.clone();floor.userData.ownedByCourse=true;
+  const stage=Math.max(0,Math.min(4,arena.roundIndex??Number(String(arena.id).split('-')[1])??0));
+  floor.color.setHex(arena.course?.mode==='survival'?0x3b6472:[0x587d88,0x52756f,0x426b77,0x668997,0x3d606f][stage]||0x587d88);
+  for(const s of tiles){const surfaceMaterial=s.deactivatesAtRoundTick!==undefined?floor.clone():floor;
+    surfaceMaterial.userData.ownedByCourse=true;
+    const mesh=published?supportedSlab(arena,s,surfaceMaterial):slab(arena,s,surfaceMaterial);mesh.visible=s.active!==false;mesh.userData.authoritativeSurface=true;group.add(mesh);surfaces.set(s.id,mesh);
+    // Shoulder paint is flush and clipped against the exact solid topology.
+    // Disappearing survival tiles use their own material; no decoration remains
+    // suspended after a support has gone.
+    if(arena.course?.mode!=='survival'){
+      paintSurfaceRect(group,arena,s,{x:180,y:0,width:430,height:arena.height},m.paving);
+      paintSurfaceRect(group,arena,s,{x:arena.width-610,y:0,width:430,height:arena.height},m.paving);
+      for(const hole of arena.hazards||[])if(hole.kind==='pit'){
+        for(const r of [{x:hole.x-130,y:hole.y-130,width:hole.width+260,height:130},
+          {x:hole.x-130,y:hole.y+hole.height,width:hole.width+260,height:130},
+          {x:hole.x-130,y:hole.y,width:130,height:hole.height},{x:hole.x+hole.width,y:hole.y,width:130,height:hole.height}])paintSurfaceRect(group,arena,s,r,m.warning);
+      }
+    }
   }
   for(const ramp of arena.ramps||[]){
     const length=ramp.axis==='x'?ramp.width:ramp.height;
     const slope=(ramp.endElevation-ramp.startElevation)*1000/length;
     const s={...ramp,baseElevation:ramp.startElevation,slopeXPermille:ramp.axis==='x'?slope:0,slopeYPermille:ramp.axis==='y'?slope:0};
-    group.add(slab(arena,s,m.rubber,.22));
-    const a=world(arena,ramp.x,ramp.y,ramp.startElevation+12),b=world(arena,ramp.x+ramp.width,ramp.y,ramp.startElevation+12);
-    tubeBetween(group,a,b,.035,m.bronze);
+    // The authority publishes a support plane with lower-floor clearance.
+    // A 12mm visual plate preserves that space; there is no invented solid wedge.
+    group.add(slab(arena,s,m.ramp,.012));
+    const lip={...s,height:ramp.axis==='y'?90:s.height,width:ramp.axis==='x'?90:s.width,baseElevation:s.baseElevation+2};
+    group.add(slab(arena,lip,m.bronze,.002));
   }
   for(const o of arena.obstacles||[]){
     if(o.slopeYPermille){
       const top={...o,baseElevation:(o.baseElevation??0)+(o.collisionHeight??900),slopeXPermille:0};
       group.add(slab(arena,top,m.edge,(o.collisionHeight??900)*SCALE));
-      const trim={...top,baseElevation:top.baseElevation+15};group.add(slab(arena,trim,m.bronze,.03));
+      const trim={...top,baseElevation:top.baseElevation};group.add(slab(arena,trim,m.bronze,.025));
       continue;
     }
     const h=(o.collisionHeight??900)*SCALE,pos=world(arena,o.x+o.width/2,o.y+o.height/2,(o.baseElevation??supportHeight(arena,o.x,o.y))+h/SCALE/2);
     batch.add(box,m.edge,pos.toArray(),[o.width*SCALE,h,o.height*SCALE]);
-    batch.add(box,m.bronze,[pos.x,pos.y+h*.5+.015,pos.z],[o.width*SCALE+.02,.03,o.height*SCALE+.02]);
-    // Scale and contact edges remain exact; top trim is only 1.5cm high.
+    batch.add(box,m.bronze,[pos.x,pos.y+h*.5-.013,pos.z],[o.width*SCALE,.025,o.height*SCALE]);
+    // Decorative caps are contained inside the actual collider bounds.
   }
   for(const b of arena.bumpers||[]){
     const h=(b.collisionHeight??750)*SCALE,p=world(arena,b.x,b.y,b.baseElevation??supportHeight(arena,b.x,b.y));
     batch.add(cylinder,m.rubber,[p.x,p.y+h/2,p.z],[b.radius*SCALE,h,b.radius*SCALE]);
-    batch.add(cylinder,m.bronze,[p.x,p.y+h+.015,p.z],[b.radius*SCALE,.03,b.radius*SCALE]);
+    batch.add(cylinder,b.launchSpeed?m.coral:m.bronze,[p.x,p.y+h-.013,p.z],[b.radius*SCALE,.025,b.radius*SCALE]);
   }
   for(const s of arena.sweepers||[]){
     const h=(s.collisionHeight??800)*SCALE,mesh=new THREE.Mesh(box,m.coral);mesh.scale.set(s.width*SCALE,h,s.height*SCALE);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);dynamic.set(s.id,mesh);
@@ -203,8 +222,8 @@ export function buildCourse(arena,m) {
     const assembly=new THREE.Group();const mesh=new THREE.Mesh(cylinder,m.coral);mesh.castShadow=true;mesh.name='capsule-bar';assembly.add(mesh);
     for(const name of ['cap-a','cap-b']){const cap=new THREE.Mesh(sphere,m.coral);cap.name=name;cap.castShadow=true;assembly.add(cap);}
     group.add(assembly);dynamic.set(r.id,assembly);
-    const p=world(arena,r.x,r.y,r.centerElevation);batch.add(cylinder,m.bronze,[p.x,p.y-.4,p.z],[.19,.8,.19]);
-    batch.add(cylinder,m.dark,[p.x,p.y-.78,p.z],[.7,.15,.7]);
+    // No fake solid pivot: the published collider is the exact capsule above.
+    const p=world(arena,r.x,r.y,supportHeight(arena,r.x,r.y)+2);batch.add(cylinder,m.bronze,p.toArray(),[.48,.003,.48]);
   }
   // The official finish is a floor marking, not a collider or a wall.
   if(arena.course?.mode!=='survival'){
@@ -215,59 +234,133 @@ export function buildCourse(arena,m) {
     }
     const postH=2.8;for(const side of [-1,1]){const x=(side<0?0:arena.width),p=world(arena,x,y,h);batch.add(cylinder,m.bronze,[p.x,p.y+postH/2,p.z],[.07,postH,.07]);}
   }
-  batch.finish();return{group,dynamic,surfaces};
+  batch.finish();mergeStaticCourse(group,dynamic);return{group,dynamic,surfaces};
 }
 
-function marbleTexture(marble) {
-  const[c,g]=canvas(1024,512),base=COLORS[marble.palette]||'#519c9c',rng=random(marble.id*1973+233),pattern=marble.id%4;
-  g.fillStyle=base;g.fillRect(0,0,1024,512);
-  if(pattern===0){ // Porcelain with flowing dark and gold veins.
-    for(let j=0;j<11;j++){g.beginPath();for(let x=0;x<=1024;x+=5){const y=j*57+Math.sin(x*.014+j*1.1)*18+Math.sin(x*.034+j)*8;x?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle=j%3?'rgba(252,244,219,.73)':'rgba(25,57,65,.7)';g.lineWidth=j%3?12:4;g.stroke();}
-  } else if(pattern===1){
-    g.fillStyle='#172f3a';g.fillRect(0,185,1024,142);g.fillStyle='#efdfab';g.fillRect(0,188,1024,7);g.fillRect(0,317,1024,7);
-    for(let x=0;x<1024;x+=84){g.save();g.translate(x,257);g.rotate(-.5);g.fillStyle=base;g.fillRect(-13,-47,26,94);g.restore();}
-  } else if(pattern===2){
-    for(let j=0;j<8;j++){g.beginPath();for(let y=0;y<=512;y+=4){const x=j*146+Math.sin(y*.009+j*.7)*55;y?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle=j%2?'#f6e9c9':'#213f4b';g.lineWidth=j%2?17:40;g.stroke();}
-  } else {
-    g.fillStyle='#e9e2cd';g.fillRect(0,0,1024,112);g.fillRect(0,400,1024,112);
-    for(let i=0;i<22;i++){const x=rng()*1024,y=120+rng()*272;g.fillStyle='rgba(244,229,184,.55)';g.beginPath();g.ellipse(x,y,2+rng()*8,2+rng()*8,0,0,Math.PI*2);g.fill();}
-    for(const y of [110,120,392,402]){g.fillStyle='#c3a463';g.fillRect(0,y,1024,3);}
-  }
-  // Opposed enamel number medallions stay part of the rolling surface.
-  for(const x of [256,768]){
-    g.beginPath();g.ellipse(x,256,52,52,0,0,Math.PI*2);g.fillStyle='#f4ecd9';g.fill();g.strokeStyle='#bb9d63';g.lineWidth=4;g.stroke();
-    g.font='700 60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#20383e';g.fillText(String(marble.number),x,258);
-    if((marble.career?.championships||0)>0){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?10:22;const px=x+Math.cos(a)*r,py=171+Math.sin(a)*r;i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();g.fillStyle='#f1cf76';g.fill();g.strokeStyle='#795e2b';g.lineWidth=2;g.stroke();}
-  }
-  return texture(c);
+const DESIGN_NAMES=['Tidal spiral','Twin rally bands','Scalloped enamel','Orbital belt','Copper lattice','Split pearl','Five-ribbon swirl','Star compass'];
+const FINISH_NAMES=['Glazed enamel','Brushed alloy','Pearl ceramic','Polished lacquer'];
+/** Deterministic visible identity; the same palette does not repeat its design
+ * after 12 racers. The 8-motif cycle is offset on every 12-racer palette block. */
+export function marbleDesign(marble){
+  const id=Math.max(0,Math.floor(marble.id??0)),block=Math.floor(id/12),motif=(id%12+block*3)%8;
+  const finish=block%4,accent=['#d7bd76','#e5e6d5','#bf7953','#8ac2b6','#c4b9d4','#dbc6a4'][(block+Math.floor(id/4))%6];
+  return {motif,finish,base:COLORS[marble.palette]||'#519c9c',accent,patternName:DESIGN_NAMES[motif],finishName:FINISH_NAMES[finish],
+    crystal:id%8===7,signature:`${marble.palette}:${motif}:${finish}:${accent}`};
 }
-export function makeMarble(marble,quality) {
-  const group=new THREE.Group(),glass=marble.id%8===0&&['high','ultra'].includes(quality);
-  const material=new THREE.MeshPhysicalMaterial({
-    map:marbleTexture(marble),color:0xffffff,roughness:marble.id%4===2?.17:.24,
-    metalness:marble.id%4===2?.72:.12,clearcoat:1,clearcoatRoughness:.075,
-    transmission:glass?.48:0,thickness:glass?.45:0,ior:1.48,envMapIntensity:1.25,
-  });
-  const mesh=new THREE.Mesh(sphere,material);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
-  if(glass){
-    const core=new THREE.Mesh(new THREE.TorusKnotGeometry(.48,.1,64,8,2,3),new THREE.MeshStandardMaterial({color:COLORS[marble.palette],metalness:.35,roughness:.24,emissive:COLORS[marble.palette],emissiveIntensity:.16}));
-    group.add(core);
+
+function marbleMaps(marble){
+  const[c,g]=canvas(512,256),[packed,pg]=canvas(512,256),design=marbleDesign(marble),rng=random(marble.id*1973+233);
+  const base=design.base,ivory='#e5e6d8',ink='#102e3a',gold=design.accent;
+  const finishMetal=[.09,.76,.05,.22][design.finish],finishRough=[.16,.23,.23,.12][design.finish];
+  const property=(metal,rough,height=.50)=>`rgb(${Math.round(height*255)},${Math.round(rough*255)},${Math.round(metal*255)})`;
+  g.fillStyle=base;g.fillRect(0,0,512,256);pg.fillStyle=property(finishMetal,finishRough);pg.fillRect(0,0,512,256);
+  const fill=(path,color,metal=finishMetal,rough=finishRough,height=.5)=>{for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.fillStyle=style;ctx.fill();}};
+  const stroke=(path,width,color,metal=finishMetal,rough=finishRough,height=.5)=>{for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=style;ctx.stroke();}};
+  const rect=(x,y,w,h,color,metal=finishMetal,rough=finishRough)=>fill(ctx=>ctx.rect(x,y,w,h),color,metal,rough);
+  const wave=(offset,amplitude=23,cycles=2)=>ctx=>{for(let x=-20;x<=532;x+=3){const y=offset+Math.sin(x/512*Math.PI*2*cycles+.4)*amplitude;x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}};
+  if(design.motif===0){
+    // Three broad spiral channels, visibly inset metal edges, and enamel fields.
+    for(const y of [-30,60,150,240]){const p=wave(y,25,2);stroke(p,27,ink,.55,.2,.46);stroke(p,22,gold,.9,.20,.48);stroke(p,14,ivory,.04,.20,.51);}
+  }else if(design.motif===1){
+    rect(0,0,512,256,ivory,.06,.22);
+    for(const y of [70,172]){const p=wave(y,18,1);stroke(p,66,ink,.75,.20,.46);stroke(p,59,gold,.92,.20,.48);stroke(p,49,base,finishMetal,finishRough,.51);}
+  }else if(design.motif===2){
+    rect(0,0,512,256,ink,.58,.25);
+    for(let row=-1;row<4;row++)for(let col=-1;col<7;col++){
+      const x=col*86+(row%2)*43,y=row*90;
+      const p=ctx=>{ctx.moveTo(x-37,y+25);ctx.quadraticCurveTo(x,y-42,x+37,y+25);ctx.lineTo(x+30,y+68);ctx.quadraticCurveTo(x,y+48,x-30,y+68);ctx.closePath();};
+      fill(p,col%3===0?ivory:base,finishMetal,finishRough,.51);stroke(p,3.5,gold,.91,.19,.48);
+    }
+  }else if(design.motif===3){
+    rect(0,0,512,62,ivory,.05,.22);rect(0,194,512,62,ivory,.05,.22);
+    rect(0,68,512,120,ink,.66,.23);rect(0,68,512,4,gold,.91,.2);rect(0,184,512,4,gold,.91,.2);
+    for(let x=-64;x<600;x+=128){const p=ctx=>{ctx.moveTo(x,81);ctx.lineTo(x+45,128);ctx.lineTo(x,175);ctx.lineTo(x-45,128);ctx.closePath();};fill(p,base,finishMetal,finishRough);stroke(p,5,gold,.92,.2,.47);}
+  }else if(design.motif===4){
+    rect(0,0,512,256,gold,.93,.21);
+    for(let row=-1;row<5;row++)for(let col=-1;col<8;col++){
+      const x=col*76+(row%2)*38,y=row*64;
+      const p=ctx=>{for(let i=0;i<6;i++){const a=i*Math.PI/3,px=x+Math.cos(a)*35,py=y+Math.sin(a)*35;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();};
+      fill(p,(row+col)%4===0?ink:base,(row+col)%4===0?.58:finishMetal,finishRough,.51);stroke(p,2,'#193b43',.5,.25,.47);
+    }
+  }else if(design.motif===5){
+    const split=ctx=>{ctx.moveTo(-5,-5);ctx.lineTo(517,-5);for(let x=517;x>=-5;x-=3)ctx.lineTo(x,128+Math.sin(x/512*Math.PI*2)*57);ctx.closePath();};
+    fill(split,ivory,.03,.18,.51);
+    const p=ctx=>{for(let x=-5;x<518;x+=3){const y=128+Math.sin(x/512*Math.PI*2)*57;x===-5?ctx.moveTo(x,y):ctx.lineTo(x,y);}};
+    stroke(p,16,ink,.55,.22,.46);stroke(p,8,gold,.91,.19,.48);
+    for(const y of [28,228])stroke(wave(y,7,2),3,gold,.91,.20);
+  }else if(design.motif===6){
+    rect(0,0,512,256,ink,.69,.20);
+    for(let k=-2;k<8;k++){
+      const p=ctx=>{for(let y=-10;y<=266;y+=3){const x=k*103+Math.sin(y/256*Math.PI*2+.3)*34+y*.32;y===-10?ctx.moveTo(x,y):ctx.lineTo(x,y);}};
+      stroke(p,61,gold,.93,.19,.47);stroke(p,53,k%2?base:ivory,k%2?finishMetal:.05,k%2?finishRough:.2,.51);
+    }
+  }else{
+    rect(0,0,512,256,ink,.72,.16);
+    for(let y=-40;y<320;y+=128)for(let x=-64;x<600;x+=128){
+      const p=ctx=>{for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?18:52,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();};
+      fill(p,base,finishMetal,finishRough,.52);stroke(p,5,gold,.94,.18,.47);
+      fill(ctx=>ctx.arc(x,y,8,0,Math.PI*2),ivory,.06,.16,.52);
+    }
   }
-  const r=(marble.radius??280)*SCALE;group.scale.setScalar(r);group.userData={id:marble.id,previous:null,angularVelocity:new THREE.Vector3(),body:mesh,appearanceKey:`${marble.palette}:${(marble.career?.championships||0)>0}`};return group;
+  // Fine finish grain is subordinate to the large identifying motif.
+  for(let i=0;i<1800;i++){g.fillStyle=`rgba(230,241,234,${.02+rng()*.025})`;g.fillRect(rng()*512,rng()*256,.6,.6);}
+  const wins=marble.career?.championships||0;
+  for(const x of [128,384]){
+    fill(ctx=>ctx.ellipse(x,128,28,27,0,0,Math.PI*2),ink,.68,.22,.45);
+    fill(ctx=>ctx.ellipse(x,128,26,25,0,0,Math.PI*2),gold,.95,.18,.48);
+    fill(ctx=>ctx.ellipse(x,128,23,22,0,0,Math.PI*2),ivory,.04,.18,.52);
+    g.fillStyle='#15313c';g.font='700 29px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(marble.number??marble.id+1),x,129);
+    if(wins){const star=ctx=>{for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?4:10,px=x+Math.cos(a)*r,py=88+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();};fill(star,'#e2c275',.95,.18,.53);}
+  }
+  const map=texture(c),properties=texture(packed);properties.colorSpace=THREE.NoColorSpace;
+  map.name=`racer-${marble.id}-${design.patternName}`;properties.name=`racer-${marble.id}-surface-properties`;
+  return {map,properties,design};
+}
+
+export function configureMarbleQuality(group,quality='balanced',options={}){
+  const body=group.userData.body;if(!body)return;
+  const hardware=options.software===false,high=quality==='high'||quality==='ultra',design=group.userData.design;
+  const key=`${quality}:${hardware}`;if(group.userData.qualityKey===key)return;
+  body.geometry=quality==='low'?sphereLow:high&&hardware?(quality==='ultra'?sphereUltra:sphereHigh):sphere;
+  const m=body.material,glass=Boolean(design.crystal&&high&&hardware);
+  m.clearcoat=quality==='low'?.45:1;m.clearcoatRoughness=.035;
+  m.transmission=glass?.56:0;m.thickness=glass?.65:0;m.ior=1.46;
+  m.attenuationColor.set(design.base).lerp(new THREE.Color(0xffffff),.66);m.attenuationDistance=1.4;
+  m.bumpMap=high&&hardware?group.userData.properties:null;m.bumpScale=.004;
+  m.envMapIntensity=high?1.65:1.45;m.needsUpdate=true;
+  let core=group.userData.core;
+  if(glass&&!core){core=new THREE.Mesh(crystalCore,new THREE.MeshStandardMaterial({color:design.accent,metalness:.26,roughness:.19}));core.material.userData.ownedByMarble=true;core.rotation.set(.6,.3,.4);core.name='subsurface-ribbon';group.add(core);group.userData.core=core;}
+  if(core)core.visible=glass;
+  group.userData.qualityKey=key;group.userData.quality=quality;group.userData.software=!hardware;group.userData.glassActive=glass;
+}
+
+export function makeMarble(marble,quality='balanced',options={}) {
+  const group=new THREE.Group(),maps=marbleMaps(marble);
+  const material=new THREE.MeshPhysicalMaterial({map:maps.map,roughnessMap:maps.properties,metalnessMap:maps.properties,
+    color:0xffffff,roughness:1,metalness:1,clearcoat:1,clearcoatRoughness:.035,envMapIntensity:1.45});
+  material.userData.ownedByMarble=true;
+  const mesh=new THREE.Mesh(sphere,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name='rolling-body';group.add(mesh);
+  group.scale.setScalar((marble.radius??280)*SCALE);
+  group.userData={id:marble.id,previous:null,angularVelocity:new THREE.Vector3(),body:mesh,design:maps.design,properties:maps.properties,
+    appearanceKey:`${marble.id}:${marble.palette}:${marble.number}:${marble.career?.championships||0}`};
+  configureMarbleQuality(group,quality,options);return group;
 }
 export function refreshMarbleAppearance(group,marble){
-  const key=`${marble.palette}:${(marble.career?.championships||0)>0}`;
+  const key=`${marble.id}:${marble.palette}:${marble.number}:${marble.career?.championships||0}`;
   if(key===group.userData.appearanceKey)return;
-  const material=group.userData.body.material;material.map.dispose();material.map=marbleTexture(marble);material.needsUpdate=true;group.userData.appearanceKey=key;
+  const maps=marbleMaps(marble),material=group.userData.body.material;
+  material.map.dispose();group.userData.properties.dispose();material.map=maps.map;material.roughnessMap=material.metalnessMap=maps.properties;
+  group.userData.properties=maps.properties;group.userData.design=maps.design;group.userData.appearanceKey=key;
+  group.userData.qualityKey='';configureMarbleQuality(group,group.userData.quality,{software:group.userData.software});
 }
 export function disposeGroup(group) {
   const geometry=new Set(),material=new Set(),textures=new Set();group.traverse(o=>{
-    if(o.geometry&&![box,cylinder,sphere,rock].includes(o.geometry))geometry.add(o.geometry);
+    if(o.geometry&&!sharedGeometry.has(o.geometry))geometry.add(o.geometry);
     for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)material.add(m);
   });
   for(const g of geometry)g.dispose();
   // Materials shared by course and venue are owned by the renderer and disposed there.
-  for(const m of material)if(m.map?.isCanvasTexture){textures.add(m.map);}
+  for(const m of material)for(const key of ['map','roughnessMap','metalnessMap','bumpMap','normalMap'])if(m[key]?.isTexture)textures.add(m[key]);
   for(const t of textures)if(!t.name?.startsWith('persistent'))t.dispose();
-  for(const m of material)if(m.userData.ownedByCourse||(m.map?.isCanvasTexture&&!m.map.name?.startsWith('persistent')))m.dispose();
+  for(const m of material)if(m.userData.ownedByCourse||m.userData.ownedByMarble||(m.map?.isCanvasTexture&&!m.map.name?.startsWith('persistent')))m.dispose();
 }

@@ -87,6 +87,23 @@ function validateState(state: MarbleState, config: MarbleConfig, rootSeed: strin
       ? (marble.status === 'qualified' || marble.status === 'champion') && marble.roundStatus === 'finished'
       : marble.status === 'eliminated' && marble.roundStatus === 'out'), 'Marble status contradicts round membership.');
   if (!integerInRange(state.roundIndex, 0, 4) || state.roundNumber !== state.roundIndex + 1) throw new MarbleSnapshotError('state', 'Invalid round state.');
+  stateInvariant((state.championshipHeat === 1 || state.championshipHeat === 2)
+    && integerInRange(state.championshipPriorHeatTicks)
+    && (state.championshipHeat === 1 ? state.championshipPriorHeatTicks === 0
+      : state.roundIndex === 4 && state.arena.course?.mode === 'survival'), 'Invalid bounded championship heat.');
+  const tiebreak = state.championshipTiebreak;
+  stateInvariant(tiebreak === null || (tiebreak && typeof tiebreak === 'object'
+    && (tiebreak.reason === 'finish' || tiebreak.reason === 'timeout')
+    && validIds(tiebreak.entrantIds) && tiebreak.entrantIds.length >= 2
+    && state.roundIndex === 4 && tiebreak.entrantIds.every(id => state.roundEntrantIds.includes(id))),
+  'Invalid championship tiebreak provenance or entrants.');
+  stateInvariant(state.championshipHeat === 1 || tiebreak !== null,
+    'A second championship heat requires durable tiebreak provenance.');
+  if (tiebreak) stateInvariant(state.championshipHeat === 1
+    ? state.lifecycle === 'round-result' && state.qualifiedIds.length === tiebreak.entrantIds.length
+      && state.qualifiedIds.every(id => tiebreak.entrantIds.includes(id))
+    : [...state.activeIds, ...state.qualifiedIds].every(id => tiebreak.entrantIds.includes(id)),
+  'Current championship heat membership contradicts its declared entrants.');
   if (state.currentQuota !== state.config.roundQuotas[state.roundIndex]) throw new MarbleSnapshotError('state', 'Round quota does not match configuration.');
   stateInvariant(Array.isArray(state.roundResults) && state.roundResults.length <= 5, 'Invalid round history.');
   let previousRound = -1;
@@ -95,7 +112,7 @@ function validateState(state: MarbleState, config: MarbleConfig, rootSeed: strin
       && result.roundNumber === result.roundIndex + 1
       && validIds(result.qualifierIds) && validIds(result.eliminatedIds)
       && result.qualifierIds.every(id => !result.eliminatedIds.includes(id))
-      && ['quota', 'timeout', 'last-standing', 'no-survivors'].includes(result.resolution)
+      && ['quota', 'timeout', 'last-standing', 'no-survivors', 'deadheat-timeout'].includes(result.resolution)
       && integerInRange(result.durationTicks), 'Invalid round result.');
     previousRound = result.roundIndex;
   }
@@ -120,7 +137,7 @@ function validateState(state: MarbleState, config: MarbleConfig, rootSeed: strin
   if (state.result) {
     stateInvariant(integerInRange(state.result.tournamentTicks) && ['standard', 'assisted'].includes(state.result.recordCategory), 'Invalid tournament result.');
     stateInvariant((state.result.kind === 'champion' && known(state.result.championId))
-      || (state.result.kind === 'no-winner' && state.result.reason === 'no-survivors')
+      || (state.result.kind === 'no-winner' && ['no-survivors', 'unresolved-deadheat'].includes(state.result.reason))
       || (state.result.kind === 'technical' && typeof state.result.reason === 'string'), 'Invalid tournament outcome.');
   }
   const recordedResult = state.season.recentResults.find(result => result.runIndex === state.runIndex);

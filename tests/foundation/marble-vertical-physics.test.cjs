@@ -42,7 +42,7 @@ test('physics v5 initializes supported vertical state and versioned snapshot con
   assert.equal(snapshot.payload.state.determinismVersion, 'marble-physics-v5');
 });
 
-test('gate gauntlet generation contains a bounded authoritative ramp surface on every declared race lane', () => {
+test('clockwork generation contains a bounded authoritative ramp with accessible jump and supported bypass routes', () => {
   const config = parseMarbleConfig({
     rosterSize: 8,
     roundQuotas: [4, 2, 1, 1, 1],
@@ -60,13 +60,25 @@ test('gate gauntlet generation contains a bounded authoritative ramp surface on 
   assert.ok(ramp.x >= 0 && ramp.x + ramp.width <= arena.width);
   assert.ok(ramp.y >= 0 && ramp.y + ramp.height <= arena.height);
 
-  for (const lane of arena.safeLanes) {
-    const laneClearsRampEdge = lane >= ramp.x + config.marbleRadius && lane <= ramp.x + ramp.width - config.marbleRadius;
-    assert.equal(
-      laneClearsRampEdge,
-      true,
-      `safe lane ${lane} must traverse factory ramp ${ramp.id} with marble-radius clearance`,
-    );
+  const jumpLanes=arena.safeLanes.filter(lane=>lane>=ramp.x+config.marbleRadius
+    &&lane<=ramp.x+ramp.width-config.marbleRadius);
+  const bypassLanes=arena.safeLanes.filter(lane=>lane<=ramp.x-config.marbleRadius
+    ||lane>=ramp.x+ramp.width+config.marbleRadius);
+  assert.ok(jumpLanes.length>0,'the authored ramp must have an accessible jump route');
+  assert.ok(bypassLanes.length>0,'the authored course must also expose a supported bypass');
+  assert.equal(jumpLanes.length+bypassLanes.length,arena.safeLanes.length,
+    'every published route candidate must clear either side of the ramp edge by a marble radius');
+  for(const lane of arena.safeLanes) {
+    const jumping=jumpLanes.includes(lane);
+    for(const fraction of [0,.25,.5,.75,1]) {
+      const y=Math.round(ramp.y+ramp.height*fraction),support=surfaceSupportAt(arena,{x:lane,y});
+      assert.ok(support,`route ${lane} needs actual support at ramp station ${fraction}`);
+      if(jumping) {
+        const expected=ramp.startElevation+Math.round((ramp.endElevation-ramp.startElevation)*(y-ramp.y)/ramp.height);
+        assert.equal(support.elevation,expected);
+        if(fraction>0&&fraction<1)assert.equal(support.surfaceId,ramp.id,'the raised interior must be the published ramp');
+      } else assert.notEqual(support.surfaceId,ramp.id,'a bypass must use the authored deck beside the ramp');
+    }
   }
 });
 

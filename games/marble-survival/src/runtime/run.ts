@@ -3,7 +3,7 @@ import { NamedRng } from '../../../../packages/seeded-rng/src/index';
 import { parseMarbleConfig } from '../config/schema';
 import { generateMarbleArena } from '../generation/arena';
 import { createMarbleRoster } from '../generation/roster';
-import { surfaceSupportAt } from '../physics/course';
+import { roundTimeLimitTicks, surfaceSupportAt } from '../physics/course';
 import { stepMarblePhysics } from '../physics/solver';
 import { advanceMarbleRound, applyTournamentRules } from '../rules/tournament';
 import type {
@@ -55,6 +55,9 @@ function initialState(config: MarbleConfig, rootSeed: string, tournamentSeed: st
     roundTick: 0,
     lifecycle: 'active',
     roundIndex: 0,
+    championshipHeat: 1,
+    championshipPriorHeatTicks: 0,
+    championshipTiebreak: null,
     roundNumber: 1,
     currentQuota: config.roundQuotas[0],
     roundIntroRemaining: config.roundIntroTicks,
@@ -269,6 +272,14 @@ export class MarbleRuntime {
       this.emitMany(advanced.events);
       return this.state;
     }
+    // A restored active checkpoint can be exactly at its declared deadline.
+    // Adjudicate that boundary without granting a further physical interval.
+    if (this.state.roundTick >= roundTimeLimitTicks(this.state)) {
+      const ruled = applyTournamentRules(this.state, []);
+      this.state = ruled.state;
+      this.emitMany(ruled.events);
+      return this.state;
+    }
     if (this.state.roundIntroRemaining > 0) {
       this.state = {
         ...this.state,
@@ -287,7 +298,7 @@ export class MarbleRuntime {
       this.state = physics.state;
       return this.quarantine(physics.integrityIssue.code, physics.integrityIssue.detail);
     }
-    const ruled = applyTournamentRules(physics.state, physics.contacts);
+    const ruled = applyTournamentRules(physics.state, physics.contacts, 1);
     this.state = {
       ...ruled.state,
       tick: ruled.state.tick + 1,

@@ -29,11 +29,14 @@
     setText('studio-roster-count',`${next.length} racers`);
   }
   function showCharacter(c){
-    const key=JSON.stringify(c);if(key===lastCharacterKey)return false;lastCharacterKey=key;
+    const design=window.MarbleRacerPortrait?.describe(c);
+    const key=JSON.stringify([c,design]);if(key===lastCharacterKey)return false;lastCharacterKey=key;
     setText('studio-name',c.name);setText('studio-number',String(c.number).padStart(2,'0'));
-    setText('studio-role',`${c.role} / ${c.pattern}`);setText('studio-status',c.status.replaceAll('-',' '));
+    setText('studio-role',c.role);setText('studio-status',c.status.replaceAll('-',' '));
+    setText('studio-material',design?`${design.patternName} · ${design.finishName}`:'Competitor portrait');
     setText('studio-distance',String(c.career?.championships||0));setText('studio-altitude',String(c.career?.tournaments||0));
-    const bar=document.getElementById('studio-progress');bar.setAttribute('aria-valuenow',String(Math.round(c.progress)));bar.firstElementChild.style.width=c.progress+'%';
+    const rate=c.career?.tournaments?Math.round(c.career.championships/c.career.tournaments*100):0;
+    const bar=document.getElementById('studio-progress');bar.setAttribute('aria-valuenow',String(rate));bar.setAttribute('aria-valuetext',`${rate}% championship win rate`);bar.title=`${rate}% championship win rate`;bar.firstElementChild.style.width=rate+'%';
     dialog.style.setProperty('--racer',`rgb(${c.color.map(v=>Math.round(v*255)).join(' ')})`);
     return true;
   }
@@ -44,7 +47,7 @@
     if(!next.some(c=>c.id===selectedId))selectedId=next[0]?.id??null;
     reconcileRoster(next);
     const character=next.find(c=>c.id===selectedId);
-    setText('studio-feed',source&&now-source.renderedAt<2000?'Public race snapshot':'Last received roster');
+    setText('studio-feed',source&&now-source.renderedAt<2000?'Career record':'Last received record');
     if(character){
       const changed=showCharacter(character);
       if(!renderer&&!failed&&!lost){try{renderer=window.MarbleRacerPortrait?.create(canvas)||null;if(!renderer)failed=true;}catch(error){failed=true;console.warn('Racer studio preview unavailable:',error.message);}}
@@ -90,7 +93,7 @@
   for(const [id,direction] of [['studio-left',-1],['studio-right',1]])document.getElementById(id).addEventListener('click',()=>{autoRotate=false;angle+=direction*.35;lastDraw=0;spinState();});
   reduced.addEventListener('change',()=>{autoRotate=!reduced.matches;spinState();lastDraw=0;});spinState();
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;canvas.dataset.renderer='context-lost';});
-  canvas.addEventListener('webglcontextrestored',()=>{renderer=null;lost=false;failed=false;lastDraw=0;});
+  canvas.addEventListener('webglcontextrestored',()=>{renderer?.dispose();renderer=null;lost=false;failed=false;lastDraw=0;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   window.addEventListener('pagehide',()=>{stop();renderer?.dispose();renderer=null;});
   window.addEventListener('pageshow',start);
