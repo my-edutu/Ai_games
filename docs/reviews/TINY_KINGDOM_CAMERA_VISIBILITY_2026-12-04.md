@@ -26,6 +26,11 @@ but its wider workflow stops at the existing W297 harness's missing
 `nearBuildingScreenCoverage` dependency. Historical pending statuses below
 describe submission time; this section records the later observed outcome.
 
+The next source increment repairs the emitted neck, collar and sleeve
+attachments. Its geometry contracts and independent animated-mesh review
+pass. The dedicated matched browser comparison is pending at submission;
+no rendered improvement or transformation acceptance is claimed for it yet.
+
 ## Requirement and scope
 
 Continue the transformation work on draft PR #64 by keeping the real worker's
@@ -319,3 +324,53 @@ The sampled after-version CPU p95 is about 243.5 ms for mobile harvest and
 sample. These software-rendered, fixed-step observations are not a hardware
 benchmark and establish no performance win. Large-frame stalls and human
 readability remain material blockers to the intended complete experience.
+
+## Connected human neck and garments
+
+The actual matched images expose a shared mesh defect on both Bram's retained
+GPU body and Isolde's detailed CPU courier. Skull scaling lifts the original
+neck away from the tunic. The detailed gap is 0.061 local units; the compact
+gap is 0.0414. The new neck is emitted at body scale, with its complete lower
+and upper rings entering the existing coat and jaw. Only the skull is then
+scaled. The original head turn and joint 11 still own the neck and head.
+
+A fitted eight-sided cloth neckline replaces the projecting collar box.
+It remains attached to the torso and uses the existing continuous garment
+normals. The upper-sleeve cloth starts farther inside the coat in both LODs;
+the authoritative shoulder, elbow, wrist and upper-arm bones are unchanged.
+The change fixes garment attachment to the existing crouch and work pose; it
+does not claim to correct every underlying body proportion or deformation.
+
+The emitted-geometry regression is RED on the preceding source (four failing
+cases, one passing budget check) and GREEN on the candidate (five passing
+cases). It checks complete neck ends, head proportions, finite geometry,
+joint ownership, 168 CPU shoulder attachments and 108 retained Float32 poses
+with 216 shoulder attachments. An independent expanded sweep additionally
+checks 1,176 retained sleeve/coat combinations across both LODs, six jobs and
+seven bind/live work phases. All pass on the final candidate. The first
+shallower sleeve inset failed eight animated checks and was replaced before
+submission. Tested detailed bodies use four fewer triangles; compact counts
+are unchanged. These are geometry results, not visual-quality verdicts.
+
+All 29 combined focused contracts pass: the new geometry checks, retained
+bind orientation, clipped posts, live courier framing, quiet-village follow
+and the original W428 controls/rig contract. W428 now recognizes the cloth
+attachment while checking that both LODs retain real elbow/wrist endpoints,
+upper-arm/forearm joint ownership and tessellation. It also rejects rewriting
+the solved shoulder, elbow or wrist during garment emission.
+
+The dedicated browser workflow pins its immediate before source to
+`0b17626e4181fd77dc635dad1890ff9161449a42` and restores immutable, complete
+original Bram-harvest and Isolde-freight saves. It compares 390px and 1024px
+full frames, named motion videos, unchanged actual poses, camera positions,
+body submission paths and authority replay. Each scene advances 24 real
+1/30-second simulation steps over eight samples. The explicit shipped
+reduced-motion preference removes camera easing variability; no clocks are
+overridden, and real joint movement is required. The browser is SwiftShader,
+so this is neither consumer-hardware performance evidence nor an unpaused
+long-session test. The separate G088 transformation baseline is unchanged.
+
+**Runtime result at source submission: pending.** Actual matched frames must
+show connected necks and sleeves without a worse shoulder silhouette before
+this focused visual repair can be accepted. The full commercial-quality goal
+remains unachieved.

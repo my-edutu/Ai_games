@@ -15736,12 +15736,35 @@ function renderCompactOccupationGear(p,x,y,z,s,rig){
  return {triangles,authoritativeTransactionsAdded:0};
 }
 let citizenMidVisualIndices=new Set();
+// The neck bridges the original coat and jaw at adult body scale. Scaling
+// it with the skull lifted its lower edge clear of both detailed and compact
+// coats. Bury both open ends; head rotation and joint 11 still own the neck.
+function renderCitizenNeck(x,y,z,s,skin,sides=8){
+ taperedMedievalLimb([x,y+1.105*s,z],[x,y+1.305*s,z],
+  .095*s,.075*s,skin,sides);
+}
+// A fitted cloth neckline follows the same upper torso, replacing the rigid
+// rectangular front collar. Its lower ring enters the existing coat shell.
+function renderCitizenCollar(x,y,z,s,trim){
+ const n=8,shell=[[],[]];
+ for(let i=0;i<=n;i++){
+  const angle=i*Math.PI*2/n,sa=Math.sin(angle),ca=Math.cos(angle);
+  shell[0].push([x+.170*sa*s,y+1.108*s,z+.145*ca*s]);
+  shell[1].push([x+.102*sa*s,
+   y+(1.176-.025*Math.max(0,ca))*s,z+.091*ca*s]);
+ }
+ const normals=continuousWorkcoatNormals(shell,n);
+ for(let i=0;i<n;i++)
+  quadContinuousWorkcoat(shell[0][i],shell[0][i+1],shell[1][i+1],shell[1][i],
+   normals[0][i],normals[0][i+1],normals[1][i+1],normals[1][i],trim);
+}
 // W243: a coherent adult face and physically owned working fingers on REAL
 // autonomous mid/far residents. No actors, jobs, routes, stock, work timing,
 // save or seeded simulation change. Face/head/fingers share the original 13-bone
 // joint contract, existing retained compact-citizen VBO and projected LOD.
 function renderCompactOriginalFace(p,index,x,y,z,s,skin,hair,rig,pose){
  const first=data.length,mid=citizenMidVisualIndices.has(index),sides=mid?8:6;
+ let skullStart;
  // Connected original brow/jaw/scalp silhouettes instead of a generic sphere
  // under a rectangular hair slab. Facial landmarks are reserved for actually
  // legible middle-distance workers and their genuine occupations.
@@ -15758,8 +15781,8 @@ function renderCompactOriginalFace(p,index,x,y,z,s,skin,hair,rig,pose){
    z+(Math.cos(angle)*r.rz+r.f)*s];
  };
  materialScope(MATERIAL.GENERAL,()=>{
-  taperedMedievalLimb([x,y+1.17*s,z],[x,y+1.29*s,z],
-   .083*s,.073*s,skin,6);
+  renderCitizenNeck(x,y,z,s,skin,6);
+  skullStart=data.length;
   for(let layer=0;layer<rings.length-1;layer++)
    for(let k=0;k<sides;k++){
     const next=(k+1)%sides;
@@ -15806,7 +15829,7 @@ function renderCompactOriginalFace(p,index,x,y,z,s,skin,hair,rig,pose){
     [x-.046*s,lipY+(.012+.011*effort)*s,z+.161*s],ink);
   }
  });
- rescaleCitizenHead(first,data.length,x,y,z,s);
+ rescaleCitizenHead(skullStart,data.length,x,y,z,s);
  turnCitizenHead(first,data.length,x,y,z,s,pose);
  tagWorkSkinRange(11,first);
 }
@@ -15838,7 +15861,8 @@ function compactVillager(p,omitLiveCart=false){
      .18*s,.10*s,.29*s,boots,leg);
    tagWorkSkinRange(j+2,from);
    from=data.length;
-   taperedMedievalLimb(joint(arm.shoulder),joint(arm.elbow),.095*s,.068*s,cloth,4);
+   const sleeveRoot=[arm.shoulder[0]*.55,arm.shoulder[1],arm.shoulder[2]];
+   taperedMedievalLimb(joint(sleeveRoot),joint(arm.elbow),.095*s,.068*s,cloth,4);
    tagWorkSkinRange(j+3,from);
    from=data.length;
    taperedMedievalLimb(joint(arm.elbow),joint(arm.wrist),.068*s,.050*s,cloth,4);
@@ -16187,7 +16211,10 @@ for(let sideIndex=0;sideIndex<2;sideIndex++){
    .19*size,.12*size,.30*size,rgb(0x40382e),leg);
  tagWorkSkinRange(j+2,from);
  from=data.length;
- taperedMedievalLimb(worldJoint(arm.shoulder),worldJoint(arm.elbow),
+ // Bury the cloth seam inside the coat while the original solved shoulder,
+ // elbow, wrist and upper-arm joint remain the animation authority.
+ const sleeveRoot=[arm.shoulder[0]*.55,arm.shoulder[1],arm.shoulder[2]];
+ taperedMedievalLimb(worldJoint(sleeveRoot),worldJoint(arm.elbow),
   .099*size,.073*size,c,6);
  tagWorkSkinRange(j+3,from);
  from=data.length;
@@ -16200,18 +16227,19 @@ for(let sideIndex=0;sideIndex<2;sideIndex++){
 }
 // Sculpted neck and head with a real facial front (positive Z).
 const headMeshStart=data.length;
-cylinder(x,y+1.16*size,z,.12*size,.15*size,skin,8);
+renderCitizenNeck(x,y,z,size,skin);
+const skullMeshStart=data.length;
 sculptedFace(x,y,z,size,skin,hair,faceProfile(p,idx),
  citizenFacialActing(p,idx));
 ellipsoid(x,y+1.67*size,z-.035*size,.235*size,.115*size,.185*size,hair,8);
-rescaleCitizenHead(headMeshStart,data.length,x,y,z,size);
+rescaleCitizenHead(skullMeshStart,data.length,x,y,z,size);
 turnCitizenHead(headMeshStart,data.length,x,y,z,size,embodiment);
 tagWorkSkinRange(11,headMeshStart);
 // Gauntlet 019: character-by-character authored visual identity, independent
 // from simulation RNG, so save/replay behaviour remains bit-for-bit stable.
 const mantle=rgb([0x395b51,0x72513c,0x6e3647,0x405879,0x746342,0x4e5a63][idx%6]);
 // Individually tailored collar, stitched front placket and shoulder cape.
-box(x,y+1.055*size,z+.10*size,.33*size,.085*size,.25*size,trim);
+renderCitizenCollar(x,y,z,size,trim);
 limbSegment([x,y+.59*size,z+.232*size],[x,y+.99*size,z+.214*size],.018*size,trim,5);
 box(x,y+.965*size,z-.165*size,.54*size,.19*size,.11*size,mantle);
 for(let button=0;button<3;button++)ellipsoid(x,y+(.82-button*.13)*size,z+.185*size,.023*size,.023*size,.019*size,rgb(0xd9bc84),6);

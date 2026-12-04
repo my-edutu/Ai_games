@@ -1,9 +1,16 @@
+## 4 December 2026 · Connected human neck and garments; rendered comparison pending
+
+- The current source repairs detailed and compact neck/coat/jaw connections, replaces the projecting collar box with a fitted neckline, and extends sleeve cloth under the coat while preserving the actual shoulder, elbow, wrist and original joint ownership.
+- Actual emitted geometry passes five regression cases, including advancing retained Float32 work poses. Independent review passes 1,176 animated sleeve/coat checks. The tested detailed bodies use four fewer triangles; compact counts are unchanged.
+- The new focused browser workflow compares immutable complete harvest/freight saves against `0b17626` at 390px and 1024px, preserving original actors, actual camera/pose, real fixed steps and authority replay. Runtime result is pending at submission. [Full scope and limitations](../../docs/reviews/TINY_KINGDOM_CAMERA_VISIBILITY_2026-12-04.md#connected-human-neck-and-garments).
+- LOOK / FEEL / PLAY transformation remains FAIL / NOT PROVEN. No visual-quality or physical-hardware performance acceptance is inferred from geometry tests. The official G088 baseline is unchanged. PR #64 remains draft and unmerged.
+
 ## 4 December 2026 · Camera, worker bind and idle-follow repairs; visual goal remains unmet
 
 - Source commits [8f1cfbb](https://github.com/my-edutu/Ai_games/commit/8f1cfbb32c50618e7da1a4449d2441dcddc5e136) and [0b17626](https://github.com/my-edutu/Ai_games/commit/0b17626e4181fd77dc635dad1890ff9161449a42) repair clipped-post visibility, current courier framing, working-body bind orientation and the quiet-village Watch Life control. No authoritative simulation or persistence schema change.
-- 24 focused local contracts pass. Seven existing focused workflows and the new [matched 390px/1024px replay](https://github.com/my-edutu/Ai_games/actions/runs/47371319112) pass on source0b17626; four real saved scenes retain identical before/after replay checksums. [Complete evidence and limitations](../../docs/reviews/TINY_KINGDOM_CAMERA_VISIBILITY_2026-12-04.md).
+- 24 focused local contracts pass. Seven existing focused workflows and the new [matched 390px/1024px replay](https://github.com/my-edutu/Ai_games/actions/runs/47371319112) pass on source `0b17626`; four real saved scenes retain identical before/after replay checksums. [Complete evidence and limitations](../../docs/reviews/TINY_KINGDOM_CAMERA_VISIBILITY_2026-12-04.md).
 - Commercial-quality and LOOK / FEEL / PLAY acceptance remain FAIL / NOT PROVEN. Matched frames still show a disconnected neck/collar, crude human forms and weak work readability. Software-rendered worst CPU samples include multi-second stalls. No physical-hardware performance or independent G088 milestone is claimed.
-- Next visible repair: correct the actual detailed human neck/collar geometry and verify it in the same real working/hauling poses. The source diagnosis finds a0.061-local-unit gap introduced by applying skull rescaling to the neck. Preserve original actors, joint ownership, world geometry, seeded rules and budget.
+- Next visible repair: correct the actual detailed human neck/collar geometry and verify it in the same real working/hauling poses. The source diagnosis finds a 0.061-local-unit gap introduced by applying skull rescaling to the neck. Preserve original actors, joint ownership, world geometry, seeded rules and budget.
 - Whole-repository CI is not green: the W125 camera workflow's own repaired contract passes, but older W297 omits nearBuildingScreenCoverage in its isolated VM. Record and repair genuine test dependencies without suppressing failures.
 - PR64 remains open/draft. No merge or changes to other games are authorized by this checkpoint.
 

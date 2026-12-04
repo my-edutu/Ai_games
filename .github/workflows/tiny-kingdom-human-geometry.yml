@@ -1,0 +1,62 @@
+name: Tiny Kingdom matched human geometry and motion
+on:
+  push:
+    branches: [feat/tiny-kingdom-post-main-gauntlet-20261031]
+    paths:
+      - public/tiny-kingdom/index.html
+      - scripts/tiny-kingdom-neck-continuity-contract.cjs
+      - scripts/tiny-kingdom-human-geometry-evidence.cjs
+      - tests/fixtures/tiny-kingdom-human-worlds.json
+      - .github/workflows/tiny-kingdom-human-geometry.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tiny-human-geometry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-human-geometry:
+    runs-on: ubuntu-24.04
+    # Step ceilings total 31 minutes, including upload. The capture itself is
+    # bounded to 10 minutes; this job ceiling also covers slow dependency setup.
+    timeout-minutes: 35
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 2
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        timeout-minutes: 2
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        timeout-minutes: 3
+      - name: Real emitted neck, garment and original joint contracts
+        timeout-minutes: 2
+        run: |
+          node --test scripts/tiny-kingdom-neck-continuity-contract.cjs
+          node --check scripts/tiny-kingdom-human-geometry-evidence.cjs
+          node scripts/tiny-kingdom-human-geometry-evidence.cjs --verify-fixtures
+      - name: Fetch exact pre-geometry source
+        timeout-minutes: 2
+        run: git fetch --no-tags --depth=1 origin 0b17626e4181fd77dc635dad1890ff9161449a42
+      - name: Install Chromium
+        timeout-minutes: 5
+        run: npx playwright install --with-deps chromium
+      # A ten-minute runner budget and twelve-minute step leave artifact time
+      # within the job budget. Only two saved scenes and eight motion samples.
+      - name: Same real harvest and freight at 390px and 1024px before and after
+        timeout-minutes: 12
+        run: node scripts/tiny-kingdom-human-geometry-evidence.cjs
+      - name: Preserve full frames, named videos, source and state/joint audits
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiny-kingdom-human-geometry-${{ github.sha }}
+          path: artifacts/tiny-kingdom-human-geometry/
+          retention-days: 14
+          if-no-files-found: warn

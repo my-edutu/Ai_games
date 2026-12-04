@@ -31,11 +31,42 @@ test('W428 real original citizens preserve all profession rigs and draw budget',
  const compact=html.slice(from,to);
  for(const fragment of ['taperedMedievalLimb(joint(leg.hip),joint(leg.knee)',
   'taperedMedievalLimb(joint(leg.knee),joint(leg.ankle)',
-  'taperedMedievalLimb(joint(arm.shoulder),joint(arm.elbow)',
+  'taperedMedievalLimb(joint(sleeveRoot),joint(arm.elbow)',
   'taperedMedievalLimb(joint(arm.elbow),joint(arm.wrist)',
   'tagWorkSkinRange(j,from)','tagWorkSkinRange(j+4,from)',
   'renderCompactOriginalFace','emitStreetCargo(p,x,y,z,s)'])
   assert.ok(compact.includes(fragment),fragment);
+ const detailedEnd=html.indexOf('function stoneBoulder(',to);
+ assert.ok(detailedEnd>to,'Original detailed villager body exists');
+ const detailed=html.slice(to,detailedEnd),insets=[];
+ // The cloth begins inside the coat; its solved shoulder is still the bone
+ // anchor. Check both original LODs without requiring the obsolete exposed seam.
+ for(const [label,body,point,sides] of [
+  ['compact',compact,'joint',4],['detailed',detailed,'worldJoint',6]]){
+  const code=body.replace(/\s+/g,'');
+  const root=code.match(/constsleeveRoot=\[arm\.shoulder\[0\]\*(\d*\.?\d+),arm\.shoulder\[1\],arm\.shoulder\[2\]\];/);
+  assert.ok(root,label+' sleeve copies the real shoulder, insetting only cloth X');
+  const inset=Number(root[1]);
+  assert.ok(inset>0&&inset<1,label+' cloth root lies inward of the solved shoulder');
+  insets.push(inset);
+  assert.match(code,new RegExp('taperedMedievalLimb\\('+point+'\\(sleeveRoot\\),'+
+   point+'\\(arm\\.elbow\\),[^;]*,'+sides+'\\);tagWorkSkinRange\\(j\\+3,from\\);'),
+   label+' upper sleeve keeps its original tessellation, elbow and upper-arm joint');
+  assert.match(code,new RegExp('taperedMedievalLimb\\('+point+'\\(arm\\.elbow\\),'+
+   point+'\\(arm\\.wrist\\),[^;]*,'+sides+'\\);tagWorkSkinRange\\(j\\+4,from\\);'),
+   label+' forearm retains real elbow/wrist ownership and tessellation');
+  assert.doesNotMatch(code,/arm\.(?:shoulder|elbow|wrist)(?:\[[^\]]+\])?(?:[+*/-]?=(?!=)|\+\+|--)/,
+   label+' clothing emission cannot rewrite the solved rig joints');
+ }
+ assert.equal(insets[0],insets[1],'Both original LODs use the same cloth inset');
+ const skinStart=html.indexOf('function workSkinSegments('),
+  skinEnd=html.indexOf('function workSkinRigidMatrix(',skinStart);
+ assert.ok(skinStart>=0&&skinEnd>skinStart,'Original joint segment builder exists');
+ const skin=html.slice(skinStart,skinEnd).replace(/\s+/g,'');
+ for(const segment of ['segments[j+3]=[v(arm.shoulder),v(arm.elbow)];',
+  'segments[j+4]=[v(arm.elbow),v(arm.wrist)];'])
+  assert.ok(skin.includes(segment),'GPU bones retain original solved joints: '+segment);
+ assert.ok(!skin.includes('sleeveRoot'),'Cloth inset must not become a GPU bone endpoint');
  const near=html.slice(html.indexOf('function tailoredGarment('),
   html.indexOf('// W63: real medieval fabric'));
  assert.match(near,/hemSweep=hang\*hang\*physical\.stride/);
