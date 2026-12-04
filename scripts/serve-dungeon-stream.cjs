@@ -6,14 +6,14 @@ const ROOT=path.resolve(__dirname,'..');
 const PUBLIC=path.join(ROOT,'public','ai-dungeon');
 const {DungeonRuntime}=require('../dist/games/ai-dungeon/src/index.js');
 const DEFAULT_SEED=process.env.DUNGEON_SEED||'endless-adventure-season-one';
-function createHost(seed=DEFAULT_SEED,{stateFile=null}={}){
+function createHost(seed=DEFAULT_SEED,{stateFile=null,rulesVersion=process.env.DUNGEON_RULES==='3'?3:2}={}){
  // Reload the last checksum-verified authoritative snapshot, never a public client projection.
  // Snapshot corruption/version mismatch aborts startup rather than silently erasing a run.
- let game=DungeonRuntime.create(seed),restored=false,lastSavedAt=null,checkpointTick=null;
+ let game=DungeonRuntime.create(seed,rulesVersion),restored=false,lastSavedAt=null,checkpointTick=null;
  if(stateFile&&fs.existsSync(stateFile)){
   const data=JSON.parse(fs.readFileSync(stateFile,'utf8'));
   if(data.seed!==seed)throw Error('Dungeon checkpoint seed mismatch: refusing implicit reset');
-  game=DungeonRuntime.restore(data);restored=true;checkpointTick=game.state.tick;
+  game=DungeonRuntime.restore(data,rulesVersion);restored=true;checkpointTick=game.state.tick;
  }
  let fault=null,lastStep=Date.now(),steps=0;
  const flush=()=>{

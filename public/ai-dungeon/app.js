@@ -924,7 +924,9 @@ function renderDashboard(s){
   card.querySelector('.hero-icon').textContent=meta.icon;
   card.querySelector('.hero-heading b').textContent=meta.name;
   card.querySelector('.hero-heading small').textContent=u.hp+'/'+u.maxHp+' HP'+(u.kind==='mystic'?' · ✦'+(Number.isInteger(u.focus)?u.focus:'—'):'');
-  card.querySelector('.hero-sub span').textContent=meta.title;
+  const gearNames={bulwark:'BULWARK ARMOUR',executioner:'EXECUTIONER BLADE',longbow:'YEW LONGBOW',recurve:'WAR RECURVE',restoration:'RESTORATION STAFF',warlock:'WARLOCK STAFF'};
+  card.querySelector('.hero-sub span').textContent=s.rulesVersion===3&&gearNames[u.gear]?gearNames[u.gear]:meta.title;
+  if(s.rulesVersion===3&&gearNames[u.gear])card.setAttribute('aria-label',card.getAttribute('aria-label')+' · '+gearNames[u.gear]);
   const covering=u.kind==='vanguard'&&u.hp>0&&u.action==='guard'&&
    u.guardTick===s.tick&&heroes.find(ally=>ally.id===u.targetId&&ally.hp>0);
   card.querySelector('.hero-sub b').textContent=u.hp<=0?'FALLEN':covering?'COVER · '+covering.kind.toUpperCase():(u.action||'idle').toUpperCase();
