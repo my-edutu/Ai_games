@@ -134,8 +134,47 @@ test('actual batched Floor8 gate clears the two sampled camera-to-body ray group
      // this test is strictly the two fixed owners measured in the film.
      assert.equal(hits.length,0,'recorded camera-to-body ray no longer crosses fixed gate metal');
    }
-   for(const side of ['Left','Right'])assert.equal(gate.getObjectByName('GuardianSealBronzeLattice'+side).count,6);
+   for(const side of ['Left','Right']){
+     const leaf=gate.getObjectByName('GuardianSealBronzeLattice'+side);
+     assert.equal(leaf.count,6);
+     const matrix=new THREE.Matrix4();
+     leaf.geometry.computeBoundingBox();
+     for(let i=0;i<leaf.count;i++){
+       leaf.getMatrixAt(i,matrix);
+       const box=leaf.geometry.boundingBox.clone().applyMatrix4(matrix);
+       assert.ok(box.min.y>=.09 && box.max.y<=1.66,
+         'actual F8 moving seal metal must stay below torso-height combat');
+     }
+   }
    assert.equal(world.diagnostics().guardianGates[0].unlocked,false);
    assert.equal(JSON.stringify(source),unchanged);
  }finally{world?.dispose();fs.rmSync(scratch,{recursive:true,force:true});}
+});
+
+test('F8 compact paired seal remains connected, fits the same earned overhead guides, and retains a raised outer arch',async()=>{
+ const {clockworkGuardianSealLeafLayout,originalGuardianHoistPocketLoadPath}=await import('../../public/infinite-tower-climb/visuals/guardian-transmission-layout.mjs');
+ const {sourceOriginalGuardianThresholdSignature}=await import('../../public/infinite-tower-climb/visuals/source-original-guardian-threshold-signature.mjs');
+ assert.equal(clockworkGuardianSealLeafLayout(0),null);
+ const [left,right]=[-1,1].map(clockworkGuardianSealLeafLayout);
+ assert.equal(left.pieces.length,6);assert.equal(right.pieces.length,6);
+ for(let i=0;i<6;i++){
+   const a=left.pieces[i],b=right.pieces[i];
+   assert.deepEqual(a.s,b.s);
+   assert.equal(a.p[0],-b.p[0]);
+   assert.equal(a.p[1],b.p[1]);
+   assert.ok(a.p[1]+a.s[1]/2<=1.66);
+ }
+ for(const pocket of originalGuardianHoistPocketLoadPath()){
+   const leaf=clockworkGuardianSealLeafLayout(pocket.side);
+   for(const p of leaf.pieces){
+     assert.ok(p.p[1]-p.s[1]/2+5.85>=pocket.centerY-pocket.height/2);
+     assert.ok(p.p[1]+p.s[1]/2+5.85<=pocket.centerY+pocket.height/2);
+   }
+ }
+ const cap={id:'f8:cap',x:115200,y:3212000,width:249600,height:12000};
+ const plan=sourceOriginalGuardianThresholdSignature({platform:cap,worldWidth:480000,guardianExitX:304896});
+ const outer=plan.members.find(x=>x.name==='original-portal-outer-arch-left');
+ assert.ok(Math.min(outer.from[1],outer.to[1])-outer.radius>=7.5);
+ const tie=plan.members.find(x=>x.name==='original-portal-upper-tie');
+ assert.deepEqual(outer.to,tie.from,'raised arch physically connects to the original crown tie');
 });
