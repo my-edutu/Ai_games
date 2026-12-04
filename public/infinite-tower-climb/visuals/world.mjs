@@ -1029,6 +1029,73 @@ export function clockworkOpenPressureRibs(height) {
   }
   return ribs;
 }
+
+// The Clockwork pressure well used to read as sparse pipes around floating
+// platforms in the genuine F8 combat films. Build a single, physically
+// connected vaulted nave *inside* the walkable annulus: substantial stone
+// piers, four high open bays, a rooted sill and a continuous crown. The
+// curved bearing profile is real 3D geometry, not a screen plane or a new
+// gameplay floor. It belongs to the same retained source-owned F8 core.
+export function createClockworkArcadeGeometry(THREE,height) {
+  if(!Number.isFinite(height)||height<=30||height>1000)
+    throw new RangeError('Invalid clockwork arcade height');
+  const positions=[],uvs=[];
+  const point=(a,r,y)=>[Math.sin(a)*r,y,Math.cos(a)*r];
+  const quad=(a,b,c,d)=>{
+    const width=Math.max(.001,Math.hypot(...b.map((v,i)=>v-a[i])));
+    const rise=Math.max(.001,Math.hypot(...d.map((v,i)=>v-a[i])));
+    for(const [p,u,v] of [[a,0,0],[b,width,0],[c,width,rise],
+      [a,0,0],[c,width,rise],[d,0,rise]]){
+      positions.push(...p);uvs.push(u*.25,v*.25);
+    }
+  };
+  // An extruded annular profile with real visible reveals, outward normals,
+  // and no internal segment caps. Close only the two actual strip ends.
+  const strip=(a0,a1,segments,r0,r1,low,high)=>{
+    let first=null,last=null;
+    for(let i=0;i<segments;i++){
+      const t0=i/segments,t1=(i+1)/segments;
+      const a=a0+(a1-a0)*t0,b=a0+(a1-a0)*t1;
+      const la=low(t0),lb=low(t1),ha=high(t0),hb=high(t1);
+      const o0=point(a,r1,la),o1=point(b,r1,lb);
+      const o2=point(b,r1,hb),o3=point(a,r1,ha);
+      const i0=point(a,r0,la),i1=point(b,r0,lb);
+      const i2=point(b,r0,hb),i3=point(a,r0,ha);
+      quad(o0,o1,o2,o3);quad(i1,i0,i3,i2);
+      quad(o3,o2,i2,i3);quad(i0,i1,o1,o0);
+      if(i===0)first=[i0,o0,o3,i3];
+      if(i===segments-1)last=[o1,i1,i2,o2];
+    }
+    quad(...first);quad(...last);
+  };
+  const constant=n=>()=>n;
+  const spring=height-6.3,archRise=11.5,crown=height+10;
+  const edges=[-1.24,-.62,0,.62,1.24],halfPier=.055;
+  // Root and crown spread all the way into the existing solid drums.
+  // Their outer edge remains more than 2.6m inside the real inner deck lip.
+  strip(-1.32,1.32,24,7.3,19.65,constant(7.7),constant(8.8));
+  strip(-1.32,1.32,24,7.3,19.65,constant(crown),constant(crown+1.3));
+  for(const a of edges){
+    strip(a-halfPier,a+halfPier,2,17.75,19.25,
+      constant(8.8),constant(crown));
+    // Layered plinth and carved capital give an intentional monumental
+    // silhouette without filling the tall window below the true vault.
+    strip(a-.080,a+.080,2,17.35,19.60,constant(8.8),constant(10.4));
+    strip(a-.072,a+.072,2,17.50,19.50,constant(spring-.8),constant(spring+.6));
+  }
+  for(let i=0;i<edges.length-1;i++){
+    const a=edges[i]+halfPier,b=edges[i+1]-halfPier;
+    const intrados=t=>spring+archRise*Math.sin(Math.PI*t)**.72;
+    strip(a,b,12,17.75,19.25,intrados,constant(crown));
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.name='original-clockwork-cathedral-bearing-arcade';
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+  geometry.computeVertexNormals();geometry.computeBoundingBox();geometry.computeBoundingSphere();
+  return geometry;
+}
+
 export function clockworkOpenGeologicalTies(height,width,depth,localY) {
   if(![height,width,depth,localY].every(Number.isFinite)||
      height<=30||width<=0||depth<=0)return [];
@@ -1933,6 +2000,14 @@ export function createTowerWorld(){
       const upper=lathe(originalSourceCore,[[0,height+10],[10.6,height+10],
         [12.4,height+13],[10.2,height+25],[0,height+25]],materials.dark,[0,0,-3]);
       upper.name='ClockworkPressureWellCrownDrum';upper.userData.structural=true;
+      // The new masonry belongs to the SAME original source-owned core
+      // that is retained into F9 after the authenticated guardian passage.
+      // No future floor is pre-authored; the original geometry follows its
+      // existing world lifetime and batch disposal.
+      const arcade=mesh(originalSourceCore,own(createClockworkArcadeGeometry(THREE,height)),materials.stone);
+      arcade.name='ClockworkCathedralBearingArcade';
+      arcade.userData={structural:true,nonColliding:true};
+      arcade.castShadow=false;
       const well=new THREE.Group();
       well.name='ClockworkOpenCentralPressureWell';
       well.position.z=-3;originalSourceCore.add(well);
