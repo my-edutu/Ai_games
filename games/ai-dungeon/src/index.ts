@@ -1,14 +1,18 @@
 import {NamedRng, type RngSnapshot} from '../../../packages/seeded-rng/src/index';
 import {checksum} from '../../../packages/replay/src/index';
+import {profile,validGear,emptyMemory,observe,validateMemory,planPurchase,type Gear,type GearMemory} from './expedition-gear';
+export {profile,emptyMemory,planPurchase} from './expedition-gear';
 
 export const DUNGEON_VERSION='0.6.0';
+export const EXPEDITION_VERSION='0.7.0';
+export type ExpeditionRules=2|3;
 export const MAP_SIZE=19;
 export type UnitKind='vanguard'|'ranger'|'mystic'|'revenant'|'cultist'|'warden';
 export type Faction='party'|'enemy';
-export interface Unit {id:string;kind:UnitKind;faction:Faction;x:number;z:number;hp:number;maxHp:number;attack:number;cooldown:number;action?:'idle'|'move'|'attack'|'cast'|'hurt'|'guard';actionTick?:number;guardTick?:number;targetId?:string;recoveryUntilTick?:number;focus?:number;maxFocus?:number;channelUntilTick?:number;channelTargetId?:string;channelX?:number;channelZ?:number;breachUntilTick?:number;breachTargetId?:string;breachX?:number;breachZ?:number}
+export interface Unit {id:string;kind:UnitKind;faction:Faction;x:number;z:number;hp:number;maxHp:number;attack:number;cooldown:number;action?:'idle'|'move'|'attack'|'cast'|'hurt'|'guard';actionTick?:number;guardTick?:number;targetId?:string;recoveryUntilTick?:number;focus?:number;maxFocus?:number;channelUntilTick?:number;channelTargetId?:string;channelX?:number;channelZ?:number;breachUntilTick?:number;breachTargetId?:string;breachX?:number;breachZ?:number;gear?:Gear;gearFloor?:number}
 export interface DungeonEvent {tick:number;kind:string;text:string}
 export interface DungeonTrap{id:string;x:number;z:number;kind:'ember'|'arcane';active:boolean;cooldown:number;disarmed:boolean;triggers:number}
-export interface DungeonState {schemaVersion:1;rulesVersion?:2;tick:number;floor:number;run:number;phase:'exploring'|'intermission';intermission:number;theme:string;map:string[];exit:{x:number;z:number};units:Unit[];relics:{x:number;z:number}[];traps:DungeonTrap[];kills:number;gold:number;level:number;intent:string;events:DungeonEvent[]}
+export interface DungeonState {schemaVersion:1;rulesVersion?:ExpeditionRules;gearMemory?:GearMemory;tick:number;floor:number;run:number;phase:'exploring'|'intermission';intermission:number;theme:string;map:string[];exit:{x:number;z:number};units:Unit[];relics:{x:number;z:number}[];traps:DungeonTrap[];kills:number;gold:number;level:number;intent:string;events:DungeonEvent[]}
 export interface DungeonSave {version:string;seed:string;rng:RngSnapshot;state:DungeonState;signature:string}
 export type WardenPhase='SENTINEL'|'RUPTURE'|'ECLIPSE'|'VANQUISHED';
 export function wardenPhase(boss?:Pick<Unit,'hp'|'maxHp'>):WardenPhase{
@@ -68,7 +72,7 @@ export const EXPEDITION_MEDICINE_HEAL=22;
 export function planExpeditionProvision(
  s:Pick<DungeonState,'rulesVersion'|'floor'|'gold'|'units'>
 ):{recipientId:string;goldCost:number;heal:number}|null{
- if(!s||s.rulesVersion!==2||!Number.isSafeInteger(s.floor)||s.floor<2||
+ if(!s||(s.rulesVersion!==2&&s.rulesVersion!==3)||!Number.isSafeInteger(s.floor)||s.floor<2||
   !Number.isSafeInteger(s.gold)||s.gold<EXPEDITION_MEDICINE_COST||
   !Array.isArray(s.units))return null;
  const candidates=s.units.filter(u=>u.faction==='party'&&
@@ -95,9 +99,10 @@ export function planWardenRecovery(s:Pick<DungeonState,'tick'|'units'>,boss?:Uni
  */
 export type WardenStrikeShape='NOVA'|'RIFT_CROSS'|'ECLIPSE_SWEEP';
 export interface WardenStrike {phase:WardenPhase;shape:WardenStrikeShape;axis:'NORTH_SOUTH'|'EAST_WEST';attackTick:number;turnsUntilImpact:number;warning:boolean;cells:{x:number;z:number}[]}
-export function planWardenStrike(s:Pick<DungeonState,'map'|'tick'>,boss:Unit):WardenStrike|null{
+function wardenInterval(phase:WardenPhase,rules?:ExpeditionRules){return phase==='ECLIPSE'?WARDEN_ECLIPSE_INTERVAL:phase==='SENTINEL'&&rules===3?8:6;}
+export function planWardenStrike(s:Pick<DungeonState,'map'|'tick'>&Partial<Pick<DungeonState,'rulesVersion'>>,boss:Unit):WardenStrike|null{
  if(boss.kind!=='warden'||boss.hp<=0)return null;
- const phase=wardenPhase(boss),interval=phase==='ECLIPSE'?WARDEN_ECLIPSE_INTERVAL:6;
+ const phase=wardenPhase(boss),interval=wardenInterval(phase,s.rulesVersion);
  const attackTick=Math.ceil(s.tick/interval)*interval;
  const axis=Math.floor(attackTick/interval)%2===0?'NORTH_SOUTH':'EAST_WEST';
  const shape:WardenStrikeShape=phase==='SENTINEL'?'NOVA':phase==='RUPTURE'?'RIFT_CROSS':'ECLIPSE_SWEEP';
@@ -186,7 +191,7 @@ export function planWardenEvasionStep(
  // Movement still consumes the same real tiles before any actual strike.
  const counterLane=(p:{x:number;z:number})=>{
   if(!boss)return 1;
-  const range=hero.kind==='ranger'?4:hero.kind==='mystic'?3:1;
+  const range=profile(hero).range;
   const distance=dist(p,boss);
   return distance>=1&&distance<=range&&
    clearTacticalLane(s,p,boss,hero.id)?0:1;
@@ -277,7 +282,7 @@ function approachFiringLane(s:DungeonState,hero:Unit,enemy:Unit,range:number){
    const route=shortestPath(s.map,hero,p);
    if(!route.length)continue;
    const hazard=s.traps.some(t=>t.active&&!t.disarmed&&t.x===x&&t.z===z);
-   const ideal=hero.kind==='ranger'?3:2;
+   const ideal=profile(hero).ideal;
    const score=route.length*30+Math.abs(d-ideal)*3+(hazard?24:0);
    if(best===null||score<best.score||(score===best.score&&(z<best.z||(z===best.z&&x<best.x))))best={route,score,x,z};
   }
@@ -348,9 +353,9 @@ export function planTacticalStep(
   !walkable(s.map,goal.x,goal.z)||!['engage','escort','exit'].includes(mode))return null;
  const occupied=new Set(s.units.filter(u=>u.hp>0&&u.id!==actor.id).map(u=>key(u.x,u.z)));
  const reach=mode==='escort'?(actor.kind==='ranger'?3:2):
-  actor.kind==='ranger'?4:actor.kind==='mystic'||actor.kind==='cultist'?3:1;
+  profile(actor).range;
  const ideal=mode==='escort'?(actor.kind==='ranger'?2:1):
-  actor.kind==='ranger'?3:actor.kind==='mystic'||actor.kind==='cultist'?2:1;
+  profile(actor).ideal;
  const inPosition=(p:TacticalCell)=>{
   const d=dist(p,goal);
   return mode==='exit'?d===0:mode==='escort'?d>=1&&d<=reach:
@@ -563,7 +568,7 @@ function applyOathguardIntercept(s:DungeonState,victim:Unit,dealt:number):number
  if(!guardian)return dealt;
  const diverted=Math.floor(dealt*.60),cost=Math.max(1,Math.ceil(diverted*.86));
  if(diverted<=0)return dealt;
- guardian.hp=Math.max(0,guardian.hp-cost);
+ loseHp(s,guardian,cost);
  if(guardian.hp===0)guardian.action='hurt';
  s.intent='Ashen Vanguard shielding '+victim.kind+' from a locked blow';
  push(s,'cover','Ashen Vanguard intercepted '+diverted+' damage for '+victim.kind+
@@ -616,7 +621,7 @@ export function planExpeditionCombatNaves(
  return {map:out.map(row=>row.join('')),centers};
 }
 
-function createFloor(seed:string,floor:number,rng:NamedRng,run:number,previous?:DungeonState):DungeonState {
+function createFloor(seed:string,floor:number,rng:NamedRng,run:number,previous?:DungeonState,initialRules:ExpeditionRules=2):DungeonState {
  const map=Array.from({length:MAP_SIZE},()=>Array(MAP_SIZE).fill('#'));
  const stack=[{x:1,z:1}];map[1][1]='.';
  while(stack.length){const current=stack[stack.length-1];
@@ -714,14 +719,24 @@ function createFloor(seed:string,floor:number,rng:NamedRng,run:number,previous?:
   const index=rng.nextInt('trap-positions:'+floor+':'+run,trapTiles.length),p=trapTiles.splice(index,1)[0];
   traps.push({id:'hazard-'+floor+'-'+i,x:p.x,z:p.z,kind:i%2?'arcane':'ember',active:true,cooldown:0,disarmed:false,triggers:0});
  }
- const rules=previous?(previous.rulesVersion===2?{rulesVersion:2 as const}:{}):{rulesVersion:2 as const};
- return {schemaVersion:1,...rules,tick:previous?.tick??0,floor,run,phase:'exploring',intermission:0,theme:THEMES[(floor-1)%THEMES.length],map:rows,exit,units,relics,traps,kills:previous?.kills??0,gold:previous?.gold??0,level:previous?.level??1,intent:'Mapping the uncharted halls',events:previous?.events??[]};
+ const rule=previous?previous.rulesVersion:initialRules;
+ const rules=rule===undefined?{}:{rulesVersion:rule};
+ const gearMemory=rule===3?emptyMemory(previous?.gearMemory?.last??null):undefined;
+ if(gearMemory)for(const u of units.filter(u=>u.faction==='party')){const before=previous?.units.find(p=>p.id===u.id);u.gear=before?.gear??'field';u.gearFloor=before?.gearFloor??0;applyGear(u);}
+ return {schemaVersion:1,...rules,...(gearMemory?{gearMemory}:{}),tick:previous?.tick??0,floor,run,phase:'exploring',intermission:0,theme:THEMES[(floor-1)%THEMES.length],map:rows,exit,units,relics,traps,kills:previous?.kills??0,gold:previous?.gold??0,level:previous?.level??1,intent:'Mapping the uncharted halls',events:previous?.events??[]};
 }
+function applyGear(u:Unit){const p=profile(u);u.maxHp=p.maxHp;u.hp=Math.min(u.hp,u.maxHp);if(u.kind==='mystic'){u.maxFocus=p.focus;u.focus=p.focus;}}
+function loseHp(s:DungeonState,u:Unit,n:number){const before=u.hp;u.hp=Math.max(0,u.hp-n);if(s.rulesVersion===3)observe(s.gearMemory,u.kind,'loss',before-u.hp);}
 export function assertDungeonState(s:DungeonState){
- if(s.schemaVersion!==1||(s.rulesVersion!==undefined&&s.rulesVersion!==2)||s.map.length!==MAP_SIZE||s.map.some(r=>r.length!==MAP_SIZE))throw Error('Invalid dungeon map');
+ if(s.schemaVersion!==1||(s.rulesVersion!==undefined&&s.rulesVersion!==2&&s.rulesVersion!==3)||s.map.length!==MAP_SIZE||s.map.some(r=>r.length!==MAP_SIZE))throw Error('Invalid dungeon map');
  if(!walkable(s.map,1,1)||!walkable(s.map,s.exit.x,s.exit.z)||shortestPath(s.map,{x:1,z:1},s.exit).length===0)throw Error('Dungeon exit unreachable');
- const ids=new Set<string>();
+ if(s.rulesVersion===3)validateMemory(s.gearMemory,s.floor);else if(s.gearMemory!==undefined)throw Error('Legacy gear memory');
+ const ids=new Set<string>(),living=new Set<number>();
  for(const u of s.units){if(ids.has(u.id)||!walkable(s.map,u.x,u.z)||!Number.isInteger(u.hp)||u.hp<0||u.hp>u.maxHp)throw Error('Invalid unit '+u.id);ids.add(u.id);
+  if(s.rulesVersion===3){if(u.hp>0){const k=key(u.x,u.z);if(living.has(k))throw Error('Living actors overlap');living.add(k);}
+   if(u.faction==='party'&&(!validGear(u.kind,u.gear)||!Number.isSafeInteger(u.gearFloor)||u.gearFloor!<0||u.gearFloor!>s.floor||u.maxHp!==profile(u).maxHp||(u.kind==='mystic'&&u.maxFocus!==profile(u).focus)))throw Error('Invalid hero gear');
+   if(u.faction==='enemy'&&(u.gear!==undefined||u.gearFloor!==undefined))throw Error('Invalid enemy gear');
+  }else if(u.gear!==undefined||u.gearFloor!==undefined)throw Error('Legacy gear');
   if(u.recoveryUntilTick!==undefined&&(u.kind!=='warden'||!Number.isSafeInteger(u.recoveryUntilTick)||u.recoveryUntilTick<s.tick||u.recoveryUntilTick>s.tick+2))throw Error('Invalid Warden recovery clock');
   // Optional fields keep old signed checkpoints readable; new Mystic focus is
   // a strictly bounded earned resource, never a source of infinite healing.
@@ -755,10 +770,10 @@ export function assertDungeonState(s:DungeonState){
 export class DungeonRuntime {
  public state:DungeonState;
  private rng:NamedRng;
- private constructor(private seed:string, rng:NamedRng,state:DungeonState){this.rng=rng;this.state=state;assertDungeonState(state)}
- static create(seed='ashen-dungeon'){const rng=NamedRng.fromSeed(seed);return new DungeonRuntime(seed,rng,createFloor(seed,1,rng,1))}
- static restore(save:DungeonSave){
-  if(!save||!['0.5.0',DUNGEON_VERSION].includes(save.version))
+ private constructor(private seed:string, rng:NamedRng,state:DungeonState,private nextRules:ExpeditionRules){this.rng=rng;this.state=state;assertDungeonState(state)}
+ static create(seed='ashen-dungeon',rules:ExpeditionRules=2){if(rules!==2&&rules!==3)throw Error('Invalid rules');const rng=NamedRng.fromSeed(seed);return new DungeonRuntime(seed,rng,createFloor(seed,1,rng,1,undefined,rules),rules)}
+ static restore(save:DungeonSave,nextRules?:ExpeditionRules){
+  if(!save||!['0.5.0',DUNGEON_VERSION,EXPEDITION_VERSION].includes(save.version))
    throw Error('Unsupported dungeon gameplay version; start a new expedition rather than replaying incompatible rules');
   if(save.signature!==checksum({seed:save.seed,rng:save.rng,state:save.state}))
    throw Error('Dungeon snapshot checksum mismatch');
@@ -766,9 +781,11 @@ export class DungeonRuntime {
   // tactics through the current run; only an earned defeat/restart starts v2.
   if(save.version==='0.5.0'&&save.state?.rulesVersion!==undefined)
    throw Error('Invalid v0.5.0 dungeon rules metadata');
-  return new DungeonRuntime(save.seed,NamedRng.restore(save.rng),clone(save.state));
+  if((save.version===EXPEDITION_VERSION)!==(save.state.rulesVersion===3))throw Error('Equipment save version mismatch');
+  const rules=nextRules??(save.state.rulesVersion===3?3:2);if(rules!==2&&rules!==3)throw Error('Invalid rules');
+  return new DungeonRuntime(save.seed,NamedRng.restore(save.rng),clone(save.state),rules);
  }
- save():DungeonSave {const state=clone(this.state),rng=this.rng.snapshot();return {version:DUNGEON_VERSION,seed:this.seed,rng,state,signature:checksum({seed:this.seed,rng,state})}}
+ save():DungeonSave {const state=clone(this.state),rng=this.rng.snapshot();return {version:state.rulesVersion===3?EXPEDITION_VERSION:DUNGEON_VERSION,seed:this.seed,rng,state,signature:checksum({seed:this.seed,rng,state})}}
  step(){
   const s=this.state;const warden=s.units.find(u=>u.kind==='warden');const previousWardenPhase=wardenPhase(warden),wardAtStart=wardenSealActive(s);s.tick++;for(const unit of s.units){unit.action='idle';unit.actionTick=s.tick;delete unit.targetId;
    if(unit.kind==='warden'&&unit.recoveryUntilTick!==undefined&&unit.recoveryUntilTick<s.tick)delete unit.recoveryUntilTick;
@@ -782,7 +799,7 @@ export class DungeonRuntime {
    // deterministically on their first real authority tick, without a bump.
    if(unit.kind==='mystic'&&unit.focus===undefined&&unit.maxFocus===undefined){unit.focus=5;unit.maxFocus=5;}
   }
-  if(s.phase==='intermission'){if(--s.intermission<=0){const run=s.run+1;this.state=createFloor(this.seed,1,this.rng,run);push(this.state,'restart','A new expedition enters the dungeon.')}return this.publicState()}
+  if(s.phase==='intermission'){if(--s.intermission<=0){const run=s.run+1;this.state=createFloor(this.seed,1,this.rng,run,undefined,this.nextRules);push(this.state,'restart','A new expedition enters the dungeon.')}return this.publicState()}
   const party=s.units.filter(u=>u.faction==='party'&&u.hp>0),foes=s.units.filter(u=>u.faction==='enemy'&&u.hp>0),leader=party[0];
   let leaderBlockedGoal:TacticalCell|null=null,leaderBlockedMode:TacticalMode='engage';
   if(!leader){s.phase='intermission';s.intermission=14;push(s,'defeat','The expedition was lost. A new run begins shortly.');return this.publicState()}
@@ -790,6 +807,10 @@ export class DungeonRuntime {
   for(const trap of s.traps)if(!trap.disarmed&&!trap.active&&trap.cooldown>0){trap.cooldown--;if(trap.cooldown===0)trap.active=true}
   // Turn-based autonomous tactics. Deterministic unit order and bounded path searches.
   for(const hero of party){
+   if(s.rulesVersion===3&&!s.units.some(u=>u.faction==='enemy'&&u.hp>0)){
+    if(dist(hero,s.exit)!==0){const p=planTacticalStep(s,hero,s.exit,'exit');if(p){hero.x=p.x;hero.z=p.z;hero.action='move';s.intent=hero.kind+' seeking the unlocked passage';}}
+    continue;
+   }
    // Respond to real warned tiles; a safe flank is one legal step, otherwise
    // brace for the actual impact. Retain the tactical attack lane when possible.
    const warden=s.units.find(u=>u.kind==='warden'&&u.hp>0);
@@ -896,12 +917,13 @@ export class DungeonRuntime {
    // Existing signed legacy runs retain their old ordering until new-run migration.
    const attackable=[...threatenedCasters,...(recoveringWarden?[recoveringWarden]:[]),
     ...(defenders.length?defenders:enemies),
-    ...(s.rulesVersion===2?enemies.filter(e=>e.kind==='warden'):[])]
+    ...((s.rulesVersion===2||s.rulesVersion===3)?enemies.filter(e=>e.kind==='warden'):[])]
     .filter((foe,i,all)=>all.findIndex(other=>other.id===foe.id)===i);
-   const range=hero.kind==='vanguard'?1:hero.kind==='ranger'?4:3;
+   const range=profile(hero).range;
+    if(s.rulesVersion===3&&hero.kind==='ranger'){const lane=attackable.find(e=>dist(hero,e)>=1&&dist(hero,e)<=5&&clearTacticalLane(s,hero,e,hero.id));if(lane){const d=dist(hero,lane);observe(s.gearMemory,'ranger',d<=3?'close':d===4?'mid':'far');}}
    if(hero.kind==='mystic'){
     const urgent=party.some(u=>u.hp>0&&u.hp<=u.maxHp*.35);
-    const focus=hero.focus??0;
+    const focus=hero.focus??0;if(s.rulesVersion===3&&focus===0&&urgent)observe(s.gearMemory,'mystic','starved');
     // Spend real finite healing focus, earned through relics and new floors.
     // Legacy signed runs preserve their historical unlimited-range choice.
     const threshold=focus<=2?.48:.70,due=urgent?s.tick%3===0:s.tick%6===0;
@@ -909,16 +931,16 @@ export class DungeonRuntime {
      party.filter(u=>u.hp>0&&u.hp<u.maxHp*threshold)
       .sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp||a.id.localeCompare(b.id))[0]:null;
     if(wounded){
-     const legal=s.rulesVersion!==2||planMysticHealingLane(s,hero,wounded);
+     const legal=(s.rulesVersion!==2&&s.rulesVersion!==3)||planMysticHealingLane(s,hero,wounded);
      if(due&&legal){
-      hero.focus=focus-1;
+      hero.focus=focus-1;if(s.rulesVersion===3)observe(s.gearMemory,'mystic','heals');
       wounded.hp=Math.min(wounded.maxHp,wounded.hp+15+s.level);
       hero.action='cast';
       s.intent='Starweaver spends healing focus to restore '+wounded.kind;
       push(s,'healing','Starweaver healed '+wounded.kind+' · '+hero.focus+' focus left');
       continue;
      }
-     if(s.rulesVersion===2&&urgent&&!legal&&wounded.id!==hero.id){
+     if((s.rulesVersion===2||s.rulesVersion===3)&&urgent&&!legal&&wounded.id!==hero.id){
       // One normal turn of lawful movement toward a healing position,
       // without remote HP gain, extra action or fake successful cast.
       const step=planTacticalStep(s,hero,wounded,'engage');
@@ -943,10 +965,10 @@ export class DungeonRuntime {
     const target=attackable.find(e=>dist(hero,e)>=1&&dist(hero,e)<=range&&clearTacticalLane(s,hero,e,hero.id));
    if(target){
     const recovery=target.kind==='warden'?planWardenRecovery(s,target):null;
-    const baseDamage=hero.attack+(s.level-1)*2;
+    const baseDamage=Math.floor((hero.attack+(s.level-1)*2)*profile(hero).attackPct/100);
     const raw=recovery?Math.ceil(baseDamage*recovery.damageMultiplier):baseDamage;
     const damage=damageThroughWardenSeal(s,target,raw);
-    target.hp=Math.max(0,target.hp-damage);hero.action=hero.kind==='mystic'?'cast':'attack';hero.targetId=target.id;target.action='hurt';
+    const hpBefore=target.hp;target.hp=Math.max(0,target.hp-damage);if(s.rulesVersion===3){observe(s.gearMemory,hero.kind,'attacks');observe(s.gearMemory,hero.kind,'damage',hpBefore-target.hp);}hero.action=hero.kind==='mystic'?'cast':'attack';hero.targetId=target.id;target.action='hurt';
     s.intent=recovery?'The expedition counters the exposed Warden':hero.kind==='mystic'?'Arcane support engaging hostiles':hero.kind==='ranger'?'Ranger providing covering fire':'Vanguard holding the front line';
     if(target.kind==='cultist'&&target.channelUntilTick!==undefined&&damage>0){
      delete target.channelUntilTick;delete target.channelTargetId;
@@ -977,8 +999,8 @@ export class DungeonRuntime {
    // line before an actual locked attack resolves. No free shot or teleport.
    const imminentInterception=hero.kind!=='vanguard'?
     threatenedCasters.find(enemy=>dist(hero,enemy)<=range+2):null;
-   const engagement=imminentInterception??(recoveringWarden||minion||(hero===leader?boss:nearbyBoss));
-   if(hero!==leader&&s.rulesVersion===2&&leaderBlockedGoal&&!imminentInterception){
+   const engagement=imminentInterception??(recoveringWarden||minion||(hero===leader||s.rulesVersion===3?boss:nearbyBoss));
+   if(hero!==leader&&(s.rulesVersion===2||s.rulesVersion===3)&&leaderBlockedGoal&&!imminentInterception){
     const lane=planSquadRightOfWay(s,leader,hero,leaderBlockedGoal,leaderBlockedMode);
     if(lane){
      hero.x=lane.x;hero.z=lane.z;hero.action='move';hero.targetId=leader.id;
@@ -1001,7 +1023,7 @@ export class DungeonRuntime {
     s.intent=imminentInterception&&engagement===imminentInterception?'Seeking a lawful interrupt lane before the locked strike':
      recoveringWarden?'Closing on the Warden counterattack':hero.kind==='vanguard'?(minion?'Intercepting '+minion.kind:engagement?'Confronting the Warden':'Claiming the portal'):
      hero.kind==='ranger'?'Wildshadow seeking an open shot':'Starweaver taking a safe spell lane';
-   }else if(hero===leader&&s.rulesVersion===2){
+   }else if(hero===leader&&(s.rulesVersion===2||s.rulesVersion===3)){
     // The leader truly failed to move; request a follower to clear the FIRST
     // physical path cell later in this very same authoritative party tick.
     const goal=engagement??s.exit,route=shortestPath(s.map,hero,goal);
@@ -1027,7 +1049,7 @@ export class DungeonRuntime {
    // nova, cardinal rifts and a rotating floor sweep. Collision and warned
    // floor geometry come from the same authoritative planner.
    const bossPhase=enemy.kind==='warden'?wardenPhase(enemy):'SENTINEL';
-   const interval=bossPhase==='ECLIPSE'?WARDEN_ECLIPSE_INTERVAL:6,attackTick=s.tick%interval;
+   const interval=wardenInterval(bossPhase,s.rulesVersion),attackTick=s.tick%interval;
    if(enemy.kind==='warden'){
     // His real post-impact recovery is a tactical opportunity, not a fake
     // VFX stagger: no boss melee, pursuit, or repeat cast during these turns.
@@ -1042,7 +1064,7 @@ export class DungeonRuntime {
      for(const hero of affected){
       const guarded=hero.guardTick===s.tick;
       const dealt=guarded?Math.max(1,Math.floor(shock*.30)):shock;
-      hero.hp=Math.max(0,hero.hp-applyOathguardIntercept(s,hero,dealt));hero.action=guarded?'guard':'hurt';
+      loseHp(s,hero,applyOathguardIntercept(s,hero,dealt));hero.action=guarded?'guard':'hurt';
       if(guarded)push(s,'block',hero.kind+' shielded '+(shock-dealt)+' damage');
      }
      enemy.action='cast';
@@ -1072,7 +1094,7 @@ export class DungeonRuntime {
       const braced=victim!.guardTick===s.tick;
       const raw=13+Math.min(18,s.floor*2)+Math.ceil(enemy.attack*.3);
       const damage=braced?Math.max(1,Math.ceil(raw*.33)):raw;
-      victim!.hp=Math.max(0,victim!.hp-applyOathguardIntercept(s,victim!,damage));
+      loseHp(s,victim!,applyOathguardIntercept(s,victim!,damage));
       victim!.action=braced?'guard':'hurt';
       enemy.action=dist(enemy,victim!)===1?'attack':'cast';
       enemy.targetId=victim!.id;enemy.cooldown=2;
@@ -1117,7 +1139,7 @@ export class DungeonRuntime {
       const braced=victim!.guardTick===s.tick;
       const strength=8+Math.min(20,Math.ceil(s.floor*1.15));
       const dealt=braced?Math.max(1,Math.ceil(strength*.35)):strength;
-      victim!.hp=Math.max(0,victim!.hp-applyOathguardIntercept(s,victim!,dealt));
+      loseHp(s,victim!,applyOathguardIntercept(s,victim!,dealt));
       victim!.action=braced?'guard':'hurt';
       enemy.action='cast';enemy.targetId=victim!.id;
       push(s,braced?'block':'danger',braced?
@@ -1154,7 +1176,7 @@ export class DungeonRuntime {
      s.intent='Shadow caster disengaging to regain a spell lane';
      if(enemy.cooldown>0)enemy.cooldown--;continue}
    }
-   if(distance<=1){if(enemy.cooldown===0){const braced=nearest.action==='guard'||nearest.guardTick===s.tick;const dealt=braced?Math.max(1,Math.ceil(enemy.attack*.4)):enemy.attack;nearest.hp=Math.max(0,nearest.hp-dealt);enemy.cooldown=2;enemy.action='attack';enemy.targetId=nearest.id;nearest.action=braced?'guard':'hurt';if(braced)push(s,'block',nearest.kind+' blocked '+(enemy.attack-dealt)+' melee damage');else push(s,'danger',enemy.kind+' hit '+nearest.kind+' for '+dealt)}}
+   if(distance<=1){if(enemy.cooldown===0){const braced=nearest.action==='guard'||nearest.guardTick===s.tick;const dealt=braced?Math.max(1,Math.ceil(enemy.attack*.4)):enemy.attack;loseHp(s,nearest,dealt);enemy.cooldown=2;enemy.action='attack';enemy.targetId=nearest.id;nearest.action=braced?'guard':'hurt';if(braced)push(s,'block',nearest.kind+' blocked '+(enemy.attack-dealt)+' melee damage');else push(s,'danger',enemy.kind+' hit '+nearest.kind+' for '+dealt)}}
    else if(distance<=(enemy.kind==='warden'&&bossPhase!=='SENTINEL'?7:5)&&
      (enemy.kind==='warden'&&bossPhase!=='SENTINEL'||s.tick%2===0)){
      // The final Warden must use each earned non-warning, non-recovery turn
@@ -1189,7 +1211,7 @@ export class DungeonRuntime {
   for(const hero of s.units.filter(u=>u.faction==='party'&&u.hp>0)){
    const trap=s.traps.find(t=>t.active&&!t.disarmed&&t.x===hero.x&&t.z===hero.z);
    if(trap){const damage=8+Math.min(16,s.floor),kind=trap.kind==='ember'?'flame jets':'arcane rune';
-    hero.hp=Math.max(0,hero.hp-damage);hero.action='hurt';trap.active=false;trap.cooldown=11;trap.triggers++;push(s,'trap',kind+' struck '+hero.kind+' for '+damage+' damage');
+    loseHp(s,hero,damage);hero.action='hurt';trap.active=false;trap.cooldown=11;trap.triggers++;push(s,'trap',kind+' struck '+hero.kind+' for '+damage+' damage');
    }
    const i=s.relics.findIndex(p=>p.x===hero.x&&p.z===hero.z);
    if(i!==-1){s.relics.splice(i,1);s.gold+=35;hero.hp=Math.min(hero.maxHp,hero.hp+18);
@@ -1215,7 +1237,10 @@ export class DungeonRuntime {
     const patient=next.units.find(u=>u.id===medicine.recipientId)!;
     patient.hp+=medicine.heal;next.gold-=medicine.goldCost;
    }
-   this.state=next;push(next,'floor','FLOOR '+nextFloor+' · '+next.theme);
+   const purchase=s.rulesVersion===3&&s.gearMemory?planPurchase(s.units,s.gearMemory,next.gold,nextFloor):null;
+    if(purchase&&next.gearMemory){const u=next.units.find(p=>p.faction==='party'&&p.kind===purchase.role)!;u.gear=purchase.to;u.gearFloor=nextFloor;applyGear(u);next.gold-=purchase.cost;next.gearMemory.last=purchase;}
+    this.state=next;push(next,'floor','FLOOR '+nextFloor+' · '+next.theme);
+    if(purchase)push(next,'equipment',purchase.role+' chose '+profile({kind:purchase.role,gear:purchase.to}).label+' · '+purchase.cost+' gold · '+purchase.reason);
    if(medicine)push(next,'provision','Expedition spent '+medicine.goldCost+
     ' earned gold on medical supplies for '+medicine.recipientId+
     ' · +'+medicine.heal+' HP');
@@ -1227,6 +1252,6 @@ export class DungeonRuntime {
   const boss=s.units.find(u=>u.kind==='warden'&&u.hp>0);
   const strike=boss?planWardenStrike(s,boss):null;
   const bossWarning=strike?.warning&&s.units.some(u=>u.faction==='party'&&u.hp>0&&dist(u,boss!)<=5)?strike:null;
-  return {version:DUNGEON_VERSION,rulesVersion:s.rulesVersion??1,tick:s.tick,run:s.run,floor:s.floor,theme:s.theme,phase:s.phase,bossPhase:wardenPhase(s.units.find(u=>u.kind==='warden')),guardianWard:wardenSealActive(s),cultistWarnings:s.units.filter(u=>u.kind==='cultist'&&u.hp>0&&u.channelUntilTick!==undefined&&u.channelUntilTick>s.tick).slice(0,6).map(u=>({sourceId:u.id,targetId:u.channelTargetId,x:u.channelX,z:u.channelZ,impactTick:u.channelUntilTick})),revenantWarnings:s.units.filter(u=>u.kind==='revenant'&&u.hp>0&&u.breachUntilTick!==undefined&&u.breachUntilTick>s.tick).slice(0,8).map(u=>({sourceId:u.id,targetId:u.breachTargetId,x:u.breachX,z:u.breachZ,impactTick:u.breachUntilTick})),bossWarning,bossRecovery:boss?planWardenRecovery(s,boss):null,defendersRemaining:s.units.filter(u=>u.faction==='enemy'&&u.kind!=='warden'&&u.hp>0).length,intermission:s.intermission,map:s.map,exit:s.exit,units:s.units.map(u=>({...u})),relics:s.relics.map(r=>({...r})),traps:s.traps.map(t=>({...t})),kills:s.kills,gold:s.gold,level:s.level,intent:s.intent,events:s.events.map(e=>({...e})),checksum:checksum({tick:s.tick,run:s.run,floor:s.floor,units:s.units,relics:s.relics,traps:s.traps,gold:s.gold,...(s.rulesVersion===2?{rulesVersion:2}:{})})};
+  return {version:s.rulesVersion===3?EXPEDITION_VERSION:DUNGEON_VERSION,rulesVersion:s.rulesVersion??1,...(s.gearMemory?{gearMemory:clone(s.gearMemory)}:{}),tick:s.tick,run:s.run,floor:s.floor,theme:s.theme,phase:s.phase,bossPhase:wardenPhase(s.units.find(u=>u.kind==='warden')),guardianWard:wardenSealActive(s),cultistWarnings:s.units.filter(u=>u.kind==='cultist'&&u.hp>0&&u.channelUntilTick!==undefined&&u.channelUntilTick>s.tick).slice(0,6).map(u=>({sourceId:u.id,targetId:u.channelTargetId,x:u.channelX,z:u.channelZ,impactTick:u.channelUntilTick})),revenantWarnings:s.units.filter(u=>u.kind==='revenant'&&u.hp>0&&u.breachUntilTick!==undefined&&u.breachUntilTick>s.tick).slice(0,8).map(u=>({sourceId:u.id,targetId:u.breachTargetId,x:u.breachX,z:u.breachZ,impactTick:u.breachUntilTick})),bossWarning,bossRecovery:boss?planWardenRecovery(s,boss):null,defendersRemaining:s.units.filter(u=>u.faction==='enemy'&&u.kind!=='warden'&&u.hp>0).length,intermission:s.intermission,map:s.map.slice(),exit:{...s.exit},units:s.units.map(u=>({...u})),relics:s.relics.map(r=>({...r})),traps:s.traps.map(t=>({...t})),kills:s.kills,gold:s.gold,level:s.level,intent:s.intent,events:s.events.map(e=>({...e})),checksum:s.rulesVersion===3?checksum({state:s,seed:this.seed,rng:this.rng.snapshot()}):checksum({tick:s.tick,run:s.run,floor:s.floor,units:s.units,relics:s.relics,traps:s.traps,gold:s.gold,...(s.rulesVersion===2?{rulesVersion:2}:{})})};
  }
 }

@@ -1,4 +1,5 @@
 import * as THREE from '/dungeon/vendor/three.module.js';
+import {applyAdventureMaterials} from '/dungeon/adventure-materials.js';
 import {makeWallMasonryPixels} from '/dungeon/wall-masonry-plan.js';
 import {applySoftwareWorldRasterTier} from '/dungeon/software-world-raster.js';
 import {planFracturedWallStone,planWallStoneVariation} from '/dungeon/fractured-wall-plan.js';
@@ -458,6 +459,9 @@ function buildWorld(s){clearWorld();worldFloor=s.run+'-'+s.floor;world.userData.
  const wardenArena=planWardenArenaStage(s.map,s.exit,
   planConnectedDungeonJourney(s.map,s.floor,s.exit,s.units));
  let courtFloorAccentsSuppressed=0,courtShrinesSuppressed=0;
+ // Shared recovered surface maps are bounded by the page, never allocated anew per floor.
+ floorMat.map=null;stone.normalMap=null;stone.roughnessMap=null;floorMat.normalMap=null;floorMat.roughnessMap=null;floorMat.needsUpdate=true;stone.needsUpdate=true;
+ world.userData.adventureMaterialStatus={status:s.rulesVersion===3?'loading':'legacy'};
  // The main InstancedMesh wall blocks previously had a near-black flat surface
  // even while the exposed masonry facades were textured. One shared original
  // 128px PBR albedo gives every overhead-visible top/side real stone courses.
@@ -482,6 +486,7 @@ function buildWorld(s){clearWorld();worldFloor=s.run+'-'+s.floor;world.userData.
  // Re-grade the actual existing instanced surfaces and key/fill lights on floor change only.
  stone.color.set(theme.wallTint);floorMat.color.set(theme.floorTint);stoneEdge.color.set(theme.trimTint);
  partyGlow.color.set(theme.partyFill);partyGlow.intensity=theme.partyIntensity;
+ if(s.rulesVersion===3){const key=world.userData.sceneKey;applyAdventureMaterials({stone,floor:floorMat,software:softwareWebGL,stillCurrent:()=>world.userData.sceneKey===key}).then(result=>{if(world.userData.sceneKey===key)world.userData.adventureMaterialStatus=result;});}
  const floors=[],walls=[],trim=[];const size=s.map.length,offset=Math.floor(size/2);
  const wallIndexByTile=new Int32Array(size*size).fill(-1);
  const sculpture=planFracturedWallStone(s.floor);
@@ -924,7 +929,9 @@ function renderDashboard(s){
   card.querySelector('.hero-icon').textContent=meta.icon;
   card.querySelector('.hero-heading b').textContent=meta.name;
   card.querySelector('.hero-heading small').textContent=u.hp+'/'+u.maxHp+' HP'+(u.kind==='mystic'?' · ✦'+(Number.isInteger(u.focus)?u.focus:'—'):'');
-  card.querySelector('.hero-sub span').textContent=meta.title;
+  const gearNames={bulwark:'BULWARK ARMOUR',executioner:'EXECUTIONER BLADE',longbow:'YEW LONGBOW',recurve:'WAR RECURVE',restoration:'RESTORATION STAFF',warlock:'WARLOCK STAFF'};
+  card.querySelector('.hero-sub span').textContent=s.rulesVersion===3&&gearNames[u.gear]?gearNames[u.gear]:meta.title;
+  if(s.rulesVersion===3&&gearNames[u.gear])card.setAttribute('aria-label',card.getAttribute('aria-label')+' · '+gearNames[u.gear]);
   const covering=u.kind==='vanguard'&&u.hp>0&&u.action==='guard'&&
    u.guardTick===s.tick&&heroes.find(ally=>ally.id===u.targetId&&ally.hp>0);
   card.querySelector('.hero-sub b').textContent=u.hp<=0?'FALLEN':covering?'COVER · '+covering.kind.toUpperCase():(u.action||'idle').toUpperCase();
@@ -1004,14 +1011,14 @@ function update(s){const previousState=state,damageBeats=planAuthorityDamageBeat
  crowdedStageActors=Object.values(stagePositions).filter(position=>position.crowded).length;
  const seen=new Set(s.units.map(u=>u.id));
  for(const [id,a] of actors)if(!seen.has(id)){disposeActor(a);actors.delete(id)}
- for(const u of s.units){let a=actors.get(u.id);if(!a){a=rig(u);a.ground=addContactProjection(a,{reducedMotion:reduced});actors.set(u.id,a);a.root.position.set(u.x-9,0,u.z-9);attachCharacter(a,{softwareWebGL})}
+ for(const u of s.units){let a=actors.get(u.id);if(!a){a=rig(u);a.ground=addContactProjection(a,{reducedMotion:reduced});actors.set(u.id,a);a.root.position.set(u.x-9,0,u.z-9);attachCharacter(a,{softwareWebGL,adventure:s.rulesVersion===3})}
   const damage=damageById.get(u.id);
   if(damage)a.damageBeat={...damage,age:-planVerifiedMeleeImpactDelay(damage,s,{reducedMotion:reduced}),contactAge:0};
   else if(u.hp>0&&a.damageBeat?.fatal)a.damageBeat=null;
   if(evadeById.has(u.id))a.evasionBeat={...evadeById.get(u.id),age:0};
   else if(sceneChanged||u.hp<=0)a.evasionBeat=null;
   if(a.u.actionTick!==u.actionTick||a.u.action!==u.action){a.actionStarted=timeNow();a.visualActionAge=0;}a.u=u;a.wardenPhase=u.kind==='warden'?s.bossPhase:null;
-  a.wardenRecovery=u.kind==='warden'?s.bossRecovery:null;a.combatFacing=planCombatFacing(u,s.units,s.map);const staged=stagePoint(stagePositions,u);a.at.set(staged.x-9,0,staged.z-9);if(sceneChanged)a.root.position.copy(a.at);a.root.visible=u.hp>0||Boolean(a.damageBeat?.fatal&&a.damageBeat.age<DEATH_BEAT_DURATION)||
+  a.wardenRecovery=u.kind==='warden'?s.bossRecovery:null;a.combatFacing=planCombatFacing(u,s.units,s.map);const staged=s.rulesVersion===3?u:stagePoint(stagePositions,u);a.at.set(staged.x-9,0,staged.z-9);if(sceneChanged)a.root.position.copy(a.at);a.root.visible=u.hp>0||Boolean(a.damageBeat?.fatal&&a.damageBeat.age<DEATH_BEAT_DURATION)||
    Boolean(s.phase==='intermission'&&u.faction==='party'&&u.hp===0);if(a.telegraph){
    const interval=s.bossPhase==='ECLIPSE'?4:6;
    a.telegraph.visible=u.hp>0&&Boolean(s.bossWarning);
@@ -1365,6 +1372,7 @@ function animate(t){
   const locomotion=planExpeditionStep(a.root.position.x,a.root.position.z,
    a.at.x,a.at.z,frameInterval,{reducedMotion:reduced});
   a.root.position.set(locomotion.x,0,locomotion.z);
+  a.adventureTravel=locomotion.travel;a.adventureFrameDt=frameInterval;
   a.locomotionTilt=locomotion.leanPitch;
   a.locomotionTeleport=locomotion.teleport;
   const footfall=advanceExpeditionFootfall(a.footstepDistance??0,locomotion.travel,
@@ -1424,7 +1432,10 @@ function animate(t){
   if(!a.authored)a.detail?.update(time,a.u.action||'idle');a.ground?.update(time,a.u.action||'idle',a.u.hp>0);a.defeatIntermission=Boolean(state?.phase==='intermission'&&a.u.faction==='party'&&a.u.hp===0);updateActor(a,rigPlayback.delta,since,reduced);
   // One shared read-only pivot brings the complete skinned rig, armour,
   // accessories and the procedural fallback through the SAME real hit beat.
-  if(state?.phase==='intermission'&&a.u.faction==='party'&&a.u.hp===0){
+  if(a.adventureNative){
+   a.impactPivot.position.set(0,0,0);a.impactPivot.rotation.set(0,0,0);
+   if(a.damageBeat){a.damageBeat.age=Math.min(5,(a.damageBeat.age||0)+dt);if(a.damageBeat.fatal&&a.damageBeat.age>=DEATH_BEAT_DURATION&&!(state?.phase==='intermission'&&a.u.faction==='party'))a.root.visible=false;}
+  }else if(state?.phase==='intermission'&&a.u.faction==='party'&&a.u.hp===0){
    // Film the actual party's last legal cells with physical skinned bodies
    // through the real intermission; movement/AI and health remain untouched.
    const lastStand=planDefeatTableauPose(a.u,state.phase);
@@ -1447,7 +1458,7 @@ function animate(t){
   // The actual public Warden warning, and only that warning, brings his
   // arms and torso into an escalating pre-strike silhouette. Imported skeleton
   // animations stay intact and take precedence when the real attack lands.
-  if(a.u.kind==='warden'&&a.u.hp>0){
+  if(!a.adventureNative&&a.u.kind==='warden'&&a.u.hp>0){
    const anticipation=a.wardenCharge,exposed=a.wardenExposure;
    if(a.authored&&a.visualPivot){
     a.visualPivot.position.y+=anticipation.lift-(exposed?.dip??0)+(a.wardenStrikePose?.rootLift??0);
@@ -1853,6 +1864,8 @@ function animate(t){
    combatStaging:()=>({separatedActors:crowdedStageActors,maxOffsetMeters:MAX_STAGE_OFFSET,
     projected:inspectBattlefieldCrowding(observedState,lastStagePositions,camera.position)}),
    authored3D:()=>assetStats(actors),
+   adventureMaterialStatus:()=>world.userData.adventureMaterialStatus,
+   gpuResourceCounts:()=>({textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries}),
    groundSignals:()=>{const states=[...actors.values()].map(x=>x.ground?.getState?.()).filter(Boolean);
     return {subjects:states.length,shadows:states.filter(x=>x.shadowVisible).length,
      ritualSigils:states.filter(x=>x.sigilVisible).length,coronas:states.filter(x=>x.coronaVisible).length}},

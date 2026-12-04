@@ -19,7 +19,7 @@ export function planCombatFacing(unit,units,map){
  if(!finitePoint(unit)||!Array.isArray(units)||!occupied(map,unit))return null;
  const isAttack=unit.action==='attack',isBolt=unit.kind==='cultist'&&unit.action==='cast';
  if(!isAttack&&!isBolt)return null;
- const range=unit.kind==='ranger'?4:unit.kind==='mystic'||isBolt?3:1;
+ const range=unit.kind==='ranger'?(unit.gear==='longbow'?5:unit.gear==='recurve'?3:4):unit.kind==='mystic'||isBolt?3:1;
  // Attackers can aim at the foe just killed on this same authoritative tick.
  // Older corpses, invisible diagonal bolts and out-of-range foes are excluded.
  const opponents=units.filter(other=>other&&other.id!==unit.id&&other.faction!==unit.faction&&finitePoint(other)&&

@@ -1,4 +1,5 @@
 import * as THREE from '/dungeon/vendor/three.module.js';
+import {attachAdventureCast,updateAdventureCast,disposeAdventureCast,adventureCastStats} from '/dungeon/authored-adventure-cast.js';
 import {mergeGeometries} from '/dungeon/vendor/addons/utils/BufferGeometryUtils.js';
 import {createSoftwareSourceRigMaterial} from '/dungeon/postfx-budget.js';
 import {GLTFLoader} from '/dungeon/vendor/addons/loaders/GLTFLoader.js';
@@ -957,7 +958,8 @@ function fitOriginalNativeFigure(actor){
  });
  return report;
 }
-function attachCharacter(actor,{softwareWebGL=false}={}){
+function attachCharacter(actor,{softwareWebGL=false,adventure=false}={}){
+ if(adventure)return attachAdventureCast(actor);
  const asset=selection[actor.u.kind];if(!asset)return Promise.resolve(false);
  const id=actor.u.id;
  const request=load(asset).then(gltf=>{
@@ -1180,6 +1182,7 @@ function stageSkinnedDefeatAfterMixer(actor,reducedMotion){
 }
 
 function updateActor(actor,dt,since=0,reducedMotion=false){
+ if(actor.adventureNative){updateAdventureCast(actor,reducedMotion);return;}
  if(!actor.authored||!actor.mixer)return;
  // Actual positive-HP injury and witnessed legal evasion own the original
  // skinned body, not the stale sword, ankle plant or duplicate legacy lunge.
@@ -1353,6 +1356,10 @@ function updateActor(actor,dt,since=0,reducedMotion=false){
 }
 function disposeActorAsset(actor){
  actor.detached=true;
+ if(disposeAdventureCast(actor))return;
+ // SkeletonUtils clones own their bone textures; dispose them before removing the graph.
+ const retiredSkeletons=new Set();actor.assetRoot?.traverse(o=>{if(o.isSkinnedMesh&&o.skeleton)retiredSkeletons.add(o.skeleton)});
+ for(const skeleton of retiredSkeletons)skeleton.dispose();
  actor.cinematicFigure?.dispose?.();
  actor.wardenRegaliaRoot=null;actor.wardenRegaliaMounts=[];actor.wardenRegaliaInstances=[];actor.wardenRegaliaInstanceDelta=null;actor.wardenRegaliaInstanceLocal=null;
  actor.wardenRegaliaInverse=null;actor.wardenRegaliaRiggedParts=0;
@@ -1405,7 +1412,7 @@ function putEnvironment(world,sceneKey,map,onAssetReady=null){
 }
 function stats(actors){
  const all=[...actors.values()],authored=all.filter(a=>a.authored);
- return{nativeContinuousActors:authored.filter(a=>a.nativePresentation?.complete).length,
+ return{adventureCast:adventureCastStats(actors),nativeContinuousActors:authored.filter(a=>a.nativePresentation?.complete).length,
   nativeSoftwareSurfaceActors:authored.filter(a=>a.nativeSoftwareSurfaceTier).length,
   nativeDuelActiveActors:authored.filter(a=>a.nativeDuel&&a.nativeDuel.mode!=='rest').length,
   nativeDuelPeak:Math.max(0,...authored.map(a=>a.nativeDuelPeak||0)),
