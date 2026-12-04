@@ -1,0 +1,1611 @@
+{
+  "sourceCommit": "7f96d1e3d1f4b4c09d00d0d850dad881093f7d3f",
+  "workflowRun": 47400436844,
+  "sourceSnapshotIndex": 5298,
+  "atMs": 310161,
+  "snapshot": {
+    "version": 1,
+    "tick": 8124,
+    "tickRate": 60,
+    "lifecycle": "active",
+    "runIndex": 1,
+    "records": {
+      "fastestTournamentTicks": 8754,
+      "closestFinishGapMilliticks": 1065,
+      "championStreak": 1,
+      "lastChampionId": 1
+    },
+    "tournamentTicks": 8124,
+    "tournamentFormat": {
+      "entrants": 32,
+      "quotas": [
+        16,
+        8,
+        4,
+        2,
+        1
+      ]
+    },
+    "season": {
+      "id": "marble-season-9c6ccdc8",
+      "completedTournaments": 1,
+      "recentResults": [
+        {
+          "runIndex": 0,
+          "kind": "champion",
+          "championId": 1,
+          "tournamentTicks": 8754
+        }
+      ]
+    },
+    "result": null,
+    "round": {
+      "index": 4,
+      "number": 5,
+      "quota": 1,
+      "entrantCount": 1,
+      "remaining": 1,
+      "qualified": 0,
+      "mode": "race",
+      "roundTick": 0,
+      "elapsedTicks": 0,
+      "introRemaining": 180,
+      "resultRemaining": 0,
+      "timeoutTicks": 3600,
+      "heatNumber": 1,
+      "isTiebreak": false,
+      "tiebreakReason": null
+    },
+    "arena": {
+      "id": "arena-4-618933",
+      "archetype": "championship",
+      "width": 10000,
+      "height": 42000,
+      "finishY": 980,
+      "course": {
+        "mode": "race",
+        "title": "Crown Confluence",
+        "killElevation": -3000,
+        "elapsedTicks": 0,
+        "timeLimitTicks": 3420
+      },
+      "surfaces": [
+        {
+          "id": "crown-zone-0-2000",
+          "x": 2000,
+          "y": 0,
+          "width": 2550,
+          "height": 9240,
+          "baseElevation": 459,
+          "slopeXPermille": -180,
+          "slopeYPermille": 150,
+          "active": true
+        },
+        {
+          "id": "crown-zone-0-4550",
+          "x": 4550,
+          "y": 0,
+          "width": 900,
+          "height": 9240,
+          "baseElevation": 0,
+          "slopeXPermille": 0,
+          "slopeYPermille": 150,
+          "active": true
+        },
+        {
+          "id": "crown-zone-0-5450",
+          "x": 5450,
+          "y": 0,
+          "width": 2550,
+          "height": 9240,
+          "baseElevation": 0,
+          "slopeXPermille": 180,
+          "slopeYPermille": 150,
+          "active": true
+        },
+        {
+          "id": "crown-zone-1-3200",
+          "x": 3200,
+          "y": 9240,
+          "width": 1350,
+          "height": 10920,
+          "baseElevation": 1629,
+          "slopeXPermille": -180,
+          "slopeYPermille": 140,
+          "active": true
+        },
+        {
+          "id": "crown-zone-1-4550",
+          "x": 4550,
+          "y": 9240,
+          "width": 900,
+          "height": 10920,
+          "baseElevation": 1386,
+          "slopeXPermille": 0,
+          "slopeYPermille": 140,
+          "active": true
+        },
+        {
+          "id": "crown-zone-1-5450",
+          "x": 5450,
+          "y": 9240,
+          "width": 1350,
+          "height": 10920,
+          "baseElevation": 1386,
+          "slopeXPermille": 180,
+          "slopeYPermille": 140,
+          "active": true
+        },
+        {
+          "id": "crown-zone-2-1750",
+          "x": 1750,
+          "y": 20160,
+          "width": 2800,
+          "height": 5880,
+          "baseElevation": 3419,
+          "slopeXPermille": -180,
+          "slopeYPermille": 35,
+          "active": true
+        },
+        {
+          "id": "crown-zone-2-4550",
+          "x": 4550,
+          "y": 20160,
+          "width": 900,
+          "height": 5880,
+          "baseElevation": 2915,
+          "slopeXPermille": 0,
+          "slopeYPermille": 35,
+          "active": true
+        },
+        {
+          "id": "crown-zone-2-5450",
+          "x": 5450,
+          "y": 20160,
+          "width": 2800,
+          "height": 5880,
+          "baseElevation": 2915,
+          "slopeXPermille": 180,
+          "slopeYPermille": 35,
+          "active": true
+        },
+        {
+          "id": "crown-zone-3-0",
+          "x": 0,
+          "y": 26040,
+          "width": 4550,
+          "height": 15960,
+          "baseElevation": 3940,
+          "slopeXPermille": -180,
+          "slopeYPermille": 140,
+          "active": true
+        },
+        {
+          "id": "crown-zone-3-4550",
+          "x": 4550,
+          "y": 26040,
+          "width": 900,
+          "height": 15960,
+          "baseElevation": 3121,
+          "slopeXPermille": 0,
+          "slopeYPermille": 140,
+          "active": true
+        },
+        {
+          "id": "crown-zone-3-5450",
+          "x": 5450,
+          "y": 26040,
+          "width": 4550,
+          "height": 15960,
+          "baseElevation": 3121,
+          "slopeXPermille": 180,
+          "slopeYPermille": 140,
+          "active": true
+        }
+      ],
+      "rotors": [
+        {
+          "id": "crown-clock-arm",
+          "x": 5000,
+          "y": 23310,
+          "centerElevation": 3447,
+          "halfLength": 1500,
+          "radius": 140,
+          "periodTicks": 420,
+          "phaseTicks": 364,
+          "direction": 1,
+          "ax": 3996,
+          "ay": 24425,
+          "bx": 6004,
+          "by": 22195,
+          "velocityAX": -16,
+          "velocityAY": -15,
+          "velocityBX": 16,
+          "velocityBY": 15
+        }
+      ],
+      "hazards": [],
+      "obstacles": [
+        {
+          "id": "outer-rail-4-0-left",
+          "x": 2000,
+          "y": 0,
+          "width": 180,
+          "height": 9240,
+          "baseElevation": 443,
+          "collisionHeight": 900,
+          "slopeYPermille": 150
+        },
+        {
+          "id": "outer-rail-4-0-right",
+          "x": 7820,
+          "y": 0,
+          "width": 180,
+          "height": 9240,
+          "baseElevation": 443,
+          "collisionHeight": 900,
+          "slopeYPermille": 150
+        },
+        {
+          "id": "outer-rail-4-1-left",
+          "x": 3200,
+          "y": 9240,
+          "width": 180,
+          "height": 10920,
+          "baseElevation": 1613,
+          "collisionHeight": 900,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "outer-rail-4-1-right",
+          "x": 6620,
+          "y": 9240,
+          "width": 180,
+          "height": 10920,
+          "baseElevation": 1613,
+          "collisionHeight": 900,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "outer-rail-4-2-left",
+          "x": 1750,
+          "y": 20160,
+          "width": 180,
+          "height": 5880,
+          "baseElevation": 3403,
+          "collisionHeight": 900,
+          "slopeYPermille": 35
+        },
+        {
+          "id": "outer-rail-4-2-right",
+          "x": 8070,
+          "y": 20160,
+          "width": 180,
+          "height": 5880,
+          "baseElevation": 3403,
+          "collisionHeight": 900,
+          "slopeYPermille": 35
+        },
+        {
+          "id": "outer-rail-4-3-left",
+          "x": 0,
+          "y": 26040,
+          "width": 180,
+          "height": 15960,
+          "baseElevation": 3924,
+          "collisionHeight": 900,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "outer-rail-4-3-right",
+          "x": 9820,
+          "y": 26040,
+          "width": 180,
+          "height": 15960,
+          "baseElevation": 3924,
+          "collisionHeight": 900,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "crown-convergence-wing-2-left",
+          "x": 1750,
+          "y": 20160,
+          "width": 1450,
+          "height": 280,
+          "baseElevation": 3158,
+          "collisionHeight": 1200,
+          "slopeYPermille": 35
+        },
+        {
+          "id": "crown-convergence-wing-2-right",
+          "x": 6800,
+          "y": 20160,
+          "width": 1450,
+          "height": 280,
+          "baseElevation": 3158,
+          "collisionHeight": 1200,
+          "slopeYPermille": 35
+        },
+        {
+          "id": "crown-convergence-wing-3-left",
+          "x": 0,
+          "y": 26040,
+          "width": 1750,
+          "height": 280,
+          "baseElevation": 3625,
+          "collisionHeight": 1200,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "crown-convergence-wing-3-right",
+          "x": 8250,
+          "y": 26040,
+          "width": 1750,
+          "height": 280,
+          "baseElevation": 3625,
+          "collisionHeight": 1200,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "crown-shared-throat-left",
+          "x": 3200,
+          "y": 16170,
+          "width": 1300,
+          "height": 560,
+          "baseElevation": 2356,
+          "collisionHeight": 1200,
+          "slopeYPermille": 140
+        },
+        {
+          "id": "crown-shared-throat-right",
+          "x": 5500,
+          "y": 16170,
+          "width": 1300,
+          "height": 560,
+          "baseElevation": 2356,
+          "collisionHeight": 1200,
+          "slopeYPermille": 140
+        }
+      ],
+      "bumpers": [],
+      "sweepers": [
+        {
+          "id": "crown-crossing-gate",
+          "baseX": 4650,
+          "baseY": 12180,
+          "x": 5076,
+          "y": 12180,
+          "width": 700,
+          "height": 320,
+          "axis": "x",
+          "amplitude": 1230,
+          "periodTicks": 300,
+          "phaseTicks": 199,
+          "baseElevation": 1798,
+          "collisionHeight": 760
+        }
+      ],
+      "windZones": [],
+      "ramps": []
+    },
+    "marbles": [
+      {
+        "id": 0,
+        "number": 1,
+        "name": "Spark",
+        "palette": "cyan",
+        "pattern": "split",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 8626,
+        "y": 14546,
+        "velocityX": -28,
+        "velocityY": -19,
+        "elevation": 1310,
+        "verticalVelocity": -2,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 798,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 1,
+        "number": 2,
+        "name": "Trace",
+        "palette": "ruby",
+        "pattern": "dots",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 18238,
+        "y": 24143,
+        "velocityX": -2,
+        "velocityY": 92,
+        "elevation": -3000,
+        "verticalVelocity": -135,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 1,
+          "qualifications": 7
+        },
+        "progressPermille": 179,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 2,
+        "number": 3,
+        "name": "Unity",
+        "palette": "aurora",
+        "pattern": "chevron",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 3863,
+        "y": 36264,
+        "velocityX": -3,
+        "velocityY": -45,
+        "elevation": 3576,
+        "verticalVelocity": -3,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 475,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 3,
+        "number": 4,
+        "name": "Volt",
+        "palette": "magenta",
+        "pattern": "ring",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 11327,
+        "y": 14371,
+        "velocityX": -19,
+        "velocityY": -4,
+        "elevation": 1294,
+        "verticalVelocity": 0,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 801,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 4,
+        "number": 5,
+        "name": "Wave",
+        "palette": "amber",
+        "pattern": "split",
+        "archetype": "survivor",
+        "status": "racing",
+        "x": 5000,
+        "y": 41020,
+        "velocityX": 0,
+        "velocityY": 0,
+        "elevation": 5218,
+        "verticalVelocity": 0,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": 5218,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 5
+        },
+        "progressPermille": 0,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 5,
+        "number": 6,
+        "name": "Xylo",
+        "palette": "gold",
+        "pattern": "split",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 6284,
+        "y": 17050,
+        "velocityX": -11,
+        "velocityY": -7,
+        "elevation": 1535,
+        "verticalVelocity": -1,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 761,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 6,
+        "number": 7,
+        "name": "Yonder",
+        "palette": "sky",
+        "pattern": "ring",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 15054,
+        "y": 47693,
+        "velocityX": 11,
+        "velocityY": 21,
+        "elevation": -3000,
+        "verticalVelocity": -226,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 3
+        },
+        "progressPermille": 503,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 7,
+        "number": 8,
+        "name": "Zen",
+        "palette": "coral",
+        "pattern": "chevron",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 16247,
+        "y": 10224,
+        "velocityX": -18,
+        "velocityY": -83,
+        "elevation": 819,
+        "verticalVelocity": -7,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 873,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 8,
+        "number": 9,
+        "name": "Aero",
+        "palette": "orchid",
+        "pattern": "dots",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 7876,
+        "y": 25311,
+        "velocityX": 41,
+        "velocityY": -7,
+        "elevation": 2158,
+        "verticalVelocity": -1,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 666,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 9,
+        "number": 10,
+        "name": "Brio",
+        "palette": "mint",
+        "pattern": "split",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 19865,
+        "y": 23625,
+        "velocityX": -18,
+        "velocityY": -56,
+        "elevation": 1989,
+        "verticalVelocity": -6,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 689,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 10,
+        "number": 11,
+        "name": "Cobalt",
+        "palette": "lime",
+        "pattern": "chevron",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 20591,
+        "y": 33495,
+        "velocityX": 13,
+        "velocityY": 6,
+        "elevation": 2977,
+        "verticalVelocity": 1,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 554,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 11,
+        "number": 12,
+        "name": "Dash",
+        "palette": "violet",
+        "pattern": "chevron",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 408,
+        "y": 20363,
+        "velocityX": -80,
+        "velocityY": 10,
+        "elevation": -3000,
+        "verticalVelocity": -135,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 226,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 12,
+        "number": 13,
+        "name": "Elio",
+        "palette": "cyan",
+        "pattern": "split",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 22296,
+        "y": 7947,
+        "velocityX": 8,
+        "velocityY": -93,
+        "elevation": 637,
+        "verticalVelocity": -7,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 904,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 13,
+        "number": 14,
+        "name": "Fable",
+        "palette": "ruby",
+        "pattern": "dots",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 7727,
+        "y": 20811,
+        "velocityX": -8,
+        "velocityY": -71,
+        "elevation": 1945,
+        "verticalVelocity": -8,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 3
+        },
+        "progressPermille": 705,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 14,
+        "number": 15,
+        "name": "Glyph",
+        "palette": "aurora",
+        "pattern": "ring",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 8909,
+        "y": 43772,
+        "velocityX": -3,
+        "velocityY": -32,
+        "elevation": 3878,
+        "verticalVelocity": -3,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 413,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 15,
+        "number": 16,
+        "name": "Helix",
+        "palette": "magenta",
+        "pattern": "chevron",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 3026,
+        "y": 48059,
+        "velocityX": 8,
+        "velocityY": -20,
+        "elevation": -3000,
+        "verticalVelocity": -209,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 6
+        },
+        "progressPermille": 499,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 16,
+        "number": 17,
+        "name": "Indigo",
+        "palette": "amber",
+        "pattern": "dots",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 15930,
+        "y": 35030,
+        "velocityX": -12,
+        "velocityY": 3,
+        "elevation": 3130,
+        "verticalVelocity": 0,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 533,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 17,
+        "number": 18,
+        "name": "Jet",
+        "palette": "gold",
+        "pattern": "split",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 19259,
+        "y": 40887,
+        "velocityX": 16,
+        "velocityY": -25,
+        "elevation": 3647,
+        "verticalVelocity": -2,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 453,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 18,
+        "number": 19,
+        "name": "Knox",
+        "palette": "sky",
+        "pattern": "dots",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 22805,
+        "y": 19762,
+        "velocityX": 8,
+        "velocityY": -58,
+        "elevation": 1603,
+        "verticalVelocity": -6,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 742,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 19,
+        "number": 20,
+        "name": "Lyric",
+        "palette": "coral",
+        "pattern": "split",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 21018,
+        "y": 48059,
+        "velocityX": -7,
+        "velocityY": -20,
+        "elevation": -3000,
+        "verticalVelocity": -209,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 3
+        },
+        "progressPermille": 499,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 20,
+        "number": 21,
+        "name": "Astra",
+        "palette": "orchid",
+        "pattern": "split",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 2259,
+        "y": 25302,
+        "velocityX": -11,
+        "velocityY": -44,
+        "elevation": 2157,
+        "verticalVelocity": -4,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 666,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 21,
+        "number": 22,
+        "name": "Bolt",
+        "palette": "mint",
+        "pattern": "ring",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 15826,
+        "y": 39873,
+        "velocityX": 6,
+        "velocityY": -51,
+        "elevation": 3829,
+        "verticalVelocity": -4,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 421,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 22,
+        "number": 23,
+        "name": "Cinder",
+        "palette": "lime",
+        "pattern": "dots",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 13107,
+        "y": 25969,
+        "velocityX": 29,
+        "velocityY": -28,
+        "elevation": 2224,
+        "verticalVelocity": -3,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 657,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 23,
+        "number": 24,
+        "name": "Drift",
+        "palette": "violet",
+        "pattern": "chevron",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 3622,
+        "y": 15168,
+        "velocityX": -6,
+        "velocityY": -20,
+        "elevation": 1366,
+        "verticalVelocity": -2,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 4
+        },
+        "progressPermille": 789,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 24,
+        "number": 25,
+        "name": "Echo",
+        "palette": "cyan",
+        "pattern": "ring",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 17222,
+        "y": 6752,
+        "velocityX": -26,
+        "velocityY": -98,
+        "elevation": 541,
+        "verticalVelocity": -8,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 4
+        },
+        "progressPermille": 921,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 25,
+        "number": 26,
+        "name": "Flux",
+        "palette": "ruby",
+        "pattern": "split",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 22857,
+        "y": 13285,
+        "velocityX": -35,
+        "velocityY": -79,
+        "elevation": 1064,
+        "verticalVelocity": -6,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 831,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 26,
+        "number": 27,
+        "name": "Gale",
+        "palette": "aurora",
+        "pattern": "dots",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 7634,
+        "y": 17471,
+        "velocityX": -24,
+        "velocityY": -6,
+        "elevation": 1578,
+        "verticalVelocity": -1,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 754,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 27,
+        "number": 28,
+        "name": "Halo",
+        "palette": "magenta",
+        "pattern": "chevron",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 23214,
+        "y": 45334,
+        "velocityX": -9,
+        "velocityY": -5,
+        "elevation": 4003,
+        "verticalVelocity": 0,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 392,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 28,
+        "number": 29,
+        "name": "Ion",
+        "palette": "amber",
+        "pattern": "dots",
+        "archetype": "survivor",
+        "status": "eliminated",
+        "x": 3137,
+        "y": 6786,
+        "velocityX": -17,
+        "velocityY": -5,
+        "elevation": -3000,
+        "verticalVelocity": -132,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 113,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 29,
+        "number": 30,
+        "name": "Jade",
+        "palette": "gold",
+        "pattern": "chevron",
+        "archetype": "navigator",
+        "status": "eliminated",
+        "x": 16643,
+        "y": 25351,
+        "velocityX": -17,
+        "velocityY": -16,
+        "elevation": 2162,
+        "verticalVelocity": -2,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 0
+        },
+        "progressPermille": 666,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 30,
+        "number": 31,
+        "name": "Kite",
+        "palette": "sky",
+        "pattern": "split",
+        "archetype": "sprinter",
+        "status": "eliminated",
+        "x": 20763,
+        "y": 25958,
+        "velocityX": -37,
+        "velocityY": 2,
+        "elevation": 2223,
+        "verticalVelocity": 0,
+        "grounded": true,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 1
+        },
+        "progressPermille": 657,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      },
+      {
+        "id": 31,
+        "number": 32,
+        "name": "Lumen",
+        "palette": "coral",
+        "pattern": "ring",
+        "archetype": "bruiser",
+        "status": "eliminated",
+        "x": 22398,
+        "y": 4623,
+        "velocityX": 53,
+        "velocityY": -28,
+        "elevation": -3000,
+        "verticalVelocity": -135,
+        "grounded": false,
+        "radius": 280,
+        "supportElevation": null,
+        "career": {
+          "tournaments": 1,
+          "championships": 0,
+          "qualifications": 2
+        },
+        "progressPermille": 240,
+        "finishRank": null,
+        "shieldCharges": 0,
+        "recoveryUntilTick": -1
+      }
+    ],
+    "leaderboard": [
+      {
+        "id": 4,
+        "number": 5,
+        "name": "Wave",
+        "status": "racing",
+        "progressPermille": 0,
+        "finishRank": null
+      },
+      {
+        "id": 24,
+        "number": 25,
+        "name": "Echo",
+        "status": "eliminated",
+        "progressPermille": 921,
+        "finishRank": null
+      },
+      {
+        "id": 12,
+        "number": 13,
+        "name": "Elio",
+        "status": "eliminated",
+        "progressPermille": 904,
+        "finishRank": null
+      },
+      {
+        "id": 7,
+        "number": 8,
+        "name": "Zen",
+        "status": "eliminated",
+        "progressPermille": 873,
+        "finishRank": null
+      },
+      {
+        "id": 25,
+        "number": 26,
+        "name": "Flux",
+        "status": "eliminated",
+        "progressPermille": 831,
+        "finishRank": null
+      },
+      {
+        "id": 3,
+        "number": 4,
+        "name": "Volt",
+        "status": "eliminated",
+        "progressPermille": 801,
+        "finishRank": null
+      },
+      {
+        "id": 0,
+        "number": 1,
+        "name": "Spark",
+        "status": "eliminated",
+        "progressPermille": 798,
+        "finishRank": null
+      },
+      {
+        "id": 23,
+        "number": 24,
+        "name": "Drift",
+        "status": "eliminated",
+        "progressPermille": 789,
+        "finishRank": null
+      }
+    ],
+    "camera": {
+      "leaderId": 4,
+      "dangerIds": [],
+      "contestedQualificationIds": [
+        4
+      ],
+      "championId": null,
+      "directive": {
+        "mode": "overview",
+        "focusIds": [],
+        "reason": "race-context-with-leader",
+        "issuedAtTick": 8124,
+        "holdUntilTick": 8166,
+        "zoomPermille": 1000,
+        "priority": 10
+      }
+    },
+    "events": [
+      {
+        "seq": 76390,
+        "tick": 8068,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76391,
+        "tick": 8071,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76392,
+        "tick": 8075,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76393,
+        "tick": 8076,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76394,
+        "tick": 8077,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76395,
+        "tick": 8079,
+        "type": "physics-contact",
+        "data": {
+          "kind": "pit-wall",
+          "marbleId": 15,
+          "colliderId": "skybridge-jump-gap",
+          "impulse": 15
+        }
+      },
+      {
+        "seq": 76396,
+        "tick": 8079,
+        "type": "physics-contact",
+        "data": {
+          "kind": "pit-wall",
+          "marbleId": 19,
+          "colliderId": "skybridge-jump-gap",
+          "impulse": 15
+        }
+      },
+      {
+        "seq": 76397,
+        "tick": 8091,
+        "type": "physics-contact",
+        "data": {
+          "kind": "pit-wall",
+          "marbleId": 15,
+          "colliderId": "skybridge-jump-gap",
+          "impulse": 40
+        }
+      },
+      {
+        "seq": 76398,
+        "tick": 8091,
+        "type": "physics-contact",
+        "data": {
+          "kind": "pit-wall",
+          "marbleId": 19,
+          "colliderId": "skybridge-jump-gap",
+          "impulse": 40
+        }
+      },
+      {
+        "seq": 76399,
+        "tick": 8092,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76400,
+        "tick": 8093,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76401,
+        "tick": 8095,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76402,
+        "tick": 8096,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76403,
+        "tick": 8099,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76404,
+        "tick": 8100,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76405,
+        "tick": 8101,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76406,
+        "tick": 8118,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76407,
+        "tick": 8119,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76408,
+        "tick": 8121,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76409,
+        "tick": 8122,
+        "type": "physics-contact",
+        "data": {
+          "kind": "surface",
+          "marbleId": 4,
+          "colliderId": "deck-3-1",
+          "impulse": 0
+        }
+      },
+      {
+        "seq": 76410,
+        "tick": 8123,
+        "type": "marble-eliminated",
+        "data": {
+          "marbleId": 15,
+          "cause": "pit",
+          "hazardId": "skybridge-jump-gap"
+        }
+      },
+      {
+        "seq": 76411,
+        "tick": 8123,
+        "type": "marble-eliminated",
+        "data": {
+          "marbleId": 19,
+          "cause": "pit",
+          "hazardId": "skybridge-jump-gap"
+        }
+      },
+      {
+        "seq": 76412,
+        "tick": 8123,
+        "type": "round-resolved",
+        "data": {
+          "roundIndex": 3,
+          "resolution": "last-standing"
+        }
+      },
+      {
+        "seq": 76413,
+        "tick": 8124,
+        "type": "round-started",
+        "data": {
+          "roundIndex": 4,
+          "quota": 1,
+          "arena": "championship",
+          "mode": "race",
+          "heatNumber": 1,
+          "isTiebreak": false
+        }
+      }
+    ],
+    "broadcast": {
+      "tickRate": 60,
+      "sampleEveryTicks": 1,
+      "intermissionRemaining": 0,
+      "playbackRemainingTicks": 0
+    }
+  }
+}

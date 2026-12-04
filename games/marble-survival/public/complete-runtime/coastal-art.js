@@ -239,6 +239,15 @@ export function buildCourse(arena,m) {
 
 const DESIGN_NAMES=['Tidal spiral','Twin rally bands','Scalloped enamel','Orbital belt','Copper lattice','Split pearl','Five-ribbon swirl','Star compass'];
 const FINISH_NAMES=['Glazed enamel','Brushed alloy','Pearl ceramic','Polished lacquer'];
+// Surface families have distinct substrates and coatings. In particular a
+// brushed conductor must not receive the same perfectly polished clear coat as
+// lacquer: that coating erased the visible finish difference in candidate04.
+const MARBLE_FINISHES=Object.freeze([
+  Object.freeze({metal:.025,rough:.245,coat:.82,coatRough:.075,grain:.035,anisotropy:0,iridescence:0}),
+  Object.freeze({metal:.93,rough:.355,coat:0,coatRough:.28,grain:.16,anisotropy:.58,iridescence:0}),
+  Object.freeze({metal:.015,rough:.335,coat:.18,coatRough:.21,grain:.075,anisotropy:0,iridescence:.18}),
+  Object.freeze({metal:.015,rough:.16,coat:1,coatRough:.035,grain:.025,anisotropy:0,iridescence:0}),
+]);
 /** Deterministic visible identity; the same palette does not repeat its design
  * after 12 racers. The 8-motif cycle is offset on every 12-racer palette block. */
 export function marbleDesign(marble){
@@ -251,11 +260,16 @@ export function marbleDesign(marble){
 function marbleMaps(marble){
   const[c,g]=canvas(512,256),[packed,pg]=canvas(512,256),design=marbleDesign(marble),rng=random(marble.id*1973+233);
   const base=design.base,ivory='#e5e6d8',ink='#102e3a',gold=design.accent;
-  const finishMetal=[.09,.76,.05,.22][design.finish],finishRough=[.16,.23,.23,.12][design.finish];
+  const finish=MARBLE_FINISHES[design.finish],finishMetal=finish.metal,finishRough=finish.rough;
   const property=(metal,rough,height=.50)=>`rgb(${Math.round(height*255)},${Math.round(rough*255)},${Math.round(metal*255)})`;
   g.fillStyle=base;g.fillRect(0,0,512,256);pg.fillStyle=property(finishMetal,finishRough);pg.fillRect(0,0,512,256);
-  const fill=(path,color,metal=finishMetal,rough=finishRough,height=.5)=>{for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.fillStyle=style;ctx.fill();}};
-  const stroke=(path,width,color,metal=finishMetal,rough=finishRough,height=.5)=>{for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=style;ctx.stroke();}};
+  const substrate=(color,metal,rough)=>{
+    if(color===ivory)return design.finish===1?[.92,.34]:[.015,Math.max(.22,finishRough)];
+    if(color===ink)return design.finish===1?[.88,.38]:[.025,Math.max(.22,finishRough)];
+    return [metal,rough];
+  };
+  const fill=(path,color,metal=finishMetal,rough=finishRough,height=.5)=>{[metal,rough]=substrate(color,metal,rough);for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.fillStyle=style;ctx.fill();}};
+  const stroke=(path,width,color,metal=finishMetal,rough=finishRough,height=.5)=>{[metal,rough]=substrate(color,metal,rough);for(const [ctx,style] of [[g,color],[pg,property(metal,rough,height)]]){ctx.beginPath();path(ctx);ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=style;ctx.stroke();}};
   const rect=(x,y,w,h,color,metal=finishMetal,rough=finishRough)=>fill(ctx=>ctx.rect(x,y,w,h),color,metal,rough);
   const wave=(offset,amplitude=23,cycles=2)=>ctx=>{for(let x=-20;x<=532;x+=3){const y=offset+Math.sin(x/512*Math.PI*2*cycles+.4)*amplitude;x===-20?ctx.moveTo(x,y):ctx.lineTo(x,y);}};
   if(design.motif===0){
@@ -312,7 +326,24 @@ function marbleMaps(marble){
     g.fillStyle='#15313c';g.font='700 29px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(marble.number??marble.id+1),x,129);
     if(wins){const star=ctx=>{for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?4:10,px=x+Math.cos(a)*r,py=88+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();};fill(star,'#e2c275',.95,.18,.53);}
   }
+  // Detail lives in the linear property map, not painted white highlights.
+  // Overlay's neutral red/blue preserve the height/metal channels while fine
+  // green variation breaks up roughness. The alloy grain follows its tangent.
+  pg.save();pg.globalCompositeOperation='overlay';
+  if(design.finish===1){
+    for(let y=0;y<256;y++){
+      pg.fillStyle=`rgba(128,${Math.round(68+rng()*120)},128,${finish.grain})`;
+      pg.fillRect(0,y,512,.55);
+    }
+  }else{
+    for(let i=0;i<1600;i++){
+      pg.fillStyle=`rgba(128,${Math.round(64+rng()*128)},128,${finish.grain})`;
+      pg.fillRect(rng()*512,rng()*256,.7,.7);
+    }
+  }
+  pg.restore();
   const map=texture(c),properties=texture(packed);properties.colorSpace=THREE.NoColorSpace;
+  map.wrapS=properties.wrapS=THREE.RepeatWrapping;
   map.name=`racer-${marble.id}-${design.patternName}`;properties.name=`racer-${marble.id}-surface-properties`;
   return {map,properties,design};
 }
@@ -322,8 +353,13 @@ export function configureMarbleQuality(group,quality='balanced',options={}){
   const hardware=options.software===false,high=quality==='high'||quality==='ultra',design=group.userData.design;
   const key=`${quality}:${hardware}`;if(group.userData.qualityKey===key)return;
   body.geometry=quality==='low'?sphereLow:high&&hardware?(quality==='ultra'?sphereUltra:sphereHigh):sphere;
-  const m=body.material,glass=Boolean(design.crystal&&high&&hardware);
-  m.clearcoat=quality==='low'?.45:1;m.clearcoatRoughness=.035;
+  const m=body.material,glass=Boolean(design.crystal&&high&&hardware),finish=MARBLE_FINISHES[design.finish];
+  m.clearcoat=glass?1:finish.coat*(quality==='low'?.55:1);m.clearcoatRoughness=glass?.035:finish.coatRough;
+  m.anisotropy=hardware&&quality!=='low'&&!glass?finish.anisotropy:0;m.anisotropyRotation=0;
+  m.iridescence=high&&hardware&&!glass?finish.iridescence:0;m.iridescenceIOR=1.32;m.iridescenceThicknessRange=[180,320];
+  // A transmitting shell is a dielectric even when its opaque quality fallback
+  // uses an alloy identity. Restore map multipliers when leaving glass mode.
+  m.metalness=glass?0:1;m.roughness=glass?.32:1;
   m.transmission=glass?.56:0;m.thickness=glass?.65:0;m.ior=1.46;
   m.attenuationColor.set(design.base).lerp(new THREE.Color(0xffffff),.66);m.attenuationDistance=1.4;
   m.bumpMap=high&&hardware?group.userData.properties:null;m.bumpScale=.004;

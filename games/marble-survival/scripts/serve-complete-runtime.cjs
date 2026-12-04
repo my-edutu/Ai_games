@@ -222,6 +222,7 @@ function createRuntime(options = {}) {
     restoreMarbleSnapshot,
     parseMarbleConfig,
     createMarblePresentationSnapshot,
+    selectMarblePresentationEvents,
     chooseMarbleCameraDirective,
   } = loadAuthorityModule();
   const requestedSeed = options.seed ?? process.env.GAME7_SEED;
@@ -267,11 +268,14 @@ function createRuntime(options = {}) {
   };
 
   function drainAuthorityEvents() {
-    const drained = authority.drainEvents(64);
-    for (const event of drained) {
-      events.push(Object.freeze({ ...event, data: event.data ? Object.freeze({ ...event.data }) : undefined }));
-    }
-    while (events.length > 96) events.shift();
+    // The authority queue already has a fixed maximum. Drain this actual tick
+    // completely so a large contact batch cannot delay a finish into a later
+    // frame. Separate public budgets prevent contact traffic hiding outcomes.
+    const drained = authority.drainEvents();
+    const retained = selectMarblePresentationEvents(authority.state, [...events, ...drained]);
+    events.splice(0, events.length, ...retained.map(event => Object.freeze({
+      ...event, data: Object.freeze({ ...event.data }),
+    })));
     return drained;
   }
 

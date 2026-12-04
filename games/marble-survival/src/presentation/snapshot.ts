@@ -82,6 +82,23 @@ function eventsForCurrentTournament(state: MarbleState, recentEvents: MarbleEven
     .filter(event => event.tick <= state.tick);
 }
 
+/** A bounded broadcast feed, not an archive of every physics contact. */
+export function selectMarblePresentationEvents(state: MarbleState, recentEvents: MarbleEvent[]): MarblePresentationEvent[] {
+  const publicEvents = eventsForCurrentTournament(state, recentEvents)
+    .map(sanitizeEvent)
+    .filter((event): event is MarblePresentationEvent => event !== null);
+  // Resting contacts must not evict finishes, losses, or a championship. Keep
+  // separate budgets and emit the selected real events in their original order.
+  const critical = publicEvents.filter(event => event.type !== 'physics-contact' && event.type !== 'checkpoint-reached').slice(-128);
+  const checkpoints = publicEvents.filter(event => event.type === 'checkpoint-reached').slice(-16);
+  const contactWindow = Math.ceil(state.config.tickRate * 0.3);
+  const contacts = publicEvents.filter(event => event.type === 'physics-contact'
+      && state.tick - event.tick <= contactWindow && typeof event.data.impulse === 'number' && event.data.impulse > 0)
+    .sort((left, right) => Number(right.data.impulse) - Number(left.data.impulse) || right.seq - left.seq)
+    .slice(0, 16);
+  return [...critical, ...checkpoints, ...contacts].sort((left, right) => left.seq - right.seq);
+}
+
 function leaderboardTier(status: MarblePresentationStatus): number {
   if (status === 'champion') return 0;
   if (status === 'qualified') return 1;
@@ -151,10 +168,7 @@ export function createMarblePresentationSnapshot(state: MarbleState, recentEvent
   const championId = state.result?.kind === 'champion'
     ? state.result.championId
     : marbles.find(marble => marble.status === 'champion')?.id ?? null;
-  const events = eventsForCurrentTournament(state, recentEvents)
-    .slice(-24)
-    .map(sanitizeEvent)
-    .filter((event): event is MarblePresentationEvent => event !== null);
+  const events = selectMarblePresentationEvents(state, recentEvents);
 
   const snapshot: MarblePresentationSnapshot = {
     version: 1,

@@ -153,8 +153,13 @@ async function main() {
       }
       await new Promise(resolve => setTimeout(resolve, 100));
     }
-    await page.screenshot({path:path.join(out,'last-rendered-result.png')});
-    const resultState=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,lifecycle:window.marbleRenderFrame?.snapshot.lifecycle,replay:window.marbleRenderFrame?.replay}));
+    // The autonomous loop may have begun its next tournament while a screenshot
+    // request waits for a rendered frame. Label this observation honestly rather
+    // than implying that its pixels necessarily show the last champion.
+    const observationEndFile='observation-end.png';
+    const observationEndBefore=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,lifecycle:window.marbleRenderFrame?.snapshot.lifecycle,replay:window.marbleRenderFrame?.replay}));
+    await page.screenshot({path:path.join(out,observationEndFile)});
+    const observationEndAfter=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,lifecycle:window.marbleRenderFrame?.snapshot.lifecycle,replay:window.marbleRenderFrame?.replay}));
     elapsedMs = Date.now() - started;
     clearInterval(sampler);
     const frameDeltas = await page.evaluate(() => window.captureFrameDeltas);
@@ -174,7 +179,9 @@ async function main() {
       sourceDirty:execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim().length>0,
       seed, viewport, rosterSize, targetTournaments, quality, device, headless, allowSoftware,
       host: { platform: os.platform(), cpu: os.cpus()[0]?.model, cpuCount: os.cpus().length, totalMemory: os.totalmem() },
-      elapsedMs, completedTournaments: completed.size, renderedCompletions, finalPresentationObserved, resultState, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
+      elapsedMs, completedTournaments: completed.size, renderedCompletions, finalPresentationObserved,
+      observationEnd:{file:observationEndFile,before:observationEndBefore,after:observationEndAfter,
+        exactScreenshotStateUnverified:true}, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
       audio:{...audioCapture,authorityStartedAtPageMs,file:'tournament-audio.webm',source:'Actual final WebAudio master output; separate capture, not muxed or claimed frame-synchronized.'},
       limitations: ['Browser capture is not an intended-device performance benchmark.', 'Screenshot and audio-encoding overhead are included in live timings.', 'No commercial-reference victory or spectator engagement result is inferred.'],
     };

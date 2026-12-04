@@ -1,0 +1,54 @@
+name: Marble native browser contracts
+
+on:
+  push:
+    branches: ['feat/marble-premium-gauntlet-20261204']
+    paths:
+      - 'games/marble-survival/src/**'
+      - 'games/marble-survival/public/**'
+      - 'games/marble-survival/scripts/**'
+      - 'games/marble-survival/playwright.config.cjs'
+      - 'tests/foundation/marble-*.test.cjs'
+      - 'tests/browser/marble-*.spec.cjs'
+      - 'tests/browser/helpers/marble-native.cjs'
+      - '.github/workflows/marble-native-contracts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marble-native-contracts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build the exact checked-out authority
+        run: npm run build
+      - name: Verify Marble authority and presentation regressions
+        run: node --test tests/foundation/marble-*.test.cjs
+      - run: npx playwright install --with-deps chromium
+      - name: Execute native production browser contracts
+        run: npx playwright test --config games/marble-survival/playwright.config.cjs
+        env:
+          CI: 'true'
+          MARBLE_NATIVE_SOFTWARE: '1'
+      - name: Retain actual screenshots, native evidence, timings and failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: marble-native-contract-evidence
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 30

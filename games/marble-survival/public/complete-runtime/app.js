@@ -89,6 +89,7 @@ const CAMERA_LABELS = Object.freeze({
   contact: 'Collision camera',
   'mechanism-approach': 'Mechanical section',
   'finish-line': 'Finish camera',
+  'round-result': 'Round qualifiers',
   survival: 'Survival arena',
   'survival-duel': 'Survival duel',
   fall: 'Edge camera',
@@ -606,20 +607,46 @@ function renderSpotlight(next) {
   spotlightCard.dataset.competitorStatus = marble.status;
 }
 
+function competitionCopy(next) {
+  const round=next.round,terminal=['tournament-result','intermission'].includes(next.lifecycle);
+  const loneFinal=round.index===4&&round.entrantCount===1&&!round.isTiebreak;
+  const finalist=next.marbles.find(m=>m.status!=='eliminated');
+  const biome=BIOME_BROADCAST[next.arena.archetype]||BIOME_BROADCAST['seeding-sprint'];
+  let name=round.isTiebreak?'Sudden-death final':ROUND_LABELS[next.arena.archetype]||next.arena.archetype;
+  let qualification=round.isTiebreak?'Last marble standing':next.arena.course?.mode==='survival'
+    ?`Last ${round.quota} survive`:`First ${round.quota} advance`;
+  let subtitle=biome.subtitle;
+  if(round.isTiebreak)subtitle=round.tiebreakReason==='finish'?'An exact dead heat. One physical decider.'
+    :round.tiebreakReason==='timeout'?'The clock expired. One physical decider.':'One physical decider for the championship.';
+  else if(round.index===3)subtitle=`${round.entrantCount} contenders. Up to ${round.quota} places in the final.`;
+  else if(round.index===4)subtitle=`${round.entrantCount} contenders. One championship.`;
+  if(loneFinal){
+    name=terminal?'Championship result':'Final survivor';
+    qualification='One finalist remains';
+    subtitle=finalist?`${finalist.name} reaches the final alone. The other contenders are out.`:'The final survivor has been decided.';
+  }
+  if(round.introRemaining>0)qualification+=` · ${Math.ceil(round.introRemaining/(next.tickRate||60))}`;
+  if(next.lifecycle==='round-result')qualification='Round complete';
+  if(terminal){
+    qualification=next.result?.kind==='no-winner'?'No title awarded':'Championship complete';
+    if(next.result?.kind==='no-winner')subtitle=next.result.reason==='unresolved-deadheat'
+      ?'Sudden death ended without a winner. The next tournament follows.'
+      :'No competitor survived. The next tournament follows.';
+  }
+  return {name,qualification,subtitle,loneFinal};
+}
+
 function renderHud(next) {
   const orderFeed=document.getElementById('race-order-feed');if(orderFeed)orderFeed.textContent=window.MarbleReplayDirector?.getFrame(performance.now())?'REPLAY':'LIVE';
   const directive = next.camera.directive || { mode: 'overview', focusIds: [], zoomPermille: 1000 };
   const renderedCamera=shell.classList.contains('webgl-ready')?window.marbleRenderFrame:null;
   focusIds = new Set(renderedCamera?.cameraFocusIds || directive.focusIds || []);
-  roundName.textContent = next.round.isTiebreak?'Sudden-death final':ROUND_LABELS[next.arena.archetype] || next.arena.archetype;
+  const competition=competitionCopy(next);
+  roundName.textContent = competition.name;
   roundIndex.textContent = next.round.isTiebreak?'CHAMPIONSHIP / HEAT 2':`EVENT ${next.round.index + 1} OF 5`;
   remainingValue.textContent = String(next.round.remaining);
   qualifiedValue.textContent = String(next.round.qualified);
-  const survival = next.arena.course?.mode === 'survival';
-  qualificationValue.textContent = next.round.isTiebreak?'Last marble standing':survival ? `Last ${next.round.quota} survive` : `First ${next.round.quota} advance`;
-  if (next.round.introRemaining > 0) qualificationValue.textContent += ` · ${Math.ceil(next.round.introRemaining / (next.tickRate||60))}`;
-  if (next.lifecycle === 'round-result') qualificationValue.textContent = 'Round complete';
-  if (next.lifecycle === 'tournament-result' || next.lifecycle === 'intermission') qualificationValue.textContent = 'Championship complete';
+  qualificationValue.textContent = competition.qualification;
   const qualificationPercent = Math.round(Math.min(1, next.round.qualified / Math.max(1, next.round.quota)) * 100);
   if (qualificationMeter && qualificationMeterFill) {
     qualificationMeter.setAttribute('aria-valuenow', String(qualificationPercent));
@@ -640,10 +667,7 @@ function renderHud(next) {
     },1350);
   }
   if (arenaBiomeTitle) arenaBiomeTitle.textContent = next.arena.course?.title || biome.title;
-  if (arenaBiomeSubtitle) arenaBiomeSubtitle.textContent = next.round.isTiebreak
-    ?next.round.tiebreakReason==='finish'?'An exact dead heat. One physical decider.'
-      :next.round.tiebreakReason==='timeout'?'The clock expired. One physical decider.':'One physical decider for the championship.'
-    :biome.subtitle;
+  if (arenaBiomeSubtitle) arenaBiomeSubtitle.textContent = competition.subtitle;
   if (arenaStageNumber) arenaStageNumber.textContent = String(next.round.number).padStart(2, '0');
   // Live tournament phase is read-only official data. Never infer completion
   // from time, animation, user votes, or the local renderer's own progression.
@@ -668,7 +692,8 @@ function renderHud(next) {
     arenaThreat.textContent = ['tournament-result','intermission'].includes(next.lifecycle)
       ? next.result?.kind==='no-winner'?(next.result.reason==='unresolved-deadheat'?'DEAD HEAT / NO TITLE AWARDED':'NO SURVIVORS / NO TITLE AWARDED'):'THE CHAMPION IS CROWNED'
       : threatened > 0 ? `DANGER / ${threatened} COMPETITOR${threatened === 1 ? '' : 'S'} AT RISK`
-      : next.round.remaining <= 4 ? 'FINAL FOUR / HIGH PRESSURE'
+      : competition.loneFinal ? 'ONE FINALIST REMAINS'
+      : next.round.remaining <= 4 ? `${next.round.remaining} REMAIN / QUALIFICATION AT STAKE`
       : windStrength>0 ? `WIND CURRENT / FORCE ${windStrength}`
       : 'RACE CONTROL / LIVE';
   }
@@ -752,7 +777,7 @@ function renderHud(next) {
   }));
   if (official.length === 0) {
     const item = document.createElement('li');
-    item.textContent = 'Authority running · awaiting next official race event.';
+    item.textContent = next.round.introRemaining>0?'The contenders are taking their places.':'The race is live. Watch the next challenge.';
     eventList.replaceChildren(item);
   }
 
