@@ -21,10 +21,10 @@ const palette = {
   conservatory: ['#8ca68c', '#a3b69b', '#829985'],
 };
 const floorPalette = {
-  landing: ['#b5b49b', '#b0b3a0', '#abb29f'],
-  orrery: ['#a5b8b3', '#b2c0b8', '#aab9b4'],
-  archive: ['#c0b497', '#c3bba5', '#b8b09b'],
-  conservatory: ['#a6b39d', '#b3bda6', '#a5b39c'],
+  landing: ['#a5a28e', '#a6a38f', '#a09f8c'],
+  orrery: ['#8c9e9b', '#91a29e', '#8b9d99'],
+  archive: ['#aa9475', '#ac9879', '#a99478'],
+  conservatory: ['#99a48c', '#9da78f', '#97a18a'],
 };
 
 function bevelBox() {
@@ -54,13 +54,69 @@ function archGeometry() {
 
 function slabGeometry() {
   const shape=new THREE.Shape();
-  const outline=[[-.5,-.40],[-.41,-.5],[.35,-.5],[.5,-.39],[.5,.37],[.39,.5],[-.34,.5],[-.5,.38]];
+  // Paving joins at a construction seam. Large clipped corners used to make
+  // every public floor allocation read as a separate board-game platform.
+  const outline=[[-.5,-.488],[-.489,-.5],[.486,-.5],[.5,-.485],[.5,.489],[.488,.5],[-.487,.5],[-.5,.486]];
   outline.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();
   const g=new THREE.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false,steps:1});
   g.rotateX(-Math.PI/2);g.center();g.computeBoundingBox();
   const p=g.getAttribute('position'),uv=[];
   for(let i=0;i<p.count;i++)uv.push(p.getX(i)+.5,p.getZ(i)+.5);
   g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g;
+}
+
+function windowGeometry() {
+  // Closed, recessed fanlights: the sill is always above head height or a
+  // continuous solid dado. They never suggest another navigable doorway.
+  const s=new THREE.Shape();s.moveTo(-.5,0);s.lineTo(.5,0);s.lineTo(.5,.68);
+  s.bezierCurveTo(.5,.86,.26,1,0,1);s.bezierCurveTo(-.26,1,-.5,.86,-.5,.68);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.10,bevelEnabled:false,curveSegments:10,steps:1});g.translate(0,0,-.05);return g;
+}
+
+function bellGeometry() {
+  return new THREE.LatheGeometry([[.12,0],[.43,0],[.45,.07],[.35,.13],[.30,.28],[.25,.55],[.12,.65],[0,.67]]
+    .map(([x,y])=>new THREE.Vector2(x,y)),18);
+}
+
+function architecturalSurface(material,kind,density=.36) {
+  // Texture density belongs to metres, not to a cell or instance. A wall run
+  // can grow on disclosure without stretching the stone grain across it.
+  // This reuses the material's standard texture sample; no triplanar pass.
+  material.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 vTideWorld;\n'+shader.vertexShader;
+    shader.fragmentShader='varying vec3 vTideWorld;\n'+shader.fragmentShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      vec4 tidePosition=vec4(transformed,1.0);
+      vec3 tideNormal=objectNormal;
+      #ifdef USE_INSTANCING
+        tidePosition=instanceMatrix*tidePosition;
+        tideNormal=mat3(instanceMatrix)*tideNormal;
+      #endif
+      vTideWorld=(modelMatrix*tidePosition).xyz;
+      tideNormal=abs(normalize(mat3(modelMatrix)*tideNormal));
+      vec2 tideUv=tideNormal.y>.65?vTideWorld.xz:(tideNormal.x>tideNormal.z?vTideWorld.zy:vTideWorld.xy);
+      #ifdef USE_MAP
+        vMapUv=tideUv*${density.toFixed(4)};
+      #endif
+      #ifdef USE_BUMPMAP
+        vBumpMapUv=tideUv*${density.toFixed(4)};
+      #endif`);
+    const surface=kind==='boards'?`
+      float board=fract(vTideWorld.x*4.0);
+      float join=smoothstep(.0,.018,board)*(1.0-smoothstep(.982,1.0,board));
+      float end=fract(vTideWorld.z*.29+floor(vTideWorld.x*4.0)*.37);
+      join*=mix(.67,1.0,smoothstep(.0,.012,end));
+      diffuseColor.rgb*=mix(.48,1.0,join);`:
+      kind==='floor'?`
+      float wash=.965+.035*sin(vTideWorld.x*.58+sin(vTideWorld.z*.42));
+      diffuseColor.rgb*=wash;`:`
+      float tideStain=sin((vTideWorld.x+vTideWorld.z)*2.13)*.09+sin((vTideWorld.x-vTideWorld.z)*.63)*.06;
+      float dry=smoothstep(-.85,.72+tideStain,vTideWorld.y);
+      diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);`;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+surface);
+  };
+  material.customProgramCacheKey=()=>`tideglass-architecture-v4:${kind}:${density}`;
+  return material;
 }
 
 function broadLeafGeometry() {
@@ -151,10 +207,14 @@ function makeTexture(kind) {
     const n = noise(x + y * 256), grain = noise(Math.floor(x / 8) + Math.floor(y / 8) * 37);
     const wave = Math.sin(x * .087 + Math.sin(y * .045) * 3) * Math.cos(y * .065);
     const cloud=Math.sin(x*.026+Math.sin(y*.021)*2)+Math.cos(y*.031+x*.008);
+    const flake=Math.sin(x*.071+Math.sin(y*.044)*3)+Math.cos(y*.091+Math.sin(x*.038)*2);
+    const wash=Math.max(0,Math.sin(x*.094+Math.sin(y*.012)*.45))*(.35+y/390);
     const value = kind === 'water' ? 125 + wave * 28 + n * 7 : kind==='floor'?188+cloud*13+(n-.5)*15+(grain-.5)*12:
+      kind==='plaster'?211+cloud*8+(n-.5)*12-wash*24-(flake>1.36?(flake-1.36)*45:0):
       kind==='wood'?157+Math.sin((x+Math.sin(y*.04)*3)*.65)*16+(n-.5)*18:217+(n-.5)*24+(grain-.5)*15;
     const at = (x + y * 256) * 4;
-    img.data[at]=value;img.data[at+1]=kind==='wood'?value*.86:value;img.data[at+2]=kind==='wood'?value*.63:value;img.data[at+3]=255;
+    img.data[at]=value;img.data[at+1]=kind==='wood'?value*.86:value;img.data[at+2]=kind==='wood'?value*.63:value;
+    img.data[at+3]=kind==='contact'?Math.round(255*Math.pow(1-y/255,2.2)):255;
   }
   ctx.putImageData(img, 0, 0);
   if (kind === 'stone'||kind==='floor') {
@@ -167,7 +227,7 @@ function makeTexture(kind) {
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.colorSpace = ['stone','floor','wood'].includes(kind) ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  texture.colorSpace = ['stone','floor','wood','plaster'].includes(kind) ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   texture.repeat.set(kind === 'water' ? 16 : 1, kind === 'water' ? 16 : 1);
   return texture;
 }
@@ -178,15 +238,21 @@ export function createAdventureWorld({ balanced = false } = {}) {
   const architecture = new THREE.Group(), scenery = new THREE.Group(), fixtures = new THREE.Group();
   group.add(architecture, scenery, fixtures);
   const stoneTexture = makeTexture('stone'), reliefTexture = makeTexture('relief'), waterTexture = makeTexture('water');
-  const floorTexture=makeTexture('floor'),woodTexture=makeTexture('wood');
-  const textures = [stoneTexture, reliefTexture, waterTexture,floorTexture,woodTexture];
+  const floorTexture=makeTexture('floor'),woodTexture=makeTexture('wood'),plasterTexture=makeTexture('plaster'),contactTexture=makeTexture('contact');
+  const textures = [stoneTexture, reliefTexture, waterTexture,floorTexture,woodTexture,plasterTexture,contactTexture];
   const materials = {
-    stone: new THREE.MeshStandardMaterial({color: '#faf9f0', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .045, roughness: .94, metalness: .01}),
+    stone: architecturalSurface(new THREE.MeshStandardMaterial({color: '#e7e8dd', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .94, metalness: .01}),'stone',.65),
     trim: new THREE.MeshStandardMaterial({color: '#a6b4a4', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .89}),
-    rock: new THREE.MeshStandardMaterial({color: '#5d7166', map: stoneTexture, roughness: 1, bumpMap: reliefTexture, bumpScale: .09}),
-    floor: new THREE.MeshStandardMaterial({color:'#e5e4d4',map:floorTexture,bumpMap:floorTexture,bumpScale:.07,roughness:.98}),
+    rock: architecturalSurface(new THREE.MeshStandardMaterial({color: '#8b9c92', map: stoneTexture, roughness: 1, bumpMap: reliefTexture, bumpScale: .045}),'foundation',.60),
+    floor: architecturalSurface(new THREE.MeshStandardMaterial({color:'#eee8d8',map:floorTexture,bumpMap:floorTexture,bumpScale:.025,roughness:.93}),'floor',.31),
+    plaster: architecturalSurface(new THREE.MeshStandardMaterial({color:'#e6e2cd',map:plasterTexture,bumpMap:reliefTexture,bumpScale:.02,roughness:.97}),'plaster',.31),
     bronze: new THREE.MeshStandardMaterial({color: '#927a4c', roughness: .55, metalness: .62, bumpMap: reliefTexture, bumpScale: .018}),
     timber: new THREE.MeshStandardMaterial({color: '#d6bd8a', map: woodTexture, roughness: .94}),
+    boards: architecturalSurface(new THREE.MeshStandardMaterial({color:'#d6bd99',map:woodTexture,bumpMap:reliefTexture,bumpScale:.015,roughness:.85}),'boards',.30),
+    iron: new THREE.MeshStandardMaterial({color:'#617879',roughness:.72,metalness:.46}),
+    window: new THREE.MeshStandardMaterial({color:'#91bab9',emissive:'#3c747b',emissiveIntensity:.24,roughness:.43,metalness:.15}),
+    recess: new THREE.MeshStandardMaterial({color:'#263e3e',roughness:1}),
+    contact:new THREE.MeshBasicMaterial({color:'#0c211f',map:contactTexture,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),
     foliage: new THREE.MeshStandardMaterial({color: '#567d5b', roughness: 1, side: THREE.DoubleSide}),
     reed: new THREE.MeshStandardMaterial({color: '#ece7c9', vertexColors: true, roughness: 1, side: THREE.DoubleSide}),
     amber: new THREE.MeshStandardMaterial({color: '#ffd494', emissive: '#ffb34d', emissiveIntensity: 2.1, roughness: .36}),
@@ -197,6 +263,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   };
   const geometries = {
     box: bevelBox(), cube: new THREE.BoxGeometry(1, 1, 1), arch: archGeometry(),slab:slabGeometry(),broadleaf:broadLeafGeometry(),
+    window:windowGeometry(),bell:bellGeometry(),dome:new THREE.SphereGeometry(.5,24,10,0,TAU,0,Math.PI/2),
     cylinder: new THREE.CylinderGeometry(.5, .5, 1, balanced ? 10 : 16),
     cone: new THREE.CylinderGeometry(.34, .5, 1, balanced ? 8 : 12),
     sphere: new THREE.IcosahedronGeometry(.5, 1), rock: new THREE.DodecahedronGeometry(.5, 0),
@@ -205,7 +272,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   };
   const pools = new Map(), scratch = new THREE.Object3D(), colour = new THREE.Color();
   const stats = {rebuilds: 0, knownCells: 0, renderedWalls: 0, arches: 0, capacityDrops: 0, dynamicFixtures: 0,
-    disclosedCoverCells:0,renderedCoverCells:0,structuralBoundaryRuns:0};
+    disclosedCoverCells:0,renderedCoverCells:0,structuralBoundaryRuns:0,architecturalBays:0};
   const fixtureMap = new Map();
   const landmarkAnchors = new Map();
   const floorPatches=new Map(),floorAssignments=new Map();
@@ -217,7 +284,6 @@ export function createAdventureWorld({ balanced = false } = {}) {
   });
   let topology = '', backdrop = '', runToken = '', latest = null, disposed = false;
   let animationTime = 0;
-  let coverReedReserve = 0;
 
   function makePool(key, geo, mat, capacity, parent = architecture, shadow = true) {
     const mesh = new THREE.InstancedMesh(geometries[geo], materials[mat], capacity);
@@ -226,26 +292,32 @@ export function createAdventureWorld({ balanced = false } = {}) {
     parent.add(mesh); pools.set(key, {mesh, capacity, parent}); return mesh;
   }
   makePool('flagstones', 'slab', 'floor', MAX_CELLS * 5);
+  makePool('floorboards','slab','boards',MAX_CELLS);
   makePool('foundations', 'box', 'rock', MAX_CELLS * 4);
   makePool('masonry', 'box', 'stone', MAX_CELLS * 30);
   makePool('cornices', 'box', 'trim', MAX_CELLS * 14);
-  makePool('columns', 'cylinder', 'stone', MAX_CELLS * 5);
+  makePool('plaster','box','plaster',MAX_CELLS*5);
+  makePool('recesses','box','recess',MAX_CELLS*3);
+  makePool('glazing','window','window',MAX_CELLS*2,architecture,false);
+  makePool('ironwork','cube','iron',MAX_CELLS*20);
+  makePool('wall-contact','plane','contact',MAX_CELLS*3,architecture,false);
   makePool('arches', 'arch', 'stone', MAX_CELLS * 2);
   makePool('bedrock', 'rock', 'rock', MAX_CELLS * 7);
   makePool('ferns', 'fern', 'foliage', MAX_CELLS * 4, architecture, false);
   makePool('reeds', 'reed', 'reed', MAX_CELLS * 3, architecture, false);
   makePool('cover-masses','sphere','foliage',MAX_CELLS*4,architecture,false);
   makePool('broad-leaves','broadleaf','foliage',MAX_CELLS*5,architecture,false);
-  makePool('pipe-joints','ring','bronze',MAX_CELLS*5);
   makePool('metalwork', 'cylinder', 'bronze', MAX_CELLS * 5);
   makePool('woodwork', 'box', 'timber', MAX_CELLS * 8);
   makePool('lanterns', 'sphere', 'amber', MAX_CELLS, architecture, false);
   makePool('patina', 'box', 'glass', MAX_CELLS * 3, architecture, false);
   makePool('landmark-rings', 'ring', 'bronze', 48);
-  makePool('landmark-lenses', 'sphere', 'glass', 24, architecture, false);
-  makePool('horizon-rocks', 'rock', 'rock', 130, scenery, false);
+  makePool('tidal-bells','bell','bronze',8);
+  makePool('horizon-windows', 'cube', 'recess', 100, scenery, false);
   makePool('horizon-columns', 'box', 'stone', 80, scenery, false);
   makePool('horizon-arches', 'arch', 'stone', 30, scenery, false);
+  makePool('horizon-towers','cylinder','stone',12,scenery,false);
+  makePool('horizon-domes','dome','iron',8,scenery,false);
   const water = new THREE.Mesh(geometries.plane, materials.water);
   water.name = 'Inaccessible lower cistern water'; water.rotation.x = -Math.PI / 2;
   water.position.y = -2.65; water.scale.set(260, 260, 1); scenery.add(water);
@@ -274,28 +346,42 @@ export function createAdventureWorld({ balanced = false } = {}) {
     backdrop = signature;
     for (const {mesh, parent} of pools.values()) if (parent === scenery) mesh.count = 0;
     const hx = width * CELL_SIZE / 2, hz = height * CELL_SIZE / 2;
-    // All silhouettes are outside the playable rectangle and reveal no maze layout.
-    for (let i = 0; i < 56; i++) {
-      const a = i * TAU / 56, radius = Math.max(hx, hz) + 14 + noise(i) * 12;
-      const x = Math.cos(a) * radius, z = Math.sin(a) * radius;
-      const h = 4 + noise(i + 43) * 11;
-      put('horizon-rocks', x, h*.25 - 2, z, 8 + noise(i + 5)*8, h, 7 + noise(i + 8)*8, a, '#3a5356');
+    // Enclosed buildings have a consistent scale and a legible roof line.
+    // They occupy only the region beyond the ENTIRE possible public grid.
+    // Their dimensions depend on bounds, never on seed, rooms or hidden cells.
+    const tx=-hx-10,tz=-hz-8;
+    put('horizon-columns',tx,-1.3,tz,11,7.2,11,0,'#738882');
+    put('horizon-towers',tx,6.4,tz,7.9,12.8,7.9,0,'#91a59d');
+    put('horizon-towers',tx,12.7,tz,8.7,.55,8.7,0,'#a3b4a7');
+    put('horizon-domes',tx,13,tz,8.4,7.3,8.4,0,'#829f9a');
+    put('horizon-towers',tx,17,tz,1.3,2,1.3,0,'#9eb3a8');
+    put('horizon-domes',tx,18,tz,1.9,1.9,1.9,0,'#a6bab0');
+    for(let i=0;i<10;i++) {
+      const a=i*TAU/10;
+      put('horizon-windows',tx+Math.sin(a)*3.96,9.7,tz+Math.cos(a)*3.96,.72,2.1,.12,a,'#7c9995');
     }
-    // A broken, distant aqueduct gives the waterworks a coherent industrial history.
-    for (let i = -4; i <= 4; i++) {
-      const x = i * 7, z = -hz - 11;
-      put('horizon-columns', x, 3.5, z, 1.9, 12, 2.4, 0, '#7c908b');
-      put('horizon-columns', x, 8.9, z, 3.3, .8, 3, 0, '#8b9a8c');
-      if (i < 4 && i !== 1) put('horizon-arches', x + 3.5, 4.2, z, 2.35, 1.8, 3.7, 0, '#6c817e');
+    const px=tx+16,pz=-hz-13;
+    put('horizon-columns',px,2.1,pz,17,9.8,9,0,'#8da098');
+    put('horizon-columns',px,7,pz,18,.5,10,0,'#a5b4a5');
+    for(const side of [-1,1])put('horizon-columns',px,8.1,pz+side*2.3,18,.45,5.2,0,'#526e72',side*.39);
+    for(let i=-2;i<=2;i++) {
+      put('horizon-windows',px+i*2.8,4.2,pz+4.56,1.15,2.8,.15,0,'#638786');
+      put('horizon-columns',px+i*2.8,1.25,pz+4.65,1.5,.22,.46,0,'#a1b0a3');
     }
-    // Connected, inaccessible observatory masses: stronger shape than water
-    // and fog alone, but outside the grid so no unexplored route is invented.
-    const tx=-hx-11,tz=-hz*.5;
-    put('horizon-columns',tx,3.2,tz,9,10,9,0,'#647c79');
-    put('horizon-columns',tx,9.4,tz,7,3.5,7,0,'#7f9389');
-    put('horizon-columns',tx,12.2,tz,4.3,2,4.3,Math.PI/4,'#94a18d');
-    put('horizon-columns',tx+6,5.1,tz,9,1.6,3.2,0,'#798c82');
-    put('horizon-columns',tx+11,2.4,tz,4.5,7.2,6,0,'#687e79');
+    // A few real aqueduct spans belong to the remote waterworks. The previous
+    // wall of enormous repeated pillars and polygonal rocks is removed.
+    const az=-hz-20;
+    put('horizon-columns',5,-2.5,az,42,4.4,4.8,0,'#6b827e');
+    for(let i=0;i<5;i++) {
+      const x=-8+i*7;
+      put('horizon-columns',x,1.65,az,1.3,7.3,2.1,0,'#849c94');
+      if(i<4)put('horizon-arches',x+3.5,1.7,az,2.3,1.15,2.5,0,'#95a79a');
+    }
+    put('horizon-columns',6,5.6,az,30,.6,2.5,0,'#a4b3a3');
+    const cx=hx+9,cz=-hz*.4;
+    put('horizon-columns',cx,.8,cz,6.5,6.8,7,0,'#7d928c');
+    put('horizon-towers',cx,7.4,cz,3.1,11.8,3.1,0,'#7e9692');
+    put('horizon-towers',cx,13.3,cz,3.9,.7,3.9,0,'#a6b9ac');
     finishPools(scenery);
   }
 
@@ -331,7 +417,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     renderedCells=[];
     for(const patch of floorPatches.values()) {
       const {cell,w,h}=patch,p=cellPosition(cell,s.width,s.height),style=districtFor(cell,s.adventure);
-      const colors=floorPalette[style]||floorPalette.landing,n=noise(cell+76);
+      const colors=floorPalette[style]||floorPalette.landing;
       let sx=w*CELL_SIZE-.018,sz=h*CELL_SIZE-.018,x=p.x+(w-1)*CELL_SIZE*.5,z=p.z+(h-1)*CELL_SIZE*.5;
       if(bridgeCells.has(cell)&&w*h===1) {
         const other=cellPosition(bridge.a===cell?bridge.b:bridge.a,s.width,s.height);
@@ -341,98 +427,185 @@ export function createAdventureWorld({ balanced = false } = {}) {
       // Connected disclosed patches never span an unknown tile. Singleton
       // frontier slabs can join newly disclosed neighbours on topology updates;
       // existing multi-cell patches retain their allocation and uneven seams.
-      put('masonry',x,-.055,z,sx,.07,sz,0,style==='conservatory'?'#79876d':'#a3a58e');
-      if(style==='archive') {
-        for(let plank=0;plank<5;plank++)put('woodwork',x-sx*.5+(plank+.5)*sx/5,-.035,z,sx/5-.009,.07,sz,0,
-          ['#b8a785','#c7b58f','#b8ad8e'][plank%3]);
-      } else {
-        const split=.34+n*.29;
-        if(sx>sz||style==='orrery') {
-          put('flagstones',x-sx*(1-split)*.5,-.065,z,sx*split-.01,.13,sz,0,colors[0]);
-          put('flagstones',x+sx*split*.5,-.065,z,sx*(1-split)-.01,.13,sz,0,colors[1]);
-        } else {
-          put('flagstones',x,-.065,z-sz*(1-split)*.5,sx,.13,sz*split-.01,0,colors[0]);
-          put('flagstones',x,-.065,z+sz*split*.5,sx,.13,sz*(1-split)-.01,0,colors[2]);
-        }
-      }
+      put('foundations',x,-2.10,z,sx,4.0,sz,0,'#a1aaa0');
+      put(style==='archive'?'floorboards':'flagstones',x,-.065,z,sx,.13,sz,0,colors[cell%3]);
       renderedCells.push(...patch.cells);
     }
     renderedCells.sort((a,b)=>a-b);
   }
-  function wall(cell, direction, position, style) {
-    const [dx, dz] = direction, x = position.x + dx*CELL_SIZE*.5, z = position.z + dz*CELL_SIZE*.5;
-    const n = noise(cell * 13 + dx * 3 + dz * 7), rot = dx ? Math.PI/2 : 0;
-    // The south/east embankment is ruined low masonry by design, never a camera cutaway.
-    const front=dz>0||dx>0;
-    const height = front ? .66+n*.25 : (style==='archive'?3.3:2.25)+n*.85;
-    const courses = Math.ceil(height/.6), colors = palette[style] || palette.landing;
-    for (let course = 0; course < courses; course++) for (let part = 0; part < 2; part++) {
-      const split=course%2?.36:.62;
-      const length=(part?1-split:split)*3.15;
-      const along=part?split*3.15*.5:-(1-split)*3.15*.5;
-      put('masonry', x + (dx ? 0 : along), .28 + course*.56, z + (dx ? along : 0),
-        length-.025,.53,.52,rot,colors[(course+part+cell)%colors.length]);
+  function wallRun(edges) {
+    const first=edges[0],last=edges.at(-1),{dx,dz,style}=first;
+    const x=(first.x+last.x)*.5,z=(first.z+last.z)*.5,length=edges.length*CELL_SIZE;
+    const front=dx>0||dz>0,rot=dx?Math.PI/2:0;
+    const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>
+      put(key,x+(dx?0:u)+dx*v,y,z+(dx?u:0)+dz*v,sx,sy,sz,rot,tint,rx,rz);
+    const plasterTint={landing:'#c1bda6',orrery:'#a6b8b0',archive:'#c7b797',conservatory:'#a1b5a4'}[style]||'#b6b8a5';
+    const height={landing:3.42,orrery:3.92,archive:3.88,conservatory:4.26}[style]||3.42;
+    stats.renderedWalls+=edges.length;stats.structuralBoundaryRuns++;
+
+    // Shallow ambient contact grounds the wall where the software tier has
+    // no shadow map. It occupies only the already disclosed inside floor.
+    const contactTurn=dx?(dx<0?Math.PI/2:-Math.PI/2):(dz<0?0:Math.PI);
+    put('wall-contact',x-dx*.68,.006,z-dz*.68,length-.10,1.12,1,0,'#ffffff',-Math.PI/2,contactTurn);
+
+    // Continuous quay construction reaches the water. No repeated black rock
+    // caps stand above the walls and no exterior rock projects into a passage.
+    place('foundations',0,-1.91,.025,length,3.62,.76,'#a5afa0');
+    place('masonry',0,-.21,.045,length,.23,.83,'#acb4a4');
+    place('cornices',0,-2.35,.06,length,.10,.81,'#879f90');
+    for(let bay=0;bay<edges.length;bay+=2) {
+      const count=Math.min(2,edges.length-bay),u=-length*.5+(bay+count*.5)*CELL_SIZE;
+      place('recesses',u,-1.24,.418,1.02,.62,.025,'#96aa9f');
+      place('masonry',u,-.87,.44,1.22,.15,.18,'#9da99b');
+      for(let bar=-2;bar<=2;bar++)place('ironwork',u+bar*.17,-1.24,.452,.045,.61,.05,'#8a9990');
     }
-    put('cornices', x, courses*.56 + .04, z, 3.17, .16, .58, rot, '#b4c2ad');
-    put('foundations',x,-1.61,z,3.20,3.1,.88,rot,'#71827d');
-    // Continuous load-bearing mass sits in the true boundary strip. Its normal
-    // thickness is under a metre; all traversable cell centres remain clear.
-    if(!front) {
-      const rise=style==='conservatory'?3.7+n:4.6+n*1.6;
-      put('bedrock',x+dx*.09,rise*.48-.15,z+dz*.09,3.18,rise,.78,rot,'#7f8a75');
-      if(style==='archive'||style==='orrery')put('cornices',x,3.5,z,3.18,.30,.88,rot,'#9caa8d');
-      stats.structuralBoundaryRuns++;
+    if(front) {
+      // These are physically low quay/parapet walls, not camera-dependent
+      // cutaways. The continuous coping remains a clear closed boundary.
+      place('masonry',0,.245,0,length,.49,.46,'#a7b1a0');
+      place('cornices',0,.535,0,length+.025,.095,.59,'#bdc1a7');
+      for(const side of [-1,1]) {
+        place('masonry',side*(length*.5-.14),.30,0,.29,.60,.52,'#a8b3a0');
+        place('cornices',side*(length*.5-.14),.63,0,.40,.09,.63,'#c0c5ac');
+      }
+      return;
     }
-    stats.renderedWalls++;
-    if (n > .68 && dz <= 0 && dx <= 0) {
-      const along = (n-.5)*1.4;
-      put('columns', x + (dx ? .0 : along), 1.72, z + (dx ? along : 0), .57, 3.45, .57, 0, '#8d9e90');
-      put('cornices', x + (dx ? 0 : along), 3.48, z + (dx ? along : 0), .88, .23, .88, 0, '#afb9a3');
-    }
-    const innerX = x - dx*.32, innerZ = z - dz*.32;
-    if (n > .72 && dz <= 0 && dx <= 0) {
-      put('woodwork', innerX, 1.7, innerZ, .31, .58, .25, rot, '#b2a27d');
-      put('lanterns', innerX-dx*.18, 1.72, innerZ-dz*.18, .18, .3, .18, 0);
-      put('metalwork', innerX, 2.05, innerZ, .35, .08, .35, 0);
-      lampPositions.push({x:innerX-dx*.48,y:1.75,z:innerZ-dz*.48});
-    }
-    if (style === 'archive' && !front) {
-      put('woodwork',innerX+dx*.14,1.45,innerZ+dz*.14,2.65,2.7,.13,rot,'#6d6b53');
-      for (let shelf = 0; shelf < 3; shelf++) {
-        put('woodwork',innerX-dx*.10,.4+shelf*.72,innerZ-dz*.10,2.65,.15,.45,rot,'#b0a28a');
-        for (let b = 0; b < 5; b++) {
-          const along=(b-2)*.46;
-          put('woodwork',innerX-dx*.10+(dx?0:along),.72+shelf*.72,innerZ-dz*.10+(dx?along:0),.33,.48+noise(b+cell)*.13,.34,rot,
-            ['#a48b63','#708d80','#8c6851'][(b+shelf)%3]);
+
+    place('masonry',0,height*.5,0,length,height,.56,'#b8beab');
+    place('plaster',0,(height+.68)*.5,-.302,length-.06,height-.68,.075,plasterTint);
+    place('masonry',0,.34,-.026,length,.68,.62,'#98a69a');
+    place('cornices',0,.75,-.04,length,.10,.66,'#aebba8');
+    place('cornices',0,height+.025,0,length+.035,.17,.73,'#c5ccb4');
+    place('masonry',0,height-.16,-.08,length,.13,.63,'#98a79b');
+
+    const pier=u=>{
+      place('masonry',u,height*.5,-.075,.32,height,.69,'#bac5ae');
+      place('cornices',u,.12,-.075,.57,.24,.78,'#a5b2a0');
+      place('cornices',u,height-.10,-.075,.62,.24,.80,'#c9ccb2');
+    };
+    pier(-length*.5+.13);pier(length*.5-.13);
+    const fanlight=(u,bottom,width,rise,tint='#a8c3ba')=>{
+      place('recesses',u,bottom+rise*.48,-.348,width+.18,rise+.12,.055,'#8eaaa5');
+      place('glazing',u,bottom,-.399,width,rise,.30,tint);
+      place('cornices',u,bottom-.055,-.42,width+.30,.14,.32,'#bac6ae');
+      for(const side of [-1,1])place('ironwork',u+side*width*.49,bottom+rise*.34,-.43,.065,rise*.70,.095,'#a0b3a5');
+      place('ironwork',u,bottom+rise*.43,-.45,.055,rise*.84,.095,'#abc0af');
+      place('ironwork',u,bottom+rise*.48,-.45,width,.06,.095,'#a9bba9');
+      place('ironwork',u,bottom+rise*.70,-.45,width*.91,.055,.095,'#acbeae');
+    };
+
+    for(let bay=0;bay<edges.length;bay+=2) {
+      const count=Math.min(2,edges.length-bay),span=count*CELL_SIZE;
+      const u=-length*.5+(bay+count*.5)*CELL_SIZE,variant=edges[bay].cell;
+      if(bay>0)pier(-length*.5+bay*CELL_SIZE);
+      stats.architecturalBays++;
+      // Architecture still encloses every disclosed wall beyond the detail
+      // budget. No important cover, mechanism or glyph shares this budget.
+      if(stats.architecturalBays>96)continue;
+      if(style==='orrery'||style==='conservatory') {
+        // Flush covered drains explain the worn floor of a waterworks. Their
+        // small ribs are surface hardware, never another path or climb.
+        place('recesses',u,.005,-.91,span-.62,.012,.22,'#8c9e92');
+        for(let rib=0;rib<Math.floor((span-.62)/.22);rib++)
+          place('ironwork',u-(span-.62)*.5+(rib+.5)*.22,.017,-.91,.055,.024,.23,'#a9b4a0');
+      }
+      const landmarkBay=[...landmarkAnchors.values()].some(a=>a.dx===dx&&a.dz===dz&&edges.slice(bay,bay+count).some(e=>e.cell===a.cell));
+      if(landmarkBay) {
+        // The reserved bay remains a quiet plaster backing for its one
+        // room-defining instrument, bell, survey sheet or greenhouse window.
+      } else if(style==='archive') {
+        const width=span-.85,bottom=.24,top=2.55;
+        place('recesses',u,1.39,-.36,width,2.37,.11,'#a6a08a');
+        place('woodwork',u,1.39,-.405,width,2.34,.10,'#777365');
+        for(const side of [-1,1])place('woodwork',u+side*(width*.5+.015),1.40,-.52,.14,2.38,.38,'#aea081');
+        place('woodwork',u,top,-.51,width+.23,.15,.39,'#b1a082');
+        place('woodwork',u,bottom,-.51,width+.23,.16,.40,'#a89679');
+        const drawers=variant%3===0;
+        if(drawers) {
+          // Flat chart drawers and their small brass pulls distinguish the
+          // record room from generic repeated rows of book-shaped blocks.
+          for(let row=0;row<6;row++) {
+            const y=.46+row*.33;
+            place('woodwork',u,y,-.548,width-.10,.29,.25,row%2?'#b1a084':'#a4967c');
+            for(const side of [-1,1])place('ironwork',u+side*width*.27,y,-.695,.25,.045,.035,'#c8ba92');
+          }
+        } else {
+          const books=Math.min(11,Math.floor(width/.34));
+          for(let shelf=0;shelf<3;shelf++) {
+            const y=.30+shelf*.73;
+            place('woodwork',u,y,-.53,width,.11,.43,'#b4a181');
+            for(let book=0;book<books;book++) {
+              if((book+variant+shelf*2)%7===0)continue;
+              const bx=u-width*.5+.22+(book+.2)*(width-.36)/books;
+              const h=.39+noise(variant*11+book+shelf*51)*.21;
+              const colour=['#80928a','#a08b72','#8a7161','#b1a18a'][(book+shelf+variant)%4];
+              place('woodwork',bx,y+.07+h*.5,-.54,.21+noise(book+variant)*.09,h,.29,colour,0,(noise(book+57)-.5)*.10);
+              place('ironwork',bx,y+.17,-.698,.16,.024,.012,'#c0af8f');
+            }
+          }
         }
+        fanlight(u,2.89,Math.min(2.85,width-.25),.64,'#a6b6aa');
+      } else if(style==='orrery') {
+        const width=Math.min(2.8,span-1.2);
+        fanlight(u,1.54,width,1.91,'#9dc3be');
+        // Service pipes have flange joints, saddles and a clear vertical feed.
+        // They remain on the solid wall strip; the actual wheels stay separate.
+        const pipeX=x+dx*(-.50),pipeZ=z+dz*(-.50);
+        put('metalwork',pipeX+(dx?0:u),.95,pipeZ+(dx?u:0),.23,span-.28,.23,0,'#b0b19a',dx?Math.PI/2:0,dx?0:Math.PI/2);
+        for(const side of [-1,1]) {
+          const at=u+side*(span*.5-.50);
+          place('metalwork',at,1.74,-.47,.29,2.90,.29,'#9cab9f');
+          for(const y of [.45,1.92,3.03])place('cornices',at,y,-.44,.42,.10,.41,'#a9b4a0');
+          place('ironwork',at,2.53,-.57,.50,.18,.13,'#81968e');
+        }
+      } else if(style==='conservatory') {
+        fanlight(u,1.06,Math.min(4.8,span-.88),2.85,'#bfd0b5');
+        place('ironwork',u,.96,-.43,span-.40,.09,.14,'#a2b69b');
+        if(count===2)for(const side of [-1,1])place('ironwork',u+side*1.2,2.14,-.44,.052,2.10,.09,'#b0bfa3');
+        // A rooted vine grows at a structural pier, never as floor confetti.
+        if(variant%2===0)place('broad-leaves',u-span*.5+.38,.72,-.43,.57,.78,.36,'#a1b486');
+      } else {
+        fanlight(u,1.26,Math.min(2.55,span-1.12),1.65,'#bcc5b1');
+        // Landing walls retain a timber rubbing rail from their working quay.
+        place('woodwork',u,.99,-.43,span-.64,.20,.16,'#a9a58b');
+        for(const side of [-1,1])place('ironwork',u+side*(span*.5-.53),.98,-.55,.12,.32,.065,'#9cac9c');
       }
-      for(const side of [-1,1])put('woodwork',innerX+(dx?0:side*1.35),1.40,innerZ+(dx?side*1.35:0),.18,2.8,.50,rot,'#a49270');
-    }
-    if (style === 'orrery') {
-      const y=front?.48:1.8,tx=-dz,tz=dx;
-      put('metalwork',innerX,y,innerZ,.43,3.18,.43,0,'#b8a17b',dx?Math.PI/2:0,dx?0:Math.PI/2);
-      for(const side of [-1,1])put('pipe-joints',innerX+tx*side*1.31,y,innerZ+tz*side*1.31,.62,.62,.62,rot+Math.PI/2,'#c7ab78');
-      if(n>.45) {
-        put('metalwork',innerX,.65,innerZ,.34,2.45,.34,0,'#9f9675');
-        put('pipe-joints',innerX-dx*.23,y,innerZ-dz*.23,.76,.76,.76,rot,'#cdb17a');
+      // One bracketed lamp per structural bay is enough to locate a room.
+      // Its housings share fixed pools; the nearest three light sources remain
+      // the same bounded, shadowless lights used before this reconstruction.
+      if(bay%4===0) {
+        const lu=u-span*.5+.47;
+        place('ironwork',lu,2.35,-.45,.09,.46,.13,'#bac3ad');
+        place('ironwork',lu,2.49,-.56,.24,.065,.36,'#bec8b0');
+        place('lanterns',lu,2.20,-.58,.15,.26,.15);
+        place('cornices',lu,2.04,-.58,.27,.075,.26,'#aebba5');
+        lampPositions.push({x:x+(dx?0:lu)-dx*.72,y:2.2,z:z+(dx?lu:0)-dz*.72});
       }
-    } else if(style==='landing'&&!front&&n>.35) {
-      // Timber bulkheads and angled braces belong to the working landing.
-      for(const side of [-1,1])put('woodwork',innerX+(dx?0:side*1.15),1.15,innerZ+(dx?side*1.15:0),.24,2.5,.30,rot,'#b9ac82');
-      put('woodwork',innerX,1.3,innerZ,2.7,.22,.28,rot,'#bbad85',0,.34);
-    } else if(style==='conservatory'&&!front) {
-      put('broad-leaves',innerX,1.1,innerZ,1.4,1.2,1.0,n*TAU,'#9cb488');
     }
-    if (style === 'conservatory' || n > .42) {
-      put('ferns', innerX - dx*.22, .015, innerZ - dz*.22, .75+n, .8+n*.3, .75+n, n*TAU, '#a4b59a');
+  }
+
+  function addWalls(s,known) {
+    const rows=new Map();
+    for(const c of s.cells) {
+      if(c.blocked)continue;
+      const p=cellPosition(c.cell,s.width,s.height),cx=c.cell%s.width,cy=Math.floor(c.cell/s.width);
+      for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]) {
+        const nx=cx+dx,ny=cy+dz,neighbor=ny*s.width+nx,exists=nx>=0&&nx<s.width&&ny>=0&&ny<s.height;
+        if(exists&&c.neighbors?.includes(neighbor))continue;
+        if(exists&&known.has(neighbor)&&neighbor<c.cell)continue;
+        const style=districtFor(c.cell,s.adventure),line=dx?cx*2+dx:cy*2+dz;
+        const key=`${dx}:${dz}:${line}:${style}`,along=dx?cy:cx;
+        const edge={cell:c.cell,dx,dz,along,style,x:p.x+dx*CELL_SIZE*.5,z:p.z+dz*CELL_SIZE*.5};
+        if(!rows.has(key))rows.set(key,[]);rows.get(key).push(edge);
+      }
     }
-    // Rooted retaining cliffs occupy only the exterior of an actual wall.
-    if (n > .2) {
-      put('bedrock',x+dx*.46,-1.64,z+dz*.46,3.4,3.15,2.0+n,n*TAU,'#8b9177');
-      // Decorative shoreline growth yields its fixed pool budget to actual
-      // disclosed hiding places. Cover art is never silently dropped first.
-      if(pools.get('reeds').mesh.count<pools.get('reeds').capacity-coverReedReserve)
-        put('reeds',x+dx*.9,-2.6,z+dz*.9,.62,.52+n*.25,.62,n*TAU);
+    for(const edges of rows.values()) {
+      edges.sort((a,b)=>a.along-b.along);let run=[];
+      for(const edge of edges) {
+        if(run.length&&edge.along!==run.at(-1).along+1){wallRun(run);run=[];}
+        run.push(edge);
+      }
+      if(run.length)wallRun(run);
     }
   }
 
@@ -480,109 +653,102 @@ export function createAdventureWorld({ balanced = false } = {}) {
     stats.renderedCoverCells++;
   }
 
-  function addLandmarks(s, known) {
-    for (const landmark of s.adventure?.landmarks||[]) {
-      if (!landmarkAnchors.has(landmark.id)) {
-        // An actual already disclosed north/west boundary carries the focal
-        // structure. Freeze its anchor on discovery so art never slides around
-        // as the rest of the room enters the public observation.
-        let anchor=null;
-        for(const cell of [...landmark.cells].sort((a,b)=>a-b)) {
-          const c=known.get(cell);if(!c||c.blocked)continue;
-          for(const [dx,dz] of [[0,-1],[-1,0]]) {
-            const nx=cell%s.width+dx,ny=Math.floor(cell/s.width)+dz;
-            const neighbor=ny*s.width+nx;
-            if(nx<0||ny<0||!c.neighbors.includes(neighbor)){anchor={cell,dx,dz};break;}
-          }
-          if(anchor)break;
+  function anchorLandmarks(s,known) {
+    for(const [id,anchor] of landmarkAnchors)if(!known.has(anchor.cell))landmarkAnchors.delete(id);
+    for(const landmark of s.adventure?.landmarks||[]) {
+      if(landmarkAnchors.has(landmark.id))continue;
+      let anchor=null;
+      for(const cell of [...landmark.cells].sort((a,b)=>a-b)) {
+        const c=known.get(cell);if(!c||c.blocked)continue;
+        for(const [dx,dz] of [[0,-1],[-1,0]]) {
+          const nx=cell%s.width+dx,ny=Math.floor(cell/s.width)+dz;
+          if(nx<0||ny<0||!c.neighbors.includes(ny*s.width+nx)){anchor={cell,dx,dz};break;}
         }
-        if(anchor)landmarkAnchors.set(landmark.id,anchor);
+        if(anchor)break;
       }
+      if(anchor)landmarkAnchors.set(landmark.id,anchor);
+    }
+  }
+
+  function addLandmarks(s,known) {
+    anchorLandmarks(s,known);
+    for(const landmark of s.adventure?.landmarks||[]) {
       const a=landmarkAnchors.get(landmark.id);if(!a)continue;
-      const p=cellPosition(a.cell,s.width,s.height),x=p.x+a.dx*1.55,z=p.z+a.dz*1.55;
-      const tx=-a.dz,tz=a.dx,rot=a.dx?Math.PI/2:0;
+      const p=cellPosition(a.cell,s.width,s.height),x=p.x+a.dx*1.60,z=p.z+a.dz*1.60;
+      const rot=a.dx?Math.PI/2:0;
       const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>{
-        const offset=clamp(v,-.16,.12);
-        // Heavy landmark feet remain in the wall strip. Their old plinth depth
-        // could project into a later-disclosed room on the other side.
-        const depth=['landmark-rings','landmark-lenses','ferns','lanterns'].includes(key)?sz:Math.min(sz,.64);
-        put(key,x+tx*u+a.dx*offset,y,z+tz*u+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
+        // Every grounded element fits the disclosed boundary strip. Its centre
+        // never migrates when another part of the room becomes observable.
+        const offset=clamp(v,-.50,.12),depth=Math.min(sz,.56);
+        put(key,x+(a.dx?0:u)+a.dx*offset,y,z+(a.dx?u:0)+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
       };
       if(landmark.style==='orrery') {
-        // Original armillary tide engine: a sculptural room identity, rooted
-        // behind a true wall, leaving all authoritative walkable centres clear.
-        place('foundations',0,.35,.22,2.4,.7,1.65,'#98a499');
-        place('columns',0,1.7,.32,.82,3.1,.82,'#bac1a3');
-        place('cornices',0,2.6,.3,1.45,.26,1.3,'#d0c8a0');
-        place('landmark-rings',0,4.15,.3,3.8,3.8,3.8,'#dbc18c');
-        place('landmark-rings',0,4.15,.3,3.2,3.2,3.2,'#e0cd9b',.72,.22);
-        place('landmark-rings',0,4.15,.3,2.5,2.5,2.5,'#a6ba9c',-.63,-.60);
-        place('landmark-lenses',0,4.15,.3,.64,.64,.64,'#e2f3d4');
-        for(const side of [-1,1]) {
-          place('columns',side*1.45,1.65,.45,.42,3.3,.42,'#9ba999');
-          place('cornices',side*1.45,3.33,.45,.8,.22,.8,'#c1bf9d');
-        }
-        place('metalwork',0,4.15,.3,.1,4.7,.1,'#d3b779',0,.32);
-        place('lanterns',-1.45,3.63,.42,.18,.28,.18);
-        place('lanterns',1.45,3.63,.42,.18,.28,.18);
-        lampPositions.push({x:x-a.dx*.8,y:3.0,z:z-a.dz*.8});
+        // A human-scale tide recorder is built into the pump-hall wall. The
+        // enormous free-floating armillary rings no longer mask other rooms.
+        place('recesses',0,1.86,-.35,1.97,2.78,.08,'#a4b1a4');
+        place('ironwork',0,1.83,-.40,1.74,2.62,.18,'#a8b8a6');
+        place('recesses',0,1.86,-.50,1.45,2.30,.035,'#c1c6ae');
+        for(const side of [-1,1])place('cornices',side*.96,1.85,-.15,.16,2.87,.53,'#c3cbb1');
+        place('cornices',0,3.30,-.15,2.14,.20,.55,'#c7c8aa');
+        place('glazing',-.31,.83,-.50,.29,1.91,.18,'#a1c5b7');
+        for(const y of [.82,2.73])place('ironwork',-.31,y,-.50,.46,.11,.16,'#b5ba9c');
+        for(let mark=0;mark<10;mark++)place('ironwork',.16,1.02+mark*.17,-.50,mark%2?.20:.33,.026,.035,'#c5c2a1');
+        place('landmark-rings',.39,2.87,-.50,.56,.56,.34,'#c6b98f');
+        place('ironwork',.39,2.87,-.50,.025,.33,.055,'#b6c0a6',0,.47);
+        place('metalwork',-.84,.43,-.28,.19,.78,.19,'#b1ad8c');
+        place('metalwork',.84,.43,-.28,.19,.78,.19,'#b1ad8c');
       } else if(landmark.style==='landing') {
-        // A weathered tidal bell marks the arrival pier and repeats the wave
-        // motif found on the real tide wheel, without asserting a puzzle fact.
+        // The arrival signal is a cast bell, with a crown, lip and suspension.
+        // Its load is visibly carried by one fixed timber frame at the quay.
+        place('recesses',0,2.36,-.35,1.82,2.15,.055,'#a2afa0');
         for(const side of [-1,1]) {
-          place('columns',side*.9,2.1,.05,.6,4.2,.6,'#adb7a0');
-          place('cornices',side*.9,4.25,.05,.95,.22,.95,'#d4d1ad');
+          place('woodwork',side*.77,2.12,-.40,.17,2.56,.29,'#aaa58b');
+          place('ironwork',side*.77,1.19,-.50,.23,.20,.12,'#b6c0a7');
         }
-        place('woodwork',0,4.05,.08,2.9,.32,.4,'#b0a381');
-        place('metalwork',0,3.5,.08,.08,.8,.08,'#cbb781');
-        place('landmark-rings',0,2.8,.12,1.4,1.4,1.4,'#c6ae76',Math.PI/2);
-        place('metalwork',0,3.05,.12,1.1,.65,1.1,'#c8b079');
-        place('lanterns',-.9,2.1,-.33,.22,.34,.22);
-        lampPositions.push({x:x-a.dx*.7,y:2.4,z:z-a.dz*.7});
+        place('woodwork',0,3.39,-.40,1.96,.24,.36,'#b0a68c');
+        place('metalwork',0,3.08,-.40,.075,.38,.075,'#c9b78f');
+        place('tidal-bells',0,2.17,-.39,1.25,1.28,.56,'#c2b087');
+        place('metalwork',0,2.12,-.40,.075,.26,.075,'#baa581');
+        place('woodwork',0,1.25,-.35,1.28,.12,.24,'#a79f85');
       } else if(landmark.style==='archive') {
-        // A tall circular star chart set into the archive's rear structure.
-        place('masonry',0,2.0,.1,3.0,4,1.1,'#b5a789');
-        place('cornices',0,4.1,.1,3.5,.28,1.45,'#d5c7a3');
-        place('landmark-rings',0,3.05,-.50,2.3,2.3,2.3,'#dbbd78');
-        place('landmark-rings',0,3.05,-.52,1.4,1.4,1.4,'#9eb7a5',0,.5);
-        for(let star=0;star<5;star++) {
-          const angle=star*TAU/5;
-          place('lanterns',Math.cos(angle)*.8,3.05+Math.sin(angle)*.8,-.56,.065,.065,.065);
+        // An aged celestial survey sheet, framed over a shallow chart chest.
+        // These static decorative lines contain no numbers or puzzle equation.
+        place('woodwork',0,2.21,-.40,2.08,2.03,.18,'#aea084');
+        place('plaster',0,2.21,-.50,1.86,1.81,.035,'#d5c9a6');
+        for(const side of [-1,1])place('woodwork',side*1.03,2.20,-.50,.065,2.11,.07,'#807b68');
+        const stars=[[-.59,2.63],[-.23,2.80],[.26,2.50],[.61,2.68],[.42,1.94],[-.21,1.67],[-.58,1.98]];
+        for(let i=0;i<stars.length;i++) {
+          const [u,y]=stars[i];place('ironwork',u,y,-.50,.045,.045,.025,'#7c8d7b');
+          if(i>0) {
+            const [pu,py]=stars[i-1],du=u-pu,dy=y-py;
+            place('ironwork',(u+pu)*.5,(y+py)*.5,-.50,Math.hypot(du,dy),.013,.022,'#a4ae92',0,Math.atan2(dy,du));
+          }
         }
-        place('woodwork',0,1.1,-.55,2.25,.12,.65,'#c0a27d');
-        lampPositions.push({x:x-a.dx*.9,y:2.4,z:z-a.dz*.9});
+        for(let row=0;row<3;row++) {
+          place('woodwork',0,.42+row*.23,-.42,1.98,.20,.36,'#b1a083');
+          place('ironwork',0,.42+row*.23,-.50,.25,.034,.10,'#c5b791');
+        }
       } else if(landmark.style==='conservatory') {
-        // Broken copper rose-window and rooted growth create a different roof
-        // silhouette from the machinery and archive rooms.
-        for(const side of [-1,1])place('columns',side*1.45,2.4,.15,.46,4.8,.46,'#a9b99b');
-        place('landmark-rings',0,3.8,.2,3.7,3.7,3.7,'#b7c19b');
-        place('landmark-rings',0,3.8,.2,2.4,2.4,2.4,'#a8bca5',0,.3);
-        for(let spoke=0;spoke<6;spoke++)place('woodwork',0,3.8,.2,.07,3.6,.10,'#adbe9a',0,spoke*Math.PI/3);
-        place('landmark-lenses',0,3.8,.21,1.4,1.4,.10,'#c4dec9');
-        for(let f=0;f<3;f++)place('ferns',(f-1)*1.05,1.25,.1,2.4,2.2,2.4,'#b2c99c');
-        place('bedrock',-1.35,.5,.2,2.1,2.0,1.8,'#93a389');
+        place('recesses',0,2.52,-.35,2.63,2.94,.06,'#a8baac');
+        place('glazing',0,1.08,-.40,2.42,2.80,.22,'#cbd7b9');
+        for(const side of [-1,1])place('ironwork',side*1.26,2.22,-.46,.10,2.83,.15,'#a9bca3');
+        for(let pane=-2;pane<=2;pane++)place('ironwork',pane*.42,2.22,-.48,.04,2.26,.10,'#b5c4a8');
+        for(const y of [1.91,2.82])place('ironwork',0,y,-.48,2.42,.045,.10,'#b2c1a4');
+        place('cornices',0,1.03,-.29,2.76,.15,.54,'#c0cbb0');
+        place('broad-leaves',-.96,.60,-.38,.55,1.23,.48,'#a7bd93');
       }
     }
   }
 
   function rebuild(s) {
     for (const {mesh, parent} of pools.values()) if (parent === architecture) mesh.count = 0;
-    stats.renderedWalls=0;stats.arches=0;stats.capacityDrops=0;stats.structuralBoundaryRuns=0;lampPositions.length=0;
+    stats.renderedWalls=0;stats.arches=0;stats.capacityDrops=0;stats.structuralBoundaryRuns=0;stats.architecturalBays=0;lampPositions.length=0;
     const known = new Map(s.cells.map(c => [c.cell, c]));
     const coverCells=[...new Set(s.adventure?.coverCells||[])].map(id=>known.get(id)).filter(c=>c&&!c.blocked);
     stats.disclosedCoverCells=coverCells.length;stats.renderedCoverCells=0;
-    coverReedReserve=coverCells.length*3;
-    const bridge = s.adventure?.bridge;
     for (const c of s.cells) {
       const p = cellPosition(c.cell, s.width, s.height), style = districtFor(c.cell, s.adventure);
       const colors=palette[style]||palette.landing,n=noise(c.cell+22);
-      let sx = CELL_SIZE-.025, sz = CELL_SIZE-.025, ox = 0, oz = 0;
-      if (bridge && (bridge.a === c.cell || bridge.b === c.cell)) {
-        const other = cellPosition(bridge.a === c.cell ? bridge.b : bridge.a,s.width,s.height);
-        if (Math.abs(other.x-p.x) > .1) {sx -= .8; ox = -Math.sign(other.x-p.x)*.4;}
-        else {sz -= .8; oz = -Math.sign(other.z-p.z)*.4;}
-      }
-      put('foundations',p.x+ox,-2.10,p.z+oz,sx,4.0,sz,0,'#7c8370');
       if (c.blocked) {
         put('bedrock',p.x,.8,p.z,2.7,2.4,2.7,n*TAU,'#a0a893');
         put('ferns',p.x+.7,1.55,p.z-.35,1.2,1.1,1.2,n*TAU); continue;
@@ -593,11 +759,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
         const neighbor=ny*s.width+nx;
         const exists=nx>=0&&nx<s.width&&ny>=0&&ny<s.height;
         const connected=exists&&c.neighbors?.includes(neighbor);
-        if (!connected) {
-          // A shared wall is emitted once; its absence is from public data, never a private grid.
-          if (known.has(neighbor) && neighbor<c.cell && exists) continue;
-          wall(c.cell,d,p,style);
-        } else if (known.has(neighbor) && c.cell<neighbor && !s.doors?.some(door=>(door.a===c.cell&&door.b===neighbor)||(door.b===c.cell&&door.a===neighbor))) {
+        if (connected && known.has(neighbor) && c.cell<neighbor && !s.doors?.some(door=>(door.a===c.cell&&door.b===neighbor)||(door.b===c.cell&&door.a===neighbor))) {
           const neighborStyle=districtFor(neighbor,s.adventure);
           // One structural threshold in a narrow corridor, never an arbitrary
           // arch in an open room or over a character's normal walking lane.
@@ -630,6 +792,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
       }
     }
     addFloors(s,known);
+    anchorLandmarks(s,known);
+    addWalls(s,known);
     for(const c of coverCells)addCover(c,s);
     addLandmarks(s,known);
     finishPools(architecture); stats.knownCells=s.cells.length; stats.rebuilds++;
@@ -837,7 +1001,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     let instances=0;for(const {mesh} of pools.values())instances+=mesh.count;
     return{...stats,instances,geometryResources:Object.keys(geometries).length,
       materialResources:Object.keys(materials).length,textureResources:textures.length,
-      instancePools:pools.size,maxPublicCells:MAX_CELLS,maxFixtures:MAX_FIXTURES,
+      instancePools:pools.size,activeInstancePools:[...pools.values()].filter(p=>p.mesh.count>0).length,maxPublicCells:MAX_CELLS,maxFixtures:MAX_FIXTURES,
       activeFixtures:[...fixtureMap.values()].filter(r=>r.root.visible).length,
       publicLandmarks:landmarkAnchors.size,shadowlessLanternLights:lanternLights.length,
       renderedCells:[...renderedCells],floorPatches:floorPatches.size,
