@@ -50,26 +50,29 @@ export function resolveSpectatorShot(cameraMode, snapshot, reducedMotion = false
  * The actual host simulation, captions, minimap and audio stay authoritative.
  * No new canvas, texture, GPU pass, shader or clock-driven mock gameplay.
  */
-export function selectCinematicShot(snapshot, { reducedMotion = false } = {}) {
-  if (!snapshot || reducedMotion || snapshot.lifecycle !== 'running'
+// Shared safety predicate: pressure-based shot retention must never override
+// the same public-pose checks used by ordinary cinematic selection.
+function hasCinematicPose(snapshot) {
+  if (!snapshot || snapshot.lifecycle !== 'running'
       || !Number.isInteger(snapshot.movementStep) || snapshot.movementStep < 0
       || !Number.isInteger(snapshot.width) || snapshot.width < 2
+      || !Number.isInteger(snapshot.height) || snapshot.height < 1
       || !Array.isArray(snapshot.snake) || snapshot.snake.length < 2
       || snapshot.dangerLevel >= 2
       || (Number.isFinite(snapshot.goal) && snapshot.goal > 0
-        && Number.isFinite(snapshot.length) && snapshot.length >= snapshot.goal)) {
-    return 'overview';
-  }
-  // The real head and neck must be contiguous. A head emerging from a portal
-  // has no invented interpolation or misleading hero sweep across the board.
-  const head = snapshot.snake[0]?.cell;
-  const neck = snapshot.snake[1]?.cell;
-  if (!Number.isInteger(head) || !Number.isInteger(neck)
-      || head < 0 || neck < 0 || head === neck
-      || Math.abs(head % snapshot.width - neck % snapshot.width)
-       + Math.abs(Math.floor(head / snapshot.width) - Math.floor(neck / snapshot.width)) !== 1) {
-    return 'overview';
-  }
+        && Number.isFinite(snapshot.length) && snapshot.length >= snapshot.goal)) return false;
+  const head = snapshot.snake[0]?.cell, neck = snapshot.snake[1]?.cell;
+  const size = snapshot.width * snapshot.height;
+  return Number.isInteger(head) && Number.isInteger(neck)
+    && head >= 0 && neck >= 0 && head < size && neck < size
+    && Math.abs(head % snapshot.width - neck % snapshot.width)
+      + Math.abs(Math.floor(head / snapshot.width) - Math.floor(neck / snapshot.width)) === 1;
+}
+
+export function selectCinematicShot(snapshot, { reducedMotion = false } = {}) {
+  if (reducedMotion || !hasCinematicPose(snapshot)) return 'overview';
+  const head = snapshot.snake[0].cell;
+  const neck = snapshot.snake[1].cell;
   const phase = snapshot.movementStep % 160;
   if (phase < 24 || phase >= 104 && phase < 128) return 'detail';
   if (phase < 56 || phase >= 128) return 'overview';
@@ -123,18 +126,8 @@ export function createGpuEvidencedCinematicDirector({ minimumDwellMs = 8000,
   }
   function resolve({ mode, snapshot, reducedMotion = false, nowMs, queue } = {}) {
     const desired = resolveSpectatorShot(mode, snapshot, reducedMotion);
-    const head = snapshot?.snake?.[0]?.cell, neck = snapshot?.snake?.[1]?.cell;
-    const width = snapshot?.width;
-    const portalBreak = Number.isInteger(head) && Number.isInteger(neck) &&
-      Number.isInteger(width) && width > 1 &&
-      (Math.abs(head % width - neck % width) +
-       Math.abs(Math.floor(head / width) - Math.floor(neck / width)) !== 1);
-    // Never hold an old angle through a real event, discontinuous portal,
-    // restart, reduced motion or explicit manual full-board request.
-    if (mode !== 'cinematic' || reducedMotion || !snapshot ||
-        snapshot.lifecycle !== 'running' || snapshot.dangerLevel >= 2 ||
-        portalBreak || (Number.isFinite(snapshot.goal) && snapshot.goal > 0 &&
-          Number.isFinite(snapshot.length) && snapshot.length >= snapshot.goal)) {
+    // Safety and explicit camera choices always override GPU dwell.
+    if (mode !== 'cinematic' || reducedMotion || !hasCinematicPose(snapshot)) {
       reset(); return desired;
     }
     // The evidence here is a COMPLETE WebGL fence, not an RAF callback,
