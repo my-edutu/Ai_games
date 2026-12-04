@@ -1,3 +1,5 @@
+import{adventureObservation,refreshAdventureKnowledge}from '../adventure/knowledge';
+import type{AdventureObservation,GuardianMode}from '../adventure/types';
 import type { MazeBeliefState, MazeState, MazeWorld } from '../state/types';
 import { doorBetween } from '../generation/content';
 import { passageNeighbors } from '../generation/solver';
@@ -35,9 +37,12 @@ export interface MazeObservedThreat {
   // Pip remembers only a guardian it ACTUALLY saw and already countered.
   // No unseen patrol route, future location or secret state is disclosed.
   lanternCountered?: true;
+  mode?: GuardianMode;
+  alert?: number;
 }
 
 export interface MazeObservation {
+  adventure?:AdventureObservation;
   schemaVersion: 1;
   tick: number;
   currentCell: number;
@@ -86,6 +91,7 @@ export function refreshMazeKnowledge(state: MazeState): { state: MazeState; gain
     next.meaningfulEventTick = next.tick;
     next.stats.newCells += gained;
   }
+  refreshAdventureKnowledge(next);
   return { state: next, gained };
 }
 
@@ -134,12 +140,13 @@ export function createMazeObservation(state: MazeState): MazeObservation {
   const knownCells = new Set(cells.map(cell => cell.cell));
   return {
     schemaVersion: 1,
+    ...(state.adventure?{adventure:adventureObservation(state)}:{}),
     tick: state.tick,
     currentCell: state.explorer.cell,
     visibleCells: [...state.visibleCells],
     rememberedCells: remembered,
     cells,
-    doors: state.world.doors
+    doors: state.adventure?(state.adventure.bridge?[{...state.adventure.bridge,requiredKeyId:null}]:[]):state.world.doors
       .filter(door => knownCells.has(door.a) || knownCells.has(door.b))
       .map(door => ({ id: door.id, a: door.a, b: door.b, requiredKeyId: door.requiredKeyId, open: door.open })),
     keys: state.world.keys
@@ -150,6 +157,7 @@ export function createMazeObservation(state: MazeState): MazeObservation {
     threats: state.world.threats
       .filter(threat => threat.active && visible.has(threat.cell))
       .map(threat => ({ id: threat.id, cell: threat.cell, lastSeenTick: state.tick,
+        ...(threat.brain?{mode:threat.brain.mode,alert:threat.brain.suspicion}:{}),
         ...(threat.lanternParried ? { lanternCountered: true as const } : {}) })),
     inventory: [...state.explorer.inventory].sort(),
     health: state.explorer.health,
