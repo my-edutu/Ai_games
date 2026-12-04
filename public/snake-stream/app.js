@@ -1,6 +1,7 @@
 import { createFallbackRenderer } from './fallback.mjs';
 import { createGardenAudio } from './audio.mjs';
 import { spectatorCopy, goalProgress } from './view-copy.mjs';
+import { creatureFieldNote } from './field-notes.mjs';
 import { createOverview } from './overview.mjs';
 import { selectCinematicShot } from './cinematic-director.mjs';
 import { selectInitialSpectatorCamera } from './cinematic-director.mjs';
@@ -136,6 +137,13 @@ function updateText(next) {
   setText('record', hud?.recordLabel || 'BEST —');
   setText('intent', copy?.intent || 'Finding a way forward');
   setText('caption', hud?.caption || (snapshot?.dangerLevel === 2 ? 'Finding a safe route away from danger.' : 'Collect fruit. Grow longer. Keep a path open.'));
+  const note = creatureFieldNote(snapshot, previousFrame?.snapshot);
+  if ($('field-note')) {
+    if ($('field-note').dataset.kind !== note.kind) $('field-note').dataset.kind = note.kind;
+    setText('field-note-title', note.title);
+    setText('field-note-detail', note.detail);
+    setText('field-note-chapter', snapshot ? `· RUN ${String(snapshot.runToken ?? 'LIVE').slice(-5).toUpperCase()}` : '· LIVE OBSERVATION');
+  }
   setText('audience-copy', snapshot ? `${snapshot.foodsCollected} fruit collected · Each new run finds its own path` : 'A new path, every run');
   setText('integrity', snapshot ? 'INTEGRITY: VERIFIED' : 'INTEGRITY: PREPARING');
   if ($('run-goal')) setText('run-goal', snapshot ? `THE GOAL · GROW TO ${snapshot.goal}` : 'GROW THROUGH THE GARDEN');
