@@ -11,12 +11,12 @@ if(renderer) start();
 
 function start(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.BasicShadowMap;
   const scene=new THREE.Scene();scene.background=new THREE.Color(0xb9d4d0);scene.fog=new THREE.Fog(0xb9d4d0,65,180);
   const environment=makeEnvironment(renderer);scene.environment=environment.texture;scene.environmentIntensity=.8;
-  const hemisphere=new THREE.HemisphereLight(0xd5edf3,0x8f8168,2.1);scene.add(hemisphere);
-  const sun=new THREE.DirectionalLight(0xffe7ba,3.5);sun.position.set(-24,40,18);sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.near=.5;sun.shadow.camera.far=120;
+  const hemisphere=new THREE.HemisphereLight(0xd5edf3,0x8f8168,1.25);scene.add(hemisphere);
+  const sun=new THREE.DirectionalLight(0xffe7ba,2.6);sun.position.set(-24,40,18);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.near=.5;sun.shadow.camera.far=120;
   sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;
   sun.shadow.bias=-.0003;sun.shadow.normalBias=.025;scene.add(sun,sun.target);
   const fill=new THREE.DirectionalLight(0x9bdae7,.75);fill.position.set(20,15,-20);scene.add(fill);
@@ -31,7 +31,8 @@ function start(){
   const frameDeltas=[];
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const qualityFactors={low:.65,balanced:1,high:1.25,ultra:1.5};
-  let adaptive=1,slowFrames=0,goodFrames=0;
+  let adaptive=software?.65:1,slowFrames=0,goodFrames=0;
+  renderer.transmissionResolutionScale=.5;
 
   const effectMaterial=new THREE.MeshBasicMaterial({color:0xf4cf7d,transparent:true,opacity:.65,depthWrite:false});
   const effectGeo=new THREE.RingGeometry(.3,.36,40);
@@ -72,7 +73,8 @@ function start(){
     const key=`${Math.round(rect.width)}-${Math.round(rect.height)}-${pixelRatio.toFixed(2)}-${quality}`;
     if(key===lastSize)return;lastSize=key;viewport={width:rect.width,height:rect.height};
     renderer.setPixelRatio(pixelRatio);renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
-    renderer.shadowMap.enabled=quality!=='low';sun.shadow.mapSize.set(quality==='ultra'?3072:2048,quality==='ultra'?3072:2048);
+    renderer.shadowMap.enabled=quality!=='low';const shadowSize=quality==='ultra'?2048:quality==='high'?1536:software?512:1024;
+    sun.shadow.mapSize.set(shadowSize,shadowSize);
     shell.dataset.quality=quality;
   }
   function interpolated(now){
@@ -107,7 +109,7 @@ function start(){
     const champion=byId.get(latest.camera.championId);const elapsed=now-shotStarted;
     let desired='pack';
     if(champion&&(latest.lifecycle==='intermission'||latest.lifecycle==='tournament-result'))desired='winner';
-    else if(latest.lifecycle==='round-intro'||latest.round.introRemaining>0||!cameraReady)desired='establishing';
+    else if(latest.lifecycle==='round-intro'||latest.round.introRemaining>0||(latest.round.introRemaining===undefined&&latest.tick<60)||!cameraReady)desired='establishing';
     else if(directive.mode==='finish')desired='finish';
     else if(directive.mode==='danger')desired='danger';
     else if(active.length<=4)desired='duel';
@@ -134,7 +136,7 @@ function start(){
       distance=Math.min(45,distance);
       target.copy(center);target.z-=shot==='establishing'?4.3:1.3;
       const side=shot==='duel'?distance*.22:shot==='danger'?-distance*.2:distance*.12;
-      position=new THREE.Vector3(center.x+side,Math.max(center.y+distance*.68,3.5),center.z+distance*.94);
+      position=new THREE.Vector3(center.x+side,Math.max(center.y+distance*.52,3.5),center.z+distance*1.02);
       // Widen the shot to keep racing bodies out of the right standings exclusion zone.
       target.x+=Math.min(2.4,distance*.08);
     }
@@ -152,8 +154,8 @@ function start(){
     if(!latest)return;resize();
     // Adaptive resolution only affects display. Logical physics tick and playback speed are unchanged.
     if(dt>.04){slowFrames++;goodFrames=0;}else {goodFrames++;slowFrames=Math.max(0,slowFrames-1);}
-    if(slowFrames>100&&adaptive>.65){adaptive=Math.max(.65,adaptive-.08);lastSize='';slowFrames=0;}
-    if(goodFrames>600&&adaptive<1){adaptive=Math.min(1,adaptive+.04);lastSize='';goodFrames=0;}
+    if(slowFrames>20&&adaptive>.5){adaptive=Math.max(.5,adaptive-.08);lastSize='';slowFrames=0;}
+    if(goodFrames>600&&adaptive<(software?.65:1)){adaptive=Math.min(1,adaptive+.04);lastSize='';goodFrames=0;}
     const marbles=interpolated(now);
     for(const m of marbles){const mesh=racers.get(m.id);if(!mesh)continue;mesh.visible=m.status!=='eliminated';
       const p=world(latest.arena,m.x,m.y,m.elevation+(m.radius??280));
@@ -171,12 +173,12 @@ function start(){
     window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId};
     shell.classList.add('webgl-ready');shell.dataset.renderer='webgl2';shell.dataset.renderEngine='three-0.186.0';shell.dataset.renderTick=String(latest.tick);shell.dataset.renderArena=arenaId;
     frameCount++;if(now-fpsStart>=1000){const fps=frameCount*1000/(now-fpsStart);frameCount=0;fpsStart=now;
-      shell.dataset.renderFps=fps.toFixed(1);window.marbleRenderTelemetry={renderer:'Three.js WebGL2',fps,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,tick:latest.tick,arena:arenaId,measuredAt:now,adaptiveResolution:adaptive,effectivePixelScale:renderer.getPixelRatio(),softwareRenderer:software,shot,frameDeltas:frameDeltas.slice(-300)};
+      shell.dataset.renderFps=fps.toFixed(1);window.marbleRenderTelemetry={renderer:'Three.js WebGL2',fps,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,tick:latest.tick,arena:arenaId,measuredAt:now,adaptiveResolution:adaptive,effectivePixelScale:renderer.getPixelRatio(),softwareRenderer:software,shot,cameraPosition:camera.position.toArray(),cameraTarget:previousTarget.toArray(),visibleBodies:marbles.filter(m=>m.status!=='eliminated').map(m=>{const p=world(latest.arena,m.x,m.y,m.elevation+(m.radius??280)).project(camera);return{id:m.id,x:p.x,y:p.y,inFrame:Math.abs(p.x)<.98&&Math.abs(p.y)<.94}}),frameDeltas:frameDeltas.slice(-300)};
     }
   }
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';});
   canvas.addEventListener('webglcontextrestored',()=>{cameraReady=false;lastSize='';});
-  qualitySelect?.addEventListener('change',()=>{lastSize='';adaptive=1;});
+  qualitySelect?.addEventListener('change',()=>{lastSize='';adaptive=software?.65:1;});
   window.addEventListener('resize',()=>{lastSize='';},{passive:true});
   requestAnimationFrame(frame);
 }

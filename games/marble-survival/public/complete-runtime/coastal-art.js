@@ -58,12 +58,12 @@ export function materials() {
     foliage:new THREE.MeshStandardMaterial({color:0x46634e,roughness:.95}),
     cliff:new THREE.MeshStandardMaterial({color:0x8e9b86,roughness:1}),
     glow:new THREE.MeshStandardMaterial({color:0xf2ddaf,emissive:0xf2d49b,emissiveIntensity:.55,roughness:.3}),
-    water:new THREE.MeshPhysicalMaterial({color:0x237c82,roughness:.2,metalness:.33,clearcoat:1,clearcoatRoughness:.2}),
+    water:new THREE.MeshStandardMaterial({color:0x237c82,roughness:.22,metalness:.55}),
   };
 }
 
 class Batches {
-  constructor(group){this.group=group;this.batches=new Map();}
+  constructor(group,castShadow=true){this.group=group;this.castShadow=castShadow;this.batches=new Map();}
   add(geometry,material,pos,scale,rotation=[0,0,0],color=null){
     const key=geometry.uuid+material.uuid;let b=this.batches.get(key);if(!b){b={geometry,material,items:[]};this.batches.set(key,b);}
     tmp.position.set(...pos);tmp.scale.set(...scale);tmp.rotation.set(...rotation);tmp.updateMatrix();b.items.push({matrix:tmp.matrix.clone(),color});
@@ -71,7 +71,7 @@ class Batches {
   finish(){for(const b of this.batches.values()){
     const mesh=new THREE.InstancedMesh(b.geometry,b.material,b.items.length);
     b.items.forEach((item,i)=>{mesh.setMatrixAt(i,item.matrix);if(item.color)mesh.setColorAt(i,new THREE.Color(item.color));});
-    mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;this.group.add(mesh);
+    mesh.castShadow=this.castShadow;mesh.receiveShadow=true;mesh.frustumCulled=false;this.group.add(mesh);
   }}
 }
 function slab(arena,s,material,thickness=.38) {
@@ -91,7 +91,7 @@ function sign(text,sub,color='#f0dfb6') {
 }
 
 export function buildVenue(arena,m) {
-  const group=new THREE.Group(),batch=new Batches(group),w=arena.width*SCALE,d=arena.height*SCALE;
+  const group=new THREE.Group(),batch=new Batches(group,false),w=arena.width*SCALE,d=arena.height*SCALE;
   const race=arena.course?.mode!=='survival';const centerHeight=supportHeight(arena,arena.width/2,arena.height/2)*SCALE;
   const waterY=-10;
   // Quiet sea and distant land provide scale beyond the engineered course.
@@ -214,7 +214,7 @@ function marbleTexture(marble) {
   return texture(c);
 }
 export function makeMarble(marble,quality) {
-  const group=new THREE.Group(),glass=marble.id%8===0&&quality!=='low';
+  const group=new THREE.Group(),glass=marble.id%8===0&&['high','ultra'].includes(quality);
   const material=new THREE.MeshPhysicalMaterial({
     map:marbleTexture(marble),color:0xffffff,roughness:marble.id%4===2?.17:.24,
     metalness:marble.id%4===2?.72:.12,clearcoat:1,clearcoatRoughness:.075,
@@ -236,4 +236,5 @@ export function disposeGroup(group) {
   // Materials shared by course and venue are owned by the renderer and disposed there.
   for(const m of material)if(m.map?.isCanvasTexture){textures.add(m.map);}
   for(const t of textures)if(!t.name?.startsWith('persistent'))t.dispose();
+  for(const m of material)if(m.map?.isCanvasTexture&&!m.map.name?.startsWith('persistent'))m.dispose();
 }
