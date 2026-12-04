@@ -176,7 +176,7 @@ export function createBattlefield(THREE, map) {
       const x = random() * s, y = random() * s;
       c.fillStyle = i % 3 ? '#635a3b0b' : '#f5ecc51b'; c.fillRect(x, y, 1 + random() * 3, 1);
     }
-    c.font = `bold ${unit * 2.2}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#eee7c4a8';
+    c.font = `bold ${unit * 2.2}px "Last Light Sans", "DejaVu Sans", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#eee7c4a8';
     for (const [label, x, z] of [['01', -22, -34], ['02', 20, -34], ['03', -23, 34], ['04', 23, 34]]) c.fillText(label, at(x), at(z));
   });
   const groundMat = material('#ffffff', { map: macroTexture || sandTexture });
@@ -262,7 +262,7 @@ export function createBattlefield(THREE, map) {
   function plaque(text, x, y, z, w, h, ry = 0, bg = '#264750') {
     const tex = texture(512, c => {
       c.fillStyle = bg; c.fillRect(0, 0, 512, 512);
-      c.fillStyle = '#e9edd5'; c.font = 'bold 112px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 256, 266, 460);
+      c.fillStyle = '#e9edd5'; c.font = 'bold 112px "Last Light Sans", "DejaVu Sans", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 256, 266, 460);
       c.fillStyle = '#a9cd69'; c.fillRect(36, 55, 90, 15);
     });
     if (!tex) return;

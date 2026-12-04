@@ -6,7 +6,7 @@ const vm = require('node:vm');
 let THREE;
 test.before(async () => {THREE = await import('three');});
 
-const source = fs.readFileSync(path.join(__dirname, '../../public/ai-battle-royale/app.js'), 'utf8').replace(/^import .*;\n/gm, '');
+const source = fs.readFileSync(path.join(__dirname, '../../public/ai-battle-royale/broadcast.js'), 'utf8').replace(/^export /gm,'')+'\n'+fs.readFileSync(path.join(__dirname, '../../public/ai-battle-royale/app.js'), 'utf8').replace(/^import .*;\n/gm, '');
 
 function view(tick = 100, overrides = {}) {
   return {schemaVersion: 1, matchId: 1, tick, time: tick / 20, phase: 'running', countdown: 0,
@@ -39,7 +39,10 @@ function browser(search = '?inspect=1', components = {}) {
     replaceChildren(...children) {this.children = children;}
     querySelector() {return this.children[0] || (this.children[0] = new Element('SPAN'));}
     focus() {}
-    getContext() {return new Proxy({}, {get(target, key) {return target[key] ?? (() => {});}, set(target, key, value) {target[key] = value; return true;}});}
+    getContext(kind) {
+      if(kind==='webgl2') return {getExtension(name) {return name==='WEBGL_debug_renderer_info'?{UNMASKED_RENDERER_WEBGL:1}:name==='WEBGL_lose_context'?{loseContext(){calls.probeReleases=(calls.probeReleases||0)+1;}}:null;},getParameter(){return components.rendererName||'Hardware test GPU';}};
+      return new Proxy({}, {get(target, key) {return target[key] ?? (() => {});}, set(target, key, value) {target[key] = value; return true;}});
+    }
     setPointerCapture() {}
   }
   const element = id => {if (!elements.has(id)) elements.set(id, new Element(id === 'arena' || id === 'minimap' ? 'CANVAS' : 'DIV')); return elements.get(id);};
@@ -54,7 +57,7 @@ function browser(search = '?inspect=1', components = {}) {
     dispose() {this.disposed = true;}
   }
   const context = vm.createContext({THREE: {...THREE, WebGLRenderer: Renderer}, window,
-    document: {getElementById: element, createElement: name => new Element(name.toUpperCase()), createTextNode: text => ({textContent: text}),
+    document: {fonts:components.fonts,getElementById: element, createElement: name => new Element(name.toUpperCase()), createTextNode: text => ({textContent: text}),
       querySelectorAll: () => cameras, querySelector: selector => element(selector)},
     innerWidth: 1280, innerHeight: 720, devicePixelRatio: 1, location: {search, reload() {calls.reloads++;}},
     matchMedia: () => ({matches: false}), URLSearchParams, AbortController, DOMException,
@@ -76,12 +79,56 @@ function browser(search = '?inspect=1', components = {}) {
   return {calls, errors, timers, rafs, requests, renderers, element, window, context,
     get state() {return context.testView.state;}, get inspection() {return window.royaleInspection;},
     setRenderError(error) {renderError = error;},
-    frame() {const entry = rafs.entries().next().value; assert.ok(entry, 'a frame is scheduled'); rafs.delete(entry[0]); now += 16; entry[1](now);},
+    frame(delta = 16) {const entry = rafs.entries().next().value; assert.ok(entry, 'a frame is scheduled'); rafs.delete(entry[0]); now += delta; entry[1](now);},
     timer(delay) {const entry = [...timers].find(([, value]) => value.delay === delay); assert.ok(entry, `a ${delay}ms timer is scheduled`); timers.delete(entry[0]); now += delay; entry[1].callback();},
     async respond(next, request = requests.find(entry => !entry.settled)) {assert.ok(request, 'a request is pending'); request.settled = true; request.resolve({ok: true, json: async () => next}); await settle();},
     async next(next) {this.timer(100); await this.respond(next);}, settle,
   };
 }
+
+test('software capability selects context attributes before the main WebGL renderer is created', () => {
+  const b=browser('?inspect=1',{rendererName:'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)'});
+  assert.equal(b.renderers[0].options.antialias,false,'software detection must happen before context creation');
+  assert.equal(b.element('low-quality').checked,true);
+  assert.equal(b.calls.probeReleases,1,'the throwaway capability context is released');
+  const high=browser('?inspect=1',{rendererName:'Apple M1'});
+  assert.equal(high.renderers[0].options.antialias,true,'hardware keeps high-tier antialiasing');
+});
+
+test('late initial font readiness cannot restart a disposed presentation',async()=>{
+ let ready;const promise=new Promise(resolve=>ready=resolve);
+ const b=browser('?inspect=1',{fonts:{load:()=>promise}});
+ assert.equal(b.renderers.length,0);b.window.emit('pagehide',{persisted:false});ready([]);await b.settle();
+ assert.equal(b.renderers.length,0);assert.equal(b.rafs.size,0);assert.equal(b.requests.length,0);
+});
+
+test('BFCache restoration and late initial font readiness start exactly one live presentation',async()=>{
+ let ready;const promise=new Promise(resolve=>ready=resolve);
+ const b=browser('?inspect=1',{fonts:{load:()=>promise}});
+ b.window.emit('pagehide',{persisted:true});b.window.emit('pageshow',{persisted:true});ready([]);await b.settle();
+ assert.equal(b.renderers.filter(renderer=>!renderer.disposed).length,1);assert.equal(b.rafs.size,1);assert.equal(b.requests.length,1);
+});
+
+test('integrated director brings an off-camera elimination into the broadcast without the old sixteen-second delay',async()=>{
+  const b=browser();await b.respond(view(100));b.frame();
+  const next=view(164);next.agents[1].kills=1;next.events=[{id:1,tick:164,kind:'elimination',actor:'b',target:'c',text:'b eliminated c',x:5,z:0}];
+  await b.next(next);
+  assert.equal(b.element('focus-name').textContent,'B');
+});
+
+test('motion receives the interpolated position and elapsed presentation time instead of raw snapshot jumps', async () => {
+  const poses=[];
+  const b=browser('?inspect=1',{createCombatant:()=>{const group=new THREE.Group();return{group,dispose(){},update(agent,dt,elapsed,position){poses.push({agent:agent.id,dt,elapsed,position:position?{x:position.x,z:position.z}:null});}};}});
+  await b.respond(view());b.frame();
+  const next=view(102);next.agents[0].z=.3;
+  await b.next(next);b.frame(25);
+  const a=poses.filter(p=>p.agent==='a').at(-1);
+  assert.ok(a.position,'the motion sample must be explicit');
+  assert.ok(Math.abs(a.position.z-.075)<1e-8,'the body moves through the interpolated path');
+  const before=a.elapsed;b.frame(220);
+  const after=poses.filter(p=>p.agent==='a').at(-1);
+  assert.ok(Math.abs(after.elapsed-before-.22)<1e-8,'presentation elapsed time must not slow to the old 50ms clamp');
+});
 
 test('phone director keeps its selected contender inside the narrow viewport during a nearby fight', async () => {
   const b=browser();b.context.innerWidth=390;b.context.innerHeight=844;b.window.emit('resize');
@@ -205,7 +252,7 @@ test('BFCache page restoration rebuilds a fresh view and rejects the old lifecyc
 });
 
 test('same-match host restart clears interpolation, effect/audio cursors and director timing', async () => {
-  const event = id => ({id, kind: 'shot', actor: 'a', target: 'b', x: 0, z: 0, text: ''});
+  const event = id => ({id,tick:id===70?900:10,kind:'shot',actor:'a',target:'b',x:0,z:0,text:'',shot:{weapon:'Pulse Rifle',origin:{x:0,y:1.8,z:0},aim:{x:5,y:1.5,z:0},end:{x:5,y:1.5,z:1},hit:false,nominalDamage:0}});
   const b = browser(); await b.respond(view(900, {events: [event(70)]})); b.frame();
   await b.next(view(10, {events: [event(1)]}));
   assert.equal(b.calls.builds, 2, 'tick rollback rebuilds actor animation state');
@@ -312,11 +359,11 @@ test('supplies navigation cannot trigger a healing or reload pose from descripti
   const runningPose = weapon.quaternion.clone();
   actor.update({...agent, action: 'running', intent: 'Recovering supplies'}, .016, 1);
   assert.ok(weapon.quaternion.angleTo(runningPose) < 1e-6, 'supply navigation retains the neutral running pose');
-  actor.update({...agent, action: 'healing', intent: 'Applying field medkit'}, .016, 1);
+  for(let frame=0;frame<12;frame++)actor.update({...agent, action: 'healing', intent: 'Applying field medkit'}, 1/60, 1+frame/60);
   assert.ok(weapon.quaternion.angleTo(runningPose) > .1, 'an authoritative healing action has a distinct pose');
-  actor.update({...agent, action: 'reloading', intent: ''}, .016, 1);
+  for(let frame=0;frame<12;frame++)actor.update({...agent, action: 'reloading', intent: ''}, 1/60, 1.2+frame/60);
   assert.ok(weapon.quaternion.angleTo(runningPose) > .1, 'an authoritative reload action has a distinct pose');
-  actor.update({...agent, action: 'running', intent: 'Moving toward reload supplies'}, .016, 1);
+  for(let frame=0;frame<48;frame++)actor.update({...agent, action: 'running', intent: 'Moving toward reload supplies'}, 1/60, 1.4+frame/60);
   assert.ok(weapon.quaternion.angleTo(runningPose) < 1e-6, 'descriptive reload intent cannot start a reload pose');
   actor.dispose();
 });

@@ -17,6 +17,12 @@ test('real 3D view loads, spectator controls work, and authority keeps advancing
   await page.waitForFunction(()=>window.royaleInspection?.metrics.frozen&&window.royaleInspection.metrics.triangles>10000&&window.royaleInspection.metrics.renderedMatch===window.royaleInspection.snapshot?.matchId);
   const before=await request.get('/royale/state').then(r=>r.json());
   expect(await page.evaluate(()=>window.royaleInspection.metrics.triangles)).toBeGreaterThan(10000);
+  const roster=await page.locator('.roster-panel').boundingBox(),focus=await page.locator('.focus-card').boundingBox();
+  expect(roster.y+roster.height).toBeLessThanOrEqual(focus.y-8);
+  await page.getByRole('button',{name:'STANDINGS',exact:true}).click();
+  await page.getByRole('button',{name:'SEASON',exact:true}).click();
+  await expect(page.locator('#standings-title')).toHaveText('SEASON 1');
+  await page.getByRole('button',{name:'Close standings',exact:true}).click();
   await page.getByRole('button',{name:'TACTICAL',exact:false}).click();
   await expect(page.locator('[data-camera="tactical"]')).toHaveAttribute('aria-pressed','true');
   const selected=await page.evaluate(()=>window.royaleInspection.snapshot.agents.filter(a=>a.alive).sort((a,b)=>b.hp-a.hp)[0].name);

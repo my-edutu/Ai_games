@@ -1,0 +1,90 @@
+[
+  {
+    "file": "/workspace/scratch/772ac78fb88b/reference-media/fortnite-ue51-shot1.jpg",
+    "url": "https://cdn2.unrealengine.com/fortnite-unreal-engine-5-1-screenshot-1-1920x1080-89e2d8f934ed.jpg",
+    "status": 200,
+    "bytes": 334174,
+    "content_type": "image/jpeg",
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "sha256": "577e823124bf5eceba4888fdb9ce4164e7ca2c74b0c3f615f0262524820fedcf",
+    "inspected_pixels": true,
+    "source_page": "https://www.fortnite.com/news/drop-into-the-next-generation-of-fortnite-battle-royale-powered-by-unreal-engine-5-1",
+    "media_kind": "Official visual showcase still",
+    "limitation": "No characters in inspected images, no HUD, no motion, capture settings/hardware unknown"
+  },
+  {
+    "file": "/workspace/scratch/772ac78fb88b/reference-media/fortnite-ue51-shot3.jpg",
+    "url": "https://cdn2.unrealengine.com/fortnite-unreal-engine-5-1-screenshot-3-1920x1080-e82bea6325ed.jpg",
+    "status": 200,
+    "bytes": 276484,
+    "content_type": "image/jpeg",
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "sha256": "91a8b83e69ba1dcbf40efba28951ccce724982491bf2c4316f64666d4e1ca4b1",
+    "inspected_pixels": true,
+    "source_page": "https://www.fortnite.com/news/drop-into-the-next-generation-of-fortnite-battle-royale-powered-by-unreal-engine-5-1",
+    "media_kind": "Official visual showcase still",
+    "limitation": "No characters in inspected images, no HUD, no motion, capture settings/hardware unknown"
+  },
+  {
+    "file": "/workspace/scratch/772ac78fb88b/reference-media/apex-strategic-combat.jpg",
+    "url": "https://gmedia.playstation.com/is/image/SIEPDC/apex-legends-key-features-01-ps4-en-02may22?wid=1920&fmt=jpeg&qlt=95",
+    "status": 200,
+    "bytes": 974494,
+    "content_type": "image/jpeg",
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "sha256": "cd900252128284b5373e437956b54c6517b15d53ebefde2e1cc601e9d0918ad9",
+    "inspected_pixels": true,
+    "source_page": "https://www.playstation.com/en-us/games/apex-legends/",
+    "media_kind": "Official promotional strategic-combat still",
+    "limitation": "Staged-looking no-HUD shot; exact capture pipeline unknown; useful for model/material detail, not gameplay or performance verdict"
+  },
+  {
+    "file": "/workspace/scratch/772ac78fb88b/reference-media/pubg-fpp-refresh.gif",
+    "url": "https://wstatic-prod-boc.krafton.com/pubg-legacy/2022/05/FPP-Refresh.gif",
+    "status": 200,
+    "bytes": 22197042,
+    "content_type": "image/gif",
+    "dimensions": {
+      "width": 600,
+      "height": 338
+    },
+    "sha256": "dceb6c9aa3d1b5aa0d07b74b7e96992fdae678e5a444327da78cff65413e7656",
+    "inspected_pixels": true,
+    "source_page": "https://pubg.com/en/news/1565",
+    "media_kind": "Official gameplay animation comparison GIF",
+    "frames": 300,
+    "duration_seconds": 30,
+    "frame_rate": 10,
+    "inspection_method": "12 samples across 30 seconds plus 12 contiguous source frames",
+    "limitation": "Composite legacy/refreshed views; feet mostly outside view; silent 600x338 at 10 fps; not a full match or enough for 60 fps foot-contact quality verdict"
+  },
+  {
+    "file": "/workspace/scratch/772ac78fb88b/reference-media/pubg-tpp-refresh.gif",
+    "url": "https://wstatic-prod-boc.krafton.com/pubg-legacy/2022/05/TPP-Refresh-1.gif",
+    "status": 200,
+    "bytes": 26116696,
+    "content_type": "image/gif",
+    "dimensions": {
+      "width": 600,
+      "height": 338
+    },
+    "sha256": "8b42fc2bcd4b66ebf40ff2a537b0e5280ae873f749360ff39be7c168662ff8d6",
+    "inspected_pixels": true,
+    "source_page": "https://pubg.com/en/news/1565",
+    "media_kind": "Official gameplay animation comparison GIF",
+    "frames": 300,
+    "duration_seconds": 30,
+    "frame_rate": 10,
+    "inspection_method": "12 samples across 30 seconds plus 12 contiguous source frames",
+    "limitation": "Composite legacy/refreshed views; feet mostly outside view; silent 600x338 at 10 fps; not a full match or enough for 60 fps foot-contact quality verdict"
+  }
+]

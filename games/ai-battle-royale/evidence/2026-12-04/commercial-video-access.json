@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.youtube.com/watch?v=vH9x0bGRKRw",
+    "status": "LOGIN_REQUIRED",
+    "reason": "Sign in to confirm you are not a bot",
+    "action": "Stopped; no bypass attempted"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=gWkx6u3nQfM",
+    "status": "OK metadata",
+    "title": "ALGS MSP Finals Final Circles (Ft. VKG, ROC, NIP, Gen.G, Wolves) | ALGS Midseason Playoffs",
+    "limitation": "No direct media URLs exposed in public player response; no playback/download completed"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=JW-KIbV9PRU",
+    "status": "OK metadata",
+    "title": "Fortnite Chapter 4 Season 1 Cinematic Trailer",
+    "limitation": "CINEMATIC trailer, do not label gameplay or use as real-time gameplay comparator"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=g6XEcYuX7Ag",
+    "status": "OK metadata",
+    "title": "Call of Duty: Warzone | Official Verdansk 2025 Map Flythrough",
+    "limitation": "No direct media URLs exposed in public player response; no playback/download completed"
+  }
+]

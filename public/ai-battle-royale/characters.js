@@ -464,8 +464,6 @@ export function createCombatant(THREE, agent) {
     [accent,panel([[-.105,-.028],[.11,-.028],[.11,.023],[-.075,.04],[-.105,.025]],.012,.003),[-.078,.028,.23],[0,-Math.PI/2,0]],
     [trim,cube(.018,.047,.068),[.08,.026,.23]],
     [rubber,cube(.075,.18,.095),[0,-.14,.115],[.20,0,0]],
-    [dark,cube(.083,.19,.12),[0,-.135,.315],[-.13,0,0]],
-    [armor,cube(.094,.025,.125),[0,-.23,.327],[-.13,0,0]],
     [trim,cord([[.042,-.072,.13],[.044,-.075,.213],[.044,-.153,.211],[.042,-.177,.157]],.008,12,5)],
     [rubber,cube(.105,.10,Math.hypot(stockX,.20)),[stockX/2,.015,.055],[0,stockAngle,0]],
     [armor,cube(.108,.036,.18),[stockX*.45,.082,.055],[0,stockAngle,0]],
@@ -483,8 +481,6 @@ export function createCombatant(THREE, agent) {
     [accent,cube(.018,.075,.18),[.095,.02,.18]],
     // Sculpted pistol grip and separate magazine identify the firing-hand location.
     [dark,cube(.075,.18,.095),[0,-.14,.115],[.20,0,0]],
-    [dark,cube(.095,.21,.13),[0,-.16,.29],[-.18,0,0]],
-    [trim,cube(.1,.03,.14),[0,-.265,.31]],
     [dark,cube(.095,.025,.14),[0,-.10,.17]],
     [dark,cube(.025,.10,.025),[.04,-.155,.21]],
     // Angled cheek stock terminates against the inner firing shoulder, not in space.
@@ -502,6 +498,24 @@ export function createCombatant(THREE, agent) {
   ];
   for(let i=0;i<4;i++)weaponPieces.push([rubber,cube(.012,.022,.026),[ember?-.079:-.104,.033,.412+i*.052]],[trim,cube(ember?.08:.11,.008,.011),[0,-.057,.412+i*.052]]);
   const weapon=part(torso,'weapon',[weaponX,weaponY,weaponZ],weaponPieces);
+  const magazineSeat=new THREE.Vector3(0,ember?-.135:-.16,ember?.315:.29);
+  const magazine=part(weapon,'magazine',magazineSeat.toArray(),ember?[
+    [dark,cube(.083,.19,.12),[0,0,0],[-.13,0,0]],
+    [armor,cube(.094,.025,.125),[0,-.095,.012],[-.13,0,0]],
+  ]:[
+    [dark,cube(.095,.21,.13),[0,0,0],[-.18,0,0]],
+    [trim,cube(.1,.03,.14),[0,-.105,.02]],
+  ]);
+  const magazineContact=new THREE.Object3D();magazineContact.name='magazine-contact';magazineContact.position.set(.055,-.035,.015);magazine.add(magazineContact);
+  const medical=part(torso,'field-medkit',[.17,.055,.38],[
+    [jacket,cube(.16,.22,.075)],
+    [dark,cube(.18,.035,.08),[0,-.09,0]],
+    [glow,cube(.095,.022,.009),[0,.015,.043]],
+    [glow,cube(.022,.095,.009),[0,.015,.043]],
+    [accent,cube(.12,.014,.009),[0,.082,.043]],
+  ]);
+  medical.visible=false;
+  const medicalContact=new THREE.Object3D();medicalContact.name='medical-contact';medicalContact.position.set(.055,-.075,.005);medical.add(medicalContact);
   const barrel = part(weapon,'barrel',[0,.035,.67],[[dark,taper(.035,.035,1),[0,0,.5],[Math.PI/2,0,0]],[trim,taper(.045,.045,.09),[0,0,.83],[Math.PI/2,0,0]],[dark,taper(.055,.055,.15),[0,0,.99],[Math.PI/2,0,0]]]);
   const scope = part(weapon,'scope',[0,.22,.24],[[dark,taper(.052,.052,.25),[0,0,0],[Math.PI/2,0,0]],[visor,taper(.04,.04,.008),[0,0,-.13],[Math.PI/2,0,0]]]);
   const grip = new THREE.Object3D();grip.name='firing-grip';grip.position.set(ember?-.055:.015,ember?-.20:-.11,ember?.10:.115);weapon.add(grip);
@@ -523,9 +537,97 @@ export function createCombatant(THREE, agent) {
   group.userData.archetype=role;
   // Host may set these presentation preferences without editing a snapshot.
   group.userData.reducedMotion=false; group.userData.reducedFlash=false;
-  let prevX=agent.x, prevZ=agent.z, lastFire=agent.fireTick, lastHit=agent.hitTick;
-  let gait=hash%30, velocity=0, recoil=0, hit=0, death=agent.alive===false?1:0;
+  let lastFire=agent.fireTick, lastHit=agent.hitTick;
+  let gait=0, velocity=0, recoil=0, hit=0, death=agent.alive===false?1:0,terminalHeight=null;
+  let lastAction=String(agent.action||''),actionAge=0,reloadBlend=0,healBlend=0;
   const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
+  const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+  const smooth=t=>t*t*(3-2*t);
+  const feet=legs.map(({boot,side},i)=>{
+    let sole=0;
+    boot.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();sole=Math.max(sole,-o.geometry.boundingBox.min.y);}});
+    return {side,sole:sole+.012,world:new THREE.Vector3(),anchor:new THREE.Vector3(),start:new THREE.Vector3(),end:new THREE.Vector3(),yaw:0,startYaw:0,
+      planted:true,swingStart:0,lastPhase:0,settling:0,neutralZ:i===0?-.08:.08};
+  });
+  const locomotion={x:agent.x,z:agent.z,yaw:Number.isFinite(agent.yaw)?agent.yaw:0,phase:0,speed:0,turn:0,dirX:0,dirZ:1,ready:false,wasMoving:false};
+  const predicted=new THREE.Vector3();
+  function footPoint(foot,x,z,yaw,lead=0,dirX=0,dirZ=1) {
+    const lateral=foot.side*.235*build;
+    return predicted.set(x+Math.cos(yaw)*lateral+dirX*lead,foot.sole,z-Math.sin(yaw)*lateral+dirZ*lead);
+  }
+  function resetFeet(x,z,yaw) {
+    locomotion.x=x;locomotion.z=z;locomotion.yaw=yaw;locomotion.phase=0;locomotion.speed=0;locomotion.turn=0;
+    locomotion.dirX=Math.sin(yaw);locomotion.dirZ=Math.cos(yaw);locomotion.ready=true;locomotion.wasMoving=false;
+    for(const foot of feet){
+      foot.world.copy(footPoint(foot,x,z,yaw,foot.neutralZ,locomotion.dirX,locomotion.dirZ));foot.anchor.copy(foot.world);
+      foot.start.copy(foot.world);foot.end.copy(foot.world);foot.yaw=yaw;foot.startYaw=yaw;foot.planted=true;foot.settling=0;foot.lastPhase=0;
+    }
+  }
+  function advanceFeet(position,yaw,frameDelta,alive) {
+    const x=position.x,z=position.z,dx=x-locomotion.x,dz=z-locomotion.z,travel=Math.hypot(dx,dz),turn=angleDelta(locomotion.yaw,yaw);
+    // A discontinuity is a new pose sample, never an instruction to sprint through
+    // a wall. Normal dropped frames up to 400ms use the same bounded substeps.
+    if(!locomotion.ready||frameDelta>.4||travel>Math.max(.8,frameDelta*9)||frameDelta<=0){resetFeet(x,z,yaw);return;}
+    const count=Math.max(1,Math.ceil(frameDelta*120)),dt=frameDelta/count,speed=alive?Math.min(8,travel/frameDelta):0;
+    const turning=alive?Math.abs(turn)/frameDelta:0,moving=speed>.05||turning>.08;
+    const fromX=locomotion.x,fromZ=locomotion.z,fromYaw=locomotion.yaw;
+    const dirX=travel>.0001?dx/travel:Math.sin(yaw),dirZ=travel>.0001?dz/travel:Math.cos(yaw);
+    // One stride covers a measured distance. Faster travel lengthens the stride;
+    // the stance fraction falls for a run, so the support leg stays within reach.
+    const stride=speed>.05?1.45+Math.min(speed,6)*.14:.85;
+    const stance=speed>.05?Math.max(.31,.62-speed*.055):.56;
+    const lead=speed>.05?stride*stance*.48:0;
+    const lift=speed>.05?.10+Math.min(speed,6)*.019:.10;
+    if(moving&&!locomotion.wasMoving){
+      // A stationary foot starts under the pelvis, midway through support. It
+      // must lift before the full-speed authority carries the hip out of reach.
+      locomotion.phase=stance*.5;
+      feet.forEach((foot,index)=>{foot.lastPhase=(locomotion.phase+index*.5)%1;});
+    }
+    for(let step=1;step<=count;step++){
+      const u=step/count,px=fromX+dx*u,pz=fromZ+dz*u,heading=fromYaw+turn*u;
+      locomotion.speed=damp(locomotion.speed,speed,10,dt);locomotion.turn=damp(locomotion.turn,turn/frameDelta,12,dt);
+      if(moving){
+        locomotion.phase+=(travel/count+Math.abs(turn/count)*.55)/stride;
+        locomotion.dirX=dirX;locomotion.dirZ=dirZ;
+      }
+      feet.forEach((foot,index)=>{
+        const phase=(locomotion.phase+index*.5)%1;
+        if(!moving){
+          if(!foot.planted){
+            if(!foot.settling){foot.start.copy(foot.world);foot.end.copy(footPoint(foot,px,pz,heading,foot.neutralZ,Math.sin(heading),Math.cos(heading)));foot.settling=.0001;}
+            foot.settling=Math.min(.18,foot.settling+dt);const settle=smooth(foot.settling/.18);
+            foot.world.lerpVectors(foot.start,foot.end,settle);foot.yaw+=angleDelta(foot.yaw,heading)*(1-Math.exp(-dt*15));
+            if(foot.settling>=.18){foot.planted=true;foot.anchor.copy(foot.world);foot.yaw=heading;foot.settling=0;}
+          }else foot.world.copy(foot.anchor);
+          foot.lastPhase=phase;return;
+        }
+        foot.settling=0;
+        if(phase<stance){
+          if(!foot.planted||phase<foot.lastPhase){
+            // Recover the touchdown boundary inside this substep. The anchor is
+            // independent of whether the renderer delivered 30 or 60 frames.
+            const afterLanding=phase*stride;
+            foot.anchor.copy(footPoint(foot,px-dirX*afterLanding,pz-dirZ*afterLanding,heading,lead,dirX,dirZ));
+            foot.planted=true;foot.yaw=heading;
+          }
+          foot.world.copy(foot.anchor);
+        }else{
+          const progress=(phase-stance)/(1-stance);
+          if(foot.planted){
+            foot.start.copy(foot.world);foot.startYaw=foot.yaw;foot.swingStart=foot.lastPhase<stance?0:progress;foot.planted=false;
+          }
+          foot.end.copy(footPoint(foot,px,pz,heading,(1-phase)*stride+lead,dirX,dirZ));
+          const p=Math.max(0,Math.min(1,(progress-foot.swingStart)/Math.max(.001,1-foot.swingStart)));
+          foot.world.lerpVectors(foot.start,foot.end,smooth(p));foot.world.y=foot.sole+Math.sin(Math.PI*p)*lift;
+          foot.yaw=foot.startYaw+angleDelta(foot.startYaw,heading)*smooth(p);
+        }
+        foot.lastPhase=phase;
+      });
+      if(!moving&&feet.every(foot=>foot.planted))locomotion.phase=0;
+    }
+    locomotion.x=x;locomotion.z=z;locomotion.yaw=yaw;locomotion.wasMoving=moving;
+  }
   const down=new THREE.Vector3(0,-1,0), direction=new THREE.Vector3(), pole=new THREE.Vector3(), middle=new THREE.Vector3();
   const delta=new THREE.Vector3(), target=new THREE.Vector3(), secondDirection=new THREE.Vector3();
   function solve(upper,lower,origin,end,poleHint,lengthA,lengthB){
@@ -537,18 +639,26 @@ export function createCombatant(THREE, agent) {
     upper.position.copy(origin);delta.subVectors(middle,origin).normalize();upper.quaternion.setFromUnitVectors(down,delta);
     lower.position.copy(middle);secondDirection.subVectors(end,middle).normalize();lower.quaternion.setFromUnitVectors(down,secondDirection);
   }
-  const armPole=new THREE.Vector3(),legPole=new THREE.Vector3(0,0,1);
-  function update(a,dt,elapsed) {
-    dt=Math.min(.1,Math.max(0,Number.isFinite(dt)?dt:0)); elapsed=Number.isFinite(elapsed)?elapsed:0;
+  const armPole=new THREE.Vector3(),legPole=new THREE.Vector3(0,0,1),inverseRig=new THREE.Quaternion(),footRotation=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),deadFoot=new THREE.Vector3(),bodyBounds=new THREE.Box3();
+  function update(a,dt,elapsed,presentationPosition) {
+    const frameDelta=Math.max(0,Number.isFinite(dt)?dt:0);
+    dt=Math.min(1,frameDelta); elapsed=Number.isFinite(elapsed)?elapsed:0;
     const motion=group.userData.reducedMotion?.35:1;
-    const distance=Math.hypot(a.x-prevX,a.z-prevZ); prevX=a.x; prevZ=a.z;
-    velocity=damp(velocity,Math.min(8,distance/Math.max(dt,.001)),10,dt);
+    const position=presentationPosition||a,yaw=presentationPosition?group.rotation.y:(Number.isFinite(a.yaw)?a.yaw:group.rotation.y);
+    advanceFeet(position,yaw,frameDelta,a.alive!==false);
+    velocity=locomotion.speed;
     const moving=Math.min(1,velocity/3.4)*(a.alive===false?0:1);
-    gait+=dt*(6+velocity*1.55);
-    if(a.fireTick!==lastFire){ if(a.fireTick>=0) recoil=1; lastFire=a.fireTick; }
-    if(a.hitTick!==lastHit){ if(a.hitTick>=0) hit=1; lastHit=a.hitTick; }
+    gait=locomotion.phase*Math.PI*2;
+    // The preceding frame interval ages feedback that was already displayed.
+    // It cannot age a newly observed event: this rig has no snapshot tick clock.
+    // Initial ticks are primed at construction; monotonic cursors prevent old or
+    // repeated snapshots from replaying impulses after they have decayed.
     recoil=Math.max(0,recoil-dt*9); hit=Math.max(0,hit-dt*5);
+    if(Number.isInteger(a.fireTick)&&a.fireTick>lastFire){ if(a.fireTick>=0)recoil=1;lastFire=a.fireTick; }
+    if(Number.isInteger(a.hitTick)&&a.hitTick>lastHit){ if(a.hitTick>=0)hit=1;lastHit=a.hitTick; }
     death=damp(death,a.alive===false?1:0,7,dt);
+    if(death>.999)death=1;
+    if(a.alive!==false)terminalHeight=null;
     const weaponType=String(a.weapon||'').toLowerCase();
     const longshot=/longshot|snip/.test(weaponType), scatter=/scatter|shotgun|cannon/.test(weaponType), smg=/smg/.test(weaponType);
     gunLength=longshot?.58:scatter?.20:smg?.14:.32;
@@ -557,39 +667,66 @@ export function createCombatant(THREE, agent) {
     const state=`${a.action||''} ${a.intent||''}`.toLowerCase();
     // Descriptive intent such as "Recovering supplies" is navigation, not a timed action.
     const healing=a.action==='healing', reload=a.action==='reloading';
+    if(a.action!==lastAction){lastAction=a.action;actionAge=0;}else actionAge+=dt;
+    reloadBlend=damp(reloadBlend,reload?1:0,14,dt);healBlend=damp(healBlend,healing?1:0,14,dt);
+    if(!reload&&reloadBlend<.001)reloadBlend=0;if(!healing&&healBlend<.001)healBlend=0;
     const aiming=/attack|shoot|fire|engage|aim|combat/.test(state)||recoil>0;
     const breath=Math.sin(elapsed*2.8+(hash%8))*.012;
-    rig.position.y=1.16+Math.abs(Math.sin(gait))*moving*.025*motion-death*.88;
-    rig.rotation.set(-moving*.055*motion,0,death*1.47);
+    rig.position.y=1.16-moving*.035+Math.sin(gait*2)*moving*.022*motion-death*.88;
+    rig.rotation.set(-moving*.045*motion-death*.09,0,Math.max(-.075,Math.min(.075,locomotion.turn*velocity*.006))*motion+death*1.47);
     pelvis.rotation.y=Math.sin(gait)*moving*.045*motion;
-    torso.rotation.set(.025-recoil*.055*motion+hit*.06*motion,.08+Math.sin(gait)*moving*.045*motion,Math.sin(gait)*moving*.025*motion);
+    torso.rotation.set(.025-recoil*.055*motion+hit*.06*motion,.08-Math.sin(gait)*moving*.035*motion,Math.sin(gait)*moving*.018*motion);
     torso.position.y=.42+breath*(1-death);
-    head.rotation.set(healing?.20:.035+breath*.6,aiming?0:Math.sin(elapsed*.75+hash)*.08,hit*.07*motion);
+    head.rotation.set((healing?.20:.035+breath*.6)*(1-death)+death*.10,aiming?0:Math.sin(elapsed*.75+hash)*.08*(1-death),hit*.07*motion);
+    inverseRig.copy(rig.quaternion).invert();
     legs.forEach(({leg,knee,boot,side,hip},i)=>{
-      const phase=gait+i*Math.PI,swing=Math.sin(phase), lift=Math.max(0,Math.cos(phase))*moving*.19*motion;
-      target.set(side*(.235*build),.15-rig.position.y+lift,(i===0?-.16:.22)*(1-moving)+swing*.29*moving*motion);
-      solve(leg,knee,hip,target,legPole,.53,.50);
-      boot.position.copy(target);boot.rotation.set(-Math.max(0,-swing)*moving*.12,side*.12,0);
+      const foot=feet[i],dx=foot.world.x-position.x,dz=foot.world.z-position.z;
+      target.set(Math.cos(yaw)*dx-Math.sin(yaw)*dz,foot.world.y-rig.position.y,Math.sin(yaw)*dx+Math.cos(yaw)*dz);
       contacts[i].position.x=target.x;contacts[i].position.z=target.z+.05;
-      contacts[i].scale.setScalar(1-lift*.9);contacts[i].visible=death<.5;
+      target.applyQuaternion(inverseRig);deadFoot.set(side*.23,-.83,i===0?.20:-.10);target.lerp(deadFoot,death);
+      solve(leg,knee,hip,target,legPole,.53,.50);
+      boot.position.copy(target);footRotation.setFromAxisAngle(up,angleDelta(yaw,foot.yaw)+side*.10);
+      boot.quaternion.copy(inverseRig).multiply(footRotation);
+      if(death>.001){footRotation.setFromAxisAngle(up,side*.10);boot.quaternion.slerp(footRotation,death);boot.rotation.x+=death*.08;}
+      const lift=Math.max(0,foot.world.y-foot.sole);contacts[i].scale.setScalar(1-lift*.9);contacts[i].visible=death<.5;
     });
-    weapon.position.set(weaponX,weaponY-recoil*.009,weaponZ-recoil*.035);
-    weapon.rotation.set(reload?-.20:healing?.60:recoil*.025,healing?-.30:0,reload?-.20:0);
+    const reloadDuration=longshot?3:scatter?2.6:smg?1.8:2.2,reloadProgress=Math.min(1,actionAge/reloadDuration);
+    const withdrawal=reload?reloadProgress<.16?0:reloadProgress<.48?smooth((reloadProgress-.16)/.32):reloadProgress<.58?1:reloadProgress<.85?1-smooth((reloadProgress-.58)/.27):0:0;
+    magazine.position.copy(magazineSeat);magazine.position.x+=withdrawal*.12;magazine.position.y-=withdrawal*.30;magazine.position.z-=withdrawal*.10;magazine.updateMatrix();
+    medical.visible=a.alive!==false&&healBlend>.025;medical.updateMatrix();
+    weapon.position.set(weaponX,weaponY-recoil*.009-death*.30,weaponZ-recoil*.035+death*.08);
+    weapon.rotation.set(-reloadBlend*.20+healBlend*.60+recoil*.025+death*.24,-healBlend*.30+death*.16,-reloadBlend*.20-death*.12);
     weapon.updateMatrix();
     arms.forEach(({arm,elbow,hand,side,shoulder},i)=>{
-      target.copy(i===0?grip.position:foregrip.position).applyMatrix4(weapon.matrix);
-      if(reload&&i===1){target.y-=.13+Math.sin(elapsed*10)*.06*motion;target.z-=.08;}
-      if(healing&&i===1)target.set(.02,-.10,.30);
+      target.copy(i===0?grip.position:foregrip.position);
+      if(i===1&&reload){
+        const handBlend=reloadProgress<.15?smooth(reloadProgress/.15):reloadProgress>.86?1-smooth((reloadProgress-.86)/.14):1;
+        secondDirection.copy(magazineContact.position).applyMatrix4(magazine.matrix);target.lerp(secondDirection,handBlend);
+      }
+      target.applyMatrix4(weapon.matrix);
+      if(i===1&&healBlend>.001){secondDirection.copy(medicalContact.position).applyMatrix4(medical.matrix);target.lerp(secondDirection,healBlend);}
       const reach=heavy?1.16:1.025;arm.scale.y=reach;elbow.scale.y=reach;
       armPole.set(i===0?-.85:.25,-1,i===0?-.18:.08);solve(arm,elbow,shoulder,target,armPole,.44*reach,.43*reach);
       hand.position.copy(target);hand.quaternion.copy(weapon.quaternion);
       if(!ember){hand.rotateX(i===0?.10:-1.55);hand.rotateZ(i===0?-.08:.35);}
     });
-    weapon.visible=death<.95;
+    weapon.visible=true;
     flash.visible=recoil>.48&&a.alive!==false&&!group.userData.reducedFlash;
     flash.scale.setScalar(.7+recoil*.4); flash.rotation.z=elapsed*25;
     glow.emissiveIntensity=.7+((healing||reload)?Math.sin(elapsed*7)*.35:0);
     plate.emissive.setHex(hit>0?0x843b25:0); plate.emissiveIntensity=hit*.45;
+    if(death>.001){
+      // The terminal pose is supported by the actual articulated mesh envelope,
+      // including its equipment. It does not sink through the y=0 play surface.
+      // Precise vertices avoid raising a body on an empty corner of a rotated
+      // part's bounding box. The settled support height is then cached.
+      if(death===1&&terminalHeight!==null)rig.position.y=terminalHeight;
+      else{
+        group.updateMatrixWorld(true);bodyBounds.setFromObject(rig,true);
+        rig.position.y+=Math.max(0,.012-bodyBounds.min.y);
+        if(death===1)terminalHeight=rig.position.y;
+      }
+    }
   }
   update(agent,0,0);
   return { group, update, dispose(){ resources.forEach(r=>r.dispose()); resources.clear(); group.removeFromParent(); } };

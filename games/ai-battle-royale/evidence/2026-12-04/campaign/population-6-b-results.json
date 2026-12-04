@@ -1,0 +1,798 @@
+{
+  "name": "population-6-b",
+  "seed": "independent-population-6-b-20261204",
+  "config": {
+    "agentCount": 6,
+    "matchTicks": 3600,
+    "intermissionTicks": 160
+  },
+  "observationStrideTicks": 1,
+  "outcomes": [
+    {
+      "case": "population-6-b",
+      "matchId": 1,
+      "tick": 3208,
+      "seconds": 160.4,
+      "winner": "cove",
+      "authorityChecksum": "223e4689",
+      "competitionChecksum": "081777da",
+      "entries": [
+        {
+          "id": "cove",
+          "kills": 3,
+          "placement": 1
+        },
+        {
+          "id": "kestrel",
+          "kills": 1,
+          "placement": 3
+        },
+        {
+          "id": "lux",
+          "kills": 0,
+          "placement": 6
+        },
+        {
+          "id": "nyx",
+          "kills": 0,
+          "placement": 4
+        },
+        {
+          "id": "rivet",
+          "kills": 1,
+          "placement": 2
+        },
+        {
+          "id": "sol",
+          "kills": 0,
+          "placement": 5
+        }
+      ],
+      "eliminations": [
+        {
+          "id": 138,
+          "tick": 400,
+          "actor": "kestrel",
+          "target": "lux"
+        },
+        {
+          "id": 278,
+          "tick": 961,
+          "actor": "rivet",
+          "target": "sol"
+        },
+        {
+          "id": 461,
+          "tick": 1832,
+          "actor": "cove",
+          "target": "nyx"
+        },
+        {
+          "id": 483,
+          "tick": 1968,
+          "actor": "cove",
+          "target": "kestrel"
+        },
+        {
+          "id": 629,
+          "tick": 3208,
+          "actor": "cove",
+          "target": "rivet"
+        }
+      ],
+      "eventKinds": {
+        "deployment": 1,
+        "start": 1,
+        "shot": 562,
+        "loot": 8,
+        "reload": 36,
+        "elimination": 5,
+        "heal": 11,
+        "storm": 5,
+        "result": 1
+      },
+      "livingStrategyTicks": {
+        "sol": {
+          "personality": "aggressive",
+          "livingTicks": 961,
+          "strategies": {
+            "deploy": 60,
+            "engage": 168,
+            "reposition": 368,
+            "scavenge": 120,
+            "rotate": 8,
+            "track": 40,
+            "reload": 88,
+            "heal": 64,
+            "evade": 45
+          },
+          "actions": {
+            "idle": 60,
+            "firing": 62,
+            "running": 580,
+            "aiming": 107,
+            "reloading": 88,
+            "healing": 64
+          }
+        },
+        "nyx": {
+          "personality": "cautious",
+          "livingTicks": 1832,
+          "strategies": {
+            "deploy": 60,
+            "scavenge": 272,
+            "engage": 208,
+            "reposition": 16,
+            "evade": 760,
+            "reload": 312,
+            "rotate": 96,
+            "heal": 108
+          },
+          "actions": {
+            "idle": 60,
+            "running": 1194,
+            "firing": 37,
+            "aiming": 121,
+            "reloading": 312,
+            "healing": 108
+          }
+        },
+        "cove": {
+          "personality": "opportunistic",
+          "livingTicks": 3208,
+          "strategies": {
+            "deploy": 60,
+            "engage": 72,
+            "reposition": 1080,
+            "track": 128,
+            "evade": 248,
+            "reload": 660,
+            "rotate": 432,
+            "scavenge": 336,
+            "heal": 192
+          },
+          "actions": {
+            "idle": 60,
+            "firing": 59,
+            "running": 2235,
+            "reloading": 660,
+            "aiming": 2,
+            "healing": 192
+          }
+        },
+        "rivet": {
+          "personality": "defensive",
+          "livingTicks": 3208,
+          "strategies": {
+            "deploy": 60,
+            "engage": 424,
+            "scavenge": 624,
+            "hold": 720,
+            "evade": 528,
+            "reload": 316,
+            "explore": 136,
+            "reposition": 64,
+            "heal": 128,
+            "rotate": 208
+          },
+          "actions": {
+            "idle": 60,
+            "running": 1805,
+            "firing": 324,
+            "aiming": 575,
+            "reloading": 316,
+            "healing": 128
+          }
+        },
+        "lux": {
+          "personality": "exploratory",
+          "livingTicks": 400,
+          "strategies": {
+            "deploy": 60,
+            "scavenge": 64,
+            "engage": 40,
+            "evade": 192,
+            "reload": 44
+          },
+          "actions": {
+            "idle": 60,
+            "firing": 34,
+            "running": 226,
+            "aiming": 36,
+            "reloading": 44
+          }
+        },
+        "kestrel": {
+          "personality": "aggressive",
+          "livingTicks": 1968,
+          "strategies": {
+            "deploy": 60,
+            "engage": 824,
+            "reposition": 96,
+            "reload": 364,
+            "evade": 200,
+            "heal": 192,
+            "scavenge": 160,
+            "rotate": 72
+          },
+          "actions": {
+            "idle": 60,
+            "running": 1223,
+            "firing": 45,
+            "reloading": 364,
+            "aiming": 84,
+            "healing": 192
+          }
+        }
+      },
+      "memory": {
+        "rss": 249225216,
+        "heapTotal": 180293632,
+        "heapUsed": 92532896,
+        "external": 6823369,
+        "arrayBuffers": 2894595
+      }
+    }
+  ],
+  "coverageGaps": 0,
+  "restoreChecks": [],
+  "memorySamples": [
+    {
+      "step": 0,
+      "rss": 248832000,
+      "heapTotal": 180150272,
+      "heapUsed": 85718536,
+      "external": 6823369,
+      "arrayBuffers": 2894595
+    },
+    {
+      "step": 1000,
+      "matchId": 1,
+      "tick": 1000,
+      "rss": 248389632,
+      "heapTotal": 179769344,
+      "heapUsed": 56206496,
+      "external": 6823369,
+      "arrayBuffers": 2894595
+    },
+    {
+      "step": 2000,
+      "matchId": 1,
+      "tick": 2000,
+      "rss": 249225216,
+      "heapTotal": 180031488,
+      "heapUsed": 72902000,
+      "external": 6823369,
+      "arrayBuffers": 2894595
+    },
+    {
+      "step": 3000,
+      "matchId": 1,
+      "tick": 3000,
+      "rss": 249225216,
+      "heapTotal": 180293632,
+      "heapUsed": 105795256,
+      "external": 6823369,
+      "arrayBuffers": 2894595
+    }
+  ],
+  "maxLedgerCheckpointBytes": 4394,
+  "maximumCollections": {
+    "careers": 6,
+    "rivalries": 5,
+    "recentMatches": 1,
+    "recentChampionships": 0,
+    "championshipRounds": 1,
+    "seasonChampionships": 0
+  },
+  "independentChecks": 1,
+  "steps": 3208,
+  "elapsedWallSeconds": 6.56239898,
+  "cpuUsageMicroseconds": {
+    "user": 6426073,
+    "system": 29615
+  },
+  "finalMemory": {
+    "rss": 249888768,
+    "heapTotal": 180756480,
+    "heapUsed": 104359936,
+    "external": 6823369,
+    "arrayBuffers": 2894595
+  },
+  "finalCompetition": {
+    "schemaVersion": 1,
+    "recordedMatches": 1,
+    "rankedMatches": 1,
+    "scoring": {
+      "elimination": 1,
+      "placements": [
+        6,
+        3,
+        1
+      ],
+      "matchesPerChampionship": 6,
+      "championshipsPerSeason": 4
+    },
+    "observation": {
+      "matchId": 1,
+      "tick": 3208,
+      "checksum": "223e4689",
+      "complete": true,
+      "issues": [],
+      "firstObservedMatchId": 1,
+      "missingMatches": 0,
+      "unfinishedMatches": 0
+    },
+    "careers": [
+      {
+        "id": "cove",
+        "name": "COVE MARIN",
+        "archetype": "support",
+        "color": "#44d8c5",
+        "appearances": 1,
+        "wins": 1,
+        "eliminations": 3,
+        "topThree": 1,
+        "placements": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 1,
+        "bestWinStreak": 1,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "kestrel",
+        "name": "KESTREL VOSS",
+        "archetype": "vanguard",
+        "color": "#b5ef42",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 1,
+        "topThree": 1,
+        "placements": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "lux",
+        "name": "LUX ARDEN",
+        "archetype": "recon",
+        "color": "#f5f5dc",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "nyx",
+        "name": "NYX VALE",
+        "archetype": "recon",
+        "color": "#ae8dff",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "rivet",
+        "name": "RIVET KNOX",
+        "archetype": "heavy",
+        "color": "#ffc66b",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 1,
+        "topThree": 1,
+        "placements": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "sol",
+        "name": "SOL REYES",
+        "archetype": "vanguard",
+        "color": "#ff704b",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      }
+    ],
+    "championship": {
+      "id": 1,
+      "seasonId": 1,
+      "matchNumber": 1,
+      "matchesCompleted": 1,
+      "status": "active",
+      "standings": [
+        {
+          "id": "cove",
+          "name": "COVE MARIN",
+          "rank": 1,
+          "points": 9,
+          "placementPoints": 6,
+          "eliminations": 3,
+          "wins": 1,
+          "appearances": 1
+        },
+        {
+          "id": "rivet",
+          "name": "RIVET KNOX",
+          "rank": 2,
+          "points": 4,
+          "placementPoints": 3,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "kestrel",
+          "name": "KESTREL VOSS",
+          "rank": 3,
+          "points": 2,
+          "placementPoints": 1,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "lux",
+          "name": "LUX ARDEN",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        }
+      ],
+      "championIds": []
+    },
+    "season": {
+      "id": 1,
+      "championshipNumber": 1,
+      "championshipsCompleted": 0,
+      "matchesCompleted": 1,
+      "status": "active",
+      "standings": [
+        {
+          "id": "cove",
+          "name": "COVE MARIN",
+          "rank": 1,
+          "points": 9,
+          "placementPoints": 6,
+          "eliminations": 3,
+          "wins": 1,
+          "appearances": 1
+        },
+        {
+          "id": "rivet",
+          "name": "RIVET KNOX",
+          "rank": 2,
+          "points": 4,
+          "placementPoints": 3,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "kestrel",
+          "name": "KESTREL VOSS",
+          "rank": 3,
+          "points": 2,
+          "placementPoints": 1,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "lux",
+          "name": "LUX ARDEN",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 4,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        }
+      ],
+      "championIds": []
+    },
+    "recentMatches": [
+      {
+        "matchId": 1,
+        "tick": 3208,
+        "winner": "cove",
+        "complete": true,
+        "issues": [],
+        "entries": [
+          {
+            "id": "cove",
+            "placement": 1,
+            "kills": 3
+          },
+          {
+            "id": "kestrel",
+            "placement": 3,
+            "kills": 1
+          },
+          {
+            "id": "lux",
+            "placement": 6,
+            "kills": 0
+          },
+          {
+            "id": "nyx",
+            "placement": 4,
+            "kills": 0
+          },
+          {
+            "id": "rivet",
+            "placement": 2,
+            "kills": 1
+          },
+          {
+            "id": "sol",
+            "placement": 5,
+            "kills": 0
+          }
+        ],
+        "eliminations": [
+          {
+            "id": 138,
+            "tick": 400,
+            "actor": "kestrel",
+            "target": "lux"
+          },
+          {
+            "id": 278,
+            "tick": 961,
+            "actor": "rivet",
+            "target": "sol"
+          },
+          {
+            "id": 461,
+            "tick": 1832,
+            "actor": "cove",
+            "target": "nyx"
+          },
+          {
+            "id": 483,
+            "tick": 1968,
+            "actor": "cove",
+            "target": "kestrel"
+          },
+          {
+            "id": 629,
+            "tick": 3208,
+            "actor": "cove",
+            "target": "rivet"
+          }
+        ]
+      }
+    ],
+    "recentChampionships": [],
+    "lastSeason": null,
+    "rivalries": [
+      {
+        "a": "cove",
+        "b": "kestrel",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 1968,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "nyx",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 1832,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "rivet",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 3208,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "kestrel",
+        "b": "lux",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 400,
+        "lastKiller": "kestrel"
+      },
+      {
+        "a": "rivet",
+        "b": "sol",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 961,
+        "lastKiller": "rivet"
+      }
+    ],
+    "checksum": "081777da"
+  },
+  "timings": {
+    "step": {
+      "count": 3208,
+      "totalMs": 306.87593800000036,
+      "meanMs": 0.09565958167082306,
+      "p50Ms": 0.022173,
+      "p95Ms": 0.450599,
+      "p99Ms": 0.827166,
+      "maxMs": 14.172769
+    },
+    "immutableSnapshot": {
+      "count": 3208,
+      "totalMs": 3672.052506000012,
+      "meanMs": 1.1446547711970112,
+      "p50Ms": 0.933466,
+      "p95Ms": 1.710436,
+      "p99Ms": 3.688875,
+      "maxMs": 41.142327
+    },
+    "competitionObserve": {
+      "count": 3208,
+      "totalMs": 2529.2991360000015,
+      "meanMs": 0.7884348927680802,
+      "p50Ms": 0.629378,
+      "p95Ms": 1.204103,
+      "p99Ms": 3.184284,
+      "maxMs": 13.440268
+    }
+  },
+  "maxRSS": 249888768,
+  "maxSampledHeapUsed": 105795256,
+  "recordedMatches": 1
+}
