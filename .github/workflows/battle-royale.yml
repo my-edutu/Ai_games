@@ -37,7 +37,8 @@ permissions:
   contents: read
 jobs:
   royale:
-    runs-on: ubuntu-latest
+    # Match the installed Playwright 1.55 browser/dependency platform.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
