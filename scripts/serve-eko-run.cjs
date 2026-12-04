@@ -120,6 +120,8 @@ const FILES = new Map([
   ['/eko/endless/authority.mjs', ['games/eko-street-run/src/endless/authority.mjs', 'text/javascript; charset=utf-8']],
   ['/eko/endless/assets/eko-sans.ttf', ['public/eko-run/endless/assets/eko-sans.ttf', 'font/ttf']],
   ['/eko/endless/assets/eko-sans-bold.ttf', ['public/eko-run/endless/assets/eko-sans-bold.ttf', 'font/ttf']],
+  ['/eko/endless/assets/eko-sans.woff', ['public/eko-run/endless/assets/eko-sans.woff', 'font/woff']],
+  ['/eko/endless/assets/eko-sans-bold.woff', ['public/eko-run/endless/assets/eko-sans-bold.woff', 'font/woff']],
   ['/eko/endless/assets/FONT-LICENSE.txt', ['public/eko-run/endless/assets/FONT-LICENSE.txt', 'text/plain; charset=utf-8']],
   ['/eko/app.js', ['public/eko-run/app.js', 'text/javascript; charset=utf-8']],
   ['/eko/theme.css', ['public/eko-run/theme.css', 'text/css; charset=utf-8']],

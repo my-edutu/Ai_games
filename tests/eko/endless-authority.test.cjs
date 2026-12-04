@@ -241,7 +241,7 @@ test('R1 saved progress migrates the bridge name and outcome ledger without rese
   assert.equal(restored.score, legacy.score);
   assert.equal(restored.coinCount, legacy.coinCount);
   assert.equal(restored.district.name, 'Island Link');
-  assert.equal(restored.rulesRevision, 2);
+  assert.equal(restored.rulesRevision, a.ENDLESS_RULE_REVISION);
   assert.ok(Array.isArray(restored.encounterOutcomes));
 });
 
@@ -355,6 +355,222 @@ test('R1 telemetry regression: worker echoes exact ordered input IDs and handles
   worker.send({ type: 'pause' });
   assert.equal(worker.messages.find(m => m.type === 'input-result' && m.inputId === 104)?.status, 'rejected', 'queued input cancelled by pause must be accounted for');
   assert.equal(worker.messages.filter(m => m.type === 'error').length, 0);
+});
+
+test('R3 regression: buffered input receives one terminal result after execution, expiry, supersession or restart', async () => {
+  const a = await authority, worker = workerHarness(a);
+  worker.send({ type: 'start', options: { seed: 'r3-buffer-outcomes', mode: 'player' } });
+  worker.send({ type: 'input', inputId: 201, actions: ['jump'] }); worker.advance(25);
+  worker.send({ type: 'input', inputId: 202, actions: ['jump'] }); worker.advance(25);
+  worker.send({ type: 'pause' }); worker.advance(500);
+  assert.equal(worker.messages.filter(m => m.inputId === 202 && m.terminal).length, 0, 'pause must freeze the pending input lifetime');
+  worker.send({ type: 'resume' }); worker.advance(150);
+  let results = worker.messages.filter(m => m.type === 'input-result' && m.inputId === 202);
+  assert.deepEqual(results.map(m => [m.status, !!m.terminal, m.reason]), [['buffered', false, 'airborne'], ['no-effect', true, 'expired']]);
+  assert.ok(results[1].appliedTick > results[0].appliedTick);
+  assert.ok(results.every(m => m.epoch === 1 && m.actionIndex === 0 && m.action === 'jump'));
+
+  worker.send({ type: 'input', inputId: 203, actions: ['jump', 'jump'] }); worker.advance(25);
+  const superseded = worker.messages.filter(m => m.inputId === 203 && m.terminal);
+  assert.deepEqual(superseded.map(m => [m.actionIndex, m.status, m.reason]), [[0, 'no-effect', 'superseded']]);
+  worker.send({ type: 'restart' });
+  assert.ok(worker.messages.some(m => m.inputId === 203 && m.actionIndex === 1 && m.terminal && m.epoch === 1 && m.status === 'rejected' && m.reason === 'run-restarted'));
+
+  const exiting = isolated(a, 'canopy', { distance: 8, length: 2 });
+  exiting.distance = 9; exiting.score = 90; exiting.player.slideTicks = 20;
+  worker.send({ type: 'start', savedRun: a.serializeRun(exiting) });
+  worker.send({ type: 'input', inputId: 204, actions: ['jump'] }); worker.advance(180);
+  results = worker.messages.filter(m => m.type === 'input-result' && m.inputId === 204);
+  assert.deepEqual(results.map(m => [m.status, !!m.terminal, m.reason]), [['buffered', false, 'overhead-clearance'], ['applied', true, 'executed']]);
+  assert.ok(results.every(m => m.epoch === 3));
+  worker.advance(500);
+  assert.equal(worker.messages.filter(m => m.inputId === 204 && m.terminal).length, 1, 'rolling event history must not resend a terminal outcome');
+  assert.equal(worker.messages.filter(m => m.type === 'error').length, 0);
+});
+
+test('R3 regression: district encounter rhythms include complete staggered choices, without an eight-row period', async () => {
+  const a = await authority, allMultiNames = new Set();
+  for (let district = 0; district < 6; district++) {
+    const multiNames = new Set(), names = [];
+    let rewardForks = 0;
+    for (let index = 0; index < 42; index++) {
+      const encounter = a.generateEncounter('r3-district-rhythm', index, 50, district);
+      names.push(encounter.name);
+      const fronts = [...new Set(encounter.hazards.map(h => h.distance))];
+      if (fronts.length < 2) continue;
+      multiNames.add(encounter.name); allMultiNames.add(encounter.name);
+      assert.ok(encounter.hazards.every(h => h.encounterIndex === index));
+      for (const front of fronts) {
+        const row = encounter.hazards.filter(h => h.distance === front);
+        const clear = [0, 1, 2].filter(lane => !row.some(h => h.lane === lane));
+        for (const hazard of row.filter(h => ['barrier', 'canopy', 'gap'].includes(h.type))) {
+          const rich = encounter.coins.filter(c => c.lane === hazard.lane && Math.abs(c.distance - front) < 10).length;
+          if (clear.some(lane => { const safe = encounter.coins.filter(c => c.lane === lane && Math.abs(c.distance - front) < 10).length; return safe > 0 && rich > safe; })) rewardForks++;
+        }
+      }
+      const report = a.validateEncounter(encounter);
+      assert.equal(report.valid, true, JSON.stringify({ district, index, name: encounter.name, report }));
+      assert.equal(report.witnesses.length, 3);
+    }
+    assert.ok(multiNames.size >= 3, `district ${district} needs at least three authored multi-front rhythms`);
+    assert.ok(rewardForks >= 3, `district ${district} needs actual richer maneuver routes and lower-reward clear routes`);
+    assert.ok(names.some((name, index) => index >= 8 && name !== names[index - 8]), 'the old eight-row structural cycle must not persist');
+  }
+  assert.ok(allMultiNames.size >= 18, 'district identity must include distinct authored geometry, not just reordered shared rows');
+});
+
+test('R3 regression: validation reaches the final collider and rejects a later sealed road', async () => {
+  const a = await authority;
+  const encounter = { index: 0, distance: 42, districtIndex: 0, coins: [], hazards: [] };
+  for (let lane = 0; lane < 3; lane++) {
+    encounter.hazards.push({ id: 'jump-' + lane, type: 'barrier', lane, x: a.LANE_X[lane], y: 0, width: 1.86, height: .82, length: .8, distance: 42 });
+    encounter.hazards.push({ id: 'sealed-' + lane, type: 'bus', lane, x: a.LANE_X[lane], y: 0, width: 1.86, height: 2.75, length: 5.2, distance: 78 });
+  }
+  assert.equal(a.validateEncounter(encounter).valid, false, 'a validator that stops after the first front misses a guaranteed later collision');
+});
+
+test('R3 regression: generated recovery space begins after the actual final collider rear', async () => {
+  const a = await authority;
+  for (let district = 0; district < 6; district++) for (let seed = 0; seed < 24; seed++) {
+    const state = a.createRun({ seed: `r3-spacing-${seed}`, startDistrict: district });
+    const rows = new Map();
+    for (const h of state.hazards) {
+      const row = rows.get(h.encounterIndex) || { first: Infinity, rear: -Infinity };
+      row.first = Math.min(row.first, h.distance); row.rear = Math.max(row.rear, h.distance + h.length / 2); rows.set(h.encounterIndex, row);
+    }
+    const ordered = [...rows.entries()].sort((left, right) => left[0] - right[0]);
+    for (let index = 1; index < ordered.length; index++) assert.ok(ordered[index][1].first + 1e-6 >= ordered[index - 1][1].rear + a.RULES.minimumEncounterSpacing, JSON.stringify({ district, seed, ordered }));
+    assert.ok(state.nextEncounterDistance + 1e-6 >= ordered.at(-1)[1].rear + a.RULES.minimumEncounterSpacing);
+  }
+});
+
+test('R3 regression: genuine revision-two progress retains active geometry, outcome history and record provenance', async () => {
+  const a = await authority;
+  const serialized = fs.readFileSync(path.resolve(__dirname, 'fixtures/genuine-r2-pre-sequence-save.json'), 'utf8');
+  const previous = JSON.parse(serialized);
+  assert.equal(previous.state.rulesRevision, 2); assert.equal(previous.checksum, '12bbd747');
+  let restored = a.restoreRun(serialized);
+  assert.equal(restored.rulesRevision, 3);
+  for (const field of ['tick', 'distance', 'score', 'coinCount', 'lives', 'assisted', 'mode', 'nextEncounterDistance', 'nextEncounterIndex']) assert.equal(restored[field], previous.state[field], field);
+  for (const field of ['hazards', 'coins', 'player', 'encounterOutcomes', 'events']) assert.deepEqual(restored[field], previous.state[field], field);
+  const twin = a.restoreRun(a.serializeRun(restored));
+  assert.equal(a.checksumRun(twin), a.checksumRun(restored));
+  let other = twin;
+  for (let tick = 0; tick < 300; tick++) { restored = a.stepRun(restored, []); other = a.stepRun(other, []); }
+  assert.equal(a.checksumRun(restored), a.checksumRun(other));
+});
+
+test('R3 policy: visible rewards justify truthful intent and one remaining life favors the clear alternative', async () => {
+  const a = await authority;
+  const base = a.observeRun(a.createRun({ seed: 'r3-visible-risk-choice', mode: 'ai' }));
+  base.tick = 18; base.distance = 0; base.speed = 25;
+  base.player.x = -2.4; base.player.lane = 0; base.player.targetLane = 0;
+  base.hazards = [
+    { id: 'approach-bus', type: 'bus', lane: 0, x: -2.4, y: 0, width: 1.86, height: 2.75, length: 5.2, distance: 20 },
+    { id: 'reward-canopy', type: 'canopy', lane: 1, x: 0, y: 1.1, width: 1.86, height: .94, length: 1, distance: 20 },
+  ];
+  base.coins = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(index => ({ id: 'rich-' + index, lane: 1, x: 0, y: .4, distance: 12 + index * 2 }));
+  base.coins.push(...[0, 1, 2].map(index => ({ id: 'clear-' + index, lane: 2, x: 2.4, y: 1.05, distance: 18 + index * 2 })));
+  const seen = { 'approach-bus': 0, 'reward-canopy': 0 };
+  const confident = a.decidePilot({ ...base, lives: 3 }, { seen });
+  const cautious = a.decidePilot({ ...base, lives: 1 }, { seen });
+  assert.equal(confident.memory.goalLane, 1);
+  assert.match(confident.intent, /richer slide/i);
+  assert.equal(cautious.memory.goalLane, 2);
+  assert.match(cautious.intent, /clear lane/i);
+  assert.equal(Object.hasOwn(base, 'seed'), false);
+});
+
+test('R3 scoring: the public result breakdown is derived without changing score or pilot information', async () => {
+  const a = await authority;
+  const state = a.restoreRun(fs.readFileSync(path.resolve(__dirname, 'fixtures/genuine-r2-pre-sequence-save.json'), 'utf8'));
+  const snapshot = a.snapshotRun(state);
+  assert.deepEqual(snapshot.scoreBreakdown, { distance: Math.floor(state.distance) * 10, collectibles: state.coinCount * 25, flow: state.trickScore });
+  assert.equal(Object.values(snapshot.scoreBreakdown).reduce((total, score) => total + score, 0), snapshot.score);
+  assert.equal(Object.hasOwn(a.observeRun(state), 'scoreBreakdown'), false);
+  assert.deepEqual(a.snapshotRun(a.restoreRun(a.serializeRun(state))).scoreBreakdown, snapshot.scoreBreakdown);
+});
+
+test('R3 telemetry: restored pending metadata cannot acknowledge a new epoch command with a reused input ID', async () => {
+  const a = await authority, worker = workerHarness(a);
+  let saved = a.createRun({ seed: 'r3-old-input-epoch' });
+  saved = a.stepRun(saved, ['jump']);
+  saved = a.stepRun(saved, [{ type: 'jump', inputId: 301, actionIndex: 0 }]);
+  worker.send({ type: 'start', savedRun: a.serializeRun(saved) });
+  worker.send({ type: 'input', inputId: 301, actions: ['jump'] }); worker.advance(25);
+  assert.equal(worker.messages.filter(m => m.inputId === 301 && m.terminal).length, 0, 'an old session buffer is not the new request');
+  worker.advance(150);
+  const terminal = worker.messages.filter(m => m.inputId === 301 && m.terminal);
+  assert.equal(terminal.length, 1);
+  assert.equal(terminal[0].reason, 'expired');
+  assert.equal(terminal[0].epoch, 1);
+});
+
+function sequenceState(a, encounter, entryLane = 1, lives = 3) {
+  const state = a.createRun({ seed: 'r3-physical-sequence', mode: 'ai', difficulty: 'hard', startDistrict: encounter.districtIndex });
+  state.distance = encounter.distance - a.RULES.observationRange;
+  state.speed = 25; state.score = Math.floor(state.distance) * 10; state.lives = lives;
+  state.player.x = a.LANE_X[entryLane]; state.player.lane = entryLane; state.player.targetLane = entryLane;
+  state.hazards = structuredClone(encounter.hazards); state.coins = structuredClone(encounter.coins);
+  state.encounterOutcomes = []; state.nextEncounterIndex = encounter.index + 1; state.nextEncounterDistance = 100000;
+  return state;
+}
+
+test('R3 low-life policy clears every authored spatial variant from all entry lanes at 25 m/s', async () => {
+  const a = await authority, variants = new Map();
+  for (let sample = 0; sample < 6000; sample++) {
+    const encounter = a.generateEncounter('r3-caution-variant-' + sample, sample % 42, 8442, sample % 6);
+    const shape = JSON.stringify([
+      encounter.hazards.map(h => [h.type, h.lane, h.distance, h.width, h.height, h.length, h.y]).sort(),
+      encounter.coins.map(c => [c.lane, c.distance, c.y]).sort(),
+    ]);
+    variants.set(shape, encounter);
+  }
+  assert.equal(variants.size, 120, '18 district phrases × six lane permutations, plus four shared rows × three reward lanes');
+  let traversals = 0;
+  for (const encounter of variants.values()) for (const lives of [1, 2]) for (const lane of [0, 1, 2]) {
+    let state = sequenceState(a, encounter, lane, lives), memory = {};
+    const rear = Math.max(...encounter.hazards.map(h => h.distance + h.length / 2));
+    for (let tick = 0; tick < 512 && state.distance - a.RULES.halfLength <= rear + .5; tick++) {
+      let actions = [];
+      if (tick % a.RULES.decisionTicks === 0) { const decision = a.decidePilot(a.observeRun(state), memory); memory = decision.memory; actions = decision.actions; }
+      state = a.stepRun(state, actions);
+      assert.equal(state.lives, lives, JSON.stringify({ sequence: encounter.name, lane, lives, tick, distance: state.distance, events: state.events.slice(-3) }));
+    }
+    assert.ok(state.distance - a.RULES.halfLength > rear);
+    assert.equal(state.clearedCount, 1, 'the complete sequence awards one outcome');
+    traversals++;
+  }
+  console.log('Eko cautious-policy validation:', JSON.stringify({ spatialVariants: variants.size, traversals, speed: 25, remainingLives: [1, 2], entryLanes: 3 }));
+});
+
+test('R3 compound outcome: a first-front contact remains a failed encounter after that geometry retires', async () => {
+  const a = await authority;
+  let encounter;
+  for (let index = 0; index < 7; index++) {
+    const candidate = a.generateEncounter('r3-compound-failure', index, 8442, 0);
+    if (candidate.name === 'yaba-campus-switch') encounter = candidate;
+  }
+  assert.ok(encounter);
+  const firstBarrier = encounter.hazards.find(h => h.distance === encounter.distance && h.type === 'barrier');
+  let state = sequenceState(a, encounter, firstBarrier.lane), memory = {};
+  state.coins = [];
+  while (state.lives === 3) state = a.stepRun(state, []);
+  const firstRear = Math.max(...encounter.hazards.filter(h => h.distance === encounter.distance).map(h => h.distance + h.length / 2));
+  const finalRear = Math.max(...encounter.hazards.map(h => h.distance + h.length / 2));
+  while (state.distance - a.RULES.halfLength <= finalRear + .5) {
+    let actions = [];
+    if (state.tick % 6 === 0) { const decision = a.decidePilot(a.observeRun(state), memory); memory = decision.memory; actions = decision.actions; }
+    state = a.stepRun(state, actions);
+    if (state.distance > firstRear + a.RULES.renderBehindDistance && state.distance - a.RULES.halfLength <= finalRear) {
+      assert.ok(!state.hazards.some(h => h.id === firstBarrier.id), 'the earlier collider has retired');
+      assert.equal(state.encounterOutcomes[0].failed, true);
+      assert.equal(state.encounterOutcomes[0].settled, false);
+    }
+  }
+  assert.equal(state.trickScore, 0); assert.equal(state.clearedCount, 0);
+  assert.equal(state.events.filter(e => e.type === 'obstacle.cleared').length, 0);
+  assert.equal(state.events.filter(e => e.type === 'obstacle.failed').length, 1);
 });
 
 test('authored encounter corpus has a verified physical escape and bounded warning window', async () => {

@@ -202,3 +202,137 @@ test('all original outfit identifiers stay compatible and teardown releases owne
   assert.equal(geometryDisposals, geometries.size);
   assert.equal(materialDisposals, materials.size);
 });
+
+test('integrated wardrobe and running pixels survive balanced/low/high shadow transitions', { timeout: 240000 }, async () => {
+  // This is a real WebGL regression for disappearing clothing. Counts and
+  // visible=true cannot detect a draw that retains an obsolete shader variant.
+  // A freshly compiled copy of the same materials is the independent reference;
+  // no geometry, pose, camera, light, city or palette changes between the images.
+  const { spawn } = require('node:child_process');
+  const { chromium } = require('playwright');
+  const crypto = require('node:crypto');
+  const base = path.resolve(__dirname, '../..'), port = 4212;
+  const evidence = process.env.EKO_TAYO_RENDER_EVIDENCE;
+  if (evidence) fs.mkdirSync(evidence, { recursive: true });
+  const server = spawn(process.execPath, ['scripts/serve-eko-run.cjs'], {
+    cwd: base, env: { ...process.env, EKO_PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe']
+  });
+  let browser;
+  const results = [], errors = [];
+  let servedMainHash;
+  try {
+    await new Promise((resolve, reject) => {
+      server.stdout.on('data', data => String(data).includes('live at') && resolve());
+      server.once('exit', code => reject(Error(`render fixture server exited ${code}`)));
+      setTimeout(() => reject(Error('render fixture server timeout')), 15000).unref();
+    });
+    browser = await chromium.launch({ headless: true,
+      args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    // Expose existing module references only in this request. The served source
+    // on disk and production API remain unchanged; the probe is disclosed here.
+    await page.route('**/eko/endless/main.js', async route => {
+      const response = await route.fetch();
+      const source = process.env.EKO_TAYO_RENDER_MAIN_SOURCE
+        ? fs.readFileSync(process.env.EKO_TAYO_RENDER_MAIN_SOURCE, 'utf8') : await response.text();
+      servedMainHash = crypto.createHash('sha256').update(source).digest('hex');
+      await route.fulfill({ response, body: source + `
+window.__TAYO_RENDER_PROBE__=()=>({THREE,hero,scene,camera,renderer,applyQuality,setOutfit,
+  stop(){cancelAnimationFrame(animateId);worker.postMessage({type:'pause'});},
+  resume(){animateId=requestAnimationFrame(render);}});` });
+    });
+    await page.goto(`http://127.0.0.1:${port}/eko/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.__EKO_AUDIT__);
+    await page.locator('#open-wardrobe').click();
+    await page.waitForTimeout(650);
+    await page.evaluate(() => window.__TAYO_RENDER_PROBE__().stop());
+    for (const view of ['wardrobe', 'right-lane']) {
+      if (view === 'right-lane') {
+        await page.locator('#wardrobe button[aria-label="Close wardrobe"]').click();
+        await page.evaluate(() => {
+          window.__TAYO_RENDER_PROBE__().resume();
+          window.__EKO_TEST_START__({ mode: 'player', seed: 'tayo-material-regression', difficulty: 'easy' });
+        });
+        await page.waitForFunction(() => window.__EKO_RENDER_STATE__()?.tick > 2);
+        await page.evaluate(() => window.__EKO_TEST_ACTION__('right'));
+        await page.waitForFunction(() => window.__EKO_RENDER_STATE__()?.player.lane === 2);
+        await page.waitForTimeout(200);
+        await page.evaluate(() => window.__TAYO_RENDER_PROBE__().stop());
+      }
+      const qualities = ['balanced', 'low', 'high', 'low'];
+      for (let transition = 0; transition < qualities.length; transition++) {
+        const quality = qualities[transition];
+        const outfits = await page.evaluate(() => window.__TAYO_RENDER_PROBE__().hero.metrics.outfitIds);
+        for (const outfit of outfits) {
+          const label = `${view}-${transition}-${quality}-${outfit}`;
+          const sample = await page.evaluate(({ quality, outfit, saveImages }) => {
+            const { THREE, hero, scene, camera, renderer, applyQuality, setOutfit } = window.__TAYO_RENDER_PROBE__();
+            // Establish the chosen palette before changing shader support. A
+            // shadow pass can upload geometry under the next render.frame, so
+            // combining both edits would conflate a one-frame vertex upload
+            // delay with the persistent missing-body program regression.
+            setOutfit(outfit); renderer.render(scene, camera);
+            const viewport = renderer.getViewport(new THREE.Vector4());
+            applyQuality(quality); renderer.setViewport(viewport);
+            const gl = renderer.getContext(), width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+            const read = () => {
+              const pixels = new Uint8Array(width * height * 4);
+              gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+              return pixels;
+            };
+            renderer.render(scene, camera);
+            const actual = read(), actualImage = saveImages ? renderer.domElement.toDataURL('image/png') : null;
+            const originals = [], clones = new Map();
+            hero.root.traverse(mesh => {
+              if (!mesh.isMesh) return;
+              originals.push([mesh, mesh.material]);
+              if (!clones.has(mesh.material)) clones.set(mesh.material, mesh.material.clone());
+              mesh.material = clones.get(mesh.material);
+            });
+            renderer.render(scene, camera);
+            const reference = read(), referenceImage = saveImages ? renderer.domElement.toDataURL('image/png') : null;
+            hero.root.visible = false; renderer.render(scene, camera); const background = read(); hero.root.visible = true;
+            let heroPixels = 0, differingPixels = 0;
+            for (let i = 0; i < actual.length; i += 4) {
+              const difference = (a, b) => Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]));
+              if (difference(reference, background) > 5) heroPixels++;
+              if (difference(actual, reference) > 5) differingPixels++;
+            }
+            for (const [mesh, material] of originals) mesh.material = material;
+            for (const material of clones.values()) material.dispose();
+            renderer.render(scene, camera);
+            return { width, height, heroPixels, differingPixels, actualImage, referenceImage,
+              quality, outfit, metrics: { ...hero.metrics }, player: window.__EKO_RENDER_STATE__()?.player || null };
+          }, { quality, outfit, saveImages: !!evidence });
+          const { actualImage, referenceImage, ...stats } = sample;
+          results.push({ label, ...stats });
+          if (evidence) {
+            fs.writeFileSync(path.join(evidence, label + '.png'), Buffer.from(actualImage.split(',')[1], 'base64'));
+            if (sample.differingPixels > 5) fs.writeFileSync(path.join(evidence, label + '-fresh-material-reference.png'), Buffer.from(referenceImage.split(',')[1], 'base64'));
+          }
+        }
+      }
+    }
+    const failures = results.filter(s => s.heroPixels < 100 || s.differingPixels > Math.max(5, s.heroPixels * .015));
+    assert.deepEqual(errors, [], 'integrated rendering must not emit errors');
+    assert.deepEqual(failures.map(({ label, heroPixels, differingPixels }) => ({ label, heroPixels, differingPixels })), [],
+      'actual character pixels must match the same pose with freshly compiled materials');
+  } finally {
+    if (evidence) {
+      const hashes = {};
+      for (const file of ['public/eko-run/endless/main.js', 'public/eko-run/endless/tayo.js', 'tests/eko/endless-tayo.test.cjs']) {
+        hashes[file] = crypto.createHash('sha256').update(fs.readFileSync(path.join(base, file))).digest('hex');
+      }
+      if (servedMainHash) hashes['public/eko-run/endless/main.js'] = servedMainHash;
+      fs.writeFileSync(path.join(evidence, 'render-regression.json'), JSON.stringify({
+        capturedAt: new Date().toISOString(), sourceHashes: hashes,
+        method: 'Integrated WebGL scene; palette established before quality change; frozen pose/camera; actual framebuffer compared to freshly compiled same-material reference. Request-only reference exposure, no geometry/physics changes. main.js hash identifies bytes actually served, including an explicitly selected historical source when present. SwiftShader is not phone performance evidence.',
+        historicalMainSource: process.env.EKO_TAYO_RENDER_MAIN_SOURCE || null,
+        errors, results
+      }, null, 2));
+    }
+    await browser?.close(); server.kill();
+  }
+});

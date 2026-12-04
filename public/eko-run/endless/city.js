@@ -1,5 +1,5 @@
 /**
- * Original Eko city scenery, version 2. Presentation only; no colliders or rules.
+ * Original Eko city scenery, version 3. Presentation only; no colliders or rules.
  * Units are metres. Forward is -Z; segment Z = distance - absolute start.
  * Seven 32m segments are the entire streaming set. No history/cache grows with a run.
  * Static colour geometry and one original sign atlas use two draws per segment.
@@ -40,6 +40,10 @@ const SHOPS = [
   ['TERMINAL 03', 'CITY CONNECTIONS', '#d5ad57', '#304653'],
   ['PALM GARDENS', 'NEIGHBOURHOOD GREEN', '#5b7d65', '#f1e6c8'],
   ['COASTAL AVENUE', 'LAGOS', '#336275', '#f4e5c5'],
+  ['EKO EXCHANGE', 'IDEAS. PEOPLE. POSSIBILITIES.', '#275c65', '#e8d5ad'],
+  ['COASTAL ARTS', 'GALLERY & WORKSHOPS', '#bc714f', '#fae5bf'],
+  ['OYA WORKS', 'CREATE SOMETHING.', '#4c7160', '#f1e1b9'],
+  ['ISLAND GALLERY', 'CONTEMPORARY CULTURE', '#59647a', '#f3e2c3'],
 ];
 
 function mod(n, d) { return ((n % d) + d) % d; }
@@ -121,6 +125,19 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
       const faces = [[4, 5, 6, 7], [1, 0, 3, 2], [0, 4, 7, 3], [5, 1, 2, 6], [3, 7, 6, 2], [0, 1, 5, 4]];
       const shade = [0.97, 0.91, 0.94, 0.98, 1, 0.77];
       faces.forEach((f, i) => this.quad(points[f[0]], points[f[1]], points[f[2]], points[f[3]], colour, null, shade[i]));
+    }
+    chamferBox(x, y, z, w, h, d, colour, bevel = 0.18) {
+      const bx = Math.min(bevel, w * 0.22), bz = Math.min(bevel, d * 0.22);
+      const ring = [[-w / 2 + bx, -d / 2], [w / 2 - bx, -d / 2], [w / 2, -d / 2 + bz],
+        [w / 2, d / 2 - bz], [w / 2 - bx, d / 2], [-w / 2 + bx, d / 2],
+        [-w / 2, d / 2 - bz], [-w / 2, -d / 2 + bz]];
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length];
+        this.quad([x + a[0], y - h / 2, z + a[1]], [x + a[0], y + h / 2, z + a[1]],
+          [x + b[0], y + h / 2, z + b[1]], [x + b[0], y - h / 2, z + b[1]], colour);
+        this.tri([x, y + h / 2, z], [x + b[0], y + h / 2, z + b[1]],
+          [x + a[0], y + h / 2, z + a[1]], colour);
+      }
     }
     plane(x, y, z, width, depth, colour) {
       this.quad([x - width / 2, y, z + depth / 2], [x + width / 2, y, z + depth / 2],
@@ -228,10 +245,12 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>
       attribute float citySurface;
       varying float vCitySurface;
-      varying vec3 vCityPosition;`)
+      varying vec3 vCityPosition;
+      varying float vCityFacing;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vCitySurface = citySurface;
-      vCityPosition = position;`);
+      vCityPosition = position;
+      vCityFacing = abs(dot(normalize(normalMatrix * normal), normalize(-(modelViewMatrix * vec4(position, 1.0)).xyz)));`);
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
       uniform float cityNight;
       uniform float cityWet;
@@ -239,6 +258,7 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
       uniform float cityDetail;
       varying float vCitySurface;
       varying vec3 vCityPosition;
+      varying float vCityFacing;
       float cityHash(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       if (vCitySurface > 0.5 && vCitySurface < 1.5) {
@@ -246,15 +266,25 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
           float grit = cityHash(floor(vCityPosition.xz * 23.0));
           diffuseColor.rgb *= 0.975 + grit * 0.05;
         }
-        // A restrained original asphalt grain; wet values and broad sky streaks are
-        // material response, not transparent full-screen overlays or mirror claims.
+        // Continuous low-contrast wet response. No hard puddle-cell masks or long rails.
         if (cityWet > 0.01) {
-          float streak = pow(max(0.0, sin(vCityPosition.x * 2.4 + vCityPosition.z * 0.055)), 8.0);
-          float puddle = smoothstep(0.48, 0.76, cityHash(floor(vCityPosition.xz * 0.39)));
-          vec2 rippleCell = fract(vCityPosition.xz * 0.39) - 0.5;
-          float ripple = cityDetail * max(0.0, sin(length(rippleCell) * 57.0 - cityTime * 5.0));
-          diffuseColor.rgb *= 0.63;
-          totalEmissiveRadiance += vec3(0.19, 0.25, 0.27) * (streak * 0.45 + puddle * (0.12 + ripple * 0.12));
+          float wetVariation = 0.5 + 0.23 * sin(vCityPosition.x * 0.67 + sin(vCityPosition.z * 0.19634954))
+            + 0.17 * sin(vCityPosition.x * 1.13 + vCityPosition.z * 0.39269908);
+          float grazing = pow(1.0 - clamp(vCityFacing, 0.0, 1.0), 3.0);
+          diffuseColor.rgb *= 0.76 + wetVariation * 0.08;
+          totalEmissiveRadiance += vec3(0.018, 0.025, 0.028) * grazing * (0.55 + wetVariation * 0.45);
+          if (cityDetail > 0.5) {
+            // Sparse one-ring rain impacts: radius 0.02–0.16 m, fading before cell edges.
+            // The cells place events only; no cell-shaped colour or opacity is rendered.
+            vec2 rainCoord = vCityPosition.xz * 1.5;
+            vec2 rainId = floor(rainCoord);
+            vec2 center = 0.27 + vec2(cityHash(rainId + 11.7), cityHash(rainId + 37.2)) * 0.46;
+            float age = fract(cityTime * 0.71 + cityHash(rainId + 5.2));
+            float radius = 0.03 + age * 0.21;
+            float ring = (1.0 - smoothstep(0.008, 0.023, abs(length(fract(rainCoord) - center) - radius)))
+              * (1.0 - age) * step(0.94, cityHash(rainId + 72.1));
+            totalEmissiveRadiance += vec3(0.017, 0.023, 0.025) * ring;
+          }
         }
       } else if (vCitySurface > 1.5 && vCitySurface < 2.5) {
         // Frequencies close over a 32m segment; no value seam when segments recycle.
@@ -270,7 +300,7 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
         totalEmissiveRadiance += vec3(0.10, 0.18, 0.19) * (heightTone + highlight * 0.38) * (1.0 - cityNight);
         if (vCitySurface > 3.5) {
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.31, 0.17, 0.055), cityNight * 0.7);
-          totalEmissiveRadiance += cityNight * vec3(0.72, 0.35, 0.085);
+          totalEmissiveRadiance += cityNight * vec3(0.48, 0.22, 0.055);
         }
       }
       if (cityNight > 0.01 && ((vCitySurface > 0.5 && vCitySurface < 1.5) || vCitySurface > 6.5)) {
@@ -279,11 +309,27 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
         totalEmissiveRadiance += cityNight * vec3(0.42, 0.20, 0.045) * (poolA * poolA + poolB * poolB);
       }`);
   };
-  solidMaterial.customProgramCacheKey = () => 'eko-city-surface-v2';
+  solidMaterial.customProgramCacheKey = () => 'eko-city-surface-v3';
   const signMaterial = new THREE.MeshLambertMaterial({ map: atlas, vertexColors: true, emissive: 0x29251c });
   signMaterial.name = 'city-original-signage';
   resources.push(solidMaterial, signMaterial);
   if (atlas) resources.push(atlas);
+  const contactPixels = new Uint8Array(32 * 32 * 4);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const i = (y * 32 + x) * 4;
+    const r = Math.hypot((x - 15.5) / 15.5, (y - 15.5) / 15.5);
+    contactPixels[i] = contactPixels[i + 1] = contactPixels[i + 2] = 255;
+    contactPixels[i + 3] = Math.round(255 * Math.pow(Math.max(0, 1 - r), 1.35));
+  }
+  const contactTexture = new THREE.DataTexture(contactPixels, 32, 32, THREE.RGBAFormat);
+  contactTexture.name = 'original-soft-contact-alpha';
+  contactTexture.magFilter = contactTexture.minFilter = THREE.LinearFilter;
+  contactTexture.generateMipmaps = false; contactTexture.needsUpdate = true;
+  const contactMaterial = new THREE.MeshBasicMaterial({
+    map: contactTexture, color: 0x101f21, transparent: true, opacity: 0.58, depthWrite: false,
+  });
+  contactMaterial.name = 'city-translucent-ground-contact';
+  resources.push(contactTexture, contactMaterial);
 
   function sign(batch, x, y, z, width, height, label, side) {
     const u0 = (label % 4) / 4 + 0.002, u1 = (label % 4 + 1) / 4 - 0.002;
@@ -319,22 +365,41 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
       batch.tube(previous, next, 0.2 - t * 0.035, 0.19 - t * 0.035, PALETTE.trunk, 6);
       previous = next;
     }
-    const count = level === 'low' ? 6 : 8;
+    const count = level === 'low' ? 5 : level === 'high' ? 8 : 7;
     for (let i = 0; i < count; i++) {
       const a = i * TAU / count + noise(seed, 9) * 2;
-      const l = 2.4 + noise(seed + i, 5) * 0.8;
+      const l = 2.45 + noise(seed + i, 5) * 0.8;
       const dx = Math.cos(a), dz = Math.sin(a), px = -dz, pz = dx;
-      const p0 = crown;
-      const p1 = [crown[0] + dx * l * 0.48, height + 0.55, crown[2] + dz * l * 0.48];
-      const p2 = [crown[0] + dx * l, height - 0.9, crown[2] + dz * l];
-      const l1 = [p1[0] + px * 0.58, p1[1] - 0.25, p1[2] + pz * 0.58];
-      const r1 = [p1[0] - px * 0.58, p1[1] - 0.25, p1[2] - pz * 0.58];
-      for (const [a0, b0, c0, colour] of [[p0, p1, l1, PALETTE.leafLight], [p0, r1, p1, PALETTE.leaf],
-        [p1, p2, l1, PALETTE.leafLight], [p1, r1, p2, PALETTE.leaf]]) {
-        batch.tri(a0, b0, c0, colour); batch.tri(c0, b0, a0, colour);
+      const center = (t) => [crown[0] + dx * l * t + px * Math.sin(t * Math.PI) * 0.15,
+        height + Math.sin(t * Math.PI) * (0.9 + noise(seed + i, 12) * 0.3) - t * t * 0.65,
+        crown[2] + dz * l * t + pz * Math.sin(t * Math.PI) * 0.15];
+      const doubleQuad = (a0, b0, c0, d0, colour) => {
+        batch.quad(a0, b0, c0, d0, colour); batch.quad(d0, c0, b0, a0, colour);
+      };
+      for (let j = 0; j < 5; j++) {
+        const t0 = j / 5, t1 = (j + 1) / 5, p0 = center(t0), p1 = center(t1);
+        const w0 = 0.035 + Math.sin(t0 * Math.PI) * 0.29;
+        const w1 = 0.015 + Math.sin(t1 * Math.PI) * 0.29;
+        for (const side of [-1, 1]) {
+          doubleQuad(p0, [p0[0] + px * w0 * side, p0[1] - 0.08, p0[2] + pz * w0 * side],
+            [p1[0] + px * w1 * side, p1[1] - 0.08, p1[2] + pz * w1 * side], p1,
+            side > 0 ? PALETTE.leafLight : PALETTE.leaf);
+        }
+      }
+      const leaves = level === 'low' ? 4 : level === 'high' ? 6 : 5;
+      for (let j = 0; j < leaves; j++) {
+        const t = 0.15 + j * 0.7 / leaves, p = center(t), reach = 0.27 + Math.sin(t * Math.PI) * 0.32;
+        for (const side of [-1, 1]) {
+          const leafPoint = (u, edge) => [p[0] + px * side * reach * u + dx * (0.22 * u + edge * (1 - u) * 0.085),
+            p[1] + Math.sin(u * Math.PI) * 0.035 - u * u * 0.18,
+            p[2] + pz * side * reach * u + dz * (0.22 * u + edge * (1 - u) * 0.085)];
+          const colour = (i + j) % 3 ? PALETTE.leaf : PALETTE.leafLight;
+          doubleQuad(leafPoint(0, -1), leafPoint(0, 1), leafPoint(0.55, 1), leafPoint(0.55, -1), colour);
+          doubleQuad(leafPoint(0.55, -1), leafPoint(0.55, 1), leafPoint(1, 0), leafPoint(0.97, -0.1), colour);
+        }
       }
     }
-    batch.ellipsoid(crown[0], height - 0.05, crown[2], 0.35, 0.38, 0.35, PALETTE.trunk, 5, 3);
+    batch.ellipsoid(crown[0], height - 0.05, crown[2], 0.29, 0.36, 0.29, PALETTE.trunk, 7, 4);
     batch.contact(x, z, 0.75, 0.9, PALETTE.pavement, 0.46);
     batch.contact(x - Math.sign(x) * 0.4, z - 0.8, 1.15, 2.0, PALETTE.pavement, 0.2, 0.125);
   }
@@ -343,13 +408,13 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     batch.tube([x, 2.2, z], [x - 0.7, height - 0.55, z + 0.25], 0.09, 0.04, PALETTE.trunk, 5);
     batch.tube([x, 2.9, z], [x + 0.85, height - 0.35, z - 0.65], 0.1, 0.045, PALETTE.trunk, 5);
     // Overlapping, asymmetric, broad crowns read as a shade canopy rather than a ball on a stick.
-    const count = level === 'low' ? 3 : 4;
+    const count = level === 'low' ? 2 : 3;
     for (let i = 0; i < count; i++) {
       const angle = i * 2.2 + noise(seed, 85);
-      batch.ellipsoid(x + Math.cos(angle) * 0.62, height + (i % 2) * 0.43,
+      batch.ellipsoid(x + Math.cos(angle) * 0.62, height + (i % 2) * 0.58,
         z + Math.sin(angle) * 0.8, 1.35 + noise(seed + i, 83) * 0.35,
-        0.64 + noise(seed + i, 82) * 0.3, 1.5 + noise(seed + i, 84) * 0.4,
-        [0x397253, 0x578b5f, 0x70975f, 0x4f8459][i], level === 'low' ? 6 : 8, 3);
+        0.91 + noise(seed + i, 82) * 0.33, 1.5 + noise(seed + i, 84) * 0.4,
+        [0x397253, 0x578b5f, 0x70975f][i], level === 'low' ? 7 : 10, level === 'low' ? 4 : 5);
     }
     batch.contact(x, z, 1.3, 2.1, PALETTE.pavement, 0.47);
     batch.contact(x - Math.sign(x) * 0.48, z - 1, 1.7, 2.8, PALETTE.pavement, 0.19, 0.125);
@@ -446,74 +511,94 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     batch.contact(side * (front - 0.7), z - 0.3, 1.25, width * 0.54, PALETTE.pavement, 0.32, 0.125);
   }
   function shopBuilding(batch, signs, side, z, width, seed, { front = 7.4, floors = 2, arcade = false } = {}) {
-    const colours = [PALETTE.plaster, PALETTE.cream, PALETTE.sage, PALETTE.rose, 0xc0cec4];
+    const style = mod(seed, 3);
+    const colours = [0xe2d5b7, 0xbccac1, 0xd2b396, 0xc2d0d2, 0xe8dcbf];
     const col = colours[Math.floor(noise(seed, 1) * colours.length)];
-    const h = 3 + floors * 2.65, depth = 5.5 + noise(seed, 6) * 2.1;
-    const x = side * (front + depth / 2);
-    if (arcade) {
-      // Actual open ground-floor volume: rear wall, returns, ceiling and occupied display floor.
-      batch.box(x, (h + 3.1) / 2 + 0.12, z, depth, h - 3.1, width, col);
-      batch.box(side * (front + depth - 0.12), 1.65, z, 0.24, 3.0, width, 0x66766d);
-      for (const dz of [-width / 2 + 0.14, width / 2 - 0.14])
-        batch.box(x, 1.65, z + dz, depth, 3.0, 0.28, col);
-      batch.surface = 7;
-      batch.plane(x, 0.124, z, depth, width - 0.2, 0x7d8d83);
-      batch.surface = 0;
-      batch.box(x, 3.08, z, depth, 0.13, width, 0x66766d);
-    } else batch.box(x, h / 2 + 0.12, z, depth, h, width, col);
-    if (!arcade) batch.box(side * (front - 0.045), 0.48, z, 0.12, 0.7, width, 0x9eab9f);
-    batch.box(side * (front - 0.08), 3.05, z, 0.22, 0.2, width + 0.12, PALETTE.cream);
-    batch.box(x, h + 0.22, z, depth + 0.3, 0.28, width + 0.35, PALETTE.frame);
-    if (noise(seed, 7) > 0.45) roof(batch, x, z, depth, width, h + 0.38, noise(seed, 9) > 0.5 ? PALETTE.clay : PALETTE.deepTeal);
-    else {
-      batch.box(side * (front + 0.1), h + 0.65, z, 0.23, 0.75, width + 0.2, col);
-      batch.box(x, h + 0.65, z + width / 2 - 0.1, depth, 0.75, 0.22, col);
-      if (noise(seed, 12) > 0.55) batch.tube([x, h + 0.4, z - 1.4], [x, h + 1.6, z - 1.4], 0.7, 0.65, PALETTE.shade, 8);
+    const accent = style === 0 ? PALETTE.deepTeal : style === 1 ? PALETTE.clay : 0x5b777b;
+    const h = 3.25 + floors * 2.65, depth = 5.5 + noise(seed, 6) * 2.1;
+    const x = side * (front + depth / 2), bays = width > 11 ? 4 : width > 8 ? 3 : 2;
+    const bayWidth = width / bays;
+    // Upper volumes stand behind the piers. The ground floor is genuinely recessed;
+    // glazing and trading counters sit behind the columns instead of on a painted wall.
+    batch.chamferBox(side * (front + 0.23 + (depth - 0.23) / 2), (h + 3.2) / 2 + 0.12,
+      z, depth - 0.23, h - 3.2, width, col, 0.18);
+    const recess = arcade ? 2.0 : 1.15;
+    batch.chamferBox(side * (front + recess + (depth - recess) / 2), 1.65,
+      z, depth - recess, 3.0, width, 0x667a73, 0.12);
+    batch.surface = 7;
+    batch.plane(side * (front + recess / 2), 0.124, z, recess, width, 0x9faaa0);
+    batch.surface = 0;
+    batch.chamferBox(side * (front + 0.14), 3.18, z, 0.75, 0.3, width + 0.28, PALETTE.cream, 0.1);
+    batch.box(side * (front + recess / 2), 3.03, z, recess + 0.2, 0.12, width, 0x67736a);
+    for (let i = 0; i <= bays; i++) {
+      const pz = z - width / 2 + i * bayWidth;
+      batch.chamferBox(side * (front + 0.12), 1.65, pz, 0.5, 2.9, i === 0 || i === bays ? 0.48 : 0.3,
+        style === 1 ? 0xcdc1a3 : PALETTE.cream, 0.065);
+      batch.chamferBox(side * (front + 0.12), 0.29, pz, 0.62, 0.31, 0.53, 0xb0b6a6, 0.07);
     }
-    const bays = width > 8 ? 3 : 2;
     for (let i = 0; i < bays; i++) {
-      const wz = z + (i - (bays - 1) / 2) * (width / bays);
-      if (arcade) {
-        frontPanel(batch, side, front + depth - 0.26, 1.65, wz, width / bays - 0.55, 2.25, PALETTE.glassLight, 4);
-        batch.box(side * (front + 1.55), 0.75, wz, 0.85, 1.12, width / bays - 0.7, PALETTE.clay);
-        batch.box(side * (front + 1.45), 1.34, wz, 1.0, 0.09, width / bays - 0.55, PALETTE.cream);
-      } else {
-        frontPanel(batch, side, front - 0.012, 1.25, wz, width / bays - 0.38, 2.25, PALETTE.shade);
-        batch.box(side * (front - 0.06), 1.25, wz - width / bays / 2 + 0.17, 0.15, 2.5, 0.15, PALETTE.frame);
-        if (i === 0) {
-        frontPanel(batch, side, front - 0.024, 1.28, wz, width / bays - 0.8, 1.95, PALETTE.glassLight, 4);
-        batch.box(side * (front - 0.07), 1.24, wz, 0.05, 2.05, 0.06, PALETTE.frame);
-        } else {
-          for (let j = 0; j < 5; j++) frontPanel(batch, side, front - 0.05,
-            0.45 + j * 0.33, wz, width / bays - 0.5, 0.045, PALETTE.steel);
-        }
+      const wz = z + (i - (bays - 1) / 2) * bayWidth;
+      frontPanel(batch, side, front + recess - 0.02, 1.64, wz, bayWidth - 0.35, 2.5, PALETTE.glass, 3);
+      frontPanel(batch, side, front + recess - 0.035, 1.82, wz - bayWidth * 0.17,
+        Math.min(0.74, bayWidth * 0.25), 1.24, PALETTE.glassLight, 4);
+      batch.box(side * (front + recess - 0.08), 1.57, wz, 0.09, 2.6, 0.075, PALETTE.frame);
+      if (arcade || (style === 0 && i > 0)) {
+        batch.chamferBox(side * (front + 0.7), 0.69, wz, 0.64, 0.99, bayWidth - 0.65, accent, 0.06);
+        batch.chamferBox(side * (front + 0.64), 1.22, wz, 0.83, 0.12, bayWidth - 0.48, PALETTE.cream, 0.055);
+        if (arcade) for (let j = 0; j < 3; j++) batch.box(side * (front + 0.65), 1.35 + j * 0.045,
+          wz + (j - 1) * 0.37, 0.39, 0.16, 0.31, [PALETTE.teal, PALETTE.coral, 0xd8b15b][j]);
       }
       for (let floor = 0; floor < floors; floor++) {
-        const y = 4.3 + floor * 2.65;
-        if (level === 'low') frontPanel(batch, side, front - 0.05, y, wz, 1.45, 1.55, PALETTE.cream);
-        else batch.box(side * (front - 0.035), y, wz, 0.12, 1.55, 1.45, PALETTE.cream);
-        frontPanel(batch, side, front - 0.102, y + 0.03, wz, 1.18, 1.27,
-          noise(seed + i + floor, 31) > 0.6 ? PALETTE.glassLight : PALETTE.glass,
-          noise(seed + i, floor + 94) > 0.58 ? 4 : 3);
-        frontPanel(batch, side, front - 0.12, y + 0.03, wz, 0.06, 1.28, PALETTE.frame);
-        batch.box(side * (front - 0.13), y - 0.78, wz, 0.27, 0.12, 1.65, PALETTE.cream);
-        if (level !== 'low' && floor === 0 && i === 1) {
-          batch.box(side * (front - 0.5), y - 0.72, wz, 1.1, 0.14, 1.9, PALETTE.cream);
-          batch.box(side * (front - 1.0), y - 0.15, wz, 0.06, 0.06, 1.85, PALETTE.steel);
-          for (let r = 0; r < 6; r++) batch.box(side * (front - 1.0), y - 0.42, wz - 0.83 + r * 0.33, 0.04, 0.57, 0.035, PALETTE.steel);
+        const y = 4.58 + floor * 2.65;
+        const ww = Math.min(style === 2 ? 1.9 : 1.5, bayWidth - 0.58), wh = style === 2 ? 1.35 : 1.62;
+        frontPanel(batch, side, front + 0.19, y, wz, ww, wh, 0x476c72, 3);
+        if (noise(seed + i, floor + 94) > 0.62) frontPanel(batch, side, front + 0.18, y, wz - ww * 0.18,
+          ww * 0.35, wh * 0.82, PALETTE.glassLight, 4);
+        if (level === 'low') {
+          for (const dz of [-ww / 2 - 0.065, ww / 2 + 0.065])
+            frontPanel(batch, side, front + 0.025, y, wz + dz, 0.13, wh + 0.24, PALETTE.cream);
+          frontPanel(batch, side, front + 0.015, y - wh / 2 - 0.11, wz, ww + 0.34, 0.16, PALETTE.cream);
+          frontPanel(batch, side, front + 0.025, y + wh / 2 + 0.1, wz, ww + 0.25, 0.15, PALETTE.cream);
+        } else {
+          for (const dz of [-ww / 2 - 0.065, ww / 2 + 0.065])
+            batch.box(side * (front + 0.04), y, wz + dz, 0.31, wh + 0.24, 0.13, PALETTE.cream);
+          batch.chamferBox(side * (front - 0.015), y - wh / 2 - 0.11, wz, 0.45, 0.16, ww + 0.34, PALETTE.cream, 0.04);
+          batch.box(side * (front + 0.04), y + wh / 2 + 0.1, wz, 0.31, 0.15, ww + 0.25, PALETTE.cream);
         }
+        frontPanel(batch, side, front + 0.17, y, wz, 0.065, wh, PALETTE.frame);
       }
     }
-    // A side return and a narrow recessed vertical bay break the repeated flat facade silhouette.
-    const end = z + width / 2 - 0.38;
-    if (noise(seed, 53) > 0.35) {
-      batch.box(side * (front - 0.14), h * 0.62, end, 0.36, h * 0.65, 0.7, seed % 2 ? PALETTE.teal : PALETTE.clay);
-      batch.box(side * (front + 0.75), h * 0.62, z + width / 2 - 0.05, 1.9, h * 0.65, 0.12, seed % 2 ? PALETTE.teal : PALETTE.clay);
+    if (style === 1 || (style === 2 && floors > 1)) {
+      // A usable-looking veranda with depth, shadowed soffit and generous solid balustrade.
+      const bw = width * (style === 1 ? 0.75 : 0.48), bz = z + (style === 2 ? width * 0.2 : 0);
+      batch.chamferBox(side * (front - 0.47), 3.67, bz, 1.25, 0.2, bw + 0.3, PALETTE.cream, 0.12);
+      batch.chamferBox(side * (front - 1.03), 4.13, bz, 0.18, 0.7, bw, accent, 0.07);
+      batch.box(side * (front - 1.03), 4.52, bz, 0.24, 0.09, bw + 0.13, PALETTE.cream);
+      for (const dz of [-bw / 2, bw / 2]) batch.box(side * (front - 0.45), 4.13, bz + dz, 1.16, 0.7, 0.14, accent);
     }
-    batch.contact(side * (front - 0.12), z, 0.9, width * 0.59, PALETTE.pavement, 0.38, 0.125);
-    const label = arcade ? (seed % 2 ? 2 : 14) : mod(seed, 5);
-    sign(signs, side * (front - 0.17), 2.68, z, Math.min(width - 0.5, 5.2), 0.65, label, side);
-    if (!arcade) awning(batch, side, front - 0.12, 2.27, z, width - 0.5, seed % 2 ? PALETTE.teal : PALETTE.coral);
+    // Cornice and roof silhouette vary by authored family, rather than identical roof caps.
+    batch.chamferBox(x, h + 0.18, z, depth + 0.32, 0.24, width + 0.38, PALETTE.cream, 0.18);
+    if (style === 0 && floors < 3) roof(batch, x, z, depth, width, h + 0.31, PALETTE.deepTeal);
+    else {
+      batch.box(side * (front + 0.14), h + 0.62, z, 0.25, 0.7, width + 0.12, col);
+      batch.box(side * (front + 0.11), h + 1.0, z, 0.39, 0.11, width + 0.25, PALETTE.cream);
+      if (style === 2) {
+        batch.chamferBox(side * (front + depth * 0.62), h + 0.83, z + width * 0.16,
+          depth * 0.5, 1.3, width * 0.48, accent, 0.18);
+        batch.chamferBox(side * (front + depth * 0.62), h + 1.53, z + width * 0.16,
+          depth * 0.56, 0.15, width * 0.54, PALETTE.cream, 0.15);
+      }
+    }
+    if (style !== 0) {
+      const end = z + width / 2 - 0.22;
+      batch.chamferBox(side * (front + 0.02), (h + 3.3) / 2, end, 0.46, h - 3.1, 0.72, accent, 0.1);
+      batch.box(side * (front + 0.82), (h + 3.3) / 2, z + width / 2 - 0.04, 1.8, h - 3.1, 0.15, accent);
+    }
+    const label = arcade ? [2, 14, 1, 0][mod(seed, 4)] : mod(seed, 5);
+    sign(signs, side * (front - 0.29), 2.71, z, Math.min(width - 0.6, 4.9), 0.62, label, side);
+    if (!arcade && style !== 2) awning(batch, side, front + 0.05, 2.35, z, width - 0.6,
+      style === 1 ? PALETTE.coral : PALETTE.teal);
+    batch.contact(side * (front + 0.15), z, 1.05, width * 0.56, PALETTE.pavement, 0.4, 0.125);
   }
   function marketArch(batch, side, x, z, width) {
     const y = 2.45, radius = width / 2;
@@ -543,31 +628,66 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     batch.contact(x, z, 0.9, 1.7, PALETTE.pavement, 0.42);
   }
   function tower(batch, signs, side, z, width, height, seed, front = 8.5) {
-    const depth = 7.5, cx = side * (front + depth / 2);
+    const depth = 7.5, cx = side * (front + depth / 2), style = mod(seed, 3);
+    const terrace = Math.max(9.8, height * (style === 1 ? 0.62 : 0.73));
+    const topWidth = width * (style === 2 ? 0.73 : 0.84), topFront = front + 0.72;
+    const topZ = z + width * (style === 1 ? 0.06 : -0.04);
+    const frame = style === 0 ? 0xc2c7b5 : style === 1 ? 0xbfae8a : 0x739396;
     batch.surface = 3;
-    batch.box(cx, height / 2 + 0.12, z, depth, height, width, PALETTE.glass);
+    batch.chamferBox(cx, (terrace + 3.65) / 2, z, depth, terrace - 3.65, width, PALETTE.glass, 0.3);
+    batch.chamferBox(side * (topFront + (depth - 1) / 2), (height + terrace) / 2, topZ,
+      depth - 1, height - terrace, topWidth, style === 1 ? 0x49787c : PALETTE.glass, 0.32);
+    // Deep shop/lobby glazing behind a sheltered, genuinely open colonnade.
+    batch.chamferBox(side * (front + 1.45 + (depth - 1.45) / 2), 1.77, z,
+      depth - 1.45, 3.3, width, 0x3d5c62, 0.18);
     batch.surface = 0;
-    batch.box(cx, 1.6, z, depth + 0.4, 3.05, width + 0.3, PALETTE.plaster);
-    frontPanel(batch, side, front - 0.22, 1.62, z, width - 1.1, 2.6, PALETTE.glassLight, 4);
-    const floors = Math.floor((height - 3) / 2.4);
+    batch.chamferBox(cx, 3.63, z, depth + 0.65, 0.34, width + 0.72, PALETTE.cream, 0.24);
+    const bays = width > 13 ? 4 : 3, bayWidth = width / bays;
+    for (let i = 0; i <= bays; i++) {
+      const bz = z - width / 2 + i * bayWidth;
+      batch.chamferBox(side * (front + 0.03), 1.8, bz, 0.57, 3.3, 0.38, PALETTE.plaster, 0.07);
+      batch.chamferBox(side * (front + 0.03), 0.28, bz, 0.74, 0.31, 0.57, 0xa6b2ac, 0.1);
+    }
+    for (let i = 0; i < bays; i++) {
+      const bz = z + (i - (bays - 1) / 2) * bayWidth;
+      frontPanel(batch, side, front + 1.42, 1.75, bz, bayWidth - 0.3, 2.8, 0x6d9395, 3);
+      frontPanel(batch, side, front + 1.4, 1.72, bz - bayWidth * 0.15,
+        Math.min(0.95, bayWidth * 0.29), 1.55, PALETTE.glassLight, i % 2 ? 3 : 4);
+      batch.box(side * (front + 1.35), 1.72, bz, 0.12, 2.84, 0.08, PALETTE.frame);
+    }
+    const floors = Math.floor((height - 4.0) / 2.45);
     for (let j = 0; j < floors; j++) {
-      const y = 3.6 + j * 2.4;
-      batch.box(side * (front - 0.07), y, z, 0.18, 0.16, width + 0.16, PALETTE.frame);
-      const bays = level === 'low' ? 3 : 4;
-      for (let i = 0; i < bays; i++) {
-        frontPanel(batch, side, front - 0.026, y + 1.1, z + (i - (bays - 1) / 2) * width / bays,
-          width / bays - 0.11, 2.1, noise(seed + i, j) > 0.6 ? PALETTE.glassLight : 0x527d85,
-          noise(seed + j, i + 67) > 0.72 ? 4 : 3);
+      const y = 4.35 + j * 2.45, upper = y + 1.0 > terrace;
+      const fw = upper ? topWidth : width, ff = upper ? topFront : front, fz = upper ? topZ : z;
+      const count = fw > 12 ? 4 : 3, bw = fw / count;
+      if (j % 2 === style % 2) batch.box(side * (ff - 0.04), y - 0.38, fz, 0.21, 0.15, fw + 0.12, frame);
+      for (let i = 0; i < count; i++) {
+        const bz = fz + (i - (count - 1) / 2) * bw;
+        frontPanel(batch, side, ff - 0.035, y + 0.65, bz, bw - 0.14, 2.05,
+          noise(seed + i, j) > 0.62 ? 0x71979a : 0x527b82, 3);
+        if (noise(seed + j, i + 67) > 0.69) frontPanel(batch, side, ff - 0.05, y + 0.68,
+          bz + bw * 0.12, Math.min(0.85, bw * 0.31), 1.42, PALETTE.glassLight, 4);
       }
     }
-    for (let i = 0; i < 5; i++) batch.box(side * (front - 0.16), height / 2 + 1.4,
-      z + (i - 2) * width / 4, 0.28, height - 2.4, 0.12, PALETTE.frame);
-    batch.box(cx, height + 0.26, z, depth + 0.65, 0.38, width + 0.45, PALETTE.cream);
-    batch.box(cx + side * 0.8, height + 0.95, z, depth * 0.55, 1.2, width * 0.65, PALETTE.steel);
-    sign(signs, side * (front - 0.24), 2.56, z, Math.min(width - 0.8, 4.9), 0.6, 15, side);
-    batch.box(side * (front - 0.6), 0.4, z + width / 2 - 0.7, 1.1, 0.6, 1.3, PALETTE.cream);
-    batch.ellipsoid(side * (front - 0.6), 0.9, z + width / 2 - 0.7, 0.6, 0.55, 0.65, PALETTE.leaf, 6, 3);
-    batch.contact(side * (front - 0.4), z, 1.6, width * 0.6, PALETTE.pavement, 0.35, 0.125);
+    for (let i = 0; i <= bays; i++) {
+      batch.chamferBox(side * (front - 0.04), (terrace + 3.8) / 2,
+        z - width / 2 + i * bayWidth, 0.37, terrace - 3.8, style === 1 ? 0.2 : 0.12, frame, 0.04);
+    }
+    for (let i = 0; i <= 3; i++) batch.box(side * (topFront - 0.06), (height + terrace) / 2,
+      topZ - topWidth / 2 + i * topWidth / 3, 0.28, height - terrace, 0.12, frame);
+    // The terrace and offset crown break the uninterrupted glass-box silhouette.
+    batch.chamferBox(cx, terrace + 0.1, z, depth + 0.6, 0.3, width + 0.45, PALETTE.cream, 0.22);
+    batch.chamferBox(side * (topFront + (depth - 1) / 2), height + 0.2, topZ,
+      depth - 0.45, 0.35, topWidth + 0.42, PALETTE.cream, 0.22);
+    batch.chamferBox(side * (topFront + depth * 0.5), height + 0.84, topZ + topWidth * 0.11,
+      depth * 0.38, 0.95, topWidth * 0.48, frame, 0.18);
+    batch.chamferBox(side * (front + 0.4), terrace + 0.4, z + width * 0.3,
+      0.74, 0.5, width * 0.29, 0x587a5e, 0.14);
+    const label = [20, 21, 22, 23, 15][mod(seed, 5)];
+    sign(signs, side * (front - 0.33), 3.35, z, Math.min(width - 1.2, 4.8), 0.58, label, side);
+    batch.chamferBox(side * (front - 0.42), 0.39, z + width / 2 - 0.95, 1.08, 0.54, 1.7, PALETTE.cream, 0.18);
+    batch.ellipsoid(side * (front - 0.42), 0.85, z + width / 2 - 0.95, 0.52, 0.48, 0.78, PALETTE.leaf, 8, 4);
+    batch.contact(side * (front + 0.12), z, 1.35, width * 0.57, PALETTE.pavement, 0.38, 0.125);
   }
   function danfo(batch, x, y, z, scale = 1, blue = false, shadowBase = PALETTE.pavement) {
     const B = (dx, dy, dz, w, h, d, c) => batch.box(x + dx * scale, y + dy * scale, z + dz * scale, w * scale, h * scale, d * scale, c);
@@ -636,7 +756,12 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
       shopBuilding(batch, signs, -mainSide, -6.3, 10.2, seed + 21,
         { floors: variant === 0 ? 1 : 2, front: 8.7 });
       shopBuilding(batch, signs, -mainSide, -26.1, 9.8, seed + 27,
-        { floors: variant === 3 ? 3 : 2, front: 7.6 });
+        { floors: variant === 3 ? 0 : 2, front: variant === 3 ? 12.8 : 7.6, arcade: variant === 3 });
+      if (variant === 3) {
+        shadeTree(batch, -mainSide * 8.4, -26.0, seed + 61, 5.25);
+        bench(batch, -mainSide, 10.5, -28.4);
+        sign(signs, -mainSide * 12.45, 2.7, -26.1, 4.3, 0.67, 21, -mainSide);
+      }
       // A small courtyard gives the eye a pause between storefronts and a view into the city.
       batch.box(-mainSide * 13.8, 1.15, -16.4, 0.34, 2.1, 9.2, PALETTE.sage);
       batch.box(-mainSide * 10.5, 0.29, -16.4, 7.0, 0.31, 0.45, PALETTE.cream);
@@ -840,12 +965,10 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
   }
   const legBatch = new Batch();
   legBatch.tube([0, 0, 0], [0, -0.7, 0.03], 0.095, 0.065, 0x364b57, 5);
-  legBatch.box(0, -0.73, -0.065, 0.16, 0.13, 0.31, PALETTE.cream);
+  legBatch.box(0, -0.73, -0.065, 0.16, 0.13, 0.31, 0x565e5c);
   const bodyGeometry = bodyBatch.geometry(), legGeometry = legBatch.geometry();
-  const shadowBatch = new Batch();
-  shadowBatch.contact(0, 0, 0.39, 0.5, PALETTE.pavement, 0.5, 0.001);
-  const shadowGeometry = shadowBatch.geometry();
-  const peopleShadow = new THREE.InstancedMesh(shadowGeometry, solidMaterial, 24);
+  const shadowGeometry = new THREE.PlaneGeometry(0.86, 1.02).rotateX(-Math.PI / 2).translate(0, 0.003, 0);
+  const peopleShadow = new THREE.InstancedMesh(shadowGeometry, contactMaterial, 24);
   const peopleBody = new THREE.InstancedMesh(bodyGeometry, solidMaterial, 24);
   const peopleLeft = new THREE.InstancedMesh(legGeometry, solidMaterial, 24);
   const peopleRight = new THREE.InstancedMesh(legGeometry, solidMaterial, 24);
@@ -961,7 +1084,9 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     if (disposed) return;
     const selected = tier(next);
     if (selected === level) return;
+    const shadowBoundaryChanged = (selected === 'low') !== (level === 'low');
     level = selected;
+    if (shadowBoundaryChanged) for (const resource of resources) if (resource.isMaterial) resource.needsUpdate = true;
     cityUniforms.cityDetail.value = level === 'low' ? 0 : 1;
     if (atlas) atlas.anisotropy = level === 'high' ? 4 : level === 'low' ? 1 : 2;
     for (const slot of [...slots.values()]) retire(slot);
@@ -985,14 +1110,14 @@ export function createCity(THREE, { scene, quality = 'balanced' } = {}) {
     const ends = [...slots.values()].map((s) => s.start + SEGMENT);
     const starts = [...slots.values()].map((s) => s.start);
     return {
-      version: 'eko-city-2', quality: level, disposed, district: DISTRICTS[currentDistrict], districtOrigin, condition: visualCondition,
+      version: 'eko-city-3', quality: level, disposed, district: DISTRICTS[currentDistrict], districtOrigin, condition: visualCondition,
       segments: slots.size, segmentLength: SEGMENT,
       frontDistance: ends.length ? Math.max(...ends) - distance : 0,
       backDistance: starts.length ? distance - Math.min(...starts) : 0,
       triangles, geometryBytes, geometries: geometries.size, drawCallsEstimate,
       shadowCastingSegments: [...slots.values()].filter((s) => s.group.children[0].castShadow).length,
       drawEstimateExcludesShadowPasses: true,
-      textureBytes: atlas ? 1024 * 1024 * 4 * 4 / 3 : 0,
+      textureBytes: (atlas ? 1024 * 1024 * 4 * 4 / 3 : 0) + contactPixels.byteLength,
       ambientPedestrians: disposed ? 0 : peopleBody.count,
       ambientTraffic: disposed ? 0 : traffic.count,
       buildMsLatest: latestBuildMs, buildMsMax: maxBuildMs,

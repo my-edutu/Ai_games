@@ -15,9 +15,15 @@ export function readProfile(storage){
  }catch{/* A corrupt or inaccessible device profile never prevents playing. */}
  return clean;
 }
+export function retainBest(profile,snapshot,{practice=false,startDistance=0}={}){
+ const mode=practice?'practice':snapshot.assisted===true||snapshot.recordMode==='ai'||snapshot.mode==='ai'?'ai':'player';
+ const distance=finite(snapshot.distance-startDistance),score=finite(snapshot.score);
+ if(distance<=profile.best[mode]&&score<=profile.scores[mode])return profile;
+ return {...profile,best:{...profile.best,[mode]:Math.max(profile.best[mode],distance)},scores:{...profile.scores,[mode]:Math.max(profile.scores[mode],score)}};
+}
 export function finishRun(profile,snapshot,{id,practice=false,startDistance=0,startDistrict=0}={}){
  if(!id||profile.recent.some(r=>r.id===id))return profile;
- const mode=practice?'practice':snapshot.recordMode==='ai'||snapshot.mode==='ai'?'ai':'player';
+ const mode=practice?'practice':snapshot.assisted===true||snapshot.recordMode==='ai'||snapshot.mode==='ai'?'ai':'player';
  const distance=finite(snapshot.distance-startDistance),score=finite(snapshot.score),coins=finite(snapshot.coinCount);
  const next={...profile,distance:finite(profile.distance+distance),coins:finite(profile.coins+coins),runs:finite(profile.runs+1),best:{...profile.best,[mode]:Math.max(profile.best[mode],distance)},scores:{...profile.scores,[mode]:Math.max(profile.scores[mode],score)},districts:[...profile.districts],recent:[...profile.recent,{id,mode,distance,score,coins}].slice(-12)};
  const first=Math.floor(startDistance/350),last=Math.floor(snapshot.distance/350);for(let d=first;d<=Math.min(last,first+5);d++){const district=(d+startDistrict)%6;if(!next.districts.includes(district))next.districts.push(district);}

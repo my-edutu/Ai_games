@@ -15,6 +15,7 @@ let actions = [], pilotMemory = {}, pilotIntent = 'Reading the street';
 let timer = null, lastTime = 0, accumulator = 0;
 let lastSnapshotTick = -1, lastSaveTick = -1, lastStatus = '';
 let unacknowledgedSnapshots = [], snapshotPending = false, checkpointPending = false;
+let bufferedInputs = new Map(), processedEventSequence = 0;
 let metrics = freshMetrics();
 function freshMetrics() {
   return { logicalTickRate: RULES.tickRate, snapshotRate: 30, totalSteps: 0,
@@ -55,14 +56,50 @@ function inputResult(action, status, reason) {
 function rejectQueued(reason) {
   for (const action of actions.splice(0)) inputResult(action, 'rejected', reason);
 }
+const inputKey = value => JSON.stringify([typeof value.inputId, value.inputId, value.actionIndex ?? 0]);
+function finishBuffered(value, status, reason, appliedTick = state?.tick ?? 0) {
+  const key = inputKey(value), pending = bufferedInputs.get(key);
+  if (!pending) return;
+  bufferedInputs.delete(key);
+  self.postMessage({ type: 'input-result', epoch, inputId: pending.inputId,
+    actionIndex: pending.actionIndex ?? 0, action: pending.action,
+    appliedTick, status, terminal: true, reason });
+}
+function rejectBuffered(reason) {
+  for (const pending of [...bufferedInputs.values()]) finishBuffered(pending, 'rejected', reason);
+}
+function forwardInputOutcomes() {
+  // Register the initial handling result first, including ordered commands that
+  // supersede another command in this same tick. Terminal results never replace
+  // that initial latency sample. Only exact IDs accepted as buffered are tracked.
+  for (const result of state.inputResults || []) {
+    self.postMessage({ type: 'input-result', epoch, ...result });
+    if (result.status === 'buffered') bufferedInputs.set(inputKey(result), result);
+  }
+  for (const signal of state.events) {
+    const sequence = Number(signal.id.slice(signal.id.lastIndexOf(':') + 1));
+    if (sequence < processedEventSequence || signal.inputId === undefined) continue;
+    if (signal.type === 'player.jumped' || signal.type === 'player.slid') finishBuffered(signal, 'applied', 'executed', signal.tick);
+    else if (signal.type === 'input.expired') finishBuffered(signal, 'no-effect', 'expired', signal.tick);
+    else if (signal.type === 'input.superseded') finishBuffered(signal, 'no-effect', 'superseded', signal.tick);
+    else if (signal.type === 'input.cancelled') finishBuffered(signal, 'rejected', signal.reason || 'cancelled', signal.tick);
+  }
+  processedEventSequence = state.eventSequence;
+}
 function startRun(nextOptions = {}, savedRun = null) {
   const next = savedRun ? restoreRun(savedRun) : createRun(nextOptions);
   if (savedRun && next.phase === 'gameover') throw new Error('A completed run cannot be resumed');
   rejectQueued('run-restarted');
+  rejectBuffered('run-restarted');
   state = next;
+  // Physical buffers survive a checkpoint, but their message correlation IDs
+  // belong to the former worker epoch. Do not let a newly reused ID receive the
+  // old buffer's later execution/supersession notification.
+  if (savedRun) state.player = { ...state.player, pendingJumpInput: null, pendingSlideInput: null };
   options = { seed: state.seed, mode: state.mode, difficulty: state.difficulty, startDistrict: state.startDistrict };
   epoch++;
   actions = []; pilotMemory = {}; pilotIntent = 'Reading the street';
+  bufferedInputs = new Map(); processedEventSequence = state.eventSequence;
   accumulator = 0; lastSnapshotTick = -1; lastSaveTick = -1;
   unacknowledgedSnapshots = []; snapshotPending = false; checkpointPending = false;
   lastTime = performance.now(); lastStatus = ''; metrics = freshMetrics();
@@ -74,6 +111,7 @@ function fail(error) {
   if (timer !== null) clearTimeout(timer);
   timer = null;
   rejectQueued('authority-stopped');
+  rejectBuffered('authority-stopped');
   if (state?.phase === 'running') {
     try { state = stepRun(state, ['pause']); sendSnapshot(); } catch {}
   }
@@ -112,12 +150,13 @@ function pump() {
       }
       const started = performance.now();
       state = stepRun(state, nextActions);
-      for (const result of state.inputResults || []) self.postMessage({ type: 'input-result', epoch, ...result });
+      forwardInputOutcomes();
       metrics.maximumTickMs = Math.max(metrics.maximumTickMs, performance.now() - started);
       metrics.totalSteps++; steps++; accumulator -= STEP_MS;
       if (state.tick - lastSaveTick >= SAVE_EVERY_TICKS || state.phase === 'gameover') sendCheckpoint();
     }
     if (steps === MAX_CATCHUP_STEPS) metrics.catchupBatches++;
+    if (state.phase === 'gameover') { rejectQueued('run-ended'); rejectBuffered('run-ended'); }
     if (state.tick - lastSnapshotTick >= SNAPSHOT_EVERY_TICKS || state.phase === 'gameover') sendSnapshot();
     // Preserve the remaining logical debt. Never enlarge dt or silently drop ticks.
     timer = setTimeout(pump, accumulator >= STEP_MS ? 0 : 8);
@@ -165,6 +204,7 @@ self.addEventListener('message', ({ data }) => {
       if (state && ['ai', 'player'].includes(settings.mode)) {
         rejectQueued('mode-changed');
         state = stepRun(state, [{ type: 'set-mode', mode: settings.mode }]);
+        forwardInputOutcomes();
         options.mode = settings.mode; actions = []; pilotMemory = {}; sendSnapshot();
       }
     } else if (data.type === 'save') sendCheckpoint();

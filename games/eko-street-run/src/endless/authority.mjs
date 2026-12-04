@@ -5,7 +5,7 @@
  * Coordinates: x = lateral metres, y = feet height, distance = forward metres.
  */
 export const ENDLESS_VERSION = 1;
-export const ENDLESS_RULE_REVISION = 2;
+export const ENDLESS_RULE_REVISION = 3;
 export const LANE_X = Object.freeze([-2.4, 0, 2.4]);
 export const RULES = Object.freeze({
   tickRate: 60, dt: 1 / 60, halfWidth: .34, halfLength: .34,
@@ -30,14 +30,50 @@ const DIFFICULTIES = Object.freeze({
 });
 const PHASES = new Set(['running', 'paused', 'gameover']);
 const ACTIONS = new Set(['left', 'right', 'jump', 'slide', 'pause', 'resume', 'set-mode']);
-const DISTRICT_GRAMMARS = Object.freeze([
-  [0, 1, 2, 3, 4, 5, 6, 7], // Yaba: balanced introductory street rhythms.
-  [2, 7, 6, 3, 0, 2, 4, 7], // Balogun: market canopies and visible reward choices.
-  [1, 0, 5, 2, 4, 1, 7, 3], // Marina: more parked traffic and crossing lanes.
-  [5, 3, 7, 1, 0, 6, 5, 4], // Oshodi: traffic and roadwork decisions.
-  [6, 0, 7, 5, 4, 2, 3, 1], // Victoria Island: alternating low and high gates.
-  [1, 4, 0, 5, 4, 3, 2, 7], // Bridge: drain jumps and bus approaches.
+// These are authored spatial phrases, not independently random obstacle rows.
+// A front offers its longer coin trail in rewardLane and, where declared, a
+// shorter clear-lane alternative. Lane permutations preserve each phrase's
+// geometry; every permutation is physically validated from every entry lane.
+const front = (offset, lanes, rewardLane, clearLane = null) => Object.freeze({ offset, lanes: Object.freeze(lanes), rewardLane, clearLane });
+const phrase = (name, fronts) => Object.freeze({ name, fronts: Object.freeze(fronts) });
+const COMMON_SEQUENCES = Object.freeze([
+  phrase('roadwork-jump', [front(0, ['barrier', 'barrier', 'barrier'], 1)]),
+  phrase('drain-jump', [front(0, ['gap', 'gap', 'gap'], 1)]),
+  phrase('market-canopy', [front(0, ['canopy', 'canopy', 'canopy'], 1)]),
+  phrase('danfo-lane-choice', [front(0, ['bus', null, 'bus'], 1)]),
 ]);
+const DISTRICT_SEQUENCES = Object.freeze([
+  [
+    phrase('yaba-campus-switch', [front(0, ['cones', 'barrier', null], 1, 2), front(24, [null, 'canopy', 'bus'], 1, 0)]),
+    phrase('yaba-courier-crossover', [front(0, ['bus', null, 'barrier'], 2, 1), front(22, ['canopy', 'bus', null], 0, 2), front(48, [null, 'barrier', 'cones'], 1, 0)]),
+    phrase('yaba-crossing-gates', [front(0, ['barrier', 'barrier', 'barrier'], 1), front(24, ['canopy', 'canopy', 'canopy'], 1), front(52, ['cones', null, 'barrier'], 2, 1)]),
+  ],
+  [
+    phrase('balogun-stall-weave', [front(0, ['canopy', 'bus', null], 0, 2), front(24, [null, 'canopy', 'bus'], 1, 0), front(50, ['bus', null, 'canopy'], 2, 1)]),
+    phrase('balogun-loading-cut', [front(0, ['bus', 'barrier', null], 1, 2), front(28, ['canopy', null, 'cones'], 0, 1)]),
+    phrase('balogun-awnings', [front(0, ['canopy', 'canopy', 'canopy'], 0), front(24, [null, 'canopy', 'barrier'], 2, 0), front(50, ['canopy', 'canopy', 'canopy'], 2)]),
+  ],
+  [
+    phrase('marina-bus-bays', [front(0, ['bus', null, 'barrier'], 2, 1), front(26, [null, 'bus', 'canopy'], 2, 0), front(52, ['cones', 'barrier', null], 1, 2)]),
+    phrase('marina-waterfront-switch', [front(0, ['bus', 'bus', null], 2), front(26, [null, 'bus', 'bus'], 0), front(52, ['canopy', null, 'barrier'], 2, 1)]),
+    phrase('marina-promenade', [front(0, ['barrier', null, 'gap'], 2, 1), front(24, ['canopy', 'bus', null], 0, 2)]),
+  ],
+  [
+    phrase('oshodi-loading-zigzag', [front(0, ['bus', null, 'bus'], 1), front(24, [null, 'bus', 'canopy'], 2, 0), front(48, ['barrier', 'bus', null], 0, 2)]),
+    phrase('oshodi-roadcrew', [front(0, ['cones', 'barrier', null], 1, 2), front(24, ['gap', null, 'bus'], 0, 1), front(50, ['bus', 'canopy', null], 1, 2)]),
+    phrase('oshodi-platform-cut', [front(0, [null, 'bus', 'bus'], 0), front(28, ['bus', 'barrier', null], 1, 2), front(52, ['barrier', 'barrier', 'barrier'], 2)]),
+  ],
+  [
+    phrase('vi-low-high-low', [front(0, ['barrier', 'barrier', 'barrier'], 1), front(24, ['canopy', 'canopy', 'canopy'], 1), front(48, ['barrier', null, 'canopy'], 0, 1)]),
+    phrase('vi-service-court', [front(0, ['canopy', null, 'bus'], 0, 1), front(24, [null, 'barrier', 'cones'], 1, 0), front(52, ['bus', 'canopy', null], 1, 2)]),
+    phrase('vi-terrace-choice', [front(0, ['barrier', 'canopy', null], 1, 2), front(26, [null, 'gap', 'canopy'], 1, 0)]),
+  ],
+  [
+    phrase('island-expansion-joints', [front(0, ['gap', 'gap', 'gap'], 0), front(26, [null, 'bus', 'barrier'], 2, 0), front(52, ['gap', 'gap', 'gap'], 2)]),
+    phrase('island-maintenance-slip', [front(0, ['gap', 'bus', null], 0, 2), front(24, [null, 'canopy', 'bus'], 1, 0), front(50, ['barrier', null, 'gap'], 2, 1)]),
+    phrase('island-bridge-weave', [front(0, ['bus', null, 'barrier'], 2, 1), front(28, ['gap', 'cones', null], 0, 2), front(54, [null, 'bus', 'canopy'], 2, 0)]),
+  ],
+].map(sequences => Object.freeze(sequences)));
 const EPSILON = .002;
 const QUANTUM = 1e6;
 const q = value => Math.round(value * QUANTUM) / QUANTUM;
@@ -77,49 +113,37 @@ function obstacle(type, lane, distance, index, slot) {
     x: LANE_X[lane], distance: q(distance), ...dimensions, resolved: false };
 }
 
-/** Authored, finite grammar. Whole-road gates require a real jump or slide. */
+/** Authored sequences. Their names, deck, and encounter grouping remain private. */
 export function generateEncounter(seed, index, distance, districtIndex = 0) {
   checkSeed(seed);
   if (!Number.isSafeInteger(index) || index < 0 || !Number.isFinite(distance) || distance < 0) throw new TypeError('Invalid encounter position');
-  const rotation = pick(seed, 0, 'grammar-rotation', 8);
   if (!Number.isInteger(districtIndex) || districtIndex < 0 || districtIndex >= 6) throw new TypeError('Invalid encounter district');
-  const pattern = DISTRICT_GRAMMARS[districtIndex][(index + rotation) % 8];
+  const deck = [...COMMON_SEQUENCES, ...DISTRICT_SEQUENCES[districtIndex]];
+  const order = deck.map((_, slot) => slot), cycle = Math.floor(index / deck.length);
+  for (let slot = order.length - 1; slot > 0; slot--) {
+    const other = pick(seed, cycle, `district-${districtIndex}-phrase-${slot}`, slot + 1);
+    [order[slot], order[other]] = [order[other], order[slot]];
+  }
+  const sequence = deck[order[index % deck.length]];
   const focusLane = pick(seed, index, 'focus-lane', 3);
   const other = (focusLane + 1 + pick(seed, index, 'side', 2)) % 3;
-  let placements, name, rewardLane = focusLane, coinHeight = 1.05;
-  if (pattern === 0 || pattern === 4) {
-    name = pattern === 0 ? 'roadwork-jump' : 'drain-jump';
-    placements = [0, 1, 2].map(lane => [lane, pattern === 0 ? 'barrier' : 'gap']);
-    coinHeight = 2.25;
-  } else if (pattern === 2 || pattern === 6) {
-    name = 'market-canopy'; placements = [0, 1, 2].map(lane => [lane, 'canopy']); coinHeight = .40;
-  } else if (pattern === 1 || pattern === 5) {
-    name = 'danfo-lane-choice';
-    placements = [0, 1, 2].filter(lane => lane !== focusLane).map(lane => [lane, 'bus']);
-  } else if (pattern === 3) {
-    name = 'street-works'; placements = [[focusLane, 'cones'], [other, 'barrier']];
-    rewardLane = [0, 1, 2].find(lane => lane !== focusLane && lane !== other);
-  } else {
-    name = 'risk-and-reward'; placements = [[focusLane, 'bus'], [other, 'canopy']];
-    rewardLane = other; coinHeight = .40;
+  const lanes = [focusLane, other, [0, 1, 2].find(lane => lane !== focusLane && lane !== other)];
+  const hazards = [], coins = [];
+  const trail = (lane, center, type, count) => {
+    for (let row = 0; row < count; row++) {
+      const offset = (row - (count - 1) / 2) * 2;
+      const y = type === 'canopy' ? .40 : ['barrier', 'gap'].includes(type) && Math.abs(offset) <= 2 ? 2.25 : 1.05;
+      coins.push({ id: `c-${index}-${coins.length}`, lane, x: LANE_X[lane], y, distance: q(center + offset), collected: false });
+    }
+  };
+  for (const beat of sequence.fronts) {
+    const center = distance + beat.offset;
+    beat.lanes.forEach((type, lane) => { if (type) hazards.push(obstacle(type, lanes[lane], center, index, hazards.length)); });
+    trail(lanes[beat.rewardLane], center, beat.lanes[beat.rewardLane], beat.clearLane === null ? 7 : 9);
+    if (beat.clearLane !== null) trail(lanes[beat.clearLane], center, null, 3);
   }
-  const hazards = placements.map(([lane, type], slot) => obstacle(type, lane, distance, index, slot));
-  const coins = [];
-  // The choice is visibly offered by coins; no safe lane or answer enters AI observations.
-  for (let row = 0; row < 7; row++) {
-    const offset = (row - 3) * 2.0;
-    const elevated = coinHeight > 2 && Math.abs(offset) <= 2;
-    coins.push({ id: `c-${index}-${row}`, lane: rewardLane, x: LANE_X[rewardLane],
-      y: elevated ? coinHeight : coinHeight > 2 ? 1.05 : coinHeight,
-      distance: q(distance + offset), collected: false });
-  }
-  // A short, low-risk side reward creates an actual collectible choice at mixed encounters.
-  if (pattern === 7) {
-    const clearLane = [0, 1, 2].find(lane => lane !== focusLane && lane !== other);
-    for (let row = 0; row < 3; row++) coins.push({ id: `c-${index}-safe-${row}`, lane: clearLane,
-      x: LANE_X[clearLane], y: 1.05, distance: q(distance - 2 + row * 2), collected: false });
-  }
-  return { index, distance: q(distance), name, districtIndex, hazards, coins };
+  const endDistance = q(Math.max(...hazards.map(h => h.distance + h.length / 2)));
+  return { index, distance: q(distance), name: sequence.name, districtIndex, endDistance, frontCount: sequence.fronts.length, hazards, coins };
 }
 
 function ensureContent(state) {
@@ -133,7 +157,7 @@ function ensureContent(state) {
     state.coins.push(...content.coins);
     // The rest beat every fourth encounter creates anticipation and recovery space.
     const rest = index % 4 === 3 ? 9 : 0;
-    state.nextEncounterDistance = q(state.nextEncounterDistance + RULES.minimumEncounterSpacing + rest + pick(state.seed, index, 'spacing', 6));
+    state.nextEncounterDistance = q(content.endDistance + RULES.minimumEncounterSpacing + rest + pick(state.seed, index, 'spacing', 6));
     state.nextEncounterIndex++;
   }
   if (state.hazards.length > RULES.maxHazards || state.coins.length > RULES.maxCoins) throw new Error('World entity budget exceeded');
@@ -186,6 +210,11 @@ function advancePlayer(source, actions, context = {}) {
   const report = (action, status, reason) => {
     if (action.inputId !== undefined) inputResults.push({ ...inputMetadata(action), action: action.type, status, ...(reason ? { reason } : {}) });
   };
+  const finishPending = (action, outcome) => {
+    const key = action === 'jump' ? 'pendingJumpInput' : 'pendingSlideInput';
+    if (p[key]) signals.push({ type: `input.${outcome}`, action, ...inputMetadata(p[key]) });
+    p[key] = null;
+  };
   const canStand = () => {
     const standing = { ...p, slideTicks: 0, x: approach(p.x, LANE_X[p.targetLane], RULES.lateralSpeed * RULES.dt) };
     return !(context.hazards || []).some(h => h.y >= p.y + RULES.slidingHeight - EPSILON
@@ -194,7 +223,7 @@ function advancePlayer(source, actions, context = {}) {
   const startBufferedJump = () => {
     if (!p.grounded || p.jumpBuffer <= 0 || !canStand()) return false;
     p.slideTicks = 0; p.vy = RULES.jumpVelocity; p.grounded = false; p.jumpBuffer = 0;
-    p.queuedSlide = 0; p.pendingSlideInput = null;
+    p.queuedSlide = 0; finishPending('slide', 'superseded');
     signals.push({ type: 'player.jumped', ...inputMetadata(p.pendingJumpInput) });
     p.pendingJumpInput = null;
     return true;
@@ -206,12 +235,14 @@ function advancePlayer(source, actions, context = {}) {
   // Retain the crouched body while physically under an opening, including at
   // the end of its nominal duration. No expansion into a canopy is permitted.
   if (wasSliding && p.slideTicks === 0 && !canStand()) p.slideTicks = 1;
-  if (p.queuedSlide > 0) p.queuedSlide--;
+  if (p.queuedSlide > 0) {
+    p.queuedSlide--;
+    if (p.queuedSlide === 0) finishPending('slide', 'expired');
+  }
   if (p.jumpBuffer > 0) {
     p.jumpBuffer--;
     if (p.jumpBuffer === 0) {
-      if (p.pendingJumpInput) signals.push({ type: 'input.expired', action: 'jump', ...inputMetadata(p.pendingJumpInput) });
-      p.pendingJumpInput = null;
+      finishPending('jump', 'expired');
     }
   }
   for (const action of actions) {
@@ -224,6 +255,7 @@ function advancePlayer(source, actions, context = {}) {
       } else report(action, 'no-effect', 'lane-boundary');
     }
     if (action.type === 'jump') {
+      finishPending('jump', 'superseded');
       p.jumpBuffer = RULES.jumpBufferTicks;
       p.pendingJumpInput = action.inputId === undefined ? null : inputMetadata(action);
       if (startBufferedJump()) report(action, 'applied');
@@ -231,10 +263,11 @@ function advancePlayer(source, actions, context = {}) {
     }
     if (action.type === 'slide') {
       if (p.grounded && p.slideTicks === 0) {
-        p.slideTicks = RULES.slideTicks; p.jumpBuffer = 0; p.pendingJumpInput = null;
+        p.slideTicks = RULES.slideTicks; p.jumpBuffer = 0; finishPending('jump', 'superseded');
         signals.push({ type: 'player.slid', ...inputMetadata(action) });
         report(action, 'applied');
       } else if (!p.grounded) {
+        finishPending('slide', 'superseded');
         const changedDescent = p.vy > -12;
         p.vy = Math.min(p.vy, -12); p.queuedSlide = 18;
         p.pendingSlideInput = action.inputId === undefined ? null : inputMetadata(action);
@@ -345,6 +378,11 @@ export function stepRun(source, inputActions = []) {
     encounterOutcomes: (source.encounterOutcomes || []).map(row => ({ ...row, maneuvers: [...row.maneuvers] })), inputResults: [] };
   for (const action of actions) {
     if (action.type === 'set-mode' && state.mode !== action.mode) {
+      for (const [type, key] of [['jump', 'pendingJumpInput'], ['slide', 'pendingSlideInput']]) {
+        if (state.player[key]) event(state, 'input.cancelled', { action: type, reason: 'mode-changed', ...inputMetadata(state.player[key]) });
+        state.player[key] = null;
+      }
+      state.player.jumpBuffer = 0; state.player.queuedSlide = 0;
       state.mode = action.mode;
       if (action.mode === 'ai') state.assisted = true;
       event(state, 'mode.changed', { mode: action.mode });
@@ -439,6 +477,7 @@ export function snapshotRun(state) {
   return { version: ENDLESS_VERSION, rulesRevision: state.rulesRevision, runId: state.runId, tick: state.tick, phase: state.phase, mode: state.mode,
     assisted: state.assisted, recordMode: state.assisted ? 'ai' : 'player',
     distance: state.distance, speed: state.speed, score: state.score, coinCount: state.coinCount,
+    scoreBreakdown: { distance: Math.floor(state.distance) * 10, collectibles: state.coinCount * 25, flow: state.trickScore },
     combo: state.combo, lives: state.lives, district: { ...state.district }, districtIndex: state.district.index,
     districtName: state.district.name, player: publicPlayer(state.player),
     hazards: publicHazards(state, RULES.renderRange, true), coins: publicCoins(state, RULES.renderRange),
@@ -468,7 +507,10 @@ export function decidePilot(observation, previousMemory = {}) {
     const coinValue = candidate => o.coins.filter(c => c.lane === candidate && Math.abs(c.distance - nearest.distance) < 9).length;
     const laneCost = candidate => {
       const h = byLane.get(candidate);
-      const threat = !h ? 0 : h.type === 'bus' || h.type === 'cones' ? 100 : 1.4;
+      // Caution depends only on the visible life count. A one-life runner will
+      // accept a smaller clear-lane reward instead of an optional maneuver.
+      const maneuverCost = o.lives <= 1 ? 3.4 : o.lives === 2 ? 2.0 : 1.4;
+      const threat = !h ? 0 : h.type === 'bus' || h.type === 'cones' ? 100 : maneuverCost;
       return threat + Math.abs(candidate - p.targetLane) * .6 - coinValue(candidate) * .24;
     };
     lane = [0, 1, 2].sort((a, b) => laneCost(a) - laneCost(b) || Math.abs(a - p.targetLane) - Math.abs(b - p.targetLane) || a - b)[0];
@@ -476,7 +518,12 @@ export function decidePilot(observation, previousMemory = {}) {
     const distance = nearest.distance - o.distance;
     // Commit lateral moves while the entire swept crossing is still in front of the obstacle.
     if (lane !== p.targetLane && distance > 5 && distance < Math.max(26, o.speed * 1.25)) {
-      actions.push(lane < p.targetLane ? 'left' : 'right'); intent = 'Move to the clear approach';
+      actions.push(lane < p.targetLane ? 'left' : 'right');
+      const selected = byLane.get(lane);
+      const richer = coinValue(lane) > Math.max(...[0, 1, 2].filter(candidate => candidate !== lane).map(coinValue));
+      intent = !selected ? 'Choose the clear lane'
+        : selected.type === 'canopy' ? (richer ? 'Take the richer slide line' : 'Line up the slide')
+        : ['barrier', 'gap'].includes(selected.type) ? (richer ? 'Take the richer jump line' : 'Line up the jump') : 'Find the clear lane';
     }
     const h = byLane.get(p.targetLane);
     if (h && Math.abs(p.x - LANE_X[p.targetLane]) < .5) {
@@ -497,10 +544,14 @@ export function decidePilot(observation, previousMemory = {}) {
   return { actions: actions.slice(0, 2), memory, intent };
 }
 
+const validationCache = new Map();
 /**
- * A bounded physical witness search: every entry lane must have an escape.
- * The same movement and swept collision functions used in play test the witness;
- * minimum spacing leaves enough time to land and settle before the next row.
+ * Constructive reachability check for the complete geometry. Each witness is a
+ * real 60 Hz traversal by the public-observation policy, including its 38 m view,
+ * 12-tick reaction delay, six-tick decisions, collection and swept collision.
+ * Failure means this bounded policy did not find a witness, not a proof that no
+ * human route exists. Cache keys contain the full normalized geometry/rewards;
+ * the 30k-seed corpus therefore reuses exact structural proofs where applicable.
  */
 export function validateEncounter(encounter) {
   const codes = [], witnesses = [];
@@ -508,34 +559,52 @@ export function validateEncounter(encounter) {
   const maximumLength = Math.max(...encounter.hazards.map(h => h.length));
   const warningSeconds = (RULES.observationRange - maximumLength / 2 - RULES.halfLength) / RULES.maxSpeed;
   if (warningSeconds < 1.1) codes.push('INSUFFICIENT_WARNING');
+  if (!Number.isFinite(encounter.distance) || encounter.hazards.length > RULES.maxHazards || (encounter.coins || []).length > RULES.maxCoins) codes.push('INVALID_ENCOUNTER_BOUNDS');
   for (const h of encounter.hazards) {
     if (!Number.isInteger(h.lane) || h.lane < 0 || h.lane > 2 || ![h.x, h.y, h.width, h.height, h.length, h.distance].every(Number.isFinite) || h.width <= 0 || h.height <= 0 || h.length <= 0) codes.push('INVALID_COLLIDER');
   }
+  for (const c of encounter.coins || []) if (!Number.isInteger(c.lane) || c.lane < 0 || c.lane > 2 || ![c.x, c.y, c.distance].every(Number.isFinite)) codes.push('INVALID_REWARD');
   if (codes.length) return { valid: false, codes, warningSeconds, witnesses };
+  const hazards = encounter.hazards.map((h, index) => ({ id: `validation-h-${index}`, type: h.type, lane: h.lane,
+    x: h.x, y: h.y, width: h.width, height: h.height, length: h.length,
+    distance: q(h.distance - encounter.distance + RULES.observationRange), resolved: false }));
+  const coins = (encounter.coins || []).map((c, index) => ({ id: `validation-c-${index}`, lane: c.lane, x: c.x, y: c.y,
+    distance: q(c.distance - encounter.distance + RULES.observationRange), collected: false }));
+  const endDistance = Math.max(...hazards.map(h => h.distance + h.length / 2)) + RULES.halfLength + .5;
+  const tickBudget = Math.ceil(endDistance / (RULES.maxSpeed * RULES.dt)) + 2;
+  if (tickBudget < 1 || tickBudget > 512) return { valid: false, codes: ['ENCOUNTER_TOO_LONG'], warningSeconds, witnesses };
+  const cacheKey = JSON.stringify([hazards, coins]);
+  if (validationCache.has(cacheKey)) return structuredClone(validationCache.get(cacheKey));
   for (let entryLane = 0; entryLane < 3; entryLane++) {
-    let witness = null;
-    for (let targetLane = 0; targetLane < 3 && !witness; targetLane++) for (const maneuver of ['none', 'jump', 'slide']) {
-      let player = initialPlayer(entryLane), distance = encounter.distance - RULES.observationRange, hit = false, acted = false;
-      for (let tick = 0; tick < 140 && distance <= encounter.distance + maximumLength / 2 + 1; tick++) {
-        const actions = [];
-        if (tick >= RULES.reactionTicks && tick % RULES.decisionTicks === 0 && player.targetLane !== targetLane) actions.push({ type: targetLane < player.targetLane ? 'left' : 'right' });
-        const h = encounter.hazards.find(hazard => hazard.lane === targetLane);
-        const lead = encounter.distance - distance;
-        if (!acted && tick >= RULES.reactionTicks && h && maneuver !== 'none' && lead <= RULES.maxSpeed * (maneuver === 'jump' ? .31 : .25) + h.length / 2 + .45) {
-          actions.push({ type: maneuver }); acted = true;
-        }
-        const next = advancePlayer(player, actions, { hazards: encounter.hazards, distance, speed: RULES.maxSpeed }).player;
-        const nextDistance = distance + RULES.maxSpeed * RULES.dt;
-        if (encounter.hazards.some(h => sweptContact(player, next, distance, nextDistance, h))) { hit = true; break; }
-        player = next; distance = nextDistance;
+    let player = initialPlayer(entryLane), distance = 0, memory = {}, hit = null, tick = 0;
+    const liveHazards = hazards.map(h => ({ ...h })), liveCoins = coins.map(c => ({ ...c })), commands = [];
+    for (; tick < tickBudget && distance <= endDistance; tick++) {
+      let actions = [];
+      if (tick % RULES.decisionTicks === 0) {
+        const visible = { distance, hazards: liveHazards, coins: liveCoins };
+        const decision = decidePilot({ version: ENDLESS_VERSION, tick, phase: 'running', distance,
+          speed: RULES.maxSpeed, lives: 3, player: publicPlayer(player), district: { ...DISTRICTS[encounter.districtIndex ?? 0] },
+          hazards: publicHazards(visible, RULES.observationRange), coins: publicCoins(visible, RULES.observationRange) }, memory);
+        memory = decision.memory; actions = decision.actions.map(type => ({ type }));
+        if (actions.length) commands.push({ tick, actions: decision.actions });
       }
-      if (!hit) { witness = { entryLane, targetLane, maneuver }; break; }
+      const next = advancePlayer(player, actions, { hazards: liveHazards, distance, speed: RULES.maxSpeed }).player;
+      const nextDistance = q(distance + RULES.maxSpeed * RULES.dt);
+      hit = liveHazards.find(h => !h.resolved && sweptContact(player, next, distance, nextDistance, h));
+      if (hit) break;
+      for (const h of liveHazards) if (nextDistance - RULES.halfLength > h.distance + h.length / 2) h.resolved = true;
+      for (const c of liveCoins) if (!c.collected && sweptCoin(player, next, distance, nextDistance, c)) c.collected = true;
+      player = next; distance = nextDistance;
     }
-    if (!witness) codes.push(`NO_ESCAPE_FROM_LANE_${entryLane}`); else witnesses.push(witness);
+    if (hit || distance <= endDistance) codes.push(`NO_POLICY_WITNESS_FROM_LANE_${entryLane}`);
+    else witnesses.push({ entryLane, targetLane: player.targetLane, ticks: tick, actions: commands });
   }
   const flightSeconds = 2 * RULES.jumpVelocity / RULES.gravity;
   if (RULES.minimumEncounterSpacing / RULES.maxSpeed < flightSeconds + .35) codes.push('INSUFFICIENT_RECOVERY');
-  return { valid: codes.length === 0, codes, warningSeconds, witnesses };
+  const report = { valid: codes.length === 0, codes, warningSeconds, witnesses, method: 'visible-policy-physical-witness' };
+  if (validationCache.size >= 256) validationCache.delete(validationCache.keys().next().value);
+  validationCache.set(cacheKey, structuredClone(report));
+  return report;
 }
 
 export function checksumRun(state) {
@@ -552,17 +621,20 @@ export function restoreRun(serialized) {
   if (checksumRun(envelope.state) !== envelope.checksum) throw new Error('Snapshot checksum integrity failure');
   const state = JSON.parse(JSON.stringify(envelope.state));
   const previousRevision = state.rulesRevision ?? 1;
-  if (previousRevision !== 1 && previousRevision !== ENDLESS_RULE_REVISION) throw new Error('Unsupported rules revision');
+  if (![1, 2, ENDLESS_RULE_REVISION].includes(previousRevision)) throw new Error('Unsupported rules revision');
   if (previousRevision === 1) {
     // Round-one saves remain usable. The checksum above verifies the original
     // envelope before this explicit migration adds outcome and input metadata.
-    state.rulesRevision = ENDLESS_RULE_REVISION;
     if (state.district?.index === 5 && state.district.id === 'third-mainland' && state.district.name === 'Third Mainland Bridge') state.district = { ...DISTRICTS[5] };
     state.encounterOutcomes ??= [];
     state.inputResults = [];
     state.player.pendingJumpInput ??= null; state.player.pendingSlideInput ??= null;
     synchronizeEncounters(state);
   }
+  // Revision 3 changes only future generation and complete-sequence validation.
+  // Retain every active collider, reward, outcome, counter and generation cursor
+  // from verified revision 1/2 saves; new phrases begin at the existing cursor.
+  state.rulesRevision = ENDLESS_RULE_REVISION;
   assertRun(state);
   return state;
 }
