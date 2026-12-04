@@ -1,10 +1,38 @@
 # Tiny Kingdom camera visibility and worker coherence — 4 December 2026
 
+## Current status
+
+**The commercial-quality goal has not been achieved.** Source
+[`0b17626`](https://github.com/my-edutu/Ai_games/commit/0b17626e4181fd77dc635dad1890ff9161449a42)
+contains the camera, GPU bind and idle-follow repairs. Seven focused workflows
+succeeded, and the final matched comparison also completed **SUCCESS**:
+[run 47371319112](https://github.com/my-edutu/Ai_games/actions/runs/47371319112),
+[artifact 15862041927](https://github.com/my-edutu/Ai_games/actions/runs/47371319112/artifacts/15862041927).
+
+That comparison covers four real saved scenes at 390px and 1024px, with
+identical authority before camera actions and identical subsequent replay.
+The harvest fixture actually exercises the retained detailed skin path in
+both versions. The quiet-world click changes from a lost observation to
+following an existing farmer, without creating employment or changing state.
+
+The rendered comparison still shows disconnected-looking necks, crude human
+forms, crop/prop overlap and difficult task readability. The fixes above are
+technical progress; **LOOK / FEEL / PLAY transformation acceptance remains
+FAIL / NOT PROVEN**. The G088/commercial-reference comparison and physical
+hardware performance have not been accepted. PR #64 remains open and draft.
+
+Repository-wide CI remains non-green: the W125 camera integrity step passes,
+but its wider workflow stops at the existing W297 harness's missing
+`nearBuildingScreenCoverage` dependency. Historical pending statuses below
+describe submission time; this section records the later observed outcome.
+
 ## Requirement and scope
 
 Continue the transformation work on draft PR #64 by keeping the real worker's
-body and hands visible through the actual village geometry. This is a camera
-correctness repair. LOOK / FEEL / PLAY transformation acceptance and the
+body and hands visible through the actual village geometry, aligning retained
+body meshes with their live joints, and preserving idle-world spectator
+control. These are camera, character-binding and interaction repairs.
+LOOK / FEEL / PLAY transformation acceptance and the
 commercial reference comparison remain **FAIL / NOT PROVEN**.
 
 The immediate comparison source is
@@ -71,7 +99,8 @@ the original fixtures, per-frame camera evidence, CPU wall measurements,
 completed-draw cadence, screenshots and browser videos. SwiftShader is
 software WebGL and establishes no physical GPU performance claim.
 
-**Browser gate at implementation commit: pending.** The local environment
+**Historical status when `8f1cfbb` was submitted: browser gate pending.**
+Subsequent sections record the completed browser results. The local environment
 has no runnable Chromium binary; the normal install was unavailable. No
 local browser success is claimed. The GitHub Actions result must be recorded
 after the source commit is tested. Repository-wide CI is not represented as
@@ -96,8 +125,9 @@ green: unrelated legacy assertions already have known failures.
   evidence; the CI artifact preserves failed as well as successful results.
 - **Rollout:** the change stays on the existing open draft branch. Main and
   deployment are unchanged. Merge requires the user's separate instruction.
-- **Rollback:** revert this cohesive camera repair commit on the draft branch;
-  no world-save migration or data repair is required.
+- **Rollback:** revert `0b17626` for the bind and idle-follow changes; also
+  revert `8f1cfbb` if rolling back the camera repairs. No world-save migration
+  or data repair is required.
 
 Remaining work belongs to the Tiny Kingdom transformation implementer:
 inspect the actual matched recordings and performance evidence in this
@@ -167,9 +197,9 @@ Focused existing Actions results on `8f1cfbb` include passing W279 and W283
 contracts, and the W226/W187 workflow's real mobile courier-to-market and
 saved-receipt browser test. The detailed joint browser checks at 390px and
 1024px also passed their steps. These results do not override the failed
-W549 run or constitute a repository-wide green result. The new matched
-runner and the follow-up source changes require their own terminal browser
-results before this checkpoint can be promoted.
+W549 run or constitute a repository-wide green result. The following sections
+record the later exact-source browser results and distinguish them from the
+matched comparison and the separate transformation acceptance gate.
 
 The idle-follow regression in `scripts/tiny-kingdom-watch-life-contract.cjs`
 reproduced two failures before the fallback, then passed **4/4**. It covers
@@ -177,3 +207,115 @@ an actual resting farmer, a traveling farmer, retained active-harvest
 priority and an honest absent-subject response. The combined clipped-post,
 courier, foreground-bind, idle-follow and existing controls contracts pass
 **24/24 locally**. The browser runner and W549 spec also parse successfully.
+
+## Verified follow-up browser results
+
+The combined camera, bind and idle-follow source is
+[`0b17626`](https://github.com/my-edutu/Ai_games/commit/0b17626e4181fd77dc635dad1890ff9161449a42).
+The following results are for that exact source commit:
+
+| Workflow | Result and evidence |
+| --- | --- |
+| W549 actual unpaused original worker, 390px and 1024px | **SUCCESS**, [run 47371318679](https://github.com/my-edutu/Ai_games/actions/runs/47371318679), [artifact 15858188844](https://github.com/my-edutu/Ai_games/actions/runs/47371318679/artifacts/15858188844) |
+| W125/W128 worker skeleton, live detailed skin and resting inhabitant browser comparison | **SUCCESS**, [run 47371333273](https://github.com/my-edutu/Ai_games/actions/runs/47371333273) |
+| W428 controls and original character geometry | **SUCCESS**, [run 47371334200](https://github.com/my-edutu/Ai_games/actions/runs/47371334200) |
+| W279 physical eye broadphase | **SUCCESS**, [run 47371334242](https://github.com/my-edutu/Ai_games/actions/runs/47371334242) |
+| W289 real worker coat | **SUCCESS**, [run 47371336982](https://github.com/my-edutu/Ai_games/actions/runs/47371336982) |
+| W226/W187 route, roof and actual mobile courier-to-market receipt | **SUCCESS**, [run 47371336426](https://github.com/my-edutu/Ai_games/actions/runs/47371336426) |
+| W283 physical residency and companion source contracts | **SUCCESS**, [run 47371336904](https://github.com/my-edutu/Ai_games/actions/runs/47371336904) |
+
+The downloaded W549 reports identify `0b17626`, twelve original citizens,
+eighteen structures, no reported browser/console errors and 71,068 triangles
+at 390px / 54,027 at 1024px in the recorded continuation. These triangle
+counts belong to their respective views, not a complete-scene or Day-120
+budget proof. Both runs remain software SwiftShader.
+
+Visual inspection does **not** promote the transformation gate. The later
+desktop image shows a connected standing resident viewed from behind during
+rest. The mobile image still has overlapping residents and props with weak
+hand, tool and task readability. The timed capture bounds confirm activity
+changes: mobile world time 40.8–47.033 and desktop 45–54.6. Consequently these
+images do not establish the appearance of the earlier active witness or a
+matched before/after anatomy improvement. The fixed-step comparison is the
+appropriate separate evidence for that question.
+
+The W125 camera integrity step passes, but its wider workflow
+[47371333881](https://github.com/my-edutu/Ai_games/actions/runs/47371333881)
+fails in the older W297 isolated test because `nearBuildingScreenCoverage`
+is absent from that test's VM dependencies. The previous source-review
+snapshot also found W240 omitting `readPhysicalRoofEnvelope`. Those harness
+failures are recorded, not suppressed; repository-wide CI remains non-green.
+
+## Matched camera-only comparison
+
+The first matched workflow completed successfully:
+[run 47369150124](https://github.com/my-edutu/Ai_games/actions/runs/47369150124),
+[artifact 15859427244](https://github.com/my-edutu/Ai_games/actions/runs/47369150124/artifacts/15859427244).
+It compares the pinned pre-change source `aec3e4b` with **camera-only commit
+`8f1cfbb`**, before the bind-root and idle-follow fixes.
+
+All six scene/viewport pairs start from identical saved authority and retain
+identical checksums after 72 real fixed steps. Each version has 24 recorded
+samples per scene, 288 samples across the complete before/after run. Both
+variants produce these same final checksums at both widths:
+
+| Original saved scene | Start checksum | End checksum |
+| --- | --- | --- |
+| Initial overview | `5ff21b84` | `2d224aec` |
+| Actual harvest | `80eb4eda` | `4ab40ca4` |
+| Isolde's real food parcel | `be4acd07` | `6523faa3` |
+
+There are no reported page or WebGL errors; the visible mobile controls
+pass the viewport, 44px target and Escape checks. The largest recorded draw
+has 133,808 triangles. The freight sequence genuinely grows from twelve to
+thirteen citizens in both variants, with matching saved state.
+
+This is a regression pass, not a visual or performance win. The matched
+harvest entrance remains difficult to read in the camera-only images, and
+the source before the bind fix still shows the malformed work pose. Raw
+post-cover values are not an independent before/after quality score because
+the projection estimator itself changes in this patch. The focused contracts
+establish clipped-post handling and current-state revalidation of reused
+views. Improved composition needs the matched images and a common scoring
+method.
+
+Software CPU timings remain variable, with expensive geometry rebuilds and
+multi-second worst frames in the freight sequence. Fixed-step recording
+cadence also includes the test's deliberate stepping and observation work,
+so it is not a realtime FPS benchmark. No hardware performance improvement
+or experience milestone is inferred from this run.
+
+## Final matched comparison for the combined source
+
+The successful final run compares `aec3e4b` with `0b17626`. It records
+**384 samples** across before/after, two viewport widths and four scenes,
+plus start/end screenshots and mapped browser videos. All eight scene/width
+pairs preserve the same final authority after 72 real fixed steps:
+
+| Saved scene | Start checksum | End checksum in both versions and both widths |
+| --- | --- | --- |
+| Overview | `5ff21b84` | `2d224aec` |
+| Bram's actual harvest | `80eb4eda` | `4ab40ca4` |
+| Isolde's actual food parcel | `be4acd07` | `6523faa3` |
+| Quiet village | `5343eae0` | `f151957c` |
+
+No page or WebGL errors were reported. The maximum recorded draw contains
+133,808 triangles. The actual UI test confirms that the original quiet-world
+click leaves follow off, whereas the candidate follows Alina, an existing
+farmer, with a physical camera plan and no new work. Both versions retain
+the same saved state after the click and after subsequent simulation.
+
+The current artifact's harvest admission audit identifies Bram as physically
+skinned at the start at both widths. That confirms the bind repair's actual
+render path is exercised; it does not establish a broad visual improvement.
+The matched screenshots still expose a visible background band between chin
+and collar in the detailed human mesh. Investigation confirms that skull
+rescaling also moves the original neck's base from 1.16 to 1.206, while the
+tunic ends at 1.145, leaving a 0.061-local-unit gap. This is the next visible
+geometry defect under repair, separate from the now-correct bind orientation.
+
+The sampled after-version CPU p95 is about 243.5 ms for mobile harvest and
+235.7 ms for desktop harvest. Desktop freight includes a 3,556 ms worst CPU
+sample. These software-rendered, fixed-step observations are not a hardware
+benchmark and establish no performance win. Large-frame stalls and human
+readability remain material blockers to the intended complete experience.
