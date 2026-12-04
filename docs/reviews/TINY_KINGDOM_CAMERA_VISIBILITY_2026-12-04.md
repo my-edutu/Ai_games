@@ -25,8 +25,10 @@ All 72 full pose screenshots and four videos were captured before failure
 All matched authority, rig, embodiment, shutter-geometry and real body-path
 checks pass, with zero page, console or GL errors. These are fixed-step
 Chromium SwiftShader captures, not consumer-hardware FPS or proof of real-time
-smoothness. The separate four-world replay run was still running when this
-checkpoint was recorded; repository-wide CI is not claimed green.
+smoothness. The separate [four-world replay workflow](https://github.com/my-edutu/Ai_games/actions/runs/47394688228)
+has also completed SUCCESS on this source, with [artifact 15874051714](https://github.com/my-edutu/Ai_games/actions/runs/47394688228/artifacts/15874051714).
+That broader regression result does not override the strict visibility failure.
+Repository-wide CI is not claimed green.
 
 **LOOK / FEEL / PLAY transformation: FAIL / NOT PROVEN. Manor Lords reference
 quality: FAIL.** Physical market/citizen clearance, readable harvesting and
@@ -585,8 +587,11 @@ The separate
 passes on the same source, including build, actual worker recording and
 artifact upload. It does not override the strict visibility failure.
 The larger repository suite still has failing workflows; no all-green CI
-claim is made. The four-world replay comparison remained in progress at
-this checkpoint.
+claim is made. The separate [four-world replay workflow 47394688228](https://github.com/my-edutu/Ai_games/actions/runs/47394688228)
+subsequently completed SUCCESS on the same source and uploaded
+[artifact 15874051714](https://github.com/my-edutu/Ai_games/actions/runs/47394688228/artifacts/15874051714).
+This regression workflow result does not establish commercial visual acceptance
+and does not override the stricter shutter-intersection failure.
 
 
 ### Fresh blinded still-frame critique
