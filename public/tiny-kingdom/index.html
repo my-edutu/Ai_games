@@ -14958,6 +14958,7 @@ function quadContinuousWorkcoat(a,b,c,d,na,nb,nc,nd,col){
   d[0],d[1],d[2],nd[0],nd[1],nd[2],r,g,blue,m);
 }
 function tailoredGarment(x,y,z,size,cloth,trim,profile){
+ materialScope(MATERIAL.GENERAL,()=>{
  const rings=profile.rings,n=profile.panelCount;
  // W66: resolve every fitted ring once, rather than repeating sin/cos and
  // allocating four vertices for each of 32 cloth quads, collar and two belts.
@@ -15009,6 +15010,7 @@ function tailoredGarment(x,y,z,size,cloth,trim,profile){
   quad(shell[0][i],shell[0][i+1],hemShell[i+1],hemShell[i],shade(trim,.70));
   quad(beltLowShell[i],beltLowShell[i+1],beltHighShell[i+1],beltHighShell[i],rgb(0x69513a));
  }
+ });
 }
 // W63: real medieval fabric for every living resident, at either visual LOD.
 // The original fixed-step gait and occupational contact animate the cut and
@@ -15788,12 +15790,15 @@ let citizenMidVisualIndices=new Set();
 // it with the skull lifted its lower edge clear of both detailed and compact
 // coats. Bury both open ends; head rotation and joint 11 still own the neck.
 function renderCitizenNeck(x,y,z,s,skin,sides=8){
- taperedMedievalLimb([x,y+1.105*s,z],[x,y+1.305*s,z],
-  .095*s,.075*s,skin,sides);
+ materialScope(MATERIAL.GENERAL,()=>{
+  taperedMedievalLimb([x,y+1.105*s,z],[x,y+1.305*s,z],
+   .095*s,.075*s,skin,sides);
+ });
 }
 // A fitted cloth neckline follows the same upper torso, replacing the rigid
 // rectangular front collar. Its lower ring enters the existing coat shell.
 function renderCitizenCollar(x,y,z,s,trim){
+ materialScope(MATERIAL.GENERAL,()=>{
  const n=8,shell=[[],[]];
  for(let i=0;i<=n;i++){
   const angle=i*Math.PI*2/n,sa=Math.sin(angle),ca=Math.cos(angle);
@@ -15805,6 +15810,7 @@ function renderCitizenCollar(x,y,z,s,trim){
  for(let i=0;i<n;i++)
   quadContinuousWorkcoat(shell[0][i],shell[0][i+1],shell[1][i+1],shell[1][i],
    normals[0][i],normals[0][i+1],normals[1][i+1],normals[1][i],trim);
+ });
 }
 // W243: a coherent adult face and physically owned working fingers on REAL
 // autonomous mid/far residents. No actors, jobs, routes, stock, work timing,
@@ -16239,6 +16245,11 @@ function renderOriginalLiveCourierCart(p,compact=false){
 function villager(p,omitLiveCart=false){const vertexStart=data.length;let x=p.x,z=p.z,y=terrain(x,z),u=p.phase,idx=Math.max(0,people.indexOf(p)),size=.92+(idx%5)*.045;let c=medievalCitizenIdentity(p,idx).wool,skin=rgb([0xd5a781,0x95654b,0xefc19c,0xbe8968,0x9a6a48][(idx+names.length)%5]),hair=rgb([0x4c3228,0x342f29,0x8b633f,0x664b36,0xa18b65][(idx+4)%5]);const busy=isWorkingAtSite(p)||isMarketUnloading(p)||isLoadedCourierOnRoad(p);let pace=p.activity.includes('Traveling')||p.activity.includes('Explor')||p.activity==='Returning home at dusk'?1:.23,step=Math.sin(u*2.7)*.21*pace;
 // Individual fitted wool coats: flared hem, waist, chest, collar, gait sway.
 const rig=citizenRigPose(p),embodiment=citizenEmbodiedPose(p,idx,rig);
+// Match the compact human path: skin, wool and leather cannot inherit the
+// preceding world's timber atlas. Restore it before the separate real cart
+// and lantern, retaining every explicit nested material and joint tag.
+let bodyEnd;
+materialScope(MATERIAL.GENERAL,()=>{
 const outfitTrim=[0xf2cb79,0x82b5b2,0xf0b9a0,0xe1d3a3,0xaac6d1,0xd7a9c8].map(rgb);
 const trim=outfitTrim[idx%outfitTrim.length];
 tailoredGarment(x,y,z,size,c,trim,garmentProfile(p,idx,rig));
@@ -16350,7 +16361,8 @@ if(p.job==='craftsperson'){box(x+.33*size,y+.48*size,z,.10*size,.48*size,.1*size
 const toolStart=data.length;
 emitWorkdayHandTool(p,rig,worldJoint,size);
 tagWorkSkinRange(12,toolStart);
-const bodyEnd=data.length;
+bodyEnd=data.length;
+});
 if(!omitLiveCart)emitStreetCargo(p,x,y,z,size);
 renderCommuterLantern(p,x,y,z,size,rig);
 // G093 planted work is not a straight standing pose with a floating tool:
@@ -18296,14 +18308,82 @@ function getDeliveryEconomyAudit(){
 /* G149: Time-aware market shutters. Market presence and stock are derived
    from the REAL autonomous village, never cosmetic fake economic events. */
 const marketOperatingRenderStats={source:'authoritative-clock-presentation-only',doorLeaves:0,triangles:0,openFraction:1};
+function marketShutterOpeningAt(time=state.t,shaderClock=false){
+ if(shaderClock){
+  // uniform1f and the existing vertex shader use Float32. Late in a real
+  // saved world this can cross a millesimal opening boundary before JS.
+  const f=Math.fround,world=f(time),hour=f(world-f(24*Math.floor(f(world/24))));
+  const amount=Math.max(0,Math.min(1,
+   f(f(hour-5.75)/1.25),f(f(21.75-hour)/1.25)));
+  return f(Math.floor(f(f(amount*1000)+.5))/1000);
+ }
+ const hour=((time%24)+24)%24;
+ return Math.round(Math.max(0,Math.min(1,
+  (hour-5.75)/1.25,(21.75-hour)/1.25))*1000)/1000;
+}
+function marketShutterOcclusionKey(time=state.t){
+ return marketShutterOpeningAt(time)+','+marketShutterOpeningAt(time,true);
+}
+// The original seven wooden boxes and hinge are shared by drawing and
+// observation. A camera must see the same opening leaf as the world shader;
+// these measurements never become navigation obstacles or change a route.
+function marketOperatingShutterLeafPlan(stall,side,opening){
+ const y=terrain(stall.x,stall.z),pivotX=stall.x+side*1.21,
+  pivotZ=stall.z+stall.face*.96,centreX=pivotX-side*.595;
+ const parts=[{x:centreX,y:y+.99,z:pivotZ,w:1.17,h:.70,d:.085,paint:'plank'}];
+ for(let row=0;row<3;row++)parts.push({x:centreX,y:y+1.07+row*.245,
+  z:pivotZ+stall.face*.060,w:1.15,h:.038,d:.042,paint:'rail'});
+ for(const t of [-1,1])parts.push({x:centreX+t*.42,y:y+1.04,
+  z:pivotZ-stall.face*.053,w:.085,h:.53,d:.045,paint:'plank'});
+ parts.push({x:centreX-side*.36,y:y+1.32,z:pivotZ+stall.face*.092,
+  w:.095,h:.12,d:.055,paint:'hinge'});
+ const angle=-side*stall.face*opening*1.48;
+ return {pivotX,pivotZ,cs:Math.cos(angle),sn:Math.sin(angle),parts};
+}
+let marketShutterVolumeOpening=null,marketShutterVolumeRows=null;
+function physicalMarketShutterVolumes(time=state.t){
+ const opening=marketShutterOpeningAt(time),shaderOpening=marketShutterOpeningAt(time,true),
+  key=opening+','+shaderOpening;
+ if(marketShutterVolumeRows&&marketShutterVolumeOpening===key)
+  return marketShutterVolumeRows;
+ const rows=[];
+ for(const [stallIndex,stall] of MARKET_STALLS.entries())for(const side of [-1,1]){
+  let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,
+   bottom=Infinity,top=-Infinity;
+  for(const pose of opening===shaderOpening?[opening]:[opening,shaderOpening]){
+   const leaf=marketOperatingShutterLeafPlan(stall,side,pose);
+   for(const part of leaf.parts){
+    bottom=Math.min(bottom,part.y);top=Math.max(top,part.y+part.h);
+    for(const sx of [-1,1])for(const sz of [-1,1]){
+     const dx=part.x+sx*part.w/2-leaf.pivotX,
+      dz=part.z+sz*part.d/2-leaf.pivotZ;
+     const x=leaf.pivotX+leaf.cs*dx-leaf.sn*dz,
+      z=leaf.pivotZ+leaf.sn*dx+leaf.cs*dz;
+     minX=Math.min(minX,x);maxX=Math.max(maxX,x);
+     minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
+    }
+   }
+  }
+  // Ten micrometres cover retained vertex/hinge arithmetic rounding, not
+  // fictitious wood. Both genuine CPU and GPU opening poses stay enclosed.
+  const margin=.00001;
+  rows.push(Object.freeze({x:(minX+maxX)/2,z:(minZ+maxZ)/2,
+   rx:(maxX-minX)/2+margin,rz:(maxZ-minZ)/2+margin,
+   bottom:bottom-margin,visualBottom:bottom-margin,top:top+margin,
+   kind:'market-shutter',stallIndex,side,opening,shaderOpening}));
+ }
+ marketShutterVolumeOpening=key;
+ marketShutterVolumeRows=Object.freeze(rows);
+ return marketShutterVolumeRows;
+}
 function marketOperatingAudit(time=state.t){
  const hour=((time%24)+24)%24;
- const openFraction=Math.max(0,Math.min(1,(hour-5.75)/1.25,(21.75-hour)/1.25));
+ const openFraction=marketShutterOpeningAt(time);
  const supply=marketSupplyView();
  const activeMerchantNames=people.filter(p=>p.job==='merchant'&&isWorkingAtSite(p)&&
   Math.hypot(p.x,p.z-5)<9).map(p=>p.name);
  return {source:'real-clock-merchants-and-inventory',hour,
-  openFraction:Math.round(openFraction*1000)/1000,
+  openFraction,
   stalls:MARKET_STALLS.length,doorLeaves:MARKET_STALLS.length*2,
   activeMerchantNames,realCitizenNames:people.map(p=>p.name),
   resources:{...supply.resources},inTransit:{...supply.inTransit}};
@@ -18312,26 +18392,22 @@ function renderMarketOperatingShutters(openingOverride=null,tagForResident=false
  const profile=marketOperatingAudit(),opening=openingOverride===null?
   profile.openFraction:openingOverride,first=data.length;
  for(let stallIndex=0;stallIndex<MARKET_STALLS.length;stallIndex++){
-  const s=MARKET_STALLS[stallIndex],y=terrain(s.x,s.z),
+  const s=MARKET_STALLS[stallIndex],
    plank=rgb(stallIndex%2?0x71543d:0x644832),
    rail=rgb(0x9c7751),hinge=rgb(0x514a3d);
   for(const side of [-1,1]){
-   const pivotX=s.x+side*1.21,pivotZ=s.z+s.face*.96;
-   const centreX=pivotX-side*.595,begin=data.length;
+   const leaf=marketOperatingShutterLeafPlan(s,side,opening),
+    {pivotX,pivotZ,cs,sn}=leaf,begin=data.length;
    // W96: each ORIGINAL door leaf receives only a reversible shader tag
    // when baked at zero opening into the persistent market-front GPU VBO.
    // The legacy software/dynamic path retains ordinary timber material.
    const leafTag=14+(stallIndex*2+(side===1?1:0)+1)/32;
    materialScope(tagForResident?leafTag:MATERIAL.WOOD,()=>{
-    box(centreX,y+.99,pivotZ,1.17,.70,.085,plank);
-    for(let row=0;row<3;row++)
-     box(centreX,y+1.07+row*.245,pivotZ+s.face*.060,1.15,.038,.042,rail);
-    for(const t of [-1,1])
-     box(centreX+t*.42,y+1.04,pivotZ-s.face*.053,.085,.53,.045,plank);
-    box(centreX-side*.36,y+1.32,pivotZ+s.face*.092,.095,.12,.055,hinge);
+    for(const part of leaf.parts)
+     box(part.x,part.y,part.z,part.w,part.h,part.d,
+      part.paint==='plank'?plank:part.paint==='rail'?rail:hinge);
    });
    // Rotate geometry AND normals about the true wooden hinge.
-   const angle=-side*s.face*opening*1.48,cs=Math.cos(angle),sn=Math.sin(angle);
    for(let i=begin;i<data.length;i+=10){
     const dx=data[i]-pivotX,dz=data[i+2]-pivotZ;
     const nx=data[i+3],nz=data[i+5];
@@ -29268,18 +29344,22 @@ let cameraOcclusionViewKey=null,cameraOcclusionViewRoofs=null,
 const cameraOcclusionStaticRows=new WeakMap();
 function cameraOcclusionView(topology,staticRoofs){
  const carts=realCourierCartCameraVolumes();
+ const shutters=physicalMarketShutterVolumes();
  // No coordinate rounding: even a small genuine loaded-cart displacement
  // invalidates the physical ray blockers on its next requested view.
  const freightKey=carts.map(c=>[
   c.x,c.z,c.rx,c.rz,c.bottom,c.top,c.visualBottom??'',
   c.deliveryId??'',c.citizen??''
  ].join(',')).join('|');
- const key=topology+'#'+carts.length+'#'+freightKey;
+ const key=topology+'#'+carts.length+'#'+freightKey+
+  '#shutters:'+marketShutterOcclusionKey();
  if(cameraOcclusionViewRoofs&&cameraOcclusionViewKey===key){
   cameraOcclusionViewReuses++;
   return cameraOcclusionViewRoofs;
  }
- const roofs=staticRoofs.concat(carts);
+ // Keep the immutable building broadphase resident. Like the actual carts,
+ // opening timber leaves are tested as current overlays after those rows.
+ const roofs=staticRoofs.concat(carts,shutters);
  cameraOcclusionStaticRows.set(roofs,staticRoofs);
  cameraOcclusionViewKey=key;
  cameraOcclusionViewRoofs=roofs;
@@ -29619,6 +29699,7 @@ const PHYSICAL_FOLLOW_EYE_KINDS=new Set([
  'village-market-post','village-market-counter','market-stall-post','market-gateway-post',
  'market-gateway-arm','market-gateway-guildmark','market-gateway-brace',
  'market-stall-counter','market-stall-screen','market-stall-upper-wall',
+ 'market-shutter',
  'market-stall-rear-gable','market-stall-artisan-vent','market-stall-sign',
  'courier-cart', // LIVE authoritative loaded freight blocks the camera eye
  'market-cart','receiving-dock','receiving-hall-roof','market-arcade-roof',
@@ -29791,6 +29872,7 @@ const WORKDAY_OPAQUE_SCENE_KINDS=new Set([
  'market-stall','village-market','village-market-roof',
  'village-market-post','village-market-counter','arcade','street-shop',
  'market-stall-counter','market-stall-screen',
+ 'market-shutter',
  'market-stall-upper-wall','market-stall-sign',
  'market-stall-post','market-gateway-post',
  'market-gateway-arm','market-gateway-guildmark','market-gateway-brace',
@@ -30730,6 +30812,7 @@ function planCitizenCamera(citizen,preferredYaw=yaw,forceWorkday=false){
   Math.max(4.5,normalZoom-1.7),Math.min(13,normalZoom+1.1),
   Math.min(13,normalZoom+2.3),7.5,9.1]):[12.8];
  const hands=realWork?documentaryWorkHandTargets(citizen):
+  filmedLoadedCourier?documentaryCourierHandTargets(citizen):
   realMarketAim?[realMarketAim.wristPosition,realMarketAim.parcelPosition]:[];
  let possibilities=[];
  for(const p of pitches)for(const z of zooms)for(const [angleIndex,angle] of angles.entries()){
@@ -31370,7 +31453,8 @@ function observedWorkdayCameraPlan(citizen,preferredYaw){
   observeHousehold?'household':'workday';
  const deliveryId=observeDelivery?(citizen.delivery?.id||receipt?.id):null;
  const stage=observeDelivery?(citizen.delivery?.stage||'received'):null;
- const now=performance.now(),cache=liveShotPlanCache;
+ const now=performance.now(),cache=liveShotPlanCache,
+  shutterOpening=marketShutterOcclusionKey();
  const turn=cache?Math.min(
   Math.abs(Math.atan2(Math.sin(preferredYaw-cache.requestedYaw),
    Math.cos(preferredYaw-cache.requestedYaw))),
@@ -31378,7 +31462,12 @@ function observedWorkdayCameraPlan(citizen,preferredYaw){
    Math.cos(preferredYaw-cache.shot.yaw)))):Infinity;
  // Reuse the same expensive roof/citizen/hand visibility survey only while
  // the real courier's location, activity, cargo stage and optics are stable.
- if(cache&&cache.mode===mode&&cache.deliveryId===deliveryId&&
+ // Every loaded courier cache hit must pass the physical translation check
+ // below, including sub-25cm motion. A thin real shutter can enter a wrist
+ // or body ray well before the ordinary stationary-work cache expires.
+ if(!(observeDelivery&&stage==='travel')&&
+  cache&&cache.shutterOpening===shutterOpening&&
+  cache.mode===mode&&cache.deliveryId===deliveryId&&
   cache.stage===stage&&cache.homecomingEntryBand===homecomingEntryBand&&cache.activity===citizen.activity&&
   cache.citizen===citizen.name&&cache.citySize===city.length&&
   cache.cityTopology===cameraArchitectureTopologyKey()&&
@@ -31396,13 +31485,14 @@ function observedWorkdayCameraPlan(citizen,preferredYaw){
  if(continued){
   liveShotPlanReuses++;
   liveShotPlanCache={...cache,shot:continued,x:citizen.x,z:citizen.z,
-   at:now,requestedYaw:preferredYaw};
+   at:now,requestedYaw:preferredYaw,shutterOpening};
   return continued;
  }
  const shot=(observeHome?continuousHomecomingWitness(citizen,doorEntry,now):null)||
   planCitizenCamera(citizen,preferredYaw,observeWorkday);
  liveShotPlanBuilds++;
  liveShotPlanCache={citizen:citizen.name,job:citizen.job,mode,
+  shutterOpening,
   deliveryId,stage,homecomingEntryBand,requestedYaw:preferredYaw,activity:citizen.activity,
   citySize:city.length,cityTopology:cameraArchitectureTopologyKey(),
   x:citizen.x,z:citizen.z,at:now,
@@ -33550,6 +33640,7 @@ function anchorSelectedWorkdayCamera(row){
  // changes job/activity, the town grows, the viewport changes or the player
  // explicitly turns the camera. This is a short-lived, bounded camera cache.
  liveShotPlanCache={citizen:person.name,job:person.job,
+  shutterOpening:marketShutterOcclusionKey(),
   // A readably framed real person is not necessarily a fully clear face;
   // keep this distinction for evaluation and never invent production.
   documentaryFullyClear:Boolean(row.clear&&admission.readable),

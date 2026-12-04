@@ -26,10 +26,14 @@ but its wider workflow stops at the existing W297 harness's missing
 `nearBuildingScreenCoverage` dependency. Historical pending statuses below
 describe submission time; this section records the later observed outcome.
 
-The next source increment repairs the emitted neck, collar and sleeve
-attachments. Its geometry contracts and independent animated-mesh review
-pass. The dedicated matched browser comparison is pending at submission;
-no rendered improvement or transformation acceptance is claimed for it yet.
+Source [`a640ea9`](https://github.com/my-edutu/Ai_games/commit/a640ea93de334f569176b194aeef744a24cc7301)
+repairs the emitted neck, collar and sleeve attachments. Its geometry
+contracts, independent animated-mesh review and both matched browser runs
+pass. A fresh blind visual review prefers the candidate's upper torso, but
+calls the improvement modest and rejects a complete presentation win. Actual
+mobile freight still becomes hidden by an operating market shutter that the
+camera does not model. A further observer repair is in preparation; the
+full quality goal remains unachieved.
 
 ## Requirement and scope
 
@@ -364,7 +368,7 @@ The dedicated browser workflow pins its immediate before source to
 original Bram-harvest and Isolde-freight saves. It compares 390px and 1024px
 full frames, named motion videos, unchanged actual poses, camera positions,
 body submission paths and authority replay. Each scene advances 24 real
-1/30-second simulation steps over eight samples. The explicit shipped
+steps of 1/30 of an in-game hour over eight samples (0.8 in-game hours in total). The explicit shipped
 reduced-motion preference removes camera easing variability; no clocks are
 overridden, and real joint movement is required. The browser is SwiftShader,
 so this is neither consumer-hardware performance evidence nor an unpaused
@@ -374,3 +378,183 @@ long-session test. The separate G088 transformation baseline is unchanged.
 show connected necks and sleeves without a worse shoulder silhouette before
 this focused visual repair can be accepted. The full commercial-quality goal
 remains unachieved.
+
+### Subsequent actual runtime and blind visual review
+
+The exact-source human comparison completed successfully on `a640ea9`:
+[run 47387199232](https://github.com/my-edutu/Ai_games/actions/runs/47387199232),
+[artifact 15866994895](https://github.com/my-edutu/Ai_games/actions/runs/47387199232/artifacts/15866994895).
+It records 72 observed frames, including 36 matched before/after pairs.
+Authority, articulated rig and embodiment hashes match in every pair;
+recorded camera differences are exactly zero. Every sequence contains nine
+distinct real joint poses. Bram uses the retained skinned body and Isolde the
+original detailed CPU body with real escrowed freight. No page/console or GL
+errors, missing body paths or horizontal overflow were reported. The largest
+candidate draw is 116,466 triangles. These are the tested views, not a new
+Day-120 or hardware-performance result.
+
+The broader four-world comparison also passed on this exact source:
+[run 47387198664](https://github.com/my-edutu/Ai_games/actions/runs/47387198664),
+[artifact 15869409502](https://github.com/my-edutu/Ai_games/actions/runs/47387198664/artifacts/15869409502).
+All 384 samples complete, and the eight scene/viewport pairs retain the same
+four final replay checksums listed above. The run compares `aec3e4b` with
+`a640ea9`; it does not replace the official G088 acceptance comparison.
+
+One fresh-context assistant reviewer inspected all sixteen full frames and additional
+uncropped video samples under randomized A/B labels, without source access.
+The mapping was A = `0b17626`, B = `a640ea9`. The reviewer prefers B's fitted
+collar and more continuous shoulders, especially the unobstructed desktop
+freight ending, but calls the overall change localized and modest. Crop
+stems still obscure harvesting hands and tool contact. The mobile freight
+ending hides almost the entire worker and cart behind timber. This is one
+blinded critique of a focused repair, not the required multi-reviewer G088
+LOOK/FEEL/PLAY acceptance.
+
+### Actual shutter obstruction and material follow-up
+
+The apparently disconnected freight neck is fully occluded by real scenery.
+An analytical ray test of the actual emitted Isolde body, recorded pose/lens
+and production shutter triangles predicts 447 of 447 exposed neck pixels
+covered by the herbs-stall shutter at 390px, and 362 of 362 at 1024px. The
+same method finds 393 exposed neck pixels and no shutter hit in the desktop
+harvest frame. These are exact-mesh analytical predictions matched to the
+screenshots, not a new browser pixel-readback measurement. The neck rings
+remain inside the coat and jaw in these exact recorded poses.
+
+The original fully open herbs stall is `MARKET_STALLS[3]`. A direct segment
+test against its actual emitted triangles finds the mobile ending's eye to
+target ray hitting its right leaf at fraction 0.347296, while the camera
+reports zero blockers. The corresponding start rays hit its left leaf. The
+camera model includes static market structures and live carts but omits
+operating shutter leaves; loaded-courier full searches also inspect zero
+hauling wrists, and a short cached-shot return bypasses current recertification.
+These are the next bounded observer corrections. Real leaves, people,
+parcels, routes and saved authority must remain unchanged.
+
+Actual material slots also show the detailed neck, collar and tunic inheriting
+the surrounding WOOD material, unlike the GENERAL face. Explicit skin/fabric
+material scopes are under repair, with a new emitted-material regression
+that is RED on `a640ea9`. No visual or performance result is claimed for that
+unsubmitted follow-up.
+
+## Observer and human-material follow-up after a640ea9
+
+The source now derives the camera's eight live shutter envelopes from the
+same seven-box leaf plan as the renderer. Static architecture retains its
+existing spatial index; the current leaves are trailing live overlays, like
+the actual carts. Opaque-scene and eye-collision filters include these leaves.
+The full loaded-courier search now inspects both actual hauling wrists, and
+short travel-cache hits pass current physical recertification. Ordinary work
+cache entries also invalidate when the shutter pose changes.
+
+The observer envelopes cover both the CPU clock and the Float32 shader clock.
+An independent review found a real fixed-step counterexample at Day 201:
+CPU opening 0.253 versus shader opening about 0.254 caused retained vertices
+to escape the initial envelope. The corrected bounds union both rendered
+poses with a rounding margin, and both cache identities include both opening
+values. The regression also checks a shader-only change within the same CPU
+opening bucket. No shader, hinge motion or world geometry changes are made.
+
+Five pinned hashes at openings 0, 0.2, 0.5, 0.8 and 1 verify identical original
+shutter coordinates, normals, colours, tags and 672 triangles. Detailed human
+body emission now uses the same GENERAL material scope as the compact path,
+ending before the separate cart and lantern. Explicit nested materials stay
+intact. Across 36 real-emitter cases and 116,955 vertices, 30,060 material IDs
+change but positions, normals, colours, joint tags and triangle counts do not.
+
+All 37 combined focused contracts pass. The existing W125, W128, W187, W279,
+W283 and W289 source contracts also pass. W289's isolated garment fixture was
+updated to load the actual new material-scope dependency; its original 104
+triangles and motion checks remain, with added material restoration checks.
+
+### Strict visual gate remains blocked
+
+The exact original freight snapshot contains a genuine body/plank intersection.
+Actual transformed neck and head target centres penetrate the fully open
+herbs-stall left plank by approximately 7.35 mm and 25.58 mm. Independent
+emitted-surface checks also find neck, skull, collar and torso vertices inside
+the wood. This is neither a ray epsilon issue nor merely an overlarge observer
+envelope. Moving the camera alone cannot expose a point inside solid timber.
+
+A read-only inward-swing feasibility check rejects a simple hinge reversal:
+the leaf would cut through the upper countertop's lower 11 cm, and the four
+perimeter stalls have no existing nonwalkable navigation footprint. Their
+interior cannot be treated as a protected region. The patch preserves the
+original leaves, people, routes and saved authority; it does not conceal this
+separate physical/navigation defect by moving or removing scenery.
+
+The successor browser runner compares the complete original worlds against
+`3b90989`, retaining exact authority, articulated pose and real body-path
+checks. Camera changes are intentional and recorded. An independent oracle
+uses actual emitted triangles and the retained shader transform to test body,
+neck, head and both hauling wrists, plus direct anatomical interpenetration.
+Candidate freight requires zero hits at every sample. The known original
+intersection therefore remains a strict acceptance failure unless a physical
+repair resolves it. All 72 pose screenshots and four videos are collected
+before reporting visibility failure, so failed views remain reviewable.
+Runtime, authority, GL and other hard failures still abort immediately.
+
+The earlier human geometry runner remains unchanged as the reproducible
+`0b17626` to `a640ea9` comparison. Its workflow now invokes the integrated
+visibility runner because this new change intentionally chooses different
+camera positions. This is a replacement with a visibility requirement, not
+an assertion that matching cameras demonstrates a camera improvement.
+
+**Browser result for the new follow-up at submission: pending.** Source checks
+pass; complete human visibility, safe physical navigation and the overall
+commercial-quality goal do not pass on the known evidence.
+
+### Reconciliation with concurrent wardrobe work
+
+Before publication, the branch advanced through `9f61acb` to `3b90989` with
+closed footwear, shared role headwear, a draped mantle and associated evidence.
+The observer/material patch was merged with that current source without
+conflict. Those geometry changes, their dedicated source contract, their
+workflow gate, progress entry and review document are preserved. The successor
+comparison now pins `3b90989` to isolate this follow-up; the historical `a640ea9`
+images and obstruction diagnosis remain identified as earlier-source evidence.
+The combined 37 focused checks and the wardrobe surface contract pass on the
+merged source. The detailed fixture body now has 1,794 triangles because of
+the preserved wardrobe changes; this is not a triangle saving attributed to
+the material or observer repair.
+
+An independent merged-source comparison against `3b90989` covers 36 real
+emitter cases and 115,884 vertices: 28,116 material IDs change, with zero
+position, normal, colour, joint-tag or triangle-count differences. The body
+scope still ends before the live cart and lantern, and original deformation
+and facing remain unchanged.
+
+## Remaining frame-stall investigation
+
+Read-only analysis of the `0b17626` matched recording separates two observed
+costs. The desktop freight rolling 48-frame profile records a 3,556 ms total
+maximum, with stage maxima of 194.2 ms before geometry, 3,406.7 ms static
+geometry, 113.1 ms dynamic geometry and 12 ms draw submission. The four stages
+are mutually exclusive. Therefore the static stage occupies at least
+3,556 - 194.2 - 113.1 - 12 = **3,236.7 ms (91.0%)** of the largest frame,
+without assuming the independent stage maxima happened together. Mobile
+freight likewise attributes at least 1,917.5 ms (88.7%) of its 2,161.4 ms
+extreme to static preparation.
+
+Those extremes occur only in the rolling summary, not in the 24 individually
+retained frame samples. The freight sequence genuinely adds a cottage and
+turns its physical camera substantially. Both real topology and camera detail
+selection can invalidate housing partitions. The relevant warm path includes
+`refreshIndependentHousing()`, `buildHomeClusters()`, civic-road residency and
+`rebuildGroundAtlas()`. The evidence cannot identify which event caused the
+long frame or separate mesh generation from synchronous driver/upload cost.
+No caching-policy change is justified from those totals alone.
+
+Harvest has a separate pre-geometry cost: that stage accounts for at least
+76.4% of the mobile maximum and 69.1% of the desktop maximum. Its historical
+`simulationAndSky` label also includes the live-work director, physical camera
+search, sky, UI and driver work. Fixed simulation steps in this comparison
+run outside the render interval. Camera planning is a profiling target, not
+yet a proven sole cause.
+
+The next narrow measurement is a frame-indexed freight trace with world time,
+lot count, camera and actual housing/civic/atlas counter deltas, plus timings
+for warm housing, civic and atlas refresh. Existing cold-scene audit data does
+not time every warm housing update. Preserve every original building, road
+and actor while locating the excessive rebuild. These software CPU/driver
+observations establish no consumer-hardware FPS result.

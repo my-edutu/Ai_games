@@ -311,6 +311,54 @@ test('head proportions and body triangle budget stay bounded', t => {
   t.diagnostic('actual detailed fixture body triangles: ' + body.triangles);
 });
 
+test('actual neck and cloth keep human materials when the caller is drawing wood', t => {
+  const materials = (mesh, span) => {
+    const values = new Set();
+    for (let i = span[0]; i < span[1]; i += 10) values.add(mesh[i + 9]);
+    return [...values];
+  };
+  for (const compact of [false, true]) for (const mode of ['work', 'walk', 'haul']) {
+    const f = setup('gatherer', mode, .37, 11), c = f.context;
+    const ordinary = emitBody(f, compact);
+    // The real render loop enters both resident management and the live
+    // detailed-body path with currentMaterial=MATERIAL.WOOD. A material-0
+    // fixture alone cannot expose skin inheriting the architecture atlas.
+    c.currentMaterial = 6;
+    const body = emitBody(f, compact), label = (compact ? 'compact' : 'detailed') + '/' + mode;
+    const ranges = {
+      neck: [body.spans.neckStart, body.spans.neckEnd],
+      torso: body.spans.torso,
+      ...(body.spans.collar ? { collar: body.spans.collar } : {})
+    };
+    const actual = Object.fromEntries(Object.entries(ranges)
+      .map(([name, span]) => [name, materials(body.mesh, span)]));
+    t.diagnostic(label + ': actual emitted material IDs ' + JSON.stringify(actual));
+    for (const [name, values] of Object.entries(actual))
+      assert.deepEqual(values, [0], label + ': ' + name + ' must use GENERAL, not architectural timber');
+    assert.deepEqual(materials(body.mesh, body.spans.skull), [0], label + ': skin stays consistent with the face');
+    assert.equal(c.currentMaterial, 6, label + ': original caller material is restored');
+    assert.equal(body.mesh.length, ordinary.mesh.length, label + ': same triangle/vertex count');
+    for (let i = 0; i < body.mesh.length; i++)
+      assert.equal(body.mesh[i], ordinary.mesh[i], label + (i % 10 === 9
+        ? ': complete human material stream is independent of the caller at '
+        : ': positions, normals and vertex colors stay exact at ') + i);
+    assert.deepEqual(body.tags, ordinary.tags, label + ': all original joint tags stay exact');
+    if (mode === 'haul') {
+      // These remain separate props. Check the real body's call boundary,
+      // rather than allowing a body-wide scope to recolor its live cart.
+      const props = [];
+      c.emitStreetCargo = () => { props.push(['cart', c.currentMaterial]); };
+      c.renderCommuterLantern = () => { props.push(['lantern', c.currentMaterial]); };
+      c.data = []; c.workSkinCapture = [];
+      if (compact) c.compactVillager(f.p); else c.villager(f.p);
+      assert.deepEqual(props, [['cart', 6], ['lantern', 6]], label + ': original external prop material routing stays outside body scope');
+      assert.equal(c.currentMaterial, 6, label + ': prop call boundaries preserve caller material');
+      assert.equal(JSON.stringify(f.p), f.before, label + ': original delivery authority remains unchanged');
+    }
+  }
+  t.diagnostic('6 actual detailed/compact body emissions: GENERAL skin and cloth, restored WOOD caller, exact geometry and joint tags');
+});
+
 test('actual upper-sleeve surfaces enter the coat throughout original work IK', t => {
   for (const compact of [false, true])
     for (const job of ['farmer', 'gatherer', 'builder', 'forester', 'craftsperson', 'merchant'])
