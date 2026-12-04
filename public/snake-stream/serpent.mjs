@@ -102,6 +102,30 @@ export function installSingleSampleScaleRelief(material, THREE) {
   return true;
 }
 
+// Length-aware Hermite spine. Adjacent spans share a geometric tangent,
+// while short interpolated spans cannot inherit a long neighbor's magnitude.
+// Output is caller-owned; no allocation in the per-ring sampling loop.
+export function sampleSpineSegment(path, segment, t, out) {
+  const p1=path[segment], p2=path[segment+1];
+  const p0=path[Math.max(0,segment-1)], p3=path[Math.min(path.length-1,segment+2)];
+  const vx=p2.x-p1.x, vz=p2.z-p1.z, length=Math.hypot(vx,vz);
+  const ax=p1.x-p0.x, az=p1.z-p0.z, al=Math.hypot(ax,az);
+  const bx=p3.x-p2.x, bz=p3.z-p2.z, bl=Math.hypot(bx,bz);
+  const ux=length>1e-9?vx/length:0, uz=length>1e-9?vz/length:0;
+  const tx=ux+(al>1e-9?ax/al:ux), tz=uz+(al>1e-9?az/al:uz);
+  const sx=ux+(bl>1e-9?bx/bl:ux), sz=uz+(bl>1e-9?bz/bl:uz);
+  const tl=Math.hypot(tx,tz), sl=Math.hypot(sx,sz);
+  const m1=tl>1e-9?.76*length/tl:0, m2=sl>1e-9?.76*length/sl:0;
+  const t2=t*t,t3=t2*t;
+  const a=2*t3-3*t2+1,b=t3-2*t2+t,d=t3-t2,c=-2*t3+3*t2;
+  out.x=a*p1.x+b*tx*m1+c*p2.x+d*sx*m2;
+  out.z=a*p1.z+b*tz*m1+c*p2.z+d*sz*m2;
+  const da=6*t2-6*t,db=3*t2-4*t+1,dd=3*t2-2*t;
+  out.dx=da*(p1.x-p2.x)+db*tx*m1+dd*sx*m2;
+  out.dz=da*(p1.z-p2.z)+db*tz*m1+dd*sz*m2;
+  return out;
+}
+
 export function createSerpent(THREE) {
   const group = new THREE.Group();
   group.name = 'Jade garden serpent';
@@ -595,18 +619,7 @@ export function createSerpent(THREE) {
   const sample = { x: 0, z: 0, dx: 0, dz: 1 };
   const acting = new Float32Array(4); // reusable, never per-ring allocated
   function evaluate(path, segment, t) {
-    const p1 = path[segment], p2 = path[Math.min(segment + 1, path.length - 1)];
-    const p0 = path[Math.max(0, segment - 1)], p3 = path[Math.min(segment + 2, path.length - 1)];
-    // A tensioned cubic rounds 90-degree grid turns without leaving their cells.
-    const m1x = (p2.x - p0.x) * 0.38, m1z = (p2.z - p0.z) * 0.38;
-    const m2x = (p3.x - p1.x) * 0.38, m2z = (p3.z - p1.z) * 0.38;
-    const t2 = t * t, t3 = t2 * t;
-    const a = 2*t3 - 3*t2 + 1, b = t3 - 2*t2 + t, c = -2*t3 + 3*t2, d = t3 - t2;
-    sample.x = a*p1.x + b*m1x + c*p2.x + d*m2x;
-    sample.z = a*p1.z + b*m1z + c*p2.z + d*m2z;
-    const da = 6*t2 - 6*t, db = 3*t2 - 4*t + 1, dc = -da, dd = 3*t2 - 2*t;
-    sample.dx = da*p1.x + db*m1x + dc*p2.x + dd*m2x;
-    sample.dz = da*p1.z + db*m1z + dc*p2.z + dd*m2z;
+    sampleSpineSegment(path, segment, t, sample);
   }
   function reserveBodyRings(needed) {
     if (needed <= ringCapacity) return;
