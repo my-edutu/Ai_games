@@ -46,6 +46,16 @@ function stoneTexture() {
   g.strokeStyle='rgba(83,90,80,.15)';g.lineWidth=1;g.strokeRect(1,1,510,510);
   const t=texture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,1);return t;
 }
+function waterNormal() {
+  const size=128,data=new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const dx=Math.cos(x/size*Math.PI*12+y/size*Math.PI*4)*.27+Math.cos(x/size*Math.PI*26-y/size*Math.PI*10)*.1;
+    const dy=Math.sin(y/size*Math.PI*14+x/size*Math.PI*4)*.18;
+    const n=new THREE.Vector3(dx,dy,1).normalize(),i=(y*size+x)*4;
+    data[i]=(n.x*.5+.5)*255;data[i+1]=(n.y*.5+.5)*255;data[i+2]=(n.z*.5+.5)*255;data[i+3]=255;
+  }
+  const t=new THREE.DataTexture(data,size,size);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(130,130);t.needsUpdate=true;return t;
+}
 export function materials() {
   return {
     stone:new THREE.MeshStandardMaterial({color:0xf0e6cc,map:stoneTexture(),roughness:.76,metalness:.04}),
@@ -58,7 +68,7 @@ export function materials() {
     foliage:new THREE.MeshStandardMaterial({color:0x46634e,roughness:.95}),
     cliff:new THREE.MeshStandardMaterial({color:0x8e9b86,roughness:1}),
     glow:new THREE.MeshStandardMaterial({color:0xf2ddaf,emissive:0xf2d49b,emissiveIntensity:.55,roughness:.3}),
-    water:new THREE.MeshStandardMaterial({color:0x237c82,roughness:.22,metalness:.55}),
+    water:new THREE.MeshStandardMaterial({color:0x247e88,roughness:.25,metalness:.48,normalMap:waterNormal(),normalScale:new THREE.Vector2(.65,.65)}),
   };
 }
 
@@ -83,6 +93,13 @@ function slab(arena,s,material,thickness=.38) {
   geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,w/3000,0,w/3000,h/3000,0,h/3000,0,0,1,0,1,1,0,1],2));geo.computeVertexNormals();
   const mesh=new THREE.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
 }
+function supportedSlab(arena,s,material) {
+  const parts=window.MarbleArenaGeometry.surfaceLayout(arena,s).map(piece=>slab(arena,piece,material));
+  const attributes={position:[],normal:[],uv:[]};
+  for(const mesh of parts){const unindexed=mesh.geometry.toNonIndexed();for(const name of Object.keys(attributes))attributes[name].push(...unindexed.attributes[name].array);mesh.geometry.dispose();unindexed.dispose();}
+  const geo=new THREE.BufferGeometry();for(const [name,values] of Object.entries(attributes))geo.setAttribute(name,new THREE.Float32BufferAttribute(values,name==='uv'?2:3));
+  const mesh=new THREE.Mesh(geo,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
+}
 function tubeBetween(group,a,b,r,material){const delta=b.clone().sub(a);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,delta.length(),12),material);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());m.castShadow=true;group.add(m);return m;}
 function ringGeometry(radius=1,tube=.045,arc=Math.PI*2){return new THREE.TorusGeometry(radius,tube,8,64,arc);}
 function sign(text,sub,color='#f0dfb6') {
@@ -98,8 +115,8 @@ export function buildVenue(arena,m) {
   batch.add(box,m.water,[0,waterY,-20],[420,.15,420]);
   const rng=random(4814+arena.archetype.length);
   for(let i=0;i<30;i++){
-    const side=i%2?-1:1,x=side*(w*.65+12+rng()*75),z=(rng()-.5)*(d+160),height=5+rng()*24;
-    batch.add(rock,m.cliff,[x,waterY+height*.25,z],[10+rng()*18,height,9+rng()*19],[rng()*.3,rng()*6,rng()*.3]);
+    const side=i%2?-1:1,x=side*(w*.65+35+rng()*65),z=(rng()-.5)*(d+160),height=5+rng()*17;
+    batch.add(rock,m.cliff,[x,waterY+height*.25,z],[8+rng()*12,height,8+rng()*14],[rng()*.3,rng()*6,rng()*.3]);
   }
   // Terrace architecture is placed outside the collision volume and below the sight line.
   const segments=Math.max(3,Math.min(10,Math.ceil(d/14)));
@@ -147,10 +164,20 @@ export function buildCourse(arena,m) {
   const group=new THREE.Group(),dynamic=new Map(),surfaces=new Map(),batch=new Batches(group);
   const published=arena.surfaces?.length?arena.surfaces:null;
   const tiles=published||window.MarbleArenaGeometry.deckLayout(arena).tiles.map((t,i)=>({...t,id:`legacy-${i}`,baseElevation:0,slopeXPermille:0,slopeYPermille:0}));
-  for(const s of tiles){const mesh=slab(arena,s,m.stone);mesh.visible=s.active!==false;group.add(mesh);surfaces.set(s.id,mesh);
+  for(const s of tiles){const surfaceMaterial=s.deactivatesAtRoundTick!==undefined?m.stone.clone():m.stone;
+    if(surfaceMaterial!==m.stone)surfaceMaterial.userData.ownedByCourse=true;
+    const mesh=published?supportedSlab(arena,s,surfaceMaterial):slab(arena,s,surfaceMaterial);mesh.visible=s.active!==false;group.add(mesh);surfaces.set(s.id,mesh);
     // Fine border inlay follows the same slope. No rail is drawn on an open edge.
     const bounds=[[s.x,s.y,s.x,s.y+s.height],[s.x+s.width,s.y,s.x+s.width,s.y+s.height]];
     for(const [x1,y1,x2,y2] of bounds){const a=world(arena,x1,y1,surfaceHeight(s,x1,y1)+9),b=world(arena,x2,y2,surfaceHeight(s,x2,y2)+9);const inlay=tubeBetween(group,a,b,.025,m.bronze);inlay.userData.surfaceId=s.id;}
+  }
+  for(const ramp of arena.ramps||[]){
+    const length=ramp.axis==='x'?ramp.width:ramp.height;
+    const slope=(ramp.endElevation-ramp.startElevation)*1000/length;
+    const s={...ramp,baseElevation:ramp.startElevation,slopeXPermille:ramp.axis==='x'?slope:0,slopeYPermille:ramp.axis==='y'?slope:0};
+    group.add(slab(arena,s,m.rubber,.22));
+    const a=world(arena,ramp.x,ramp.y,ramp.startElevation+12),b=world(arena,ramp.x+ramp.width,ramp.y,ramp.startElevation+12);
+    tubeBetween(group,a,b,.035,m.bronze);
   }
   for(const o of arena.obstacles||[]){
     if(o.slopeYPermille){
@@ -210,6 +237,7 @@ function marbleTexture(marble) {
   for(const x of [256,768]){
     g.beginPath();g.ellipse(x,256,52,52,0,0,Math.PI*2);g.fillStyle='#f4ecd9';g.fill();g.strokeStyle='#bb9d63';g.lineWidth=4;g.stroke();
     g.font='700 60px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#20383e';g.fillText(String(marble.number),x,258);
+    if((marble.career?.championships||0)>0){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?10:22;const px=x+Math.cos(a)*r,py=171+Math.sin(a)*r;i?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();g.fillStyle='#f1cf76';g.fill();g.strokeStyle='#795e2b';g.lineWidth=2;g.stroke();}
   }
   return texture(c);
 }
@@ -225,7 +253,12 @@ export function makeMarble(marble,quality) {
     const core=new THREE.Mesh(new THREE.TorusKnotGeometry(.48,.1,64,8,2,3),new THREE.MeshStandardMaterial({color:COLORS[marble.palette],metalness:.35,roughness:.24,emissive:COLORS[marble.palette],emissiveIntensity:.16}));
     group.add(core);
   }
-  const r=(marble.radius??280)*SCALE;group.scale.setScalar(r);group.userData={id:marble.id,previous:null,angularVelocity:new THREE.Vector3()};return group;
+  const r=(marble.radius??280)*SCALE;group.scale.setScalar(r);group.userData={id:marble.id,previous:null,angularVelocity:new THREE.Vector3(),body:mesh,appearanceKey:`${marble.palette}:${(marble.career?.championships||0)>0}`};return group;
+}
+export function refreshMarbleAppearance(group,marble){
+  const key=`${marble.palette}:${(marble.career?.championships||0)>0}`;
+  if(key===group.userData.appearanceKey)return;
+  const material=group.userData.body.material;material.map.dispose();material.map=marbleTexture(marble);material.needsUpdate=true;group.userData.appearanceKey=key;
 }
 export function disposeGroup(group) {
   const geometry=new Set(),material=new Set(),textures=new Set();group.traverse(o=>{
@@ -236,5 +269,5 @@ export function disposeGroup(group) {
   // Materials shared by course and venue are owned by the renderer and disposed there.
   for(const m of material)if(m.map?.isCanvasTexture){textures.add(m.map);}
   for(const t of textures)if(!t.name?.startsWith('persistent'))t.dispose();
-  for(const m of material)if(m.map?.isCanvasTexture&&!m.map.name?.startsWith('persistent'))m.dispose();
+  for(const m of material)if(m.userData.ownedByCourse||(m.map?.isCanvasTexture&&!m.map.name?.startsWith('persistent')))m.dispose();
 }

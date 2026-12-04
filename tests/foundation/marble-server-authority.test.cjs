@@ -66,7 +66,9 @@ test('server attaches one deterministic camera directive to the presentation sna
 });
 
 test('presentation replay seals only after official champion adjudication and never mutates live authority', () => {
-  const runtime = createRuntime({ seed: 'server-replay', replayFrameCap: 6 });
+  const runtime = createRuntime({ seed: 'server-replay-v5', replayFrameCap: 6,
+    config: { rosterSize: 8, roundQuotas: [4, 3, 2, 2, 1], roundIntroTicks: 0,
+      roundResultTicks: 0, roundTimeoutTicks: 1800, intermissionTicks: 3 } });
 
   for (let index = 0; index < 5; index += 1) {
     runtime.currentSnapshot();
@@ -74,16 +76,12 @@ test('presentation replay seals only after official champion adjudication and ne
   }
   assert.equal(runtime.currentReplay().available, false, 'ordinary racing snapshots must not create a replay result');
 
-  const champion = runtime.authority.state.marbles[0];
-  runtime.authority.state.lifecycle = 'tournament-result';
-  runtime.authority.state.result = {
-    kind: 'champion',
-    championId: champion.id,
-    tournamentTicks: runtime.authority.state.tournamentTick,
-    recordCategory: runtime.authority.state.records.category,
-  };
-  champion.status = 'champion';
-  champion.roundStatus = 'finished';
+  // v5 replay requires a recorded physical event. Assigning a champion state
+  // directly cannot create footage or prove that a finish ever happened.
+  for (let index = 0; index < 12000 && runtime.authority.state.lifecycle !== 'tournament-result'; index += 1) runtime.advance();
+  assert.equal(runtime.authority.state.result?.kind, 'champion');
+  const champion = runtime.authority.state.marbles.find(marble => marble.id === runtime.authority.state.result.championId);
+  assert.equal(runtime.currentReplay().available, true, 'official finish seals replay without a viewer poll');
 
   const authorityBeforeReplayRead = JSON.stringify(runtime.authority.state);
   const finalSnapshot = runtime.currentSnapshot();
@@ -94,7 +92,8 @@ test('presentation replay seals only after official champion adjudication and ne
   assert.equal(replay.championId, champion.id);
   assert.ok(replay.frames.length >= 2 && replay.frames.length <= 6);
   assert.equal(replay.frames.at(-1).camera.championId, champion.id, 'sealed replay must end on the official champion snapshot');
-  assert.equal(JSON.stringify(replay).includes('server-replay'), false, 'replay payload must contain presentation data only');
+  assert.ok(replay.highlight.type === 'marble-qualified' || replay.highlight.type === 'physics-contact');
+  assert.equal(JSON.stringify(replay).includes('server-replay-v5'), false, 'replay payload must contain presentation data only');
   assert.equal(JSON.stringify(runtime.authority.state), authorityBeforeReplayRead, 'reading/sealing replay must not mutate authority state');
 
   const replayBeforeAdvance = JSON.stringify(replay);
@@ -105,31 +104,25 @@ test('presentation replay seals only after official champion adjudication and ne
 
 test('evidence-only result latch pauses only after authority officially adjudicates a champion', () => {
   const runtime = createRuntime({
-    seed: 'server-evidence-result',
+    seed: 'server-replay-v5',
     pauseOnTournamentResult: true,
     config: {
-      rosterSize: 2,
-      roundQuotas: [1, 1, 1, 1, 1],
+      rosterSize: 8,
+      roundQuotas: [4, 3, 2, 2, 1],
       roundIntroTicks: 0,
+      roundResultTicks: 0,
+      roundTimeoutTicks: 1800,
       intermissionTicks: 3,
     },
   });
 
-  runtime.authority.state.roundIndex = 4;
-  runtime.authority.state.roundNumber = 5;
-  runtime.authority.state.currentQuota = 1;
-  runtime.authority.state.activeIds = [0, 1];
-  runtime.authority.state.qualifiedIds = [];
-  runtime.authority.state.lifecycle = 'active';
-  runtime.authority.state.result = null;
-  runtime.authority.state.marbles.forEach((marble) => {
-    marble.status = 'active';
-    marble.roundStatus = 'racing';
-    marble.finishRank = null;
-  });
-  runtime.authority.state.marbles[0].position.y = runtime.authority.state.arena.finishY - runtime.authority.state.config.marbleRadius;
-
-  const adjudicated = runtime.advance();
+  // A body already placed on the line is not an integrator-recorded crossing.
+  // Exercise the production race and latch only after its real final finish.
+  for (let index = 0; index < 12000 && runtime.authority.state.lifecycle !== 'tournament-result'; index += 1) {
+    runtime.advance();
+    if (runtime.authority.state.lifecycle !== 'tournament-result') assert.equal(runtime.state.paused, false);
+  }
+  const adjudicated = runtime.authority.state;
   assert.equal(adjudicated.lifecycle, 'tournament-result');
   assert.equal(adjudicated.result?.kind, 'champion');
   assert.equal(runtime.state.paused, true, 'evidence latch must pause only after the official result exists');

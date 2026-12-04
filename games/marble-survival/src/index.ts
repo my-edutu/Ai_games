@@ -5,6 +5,7 @@ export * from './generation/roster';
 export * from './generation/arena';
 export * from './physics/fixed';
 export * from './physics/solver';
+export * from './physics/course';
 export * from './rules/tournament';
 export * from './runtime/run';
 export * from './persistence/snapshot';

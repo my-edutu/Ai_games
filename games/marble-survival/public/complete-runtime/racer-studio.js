@@ -32,7 +32,7 @@
     const key=JSON.stringify(c);if(key===lastCharacterKey)return false;lastCharacterKey=key;
     setText('studio-name',c.name);setText('studio-number',String(c.number).padStart(2,'0'));
     setText('studio-role',`${c.role} / ${c.pattern}`);setText('studio-status',c.status.replaceAll('-',' '));
-    setText('studio-distance',`${Math.round(c.progress)}%`);setText('studio-altitude',`${c.elevation.toFixed(2)} m`);
+    setText('studio-distance',String(c.career?.championships||0));setText('studio-altitude',String(c.career?.tournaments||0));
     const bar=document.getElementById('studio-progress');bar.setAttribute('aria-valuenow',String(Math.round(c.progress)));bar.firstElementChild.style.width=c.progress+'%';
     dialog.style.setProperty('--racer',`rgb(${c.color.map(v=>Math.round(v*255)).join(' ')})`);
     return true;

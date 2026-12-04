@@ -41,7 +41,10 @@ test('championship result enters intermission and starts a clean deterministic t
   runtime.state.currentQuota=1;
   runtime.state.activeIds=[0,1];
   runtime.state.marbles.forEach(m=>{m.status='active';m.roundStatus='racing';});
-  runtime.state.marbles[0].position.y=runtime.state.arena.finishY-runtime.state.config.marbleRadius;
+  // Drive a real crossing so this lifecycle fixture also respects swept
+  // authority: a teleport beyond the line is not a travelled finish segment.
+  runtime.state.marbles[0].position.y=runtime.state.arena.finishY+runtime.state.config.marbleRadius+10;
+  runtime.state.marbles[0].velocity.y=-100;
   runtime.step();
   assert.equal(runtime.state.lifecycle,'tournament-result');
   assert.equal(runtime.state.result?.kind,'champion');

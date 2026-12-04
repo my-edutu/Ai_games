@@ -1,198 +1,237 @@
 import { NamedRng } from '../../../../packages/seeded-rng/src/index';
 import { generateMarbleArena } from '../generation/arena';
-import type { MarbleEvent, MarbleRoundResult, MarbleState, PhysicsContact } from '../state/types';
+import { courseLiveTick, pointInRectangle, surfaceElevationAt, surfaceSupportAt } from '../physics/course';
+import type { MarbleCompetitor, MarbleEvent, MarbleRoundResult, MarbleState, PhysicsContact } from '../state/types';
 
 interface RuleOutput { state: MarbleState; events: Omit<MarbleEvent, 'seq'>[] }
 
 function cloneState(state: MarbleState): MarbleState {
-  return {
-    ...state,
-    marbles: state.marbles.map(marble => ({ ...marble, position: { ...marble.position }, velocity: { ...marble.velocity }, traits: { ...marble.traits } })),
-    activeIds: [...state.activeIds],
-    qualifiedIds: [...state.qualifiedIds],
-    eliminatedIds: [...state.eliminatedIds],
+  return { ...state,
+    marbles: state.marbles.map(marble => ({ ...marble, position: { ...marble.position }, velocity: { ...marble.velocity },
+      traits: { ...marble.traits }, career: marble.career ? { ...marble.career } : undefined,
+      finishCrossing: marble.finishCrossing ? { ...marble.finishCrossing } : null })),
+    activeIds: [...state.activeIds], roundEntrantIds: [...state.roundEntrantIds],
+    qualifiedIds: [...state.qualifiedIds], eliminatedIds: [...state.eliminatedIds],
     roundResults: state.roundResults.map(result => ({ ...result, qualifierIds: [...result.qualifierIds], eliminatedIds: [...result.eliminatedIds] })),
-    records: { ...state.records },
-    influence: { ...state.influence }
+    records: { ...state.records }, influence: { ...state.influence },
+    season: { ...state.season, recentResults: state.season.recentResults.map(result => ({ ...result })) },
   };
 }
 
-function inside(position: { x: number; y: number }, zone: { x: number; y: number; width: number; height: number }): boolean {
-  return position.x >= zone.x && position.x <= zone.x + zone.width && position.y >= zone.y && position.y <= zone.y + zone.height;
+function compareActive(left: MarbleCompetitor, right: MarbleCompetitor, state: MarbleState): number {
+    if (state.arena.course?.mode === 'survival') {
+      const leftSupported = surfaceSupportAt(state.arena, left.position, courseLiveTick(state)) !== null;
+      const rightSupported = surfaceSupportAt(state.arena, right.position, courseLiveTick(state)) !== null;
+      if (leftSupported !== rightSupported) return leftSupported ? -1 : 1;
+      const distance = (marble: MarbleCompetitor) => (marble.position.x - state.arena.width / 2) ** 2
+        + (marble.position.y - state.arena.height / 2) ** 2;
+      return distance(left) - distance(right) || right.elevation - left.elevation;
+    }
+    return right.progressPermille - left.progressPermille || left.position.y - right.position.y;
 }
 
 function rankActive(state: MarbleState): number[] {
   return state.activeIds.slice().sort((leftId, rightId) => {
     const left = state.marbles.find(marble => marble.id === leftId)!;
     const right = state.marbles.find(marble => marble.id === rightId)!;
-    return right.progressPermille - left.progressPermille || left.position.y - right.position.y || left.id - right.id;
+    return compareActive(left, right, state) || (left.roundSeedRank ?? left.id) - (right.roundSeedRank ?? right.id);
   });
 }
 
-function finishCrossingFraction(marble: MarbleState['marbles'][number], finishPlane: number): number {
-  const withPrevious = marble as MarbleState['marbles'][number] & { previousPosition?: { x: number; y: number } };
-  const previousY = withPrevious.previousPosition?.y ?? marble.position.y - marble.velocity.y;
-  const travel = previousY - marble.position.y;
-  if (previousY <= finishPlane) return 0;
-  if (travel <= 0) return 1;
-  return Math.max(0, Math.min(1, (previousY - finishPlane) / travel));
+function crossingFraction(marble: MarbleCompetitor, state: MarbleState): number {
+  if (marble.finishCrossing?.tick === state.tick) return marble.finishCrossing.numerator / marble.finishCrossing.denominator;
+  // Direct rule fixtures and valid pre-positioned states can already be beyond
+  // the plane. Never infer a historical position from a post-contact velocity.
+  const previous = (marble as MarbleCompetitor & { previousPosition?: { y: number } }).previousPosition;
+  const plane = state.arena.finishY + state.config.marbleRadius;
+  if (previous && previous.y > plane && previous.y > marble.position.y)
+    return (previous.y - plane) / (previous.y - marble.position.y);
+  return 0;
+}
+
+function compareCrossings(left: MarbleCompetitor, right: MarbleCompetitor, state: MarbleState): number {
+  const a = left.finishCrossing; const b = right.finishCrossing;
+  if (a?.tick === state.tick && b?.tick === state.tick) {
+    const difference = BigInt(a.numerator) * BigInt(b.denominator) - BigInt(b.numerator) * BigInt(a.denominator);
+    return difference < 0n ? -1 : difference > 0n ? 1 : 0;
+  }
+  return crossingFraction(left, state) - crossingFraction(right, state);
+}
+
+function rememberTournament(state: MarbleState, championId: number | null): void {
+  if (state.season.recentResults.some(result => result.runIndex === state.runIndex)) return;
+  state.season.completedTournaments++;
+  state.season.recentResults.push({ runIndex: state.runIndex,
+    kind: championId === null ? 'no-winner' : 'champion', championId,
+    tournamentTicks: state.tournamentTick });
+  state.season.recentResults = state.season.recentResults.slice(-32);
+  for (const marble of state.marbles) {
+    marble.career ??= { tournaments: 0, championships: 0, qualifications: 0 };
+    marble.career.tournaments++;
+    if (marble.id === championId) marble.career.championships++;
+  }
 }
 
 function resolveRound(state: MarbleState, resolution: MarbleRoundResult['resolution']): RuleOutput {
+  if (state.lifecycle !== 'active' || state.roundResults.some(result => result.roundIndex === state.roundIndex))
+    return { state, events: [] };
   const next = cloneState(state);
   const ranking = [...next.qualifiedIds, ...rankActive(next).filter(id => !next.qualifiedIds.includes(id))];
   const qualifierIds = ranking.slice(0, next.currentQuota);
-  const eliminatedIds = next.activeIds.filter(id => !qualifierIds.includes(id));
+  const entrants = [...new Set([...next.roundEntrantIds, ...next.activeIds, ...next.qualifiedIds])];
+  const eliminatedIds = entrants.filter(id => !qualifierIds.includes(id)).sort((a, b) => a - b);
   for (const marble of next.marbles) {
     if (qualifierIds.includes(marble.id)) {
       marble.status = next.roundIndex === 4 ? 'champion' : 'qualified';
       marble.roundStatus = 'finished';
-    } else if (next.activeIds.includes(marble.id)) {
-      marble.status = 'eliminated';
-      marble.roundStatus = 'out';
+      marble.career ??= { tournaments: 0, championships: 0, qualifications: 0 };
+      marble.career.qualifications++;
+    } else if (entrants.includes(marble.id)) {
+      marble.status = 'eliminated'; marble.roundStatus = 'out';
     }
   }
-  const roundResult: MarbleRoundResult = {
-    roundIndex: next.roundIndex,
-    roundNumber: next.roundNumber,
-    qualifierIds,
-    eliminatedIds,
-    resolution,
-    durationTicks: next.roundTick
-  };
-  next.roundResults.push(roundResult);
+  next.roundResults.push({ roundIndex: next.roundIndex, roundNumber: next.roundNumber,
+    qualifierIds, eliminatedIds, resolution, durationTicks: next.roundTick });
   next.qualifiedIds = qualifierIds;
+  next.activeIds = [];
   next.eliminatedIds = [...new Set([...next.eliminatedIds, ...eliminatedIds])].sort((a, b) => a - b);
   next.meaningfulEventTick = next.tick;
-  const events: Omit<MarbleEvent, 'seq'>[] = [{ tick: next.tick, type: 'round-resolved', data: { roundIndex: next.roundIndex, qualifierIds, eliminatedIds, resolution } }];
-  if (next.roundIndex === 4) {
+  const events: Omit<MarbleEvent, 'seq'>[] = [{ tick: next.tick, type: 'round-resolved',
+    data: { roundIndex: next.roundIndex, qualifierIds, eliminatedIds, resolution } }];
+  if (resolution === 'timeout' && qualifierIds.length > 0) {
+    const cutoff = next.marbles.find(marble => marble.id === qualifierIds.at(-1))!;
+    const tied = state.activeIds.map(id => state.marbles.find(marble => marble.id === id)!)
+      .filter(marble => compareActive(marble, cutoff, state) === 0);
+    if (tied.some(marble => qualifierIds.includes(marble.id)) && tied.some(marble => !qualifierIds.includes(marble.id)))
+      events.push({ tick: next.tick, type: 'qualification-deadheat', data: { tiedIds: tied.map(marble => marble.id),
+        qualifierIds: tied.filter(marble => qualifierIds.includes(marble.id)).map(marble => marble.id),
+        tieBreakApplied: true, policy: 'seeded-exact-tie', mode: 'timeout' } });
+  }
+  if (qualifierIds.length === 0) {
+    next.lifecycle = 'tournament-result';
+    next.result = { kind: 'no-winner', reason: 'no-survivors', tournamentTicks: next.tournamentTick, recordCategory: next.records.category };
+    rememberTournament(next, null);
+    events.push({ tick: next.tick, type: 'tournament-no-winner', data: { reason: 'no-survivors', roundIndex: next.roundIndex } });
+  } else if (next.roundIndex === 4) {
     const championId = qualifierIds[0];
     next.lifecycle = 'tournament-result';
     next.result = { kind: 'champion', championId, tournamentTicks: next.tournamentTick, recordCategory: next.records.category };
-    const previousChampionId = next.records.lastChampionId;
-    next.records.championStreak = previousChampionId === championId ? next.records.championStreak + 1 : 1;
+    next.records.championStreak = next.records.lastChampionId === championId ? next.records.championStreak + 1 : 1;
     next.records.lastChampionId = championId;
-    if (next.records.eligible && (next.records.fastestTournamentTicks === null || next.tournamentTick < next.records.fastestTournamentTicks)) next.records.fastestTournamentTicks = next.tournamentTick;
+    if (next.records.eligible && (next.records.fastestTournamentTicks === null || next.tournamentTick < next.records.fastestTournamentTicks))
+      next.records.fastestTournamentTicks = next.tournamentTick;
+    rememberTournament(next, championId);
     events.push({ tick: next.tick, type: 'tournament-champion', data: { championId, tournamentTicks: next.tournamentTick, recordCategory: next.records.category } });
   } else {
     next.lifecycle = 'round-result';
+    next.roundResultRemaining = next.config.roundResultTicks;
   }
   return { state: next, events };
 }
 
 export function applyTournamentRules(state: MarbleState, contacts: PhysicsContact[]): RuleOutput {
-  let next = cloneState(state);
+  if (state.lifecycle !== 'active') return { state, events: [] };
+  const next = cloneState(state);
   const events: Omit<MarbleEvent, 'seq'>[] = [];
-  const finishers: MarbleState['marbles'] = [];
-  const activeMarbles = next.marbles.filter(marble => marble.status === 'active' && marble.roundStatus === 'racing').sort((a, b) => a.id - b.id);
-  for (const marble of activeMarbles) {
-    const oldProgress = marble.progressPermille;
-    const totalDistance = next.arena.spawnY - next.arena.finishY;
-    marble.progressPermille = Math.max(0, Math.min(1_000, Math.round(((next.arena.spawnY - marble.position.y) * 1_000) / totalDistance)));
-    if (marble.progressPermille > oldProgress) marble.lastProgressTick = next.tick;
-    while (marble.checkpointIndex < next.arena.checkpoints.length && marble.position.y <= next.arena.checkpoints[marble.checkpointIndex].y) {
-      marble.checkpointIndex++;
-      next.meaningfulEventTick = next.tick;
+  const finishers: MarbleCompetitor[] = [];
+  const survival = next.arena.course?.mode === 'survival';
+  const active = next.marbles.filter(marble => marble.status === 'active' && marble.roundStatus === 'racing').sort((a, b) => a.id - b.id);
+  for (const marble of active) {
+    const previousProgress = marble.progressPermille;
+    marble.progressPermille = survival
+      ? Math.min(999, Math.round(courseLiveTick(next) * 1000 / Math.max(1, next.config.roundTimeoutTicks - next.config.roundIntroTicks)))
+      : Math.max(0, Math.min(1000, Math.round((next.arena.spawnY - marble.position.y) * 1000 / (next.arena.spawnY - next.arena.finishY))));
+    if (marble.progressPermille > previousProgress) marble.lastProgressTick = next.tick;
+    if (!survival) while (marble.checkpointIndex < next.arena.checkpoints.length && marble.position.y <= next.arena.checkpoints[marble.checkpointIndex].y) {
+      marble.checkpointIndex++; next.meaningfulEventTick = next.tick;
       events.push({ tick: next.tick, type: 'checkpoint-reached', data: { marbleId: marble.id, checkpointIndex: marble.checkpointIndex } });
     }
-    const hazard = next.arena.hazards.find(zone => inside(marble.position, zone));
-    const recoveryUntilTick = marble.recoveryUntilTick ?? -1;
-    // A true pit is an open cavity. Competitors can jump *over* it while
-    // descending racers are eliminated only when their physical centre has
-    // fallen beneath the illuminated rim. Shields still rescue on initial
-    // contact, preserving a readable chance to survive.
-    const isPit = hazard?.kind === 'pit';
-    const pitReachedRim = marble.elevation < 0;
-    // The reactor floor is at -780 mm; a 280 mm sphere rests on it at -500 mm.
-    const pitFallenBelowSafety = marble.elevation <= -500;
-    const pitActionable = !isPit || (marble.shieldCharges > 0 && marble.elevation <= 0) || pitFallenBelowSafety;
-    if (hazard && isPit && pitReachedRim && recoveryUntilTick < next.tick && marble.pitFallHazardId !== hazard.id) {
-      marble.pitFallHazardId = hazard.id;
-      events.push({tick: next.tick, type:'marble-pit-falling', data:{
-        marbleId:marble.id, hazardId:hazard.id, depth:Math.abs(marble.elevation)
-      }});
-      next.meaningfulEventTick = next.tick;
-    } else if (!isPit && marble.pitFallHazardId) {
-      marble.pitFallHazardId = null;
-    }
-    if (hazard && pitActionable && recoveryUntilTick < next.tick) {
-      if (marble.shieldCharges > 0) {
-        marble.shieldCharges--;
-        marble.recoveryCount++;
-        const recoverySpeed = Math.max(
-          Math.abs(marble.velocity.y),
-          Math.max(1, Math.round(Math.min(next.config.maxSpeed, marble.traits.topSpeed) * 0.75))
-        );
-        marble.velocity.y = recoverySpeed;
+    const hazard = next.arena.hazards.find(candidate => pointInRectangle(marble.position, candidate));
+    const pit = hazard?.kind === 'pit';
+    const deckHeight = next.arena.course ? Math.max(0, ...(next.arena.surfaces ?? [])
+      .filter(surface => pointInRectangle(marble.position, surface)).map(surface => surfaceElevationAt(surface, marble.position))) : 0;
+    const belowPitLip = Boolean(pit && marble.elevation < deckHeight);
+    const protectedNow = marble.recoveryUntilTick >= next.tick;
+    if (belowPitLip && !protectedNow && marble.pitFallHazardId !== hazard!.id) {
+      marble.pitFallHazardId = hazard!.id;
+      events.push({ tick: next.tick, type: 'marble-pit-falling',
+        data: { marbleId: marble.id, hazardId: hazard!.id, depth: deckHeight - marble.elevation } });
+    } else if (!pit) marble.pitFallHazardId = null;
+    const lethalFall = next.arena.course ? marble.elevation <= next.arena.course.killElevation : Boolean(pit && marble.elevation <= -500);
+    const hazardActionable = hazard && (hazard.kind === 'kill-zone' || lethalFall || (pit && marble.shieldCharges > 0 && marble.elevation <= deckHeight));
+    if (!protectedNow && (hazardActionable || lethalFall)) {
+      if (hazard && marble.shieldCharges > 0) {
+        marble.shieldCharges--; marble.recoveryCount++;
+        marble.velocity.y = Math.max(Math.abs(marble.velocity.y), Math.round(Math.min(next.config.maxSpeed, marble.traits.topSpeed) * 0.75));
         marble.recoveryUntilTick = next.tick + Math.max(6, Math.ceil(next.config.tickRate / 4));
-        next.meaningfulEventTick = next.tick;
-        events.push({
-          tick: next.tick,
-          type: 'shield-recovery',
-          data: {
-            marbleId: marble.id,
-            hazardId: hazard.id,
-            impulseY: recoverySpeed,
-            recoveryUntilTick: marble.recoveryUntilTick
-          }
-        });
+        events.push({ tick: next.tick, type: 'shield-recovery', data: { marbleId: marble.id, hazardId: hazard.id,
+          impulseY: marble.velocity.y, recoveryUntilTick: marble.recoveryUntilTick } });
       } else {
-        marble.status = 'eliminated';
-        marble.roundStatus = 'out';
+        marble.status = 'eliminated'; marble.roundStatus = 'out';
         next.activeIds = next.activeIds.filter(id => id !== marble.id);
         next.eliminatedIds = [...new Set([...next.eliminatedIds, marble.id])].sort((a, b) => a - b);
         next.meaningfulEventTick = next.tick;
-        events.push({ tick: next.tick, type: 'marble-eliminated', data: { marbleId: marble.id, cause: hazard.kind, hazardId: hazard.id } });
+        events.push({ tick: next.tick, type: 'marble-eliminated', data: { marbleId: marble.id,
+          cause: hazard?.kind ?? 'fell-off', hazardId: hazard?.id ?? 'course-edge' } });
         continue;
       }
     }
-    if (marble.position.y <= next.arena.finishY + next.config.marbleRadius && marble.roundStatus === 'racing') {
+    if (!survival && (marble.finishCrossing?.tick === next.tick
+      || (marble.lastPhysicsTick !== next.tick && marble.position.y <= next.arena.finishY + next.config.marbleRadius)))
       finishers.push(marble);
+  }
+  finishers.sort((left, right) => compareCrossings(left, right, next)
+    || (left.roundSeedRank ?? left.id) - (right.roundSeedRank ?? right.id));
+  for (let first = 0; first < finishers.length && next.qualifiedIds.length < next.currentQuota;) {
+    let end = first + 1;
+    while (end < finishers.length && compareCrossings(finishers[first], finishers[end], next) === 0) end++;
+    const tied = finishers.slice(first, end);
+    const available = next.currentQuota - next.qualifiedIds.length;
+    const selected = tied.slice(0, available);
+    const placement = next.qualifiedIds.length + 1;
+    if (tied.length > available) events.push({ tick: next.tick, type: 'qualification-deadheat', data: {
+      tiedIds: tied.map(marble => marble.id), qualifierIds: selected.map(marble => marble.id),
+      tieBreakApplied: true, policy: 'seeded-exact-tie', mode: 'finish', crossingFraction: crossingFraction(tied[0], next) } });
+    for (const marble of selected) {
+      marble.status = 'qualified'; marble.roundStatus = 'finished'; marble.finishTick = next.tick;
+      marble.finishRank = placement; marble.progressPermille = 1000;
+      next.qualifiedIds.push(marble.id); next.activeIds = next.activeIds.filter(id => id !== marble.id);
+      next.meaningfulEventTick = next.tick;
+      events.push({ tick: next.tick, type: 'marble-qualified', data: { marbleId: marble.id,
+        finishRank: marble.finishRank, crossingFraction: crossingFraction(marble, next),
+        tieBreakRank: tied.length > available ? marble.roundSeedRank : undefined } });
+    }
+    first = end;
+  }
+  if (finishers.length > 0 && next.records.eligible) {
+    const completedIds = [...new Set([...next.qualifiedIds, ...finishers.map(marble => marble.id)])];
+    const times = completedIds.map(id => {
+      const marble = next.marbles.find(candidate => candidate.id === id)!;
+      return marble.finishCrossing ?? { tick: marble.finishTick ?? next.tick, numerator: 0, denominator: 1 };
+    }).sort((left, right) => left.tick - right.tick
+      || Number(BigInt(left.numerator) * BigInt(right.denominator) - BigInt(right.numerator) * BigInt(left.denominator)));
+    for (let index = 1; index < times.length; index++) {
+      const left = times[index - 1]; const right = times[index];
+      const denominator = BigInt(left.denominator) * BigInt(right.denominator);
+      const numerator = BigInt(right.tick - left.tick) * denominator
+        + BigInt(right.numerator) * BigInt(left.denominator) - BigInt(left.numerator) * BigInt(right.denominator);
+      const gap = Number((numerator * 1000n + denominator / 2n) / denominator);
+      if (next.records.closestFinishGap === null || gap < next.records.closestFinishGap) next.records.closestFinishGap = gap;
     }
   }
-
-  const finishPlane = next.arena.finishY + next.config.marbleRadius;
-  finishers.sort((left, right) => {
-    const fractionDelta = finishCrossingFraction(left, finishPlane) - finishCrossingFraction(right, finishPlane);
-    if (Math.abs(fractionDelta) > Number.EPSILON) return fractionDelta;
-    return left.position.y - right.position.y || left.id - right.id;
-  });
-  const availableSlots = Math.max(0, next.currentQuota - next.qualifiedIds.length);
-  for (const marble of finishers.slice(0, availableSlots)) {
-    marble.roundStatus = 'finished';
-    marble.status = 'qualified';
-    marble.finishTick = next.tick;
-    marble.finishRank = next.qualifiedIds.length + 1;
-    marble.progressPermille = 1_000;
-    next.qualifiedIds.push(marble.id);
-    next.activeIds = next.activeIds.filter(id => id !== marble.id);
-    next.meaningfulEventTick = next.tick;
-    events.push({
-      tick: next.tick,
-      type: 'marble-qualified',
-      data: { marbleId: marble.id, finishRank: marble.finishRank, crossingFraction: finishCrossingFraction(marble, finishPlane) }
-    });
-  }
-
   for (const contact of contacts) {
-    events.push({ tick: next.tick, type: 'physics-contact', data: { kind: contact.kind, marbleId: contact.marbleId, otherMarbleId: contact.otherMarbleId, colliderId: contact.colliderId, impulse: contact.impulse } });
-    if (contact.kind === 'bumper' && (contact.launchSpeed ?? 0) > 0) {
-      // A visual celebration is emitted *after* the physics-authoritative launch.
-      // No camera, UI or external vote can create this event.
+    events.push({ tick: next.tick, type: 'physics-contact', data: { kind: contact.kind, marbleId: contact.marbleId,
+      otherMarbleId: contact.otherMarbleId, colliderId: contact.colliderId, impulse: contact.impulse } });
+    if (contact.kind === 'bumper' && (contact.launchSpeed ?? 0) > 0)
       events.push({ tick: next.tick, type: 'marble-launched', data: { marbleId: contact.marbleId, colliderId: contact.colliderId, launchSpeed: contact.launchSpeed } });
-    }
   }
-  if (next.qualifiedIds.length >= next.currentQuota) {
-    const resolved = resolveRound(next, 'quota');
-    return { state: resolved.state, events: [...events, ...resolved.events] };
-  }
-  const remainingPotential = next.qualifiedIds.length + next.activeIds.length;
-  if (remainingPotential <= next.currentQuota && remainingPotential > 0) {
-    const resolved = resolveRound(next, 'last-standing');
-    return { state: resolved.state, events: [...events, ...resolved.events] };
-  }
-  if (next.roundTick >= next.config.roundTimeoutTicks) {
-    const resolved = resolveRound(next, 'timeout');
+  const remaining = next.qualifiedIds.length + next.activeIds.length;
+  const resolution = remaining === 0 ? 'no-survivors'
+    : next.qualifiedIds.length >= next.currentQuota ? 'quota'
+      : remaining <= next.currentQuota ? 'last-standing'
+        : next.roundTick >= next.config.roundTimeoutTicks ? 'timeout' : null;
+  if (resolution) {
+    const resolved = resolveRound(next, resolution);
     return { state: resolved.state, events: [...events, ...resolved.events] };
   }
   return { state: next, events };
@@ -201,40 +240,37 @@ export function applyTournamentRules(state: MarbleState, contacts: PhysicsContac
 export function advanceMarbleRound(state: MarbleState, rng: NamedRng): RuleOutput {
   const next = cloneState(state);
   const nextRoundIndex = next.roundIndex + 1;
-  const arena = generateMarbleArena(next.config, nextRoundIndex, rng);
   const activeIds = [...next.qualifiedIds].sort((a, b) => a - b);
-  next.roundIndex = nextRoundIndex;
-  next.roundNumber = nextRoundIndex + 1;
-  next.currentQuota = next.config.roundQuotas[nextRoundIndex];
-  next.roundTick = 0;
-  next.roundIntroRemaining = next.config.roundIntroTicks;
-  next.lifecycle = 'active';
-  next.arena = arena;
-  next.activeIds = activeIds;
-  next.qualifiedIds = [];
+  if (activeIds.length === 0 || nextRoundIndex > 4) throw new RangeError('invalid-round-advancement');
+  const arena = generateMarbleArena(next.config, nextRoundIndex, rng, activeIds.length);
+  const gridOrder = [...activeIds];
+  const tieOrder = [...activeIds];
+  for (let index = gridOrder.length - 1; index > 0; index--) {
+    const selected = rng.nextInt(`spawn-order-${nextRoundIndex}`, index + 1);
+    [gridOrder[index], gridOrder[selected]] = [gridOrder[selected], gridOrder[index]];
+    const tieSelected = rng.nextInt(`tie-break-order-${nextRoundIndex}`, index + 1);
+    [tieOrder[index], tieOrder[tieSelected]] = [tieOrder[tieSelected], tieOrder[index]];
+  }
+  next.roundIndex = nextRoundIndex; next.roundNumber = nextRoundIndex + 1;
+  next.currentQuota = next.config.roundQuotas[nextRoundIndex]; next.roundTick = 0;
+  next.roundIntroRemaining = next.config.roundIntroTicks; next.roundResultRemaining = 0;
+  next.lifecycle = 'active'; next.arena = arena; next.activeIds = activeIds;
+  next.roundEntrantIds = [...activeIds]; next.qualifiedIds = [];
   for (const marble of next.marbles) {
     if (activeIds.includes(marble.id)) {
-      const position = arena.spawnPoints[activeIds.indexOf(marble.id)];
-      marble.status = 'active';
-      marble.roundStatus = 'racing';
-      marble.position = { ...position };
+      marble.status = 'active'; marble.roundStatus = 'racing';
+      marble.roundSeedRank = tieOrder.indexOf(marble.id) + 1;
+      marble.position = { ...arena.spawnPoints[gridOrder.indexOf(marble.id)] };
       marble.velocity = { x: 0, y: 0 };
-      marble.elevation = 0;
-      marble.verticalVelocity = 0;
-      marble.grounded = true;
-      marble.checkpointIndex = 0;
-      marble.progressPermille = 0;
-      marble.finishTick = null;
-      marble.finishRank = null;
-      marble.recoveryUntilTick = -1;
-      marble.intent = 'holding-line';
-      marble.confidence = 'medium';
-      marble.lastProgressTick = next.tick;
-    } else if (marble.status !== 'champion') {
-      marble.status = 'eliminated';
-      marble.roundStatus = 'out';
-    }
+      const support = surfaceSupportAt(arena, marble.position);
+      marble.elevation = support?.elevation ?? 0; marble.verticalVelocity = 0; marble.grounded = support !== null;
+      marble.checkpointIndex = 0; marble.progressPermille = 0; marble.finishTick = null; marble.finishRank = null;
+      marble.finishCrossing = null; marble.lastPhysicsTick = -1; marble.forceRemainderX = 0; marble.forceRemainderY = 0;
+      marble.recoveryUntilTick = -1; marble.pitFallHazardId = null;
+      marble.intent = 'holding-line'; marble.confidence = 'medium'; marble.lastProgressTick = next.tick;
+    } else { marble.status = 'eliminated'; marble.roundStatus = 'out'; }
   }
   next.meaningfulEventTick = next.tick;
-  return { state: next, events: [{ tick: next.tick, type: 'round-started', data: { roundIndex: nextRoundIndex, activeIds, quota: next.currentQuota, arena: arena.archetype } }] };
+  return { state: next, events: [{ tick: next.tick, type: 'round-started', data: {
+    roundIndex: nextRoundIndex, activeIds, quota: next.currentQuota, arena: arena.archetype, mode: arena.course?.mode ?? 'race' } }] };
 }

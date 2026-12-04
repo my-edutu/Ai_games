@@ -9,6 +9,8 @@ const STATIC_ROOT = path.resolve(__dirname, '../public/complete-runtime');
 const THREE_BUILD_ROOT = path.dirname(require.resolve('three'));
 const VENDOR_MODULES = new Set(['three.module.js', 'three.core.js']);
 const COMPILED_RUNTIME = path.resolve(__dirname, '../../../dist/games/marble-survival/src/index.js');
+const DEFAULT_CHECKPOINT_PATH = path.resolve(__dirname, '../.runtime/season.json');
+const REPLAY_SAMPLE_TICKS = 4;
 const SECURITY_HEADERS = Object.freeze({
   'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
   'cross-origin-opener-policy': 'same-origin',
@@ -134,23 +136,97 @@ function clampInteger(value, minimum, maximum, fallback) {
   return Math.max(minimum, Math.min(maximum, Math.trunc(value)));
 }
 
+function checkpointError(message, cause) {
+  const error = new Error(`Marble checkpoint ${message}`, cause ? { cause } : undefined);
+  error.code = 'checkpoint-error';
+  return error;
+}
+
+function checkpointLocation(input) {
+  if (input === undefined || input === null || input === false) return null;
+  if (typeof input !== 'string' || input.length === 0) throw checkpointError('path must be a non-empty private file path.');
+  const location = path.resolve(input);
+  if (location === STATIC_ROOT || location.startsWith(STATIC_ROOT + path.sep)
+    || location === THREE_BUILD_ROOT || location.startsWith(THREE_BUILD_ROOT + path.sep)) {
+    throw checkpointError('path cannot be inside a publicly served directory.');
+  }
+  return location;
+}
+
+function atomicCheckpoint(location, contents) {
+  const directory = path.dirname(location);
+  fs.mkdirSync(directory, { recursive: true, mode: 0o700 });
+  const temporary = `${location}.${process.pid}.tmp`;
+  const backupTemporary = `${location}.${process.pid}.bak.tmp`;
+  let descriptor;
+  try {
+    descriptor = fs.openSync(temporary, 'w', 0o600);
+    fs.writeFileSync(descriptor, contents, 'utf8');
+    fs.fsyncSync(descriptor);
+    fs.closeSync(descriptor); descriptor = undefined;
+    if (fs.existsSync(location)) {
+      fs.copyFileSync(location, backupTemporary);
+      fs.chmodSync(backupTemporary, 0o600);
+      descriptor = fs.openSync(backupTemporary, 'r');
+      fs.fsyncSync(descriptor);
+      fs.closeSync(descriptor); descriptor = undefined;
+      fs.renameSync(backupTemporary, location + '.bak');
+    }
+    fs.renameSync(temporary, location);
+    // On the supported local filesystem, the directory entry is durable too.
+    descriptor = fs.openSync(directory, 'r');
+    fs.fsyncSync(descriptor);
+    fs.closeSync(descriptor); descriptor = undefined;
+  } finally {
+    if (descriptor !== undefined) fs.closeSync(descriptor);
+    for (const file of [temporary, backupTemporary]) {
+      try { fs.unlinkSync(file); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    }
+  }
+}
+
 function createRuntime(options = {}) {
   const {
     MarbleRuntime,
+    createMarbleSnapshot,
+    restoreMarbleSnapshot,
+    parseMarbleConfig,
     createMarblePresentationSnapshot,
     chooseMarbleCameraDirective,
   } = loadAuthorityModule();
-  const seed = String(options.seed || process.env.GAME7_SEED || 'broadcast-1');
+  const requestedSeed = options.seed ?? process.env.GAME7_SEED;
+  const checkpointPath = checkpointLocation(options.checkpointPath);
+  const checkpointEveryTicks = clampInteger(Number(options.checkpointEveryTicks), 1, 100000, 1800);
+  let authority;
+  let restored = false;
+  if (checkpointPath && fs.existsSync(checkpointPath)) {
+    try {
+      if (fs.statSync(checkpointPath).size > 8 * 1024 * 1024) throw new Error('file exceeds the 8 MiB checkpoint budget');
+      authority = restoreMarbleSnapshot(JSON.parse(fs.readFileSync(checkpointPath, 'utf8')));
+      if (requestedSeed !== undefined && String(requestedSeed) !== authority.rootSeed) throw new Error('seed does not match the saved season');
+      if (options.config && JSON.stringify(parseMarbleConfig({ ...authority.config, ...options.config })) !== JSON.stringify(authority.config)) {
+        throw new Error('config does not match the saved season');
+      }
+      restored = true;
+    } catch (error) {
+      throw checkpointError(`could not be restored: ${error.message}. The saved file was left unchanged.`, error);
+    }
+  } else {
+    authority = MarbleRuntime.create(options.config || {}, String(requestedSeed ?? 'broadcast-1'));
+  }
+  const seed = authority.rootSeed;
   const operatorToken = String(options.operatorToken || process.env.GAME7_OPERATOR_TOKEN || 'local-self-test-only');
   const pauseOnTournamentResult = options.pauseOnTournamentResult === true;
-  const authority = MarbleRuntime.create(options.config || {}, seed);
   const operator = createOperatorController(operatorToken, 256);
   const events = [];
-  const replayFrameCap = clampInteger(Number(options.replayFrameCap), 2, 240, 90);
+  const replayFrameCap = clampInteger(Number(options.replayFrameCap), 2, 240, 240);
   const replayFrames = [];
-  let replayRunIndex = authority.state.runIndex;
+  const replayHighlights = [];
+  let replayKey = '';
   let sealedReplay = null;
   let cameraDirective = null;
+  let stepsSinceCheckpoint = 0;
+  const persistence = { enabled: Boolean(checkpointPath), restored, lastSavedTick: null, lastSavedRunIndex: null, error: null };
   const state = {
     paused: false,
     cleanFeed: false,
@@ -169,34 +245,70 @@ function createRuntime(options = {}) {
     return drained;
   }
 
-  function resetReplay(runIndex = authority.state.runIndex) {
-    replayRunIndex = runIndex;
-    replayFrames.length = 0;
-    sealedReplay = null;
+  function roundKey() {
+    return `${authority.state.season.id}:${authority.state.runIndex}:${authority.state.roundIndex}`;
   }
 
-  function recordReplayFrame(snapshot) {
-    if (authority.state.runIndex !== replayRunIndex) resetReplay(authority.state.runIndex);
+  function resetReplay() {
+    replayKey = roundKey();
+    replayFrames.length = 0;
+    replayHighlights.length = 0;
+    sealedReplay = null;
+    cameraDirective = null;
+  }
+
+  function replayWindowOpen() {
+    return ['round-result', 'tournament-result', 'intermission'].includes(authority.state.lifecycle);
+  }
+
+  function recordReplayFrame(snapshot, drained) {
     if (sealedReplay) return;
-
-    const previous = replayFrames.at(-1);
-    if (previous && previous.tick === snapshot.tick && previous.lifecycle === snapshot.lifecycle) replayFrames[replayFrames.length - 1] = snapshot;
-    else replayFrames.push(snapshot);
+    for (const event of drained) {
+      const finish = event.type === 'marble-qualified' && snapshot.round.mode === 'race'
+        && Number.isFinite(event.data?.crossingFraction);
+      const contact = event.type === 'physics-contact' && Number(event.data?.impulse) >= 80;
+      if (!finish && !contact) continue;
+      // A small allowlist keeps the replay envelope as public as its frames.
+      const data = {};
+      for (const key of ['marbleId', 'otherMarbleId', 'colliderId', 'kind', 'impulse', 'finishRank', 'crossingFraction']) {
+        const value = event.data?.[key];
+        if (typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value))) data[key] = value;
+      }
+      replayHighlights.push(Object.freeze({ seq: event.seq, tick: event.tick, type: event.type, data: Object.freeze(data) }));
+    }
+    while (replayHighlights.length > 96) replayHighlights.shift();
+    // Regular recording follows the authority clock, never the HTTP poll rate.
+    // A result boundary may add its exact off-grid tick so a finish is retained.
+    if ((snapshot.tick % REPLAY_SAMPLE_TICKS === 0 || replayWindowOpen())
+      && replayFrames.at(-1)?.tick !== snapshot.tick) replayFrames.push(snapshot);
     while (replayFrames.length > replayFrameCap) replayFrames.shift();
-
-    const championId = snapshot.camera.championId;
-    if (snapshot.lifecycle === 'tournament-result' && Number.isInteger(championId)) {
+    const firstTick = replayFrames[0]?.tick;
+    while (replayHighlights.length && replayHighlights[0].tick < firstTick) replayHighlights.shift();
+    if (replayWindowOpen() && replayFrames.length >= 2) {
+      const eligible = replayHighlights.filter(event => event.tick >= firstTick && event.tick <= snapshot.tick);
+      const highlight = eligible.findLast(event => event.type === 'marble-qualified')
+        ?? eligible.slice().sort((left, right) => right.data.impulse - left.data.impulse || right.tick - left.tick)[0];
+      if (!highlight) return;
       sealedReplay = Object.freeze({
+        version: 1,
         available: true,
-        championId,
+        id: `${replayKey}:${highlight.seq}:${snapshot.tick}`,
+        seasonId: authority.state.season.id,
+        championId: snapshot.camera.championId,
         runIndex: authority.state.runIndex,
+        roundIndex: authority.state.roundIndex,
+        tickRate: authority.config.tickRate,
+        sampleEveryTicks: REPLAY_SAMPLE_TICKS,
+        firstTick,
+        lastTick: snapshot.tick,
         sealedAtTick: snapshot.tick,
+        highlight,
         frames: Object.freeze([...replayFrames]),
       });
     }
   }
 
-  function currentSnapshot() {
+  function buildSnapshot(updateCamera = false) {
     const base = createMarblePresentationSnapshot(authority.state, events);
     const directive = chooseMarbleCameraDirective({
       tick: base.tick,
@@ -217,25 +329,45 @@ function createRuntime(options = {}) {
         data: { ...event.data },
       })),
     }, cameraDirective);
-    cameraDirective = Object.freeze({ ...directive, focusIds: Object.freeze([...directive.focusIds]) });
+    const recordedDirective = Object.freeze({ ...directive, focusIds: Object.freeze([...directive.focusIds]) });
+    if (updateCamera) cameraDirective = recordedDirective;
     const snapshot = Object.freeze({
       ...base,
+      broadcast: Object.freeze({
+        tickRate: authority.config.tickRate,
+        sampleEveryTicks: REPLAY_SAMPLE_TICKS,
+        intermissionRemaining: authority.state.intermissionRemaining,
+        playbackRemainingTicks: base.lifecycle === 'round-result' ? authority.state.roundResultRemaining
+          : base.lifecycle === 'intermission' ? authority.state.intermissionRemaining
+            : base.lifecycle === 'tournament-result' ? authority.config.intermissionTicks : 0,
+      }),
       camera: Object.freeze({
         ...base.camera,
-        directive: cameraDirective,
+        directive: recordedDirective,
       }),
     });
-    recordReplayFrame(snapshot);
     return snapshot;
   }
 
+  function currentSnapshot() {
+    return buildSnapshot();
+  }
+
   function currentReplay() {
-    if (sealedReplay) return sealedReplay;
+    if (sealedReplay && replayKey === roundKey() && replayWindowOpen()) return sealedReplay;
     return Object.freeze({
+      version: 1,
       available: false,
       championId: null,
+      seasonId: authority.state.season.id,
       runIndex: authority.state.runIndex,
+      roundIndex: authority.state.roundIndex,
+      tickRate: authority.config.tickRate,
+      sampleEveryTicks: REPLAY_SAMPLE_TICKS,
+      firstTick: null,
+      lastTick: null,
       sealedAtTick: null,
+      highlight: null,
       frames: Object.freeze([]),
     });
   }
@@ -244,19 +376,47 @@ function createRuntime(options = {}) {
     return createMarblePresentationSnapshot(authority.state, events).events;
   }
 
+  function saveCheckpoint() {
+    if (!checkpointPath) return Object.freeze({ ...persistence });
+    try {
+      atomicCheckpoint(checkpointPath, JSON.stringify(createMarbleSnapshot(authority)) + '\n');
+      persistence.lastSavedTick = authority.state.tick;
+      persistence.lastSavedRunIndex = authority.state.runIndex;
+      persistence.error = null;
+      stepsSinceCheckpoint = 0;
+    } catch (error) {
+      persistence.error = String(error.code || 'checkpoint-write-failed');
+      throw checkpointError(`write failed (${persistence.error}). The live season remains in memory.`, error);
+    }
+    return Object.freeze({ ...persistence });
+  }
+
+  function saveCheckpointDuringRun() {
+    try { saveCheckpoint(); } catch (error) {
+      // Persistence failure is visible to the operator, without pausing physics.
+      console.error(JSON.stringify({ type: 'marble-checkpoint-failed', code: persistence.error }));
+    }
+  }
+
   function advance() {
     if (state.paused || !state.authorityRunning) return authority.state;
     const beforeTick = authority.state.tick;
+    const beforeRun = authority.state.runIndex;
+    const beforeLifecycle = authority.state.lifecycle;
     const next = authority.step();
     state.lastStepAt = Date.now();
-    drainAuthorityEvents();
+    const drained = drainAuthorityEvents();
+    if (replayKey !== roundKey()) resetReplay();
+    recordReplayFrame(buildSnapshot(true), drained);
+    stepsSinceCheckpoint += 1;
+    if ((next.lifecycle === 'tournament-result' && beforeLifecycle !== 'tournament-result')
+      || next.runIndex !== beforeRun || stepsSinceCheckpoint >= checkpointEveryTicks) saveCheckpointDuringRun();
     if (next.lifecycle === 'quarantined') state.authorityRunning = false;
     if (next.tick < beforeTick && next.runIndex === 0) {
       state.authorityRunning = false;
       throw new Error('authority tick regressed without a tournament restart');
     }
     if (pauseOnTournamentResult && next.lifecycle === 'tournament-result' && next.result?.kind === 'champion') {
-      currentSnapshot();
       state.paused = true;
     }
     return next;
@@ -264,11 +424,12 @@ function createRuntime(options = {}) {
 
   function restart() {
     authority.restart();
-    cameraDirective = null;
-    resetReplay(authority.state.runIndex);
+    resetReplay();
     state.authorityRunning = true;
     state.lastStepAt = Date.now();
-    drainAuthorityEvents();
+    const drained = drainAuthorityEvents();
+    recordReplayFrame(buildSnapshot(true), drained);
+    saveCheckpointDuringRun();
     return authority.state;
   }
 
@@ -276,7 +437,7 @@ function createRuntime(options = {}) {
     const tickLag = Math.max(0, Math.floor((Date.now() - state.lastStepAt) / 100));
     let status = 'healthy';
     if (!state.authorityRunning || authority.state.lifecycle === 'quarantined') status = 'unhealthy';
-    else if (!state.streamConnected || tickLag > 45) status = 'degraded';
+    else if (!state.streamConnected || tickLag > 45 || persistence.error) status = 'degraded';
     return {
       status,
       authorityRunning: state.authorityRunning,
@@ -288,10 +449,18 @@ function createRuntime(options = {}) {
       roundNumber: authority.state.roundNumber,
       lifecycle: authority.state.lifecycle,
       tick: authority.state.tick,
+      checkpoint: { ...persistence },
     };
   }
 
-  drainAuthorityEvents();
+  const initialEvents = drainAuthorityEvents();
+  resetReplay();
+  recordReplayFrame(buildSnapshot(true), initialEvents);
+  if (checkpointPath && !restored) saveCheckpoint();
+  else if (restored) {
+    persistence.lastSavedTick = authority.state.tick;
+    persistence.lastSavedRunIndex = authority.state.runIndex;
+  }
   return {
     seed,
     operatorToken,
@@ -304,6 +473,7 @@ function createRuntime(options = {}) {
     publicEvents,
     advance,
     restart,
+    saveCheckpoint,
     health,
   };
 }
@@ -392,15 +562,31 @@ function createServer(options = {}) {
   };
 
   const server = http.createServer(requestHandler);
+  const tickMilliseconds = 1000 / runtime.authority.config.tickRate;
+  let nextTickAt = performance.now() + tickMilliseconds;
   const timer = setInterval(() => {
     try {
-      runtime.advance();
+      if (options.tickIntervalMs) runtime.advance();
+      else {
+        const at = performance.now();
+        // A monotonic accumulator avoids rounding a 60 Hz clock to 17 ms.
+        // Catch-up is bounded; each update is still one real authority step.
+        if (at - nextTickAt > tickMilliseconds * 8) nextTickAt = at - tickMilliseconds * 8;
+        for (let count = 0; count < 8 && at >= nextTickAt; count += 1) {
+          runtime.advance(); nextTickAt += tickMilliseconds;
+        }
+      }
     } catch {
       runtime.state.authorityRunning = false;
     }
-  }, options.tickIntervalMs || Math.max(16, Math.round(1000 / runtime.authority.config.tickRate)));
+  }, options.tickIntervalMs || Math.max(2, Math.floor(tickMilliseconds / 4)));
   timer.unref();
-  server.on('close', () => clearInterval(timer));
+  server.on('close', () => {
+    clearInterval(timer);
+    try { runtime.saveCheckpoint(); } catch (error) {
+      console.error(JSON.stringify({ type: 'marble-checkpoint-shutdown-failed', code: error.code }));
+    }
+  });
   return { server, runtime };
 }
 
@@ -463,10 +649,15 @@ if (require.main === module) {
     });
   } else {
     const port = Number(process.env.PORT || 4317);
-    const { server } = createServer();
+    const { server } = createServer({
+      checkpointPath: process.argv.includes('--fresh') ? null : (process.env.GAME7_CHECKPOINT_PATH || DEFAULT_CHECKPOINT_PATH),
+    });
     server.listen(port, '0.0.0.0', () => {
       process.stdout.write(`Game 7 authoritative browser source listening on http://0.0.0.0:${port}\n`);
     });
+    const shutdown = () => server.close(() => { process.exitCode = 0; });
+    process.once('SIGINT', shutdown);
+    process.once('SIGTERM', shutdown);
   }
 }
 

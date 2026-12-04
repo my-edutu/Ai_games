@@ -82,7 +82,7 @@ const CAMERA_LABELS = Object.freeze({
 const IMPORTANT_EVENTS = new Set([
   'round-started', 'round-live', 'shield-recovery', 'marble-launched', 'marble-pit-falling', 'marble-eliminated',
   'marble-qualified', 'round-resolved', 'tournament-champion', 'intermission-started',
-  'tournament-no-winner',
+  'tournament-no-winner', 'qualification-deadheat',
 ]);
 
 let snapshot = null;
@@ -650,7 +650,7 @@ function renderHud(next) {
   shell.dataset.hudArena = String(next.arena.id);
   shell.dataset.hudArchetype = String(next.arena.archetype);
   cameraValue.textContent = CAMERA_LABELS[directive.mode] || directive.mode;
-  feedValue.textContent = next.lifecycle === 'quarantined' ? 'EVENT PAUSED' : 'LIVE';
+  feedValue.textContent = shell.dataset.playback==='replay'?'REPLAY':next.lifecycle === 'quarantined' ? 'EVENT PAUSED' : 'LIVE';
 
   // The broadcast refreshes ~10x/second. Replacing every <li> on every
   // snapshot detaches its button mid-click, drops keyboard focus and makes
@@ -737,14 +737,19 @@ function renderHud(next) {
     const record=document.getElementById('champion-record');
     if(record)record.textContent=titles?`${titles} championship${titles===1?'':'s'} · Coastal series`:'Coastal Championship';
   } else {
-    championCard.hidden = true;
+    const noWinner=next.result?.kind==='no-winner'&&['tournament-result','intermission'].includes(next.lifecycle);
+    championCard.hidden = !noWinner;
+    if(noWinner){championCard.querySelector('span').textContent='CHAMPIONSHIP RESULT';championName.textContent='No survivors';document.getElementById('champion-record').textContent='No title awarded · next event follows';}
   }
+  if(championId!==null)championCard.querySelector('span').textContent='Champion';
   const seasonContext=document.getElementById('season-context');
   if(seasonContext&&next.season)seasonContext.textContent=`COASTAL SERIES · ${next.season.completedTournaments} EVENTS COMPLETED`;
 }
 
 function describeEvent(event, next) {
   const data = event.data || {};
+  if(event.type==='qualification-deadheat')return 'Exact dead heat · declared seeded tie-break applied for the final place.';
+  if(event.type==='tournament-no-winner')return 'No survivors · championship ends without a winner.';
   const marble = Number.isInteger(data.marbleId) ? next.marbles.find((candidate) => candidate.id === data.marbleId) : null;
   const identity = marble ? `#${marble.number} ${marble.name}` : 'Marble';
   if (event.type === 'marble-qualified') return `${identity} officially qualified in P${data.finishRank}.`;
@@ -805,7 +810,7 @@ function acceptSnapshot(next) {
   snapshotReceivedAt = performance.now();
   window.marbleLatestSnapshot = next;
   window.dispatchEvent(new CustomEvent('marble-snapshot', { detail: next }));
-  renderHud(next);
+  if(!window.MarbleReplayDirector?.getFrame(performance.now()))renderHud(next);
   playNewAudio(next.events || []);
 }
 
@@ -903,6 +908,12 @@ function render(now) {
 }
 
 window.addEventListener('resize', resizeCanvas, { passive: true });
+window.addEventListener('marble-replay-state',event=>{
+  const label=document.getElementById('replay-label');if(label)label.hidden=!event.detail.active;
+  shell.dataset.playback=event.detail.active?'replay':'live';
+  if(!event.detail.active&&snapshot)renderHud(snapshot);
+});
+window.addEventListener('marble-replay-frame',event=>renderHud(event.detail));
 refreshSnapshot();
 refreshHealth();
 refreshInfluenceStatus();

@@ -12,7 +12,7 @@
     const pattern=patterns.includes(m.pattern)?m.pattern:'ring';
     return {id:m.id,number:Number.isSafeInteger(m.number)&&m.number>0?m.number:m.id+1,
       name:typeof m.name==='string'?m.name.slice(0,48):`Marble ${m.id+1}`,
-      role,pattern,patternId:patterns.indexOf(pattern)+1,
+      role,palette:own(colors,m.palette)?m.palette:'cyan',career:{tournaments:Math.max(0,finite(m.career?.tournaments)),championships:Math.max(0,finite(m.career?.championships)),qualifications:Math.max(0,finite(m.career?.qualifications))},pattern,patternId:patterns.indexOf(pattern)+1,
       color:[...(own(colors,m.palette)?colors[m.palette]:colors.cyan)],seed:m.id+1,
       status:typeof m.status==='string'?m.status.slice(0,32):'unknown',
       progress:clamp(finite(m.progressPermille)/10,0,100),elevation:finite(m.elevation)/1000,

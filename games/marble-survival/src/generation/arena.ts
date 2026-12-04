@@ -1,245 +1,231 @@
 import { NamedRng } from '../../../../packages/seeded-rng/src/index';
+import { surfaceSupportAt } from '../physics/course';
 import type {
-  ArenaBlock,
-  ArenaBumper,
-  ArenaFeatures,
-  ArenaHazard,
-  ArenaRamp,
-  ArenaSweeper,
-  ArenaValidationIssue,
-  ArenaValidationReport,
-  ArenaWindZone,
-  MarbleArena,
-  MarbleConfig,
-  RoundArchetype,
-  Vec2
+  ArenaBlock, ArenaFeatures, ArenaSurface, ArenaValidationIssue,
+  ArenaValidationReport, MarbleArena, MarbleConfig, RoundArchetype, Vec2,
 } from '../state/types';
 
-const ARCHETYPES: RoundArchetype[] = ['seeding-sprint','gate-gauntlet','hazard-circuit','final-four','championship'];
+const ARCHETYPES: RoundArchetype[] = ['seeding-sprint', 'gate-gauntlet', 'hazard-circuit', 'final-four', 'championship'];
+const TITLES = ['Harbour Descent', 'Clockwork Causeway', 'Tidal Observatory', 'Skybridge Knockout', 'Crown Descent'];
 
-function spawnPoints(config: MarbleConfig, width: number, spawnY: number): Vec2[] {
-  const margin = config.marbleRadius + 80;
-  const available = width - margin * 2;
-  return Array.from({ length: config.rosterSize }, (_, index) => ({
-    x: margin + Math.round((available * (index + 1)) / (config.rosterSize + 1)),
-    y: spawnY - (index % 2) * (config.marbleRadius * 2 + 30)
-  }));
-}
-
-function featureSummary(archetype: RoundArchetype, obstacles: ArenaBlock[], bumpers: ArenaBumper[], hazards: ArenaHazard[], windZones: ArenaWindZone[], sweepers: ArenaSweeper[], ramps: ArenaRamp[]): ArenaFeatures {
-  const colliderCount = obstacles.length + bumpers.length + sweepers.length;
-  const hazardArea = hazards.reduce((sum, hazard) => sum + hazard.width * hazard.height, 0);
-  const windIntensity = windZones.reduce((max, zone) => Math.max(max, Math.abs(zone.forceX) + Math.abs(zone.forceY)), 0);
-  const base = ARCHETYPES.indexOf(archetype) + 1;
-  return {
-    archetype,
-    colliderCount,
-    expectedContactLoad: colliderCount * 3 + sweepers.length * 12 + bumpers.length * 4,
-    bottlenecks: obstacles.length + sweepers.length,
-    hazardDensityPermille: Math.min(1_000, Math.round(hazardArea / 384_000)),
-    windIntensity,
-    routeAsymmetryPermille: archetype === 'championship' ? 0 : Math.min(350, obstacles.length * 20 + hazards.length * 15),
-    difficultyScore: base * 20 + sweepers.length * 8 + hazards.length * 7 + windZones.length * 4 + ramps.length * 6
-  };
-}
-
-function addRoundContent(config: MarbleConfig, roundIndex: number, rng: NamedRng, safeLanes: number[]) {
-  const obstacles: ArenaBlock[] = [];
-  const bumpers: ArenaBumper[] = [];
-  const hazards: ArenaHazard[] = [];
-  const windZones: ArenaWindZone[] = [];
-  const sweepers: ArenaSweeper[] = [];
-  const ramps: ArenaRamp[] = [];
-  const width = config.worldWidth;
-  const laneMargin = config.marbleRadius * 2 + 220;
-  const sideBlockWidth = Math.max(900, Math.round(width * 0.13));
-  const levels = [12_000, 9_500, 7_000, 4_500];
-
-  if (roundIndex >= 0) {
-    for (let index = 0; index < 4 + roundIndex; index++) {
-      const lane = safeLanes[index % safeLanes.length];
-      const side = index % 2 === 0 ? -1 : 1;
-      const x = Math.max(config.marbleRadius, Math.min(width - sideBlockWidth - config.marbleRadius, lane + side * (laneMargin + 900) - (side < 0 ? sideBlockWidth : 0)));
-      const y = levels[index % levels.length] + rng.nextInt(`arena-topology-r${roundIndex}-b${index}`, 500) - 250;
-      obstacles.push({ id: `block-${roundIndex}-${index}`, kind: 'block', x, y, width: sideBlockWidth, height: 520 + (index % 2) * 180 });
-    }
-    for (let index = 0; index < 3 + roundIndex; index++) {
-      const lane = safeLanes[index % safeLanes.length];
-      const offset = index % 2 === 0 ? -1_150 : 1_150;
-      bumpers.push({
-        id: `bumper-${roundIndex}-${index}`,
-        kind: 'bumper',
-        x: lane + offset,
-        y: 11_000 - index * 1_700,
-        radius: 360 + (index % 2) * 80,
-        restitutionPermille: 900,
-        launchSpeed: roundIndex >= 2 && index % 3 === 0 ? Math.min(config.maxVerticalSpeed, 180 + 40 * roundIndex) : undefined
-      });
-    }
-  }
-
-  if (roundIndex >= 1) {
-    const rampHeight = Math.min(3_200, Math.max(config.marbleRadius * 8, Math.round(config.worldHeight * 0.18)));
-    const lanePadding = Math.max(config.marbleRadius * 3, 900);
-    const leftLane = Math.min(...safeLanes);
-    const rightLane = Math.max(...safeLanes);
-    const rampX = Math.max(config.marbleRadius, leftLane - lanePadding);
-    const rampRight = Math.min(width - config.marbleRadius, rightLane + lanePadding);
-    const rampWidth = Math.max(config.marbleRadius * 8, rampRight - rampX);
-    const rampY = Math.round(config.worldHeight * 0.55);
-    ramps.push({
-      id: `factory-ramp-${roundIndex}-0`,
-      kind: 'ramp',
-      x: rampX,
-      y: rampY,
-      width: rampWidth,
-      height: rampHeight,
-      axis: 'y',
-      startElevation: Math.max(1_200, config.marbleRadius * 4),
-      endElevation: 0
+/** Entrant-sized grids; no survivor inherits the first slots of a larger grid. */
+export function createRoundSpawnPoints(config: MarbleConfig, arena: MarbleArena, count: number): Vec2[] {
+  if (arena.course?.mode === 'survival') {
+    const radius = Math.min(arena.width, arena.height) * 0.29;
+    return Array.from({ length: count }, (_, index) => {
+      const angle = (index + 0.5) * Math.PI * 2 / count;
+      return { x: Math.round(arena.width / 2 + Math.cos(angle) * radius),
+        y: Math.round(arena.height / 2 + Math.sin(angle) * radius) };
     });
-    sweepers.push({ id: `sweeper-${roundIndex}-0`, kind: 'sweeper', baseX: width / 2 - 1_800, baseY: 8_000, width: 3_600, height: 180, axis: 'x', amplitude: 2_200, periodTicks: 240, phaseTicks: rng.nextInt(`arena-hazards-r${roundIndex}-s0`, 240), restitutionPermille: 900 });
   }
-  if (roundIndex >= 2) {
-    hazards.push({ id: `pit-${roundIndex}-left`, kind: 'pit', x: config.marbleRadius, y: 5_500, width: 2_100, height: 1_000 });
-    hazards.push({ id: `pit-${roundIndex}-right`, kind: 'pit', x: width - 2_100 - config.marbleRadius, y: 5_500, width: 2_100, height: 1_000 });
-    windZones.push({ id: `wind-${roundIndex}`, kind: 'wind', x: width / 2 - 4_000, y: 9_000, width: 8_000, height: 2_000, forceX: rng.nextInt(`arena-hazards-r${roundIndex}-wind`, 2) === 0 ? -10 : 10, forceY: -2 });
-  }
-  if (roundIndex >= 3) {
-    sweepers.push({ id: `sweeper-${roundIndex}-1`, kind: 'sweeper', baseX: width / 2 - 1_600, baseY: 4_800, width: 3_200, height: 180, axis: 'x', amplitude: 1_900, periodTicks: 180, phaseTicks: rng.nextInt(`arena-hazards-r${roundIndex}-s1`, 180), restitutionPermille: 930 });
-  }
-  if (roundIndex === 4) {
-    obstacles.length = 0;
-    bumpers.length = 0;
-    hazards.length = 0;
-    windZones.length = 0;
-    sweepers.length = 0;
-    ramps.length = 0;
-    const mirrorOffset = 3_800;
-    for (let index = 0; index < 3; index++) {
-      const y = 11_000 - index * 3_000;
-      obstacles.push({ id: `final-left-${index}`, kind: 'block', x: width / 2 - mirrorOffset - 1_200, y, width: 1_200, height: 520 });
-      obstacles.push({ id: `final-right-${index}`, kind: 'block', x: width / 2 + mirrorOffset, y, width: 1_200, height: 520 });
-    }
-    bumpers.push({ id: 'final-bumper-left', kind: 'bumper', x: width / 2 - 1_600, y: 7_600, radius: 480, restitutionPermille: 920 });
-    bumpers.push({ id: 'final-bumper-right', kind: 'bumper', x: width / 2 + 1_600, y: 7_600, radius: 480, restitutionPermille: 920 });
-  }
-  return { obstacles, bumpers, hazards, windZones, sweepers, ramps };
+  const minimumSpacing = config.marbleRadius * 2 + 80;
+  const columns = Math.min(count, Math.max(1, Math.floor((arena.width - config.marbleRadius * 4) / minimumSpacing)));
+  const rows = Math.ceil(count / columns);
+  return Array.from({ length: count }, (_, index) => {
+    const row = Math.floor(index / columns);
+    const inRow = Math.min(columns, count - row * columns);
+    const column = index % columns;
+    return { x: Math.round(arena.width * (column + 1) / (inRow + 1)),
+      y: arena.spawnY - (rows - 1 - row) * minimumSpacing };
+  });
 }
 
-function knownGoodFallback(config: MarbleConfig, roundIndex: number): MarbleArena {
-  const width = config.worldWidth;
-  const height = config.worldHeight;
-  const spawnY = height - config.marbleRadius - 500;
-  const finishY = config.marbleRadius + 700;
-  const archetype = ARCHETYPES[roundIndex] ?? 'seeding-sprint';
-  const safeLanes = [Math.round(width / 3), Math.round((width * 2) / 3)];
-  const obstacles: ArenaBlock[] = [];
-  const bumpers: ArenaBumper[] = [];
-  const hazards: ArenaHazard[] = [];
-  const windZones: ArenaWindZone[] = [];
-  const sweepers: ArenaSweeper[] = [];
-  const ramps: ArenaRamp[] = [];
+function summarize(arena: MarbleArena): ArenaFeatures {
+  const colliderCount = arena.obstacles.length + arena.bumpers.length + arena.sweepers.length + (arena.rotors?.length ?? 0);
+  const hazardArea = arena.hazards.reduce((sum, hazard) => sum + hazard.width * hazard.height, 0);
   return {
-    schemaVersion: 2,
-    generatorVersion: 'marble-arena-v2',
-    id: `arena-fallback-r${roundIndex}`,
-    roundIndex,
-    archetype,
-    width,
-    height,
-    spawnY,
-    finishY,
-    spawnPoints: spawnPoints(config, width, spawnY),
-    checkpoints: [12_500, 9_500, 6_500, 3_500].map((y, index) => ({ x: safeLanes[index % 2], y })),
-    safeLanes,
-    obstacles,
-    bumpers,
-    hazards,
-    windZones,
-    sweepers,
-    ramps,
-    features: featureSummary(archetype, obstacles, bumpers, hazards, windZones, sweepers, ramps),
-    repairCount: 2,
-    fallbackUsed: true
+    archetype: arena.archetype, colliderCount,
+    expectedContactLoad: colliderCount * 3 + arena.sweepers.length * 12 + arena.bumpers.length * 4,
+    bottlenecks: arena.obstacles.length + arena.sweepers.length,
+    hazardDensityPermille: Math.round(hazardArea * 1000 / (arena.width * arena.height)),
+    windIntensity: arena.windZones.reduce((max, wind) => Math.max(max, Math.abs(wind.forceX) + Math.abs(wind.forceY)), 0),
+    routeAsymmetryPermille: arena.roundIndex === 4 ? 0 : 100,
+    difficultyScore: 20 + arena.roundIndex * 12 + arena.sweepers.length * 8 + arena.hazards.length * 7,
   };
+}
+
+function addDeck(arena: MarbleArena, roundIndex: number): void {
+  const grades = roundIndex === 0 ? [80, 100, 80, 100]
+    : roundIndex === 1 ? [90, 110, 70, 100]
+      : roundIndex === 3 ? [70, 110, 80, 100] : [80, 100, 80, 100];
+  let elevation = 0;
+  let y = 0;
+  arena.surfaces = grades.map((grade, index): ArenaSurface => {
+    const nextY = Math.round(arena.height * (index + 1) / grades.length);
+    const surface = { id: `deck-${roundIndex}-${index}`, x: 0, y, width: arena.width,
+      height: nextY - y, baseElevation: elevation, slopeXPermille: 0, slopeYPermille: grade };
+    elevation += Math.round(surface.height * grade / 1000);
+    y = nextY;
+    return surface;
+  });
+}
+
+function baseAt(arena: MarbleArena, x: number, y: number): number {
+  return surfaceSupportAt(arena, { x, y }, 0)?.elevation ?? 0;
+}
+
+function addRaceContent(arena: MarbleArena, config: MarbleConfig, rng: NamedRng): void {
+  const { width, height, roundIndex } = arena;
+  const radius = config.marbleRadius;
+  // Segment rails use the same slope as their supporting deck. The renderer
+  // receives baseElevation and the physical collisionHeight, not a taller prop.
+  for (const surface of arena.surfaces ?? []) {
+    for (const side of ['left', 'right']) {
+      arena.obstacles.push({ id: `${surface.id}-rail-${side}`, kind: 'block',
+        x: side === 'left' ? 0 : width - 180, y: surface.y, width: 180, height: surface.height,
+        baseElevation: surface.baseElevation, collisionHeight: 900, slopeYPermille: surface.slopeYPermille });
+    }
+  }
+  const levels = [0.76, 0.58, 0.37];
+  for (let index = 0; index < levels.length; index++) {
+    const y = Math.round(height * levels[index]);
+    const blockWidth = Math.round(width * 0.13);
+    const mirrored = roundIndex === 4;
+    const centers = mirrored ? [width * 0.23, width * 0.77]
+      : [width * (index % 2 === 0 ? 0.36 : 0.64)];
+    for (let side = 0; side < centers.length; side++) {
+      const x = Math.round(centers[side] - blockWidth / 2);
+      arena.obstacles.push({ id: `gate-${roundIndex}-${index}-${side}`, kind: 'block',
+        x, y, width: blockWidth, height: Math.max(360, radius * 2),
+        baseElevation: baseAt(arena, x + blockWidth / 2, y), collisionHeight: 760 });
+    }
+  }
+  // Skybridge machinery sits on the approach, never suspended inside the jump
+  // opening. Its impulse is an observable contact, not an invisible launch.
+  const bumperLevels = roundIndex === 3 ? [0.73, 0.66, 0.28] : [0.69, 0.49, 0.28];
+  for (let index = 0; index < bumperLevels.length; index++) {
+    const y = Math.round(height * bumperLevels[index]);
+    const offset = width * (index % 2 === 0 ? 0.12 : 0.2);
+    for (const side of [-1, 1]) {
+      const x = Math.round(width / 2 + offset * side);
+      arena.bumpers.push({ id: `bumper-${roundIndex}-${index}-${side}`, kind: 'bumper', x, y,
+        radius: Math.max(360, radius + 120), restitutionPermille: 850,
+        baseElevation: baseAt(arena, x, y), collisionHeight: 780,
+        launchSpeed: roundIndex === 3 && index === 1 ? Math.min(config.maxVerticalSpeed, 80) : undefined });
+    }
+  }
+  if (roundIndex === 1 || roundIndex === 3) {
+    const rampY = Math.round(height * 0.51);
+    const rampHeight = Math.round(Math.min(6000, height * 0.08));
+    const x = Math.round(width * (roundIndex === 3 ? 0.1 : 0.26));
+    const rampWidth = Math.round(width * (roundIndex === 3 ? 0.8 : 0.48));
+    arena.ramps.push({ id: `factory-ramp-${roundIndex}-0`, kind: 'ramp',
+      x, y: rampY, width: rampWidth, height: rampHeight, axis: 'y',
+      startElevation: baseAt(arena, width / 2, rampY) + Math.min(1200, Math.round(height * 0.015)),
+      endElevation: baseAt(arena, width / 2, rampY + rampHeight) });
+    const sweeperY = Math.round(height * 0.31);
+    arena.sweepers.push({ id: `sweeper-${roundIndex}-0`, kind: 'sweeper',
+      baseX: Math.round(width / 2 - 1700), baseY: sweeperY,
+      width: 3400, height: 220, axis: 'x', amplitude: Math.round(width * 0.23),
+      periodTicks: 480, phaseTicks: rng.nextInt(`arena-machine-${roundIndex}`, 480),
+      restitutionPermille: 820, baseElevation: baseAt(arena, width / 2, sweeperY), collisionHeight: 660 });
+  }
+  if (roundIndex === 3) {
+    const lipY = Math.round(height * 0.51);
+    const gapLength = Math.min(2200, Math.round(height * 0.03));
+    // The gap starts at the uphill lip. About 100 units/tick plus the real
+    // 1.2m elevation gives ~3.3m of flight; contact-slowed marbles can fall
+    // short. Continuous 2.4m side causeways provide a longer lateral bypass.
+    arena.hazards.push({ id: 'skybridge-jump-gap', kind: 'pit', x: Math.round(width * 0.1),
+      y: lipY - gapLength, width: Math.round(width * 0.8), height: gapLength });
+    arena.safeLanes = [Math.round(width * 0.05), Math.round(width / 3),
+      Math.round(width * 2 / 3), Math.round(width * 0.95)];
+  }
+}
+
+function addSurvivalContent(arena: MarbleArena, config: MarbleConfig, rng: NamedRng): void {
+  const margin = Math.round(arena.width / 6);
+  const size = arena.width - margin * 2;
+  const outer = [0, 1, 2, 3, 5, 6, 7, 8];
+  for (let index = outer.length - 1; index > 0; index--) {
+    const selected = rng.nextInt('arena-survival-collapse', index + 1);
+    [outer[index], outer[selected]] = [outer[selected], outer[index]];
+  }
+  arena.surfaces = Array.from({ length: 9 }, (_, index) => {
+    const col = index % 3;
+    const row = Math.floor(index / 3);
+    const x = margin + Math.round(size * col / 3);
+    const y = margin + Math.round(size * row / 3);
+    return { id: `observatory-tile-${index}`, x, y,
+      width: margin + Math.round(size * (col + 1) / 3) - x,
+      height: margin + Math.round(size * (row + 1) / 3) - y,
+      baseElevation: 0, slopeXPermille: 0, slopeYPermille: 0,
+      deactivatesAtRoundTick: index === 4 ? undefined : 900 + outer.indexOf(index) * 135 };
+  });
+  arena.rotors = [{ id: 'observatory-arm', x: arena.width / 2, y: arena.height / 2,
+    centerElevation: Math.max(220, Math.round(config.marbleRadius * 0.8)),
+    halfLength: Math.round(arena.width * 0.25), radius: Math.max(150, Math.round(config.marbleRadius * 0.55)),
+    periodTicks: 660, phaseTicks: rng.nextInt('arena-survival-rotor', 660), direction: 1, startsAtRoundTick: 480 }];
 }
 
 export function validateMarbleArena(arena: MarbleArena, config: MarbleConfig): ArenaValidationReport {
   const issues: ArenaValidationIssue[] = [];
-  if (arena.width !== config.worldWidth || arena.height !== config.worldHeight) issues.push({ code: 'world-bounds', detail: 'Arena dimensions do not match configuration.' });
-  if (arena.spawnPoints.length !== config.rosterSize) issues.push({ code: 'spawn-count', detail: 'Spawn count must equal roster size.' });
-  if (!(arena.finishY > config.marbleRadius && arena.finishY < arena.spawnY)) issues.push({ code: 'finish-order', detail: 'Finish line must be above spawn and inside the world.' });
+  if (arena.width !== config.worldWidth || arena.height > config.worldHeight || arena.height < 8000)
+    issues.push({ code: 'world-bounds', detail: 'Arena exceeds its configured physical world envelope.' });
+  if (arena.spawnPoints.length < 1 || arena.spawnPoints.length > config.rosterSize)
+    issues.push({ code: 'spawn-count', detail: 'Spawn count must cover the current entrants within the roster cap.' });
+  if (!(arena.finishY > config.marbleRadius && arena.finishY < arena.spawnY))
+    issues.push({ code: 'finish-order', detail: 'Finish must be inside the arena and below the starting band.' });
   for (let index = 0; index < arena.spawnPoints.length; index++) {
-    const spawn = arena.spawnPoints[index];
-    if (spawn.x < config.marbleRadius || spawn.x > arena.width - config.marbleRadius || spawn.y < config.marbleRadius || spawn.y > arena.height - config.marbleRadius) {
-      issues.push({ code: 'spawn-out-of-bounds', entityId: `spawn-${index}`, detail: 'Spawn point exceeds marble-safe world bounds.' });
-    }
+    const point = arena.spawnPoints[index];
+    if (point.x < config.marbleRadius || point.x > arena.width - config.marbleRadius
+        || point.y < config.marbleRadius || point.y > arena.height - config.marbleRadius)
+      issues.push({ code: 'spawn-out-of-bounds', entityId: `spawn-${index}`, detail: 'Spawn exceeds marble-safe arena bounds.' });
+    if (arena.course && !surfaceSupportAt(arena, point))
+      issues.push({ code: 'spawn-out-of-bounds', entityId: `spawn-${index}`, detail: 'Spawn lacks a physical supporting surface.' });
     for (let other = index + 1; other < arena.spawnPoints.length; other++) {
-      const dx = spawn.x - arena.spawnPoints[other].x;
-      const dy = spawn.y - arena.spawnPoints[other].y;
-      const minimum = config.marbleRadius * 2;
-      if (dx * dx + dy * dy < minimum * minimum) issues.push({ code: 'spawn-overlap', entityId: `spawn-${index}:${other}`, detail: 'Spawn circles overlap.' });
+      const next = arena.spawnPoints[other];
+      if ((point.x - next.x) ** 2 + (point.y - next.y) ** 2 < (config.marbleRadius * 2) ** 2)
+        issues.push({ code: 'spawn-overlap', entityId: `spawn-${index}:${other}`, detail: 'Spawn spheres overlap.' });
     }
   }
-  const colliderCount = arena.obstacles.length + arena.bumpers.length + arena.sweepers.length;
-  if (colliderCount > config.maxColliders) issues.push({ code: 'collider-budget', detail: `Collider count ${colliderCount} exceeds ${config.maxColliders}.` });
-  if (arena.features.expectedContactLoad > config.maxContactsPerTick) issues.push({ code: 'contact-budget', detail: 'Expected contact load exceeds per-tick budget.' });
-  const rectangles = [
-    ...arena.obstacles.map(value => ({ id: value.id, x: value.x, y: value.y, width: value.width, height: value.height })),
-    ...arena.hazards,
-    ...arena.ramps.map(value => ({ id: value.id, x: value.x, y: value.y, width: value.width, height: value.height }))
-  ];
-  for (const rectangle of rectangles) {
-    if (rectangle.x < 0 || rectangle.y < 0 || rectangle.width <= 0 || rectangle.height <= 0 || rectangle.x + rectangle.width > arena.width || rectangle.y + rectangle.height > arena.height) {
-      issues.push({ code: 'geometry-out-of-bounds', entityId: rectangle.id, detail: 'Rectangle exceeds world bounds.' });
-    }
+  const colliderCount = arena.obstacles.length + arena.bumpers.length + arena.sweepers.length + (arena.rotors?.length ?? 0);
+  if (colliderCount > config.maxColliders) issues.push({ code: 'collider-budget', detail: 'Physical collider budget exceeded.' });
+  if (arena.features.expectedContactLoad > config.maxContactsPerTick)
+    issues.push({ code: 'contact-budget', detail: 'Expected contact count exceeds the declared budget.' });
+  for (const rectangle of [...arena.obstacles, ...arena.hazards, ...arena.ramps, ...(arena.surfaces ?? [])]) {
+    if (rectangle.x < 0 || rectangle.y < 0 || rectangle.width <= 0 || rectangle.height <= 0
+        || rectangle.x + rectangle.width > arena.width || rectangle.y + rectangle.height > arena.height)
+      issues.push({ code: 'geometry-out-of-bounds', entityId: rectangle.id, detail: 'Physical rectangle exceeds arena bounds.' });
   }
   for (const bumper of arena.bumpers) {
-    if (bumper.launchSpeed !== undefined && (!Number.isSafeInteger(bumper.launchSpeed) || bumper.launchSpeed < 0 || bumper.launchSpeed > config.maxVerticalSpeed)) {
-      issues.push({ code: 'geometry-out-of-bounds', entityId: bumper.id, detail: 'Bumper vertical launch speed exceeds deterministic limits.' });
-    }
+    if (bumper.launchSpeed !== undefined && (!Number.isSafeInteger(bumper.launchSpeed)
+        || bumper.launchSpeed < 0 || bumper.launchSpeed > config.maxVerticalSpeed))
+      issues.push({ code: 'geometry-out-of-bounds', entityId: bumper.id, detail: 'Launch exceeds vertical impulse limit.' });
   }
   for (const ramp of arena.ramps) {
-    if (!Number.isSafeInteger(ramp.startElevation) || !Number.isSafeInteger(ramp.endElevation) || ramp.startElevation < 0 || ramp.endElevation < 0 || ramp.startElevation > arena.height || ramp.endElevation > arena.height) {
-      issues.push({ code: 'geometry-out-of-bounds', entityId: ramp.id, detail: 'Ramp elevation exceeds deterministic arena bounds.' });
-    }
-  }
-  const laneClearance = config.marbleRadius * 2 + 100;
-  for (const lane of arena.safeLanes) {
-    const blocked = arena.obstacles.some(obstacle => lane + laneClearance > obstacle.x && lane - laneClearance < obstacle.x + obstacle.width);
-    if (blocked) issues.push({ code: 'safe-lane-blocked', entityId: `lane-${lane}`, detail: 'Mandatory lane lacks declared clearance.' });
+    if (![ramp.startElevation, ramp.endElevation].every(value => Number.isSafeInteger(value) && value >= 0 && value <= config.worldHeight))
+      issues.push({ code: 'geometry-out-of-bounds', entityId: ramp.id, detail: 'Ramp elevation exceeds deterministic limits.' });
   }
   return { valid: issues.length === 0, issues, features: arena.features };
 }
 
-export function generateMarbleArena(config: MarbleConfig, roundIndex: number, rng: NamedRng): MarbleArena {
+/** Authored geometry with seeded machine phases, never an empty success fallback. */
+export function generateMarbleArena(config: MarbleConfig, roundIndex: number, rng: NamedRng, entrantCount = config.rosterSize): MarbleArena {
   if (!Number.isInteger(roundIndex) || roundIndex < 0 || roundIndex > 4) throw new RangeError('roundIndex');
-  const width = config.worldWidth;
-  const height = config.worldHeight;
-  const spawnY = height - config.marbleRadius - 500;
-  const finishY = config.marbleRadius + 700;
-  const archetype = ARCHETYPES[roundIndex];
-  const safeLanes = [Math.round(width / 3), Math.round((width * 2) / 3)];
-  const content = addRoundContent(config, roundIndex, rng, safeLanes);
+  if (!Number.isInteger(entrantCount) || entrantCount < 1 || entrantCount > config.rosterSize) throw new RangeError('entrantCount');
+  const mode = roundIndex === 2 ? 'survival' : 'race';
+  const height = mode === 'survival' ? Math.min(config.worldWidth, config.worldHeight) : config.worldHeight;
   const arena: MarbleArena = {
-    schemaVersion: 2,
-    generatorVersion: 'marble-arena-v2',
-    id: `arena-${roundIndex}-${rng.nextInt(`arena-topology-id-${roundIndex}`, 1_000_000)}`,
-    roundIndex,
-    archetype,
-    width,
-    height,
-    spawnY,
-    finishY,
-    spawnPoints: spawnPoints(config, width, spawnY),
-    checkpoints: [12_500, 9_500, 6_500, 3_500].map((y, index) => ({ x: safeLanes[index % 2], y })),
-    safeLanes,
-    ...content,
-    features: featureSummary(archetype, content.obstacles, content.bumpers, content.hazards, content.windZones, content.sweepers, content.ramps),
-    repairCount: 0,
-    fallbackUsed: false
+    schemaVersion: 3, generatorVersion: 'marble-arena-v3',
+    id: `arena-${roundIndex}-${rng.nextInt(`arena-id-${roundIndex}`, 1000000)}`,
+    roundIndex, archetype: ARCHETYPES[roundIndex], width: config.worldWidth, height,
+    spawnY: height - config.marbleRadius - 700, finishY: config.marbleRadius + 700,
+    spawnPoints: [], safeLanes: [Math.round(config.worldWidth / 3), Math.round(config.worldWidth * 2 / 3)],
+    checkpoints: [0.8, 0.6, 0.4, 0.2].map(fraction => ({ x: config.worldWidth / 2, y: Math.round(height * fraction) })),
+    obstacles: [], bumpers: [], hazards: [], windZones: [], sweepers: [], ramps: [], surfaces: [], rotors: [],
+    course: { mode, title: TITLES[roundIndex], killElevation: -3000 },
+    features: {} as ArenaFeatures, repairCount: 0, fallbackUsed: false,
   };
-  const report = validateMarbleArena(arena, config);
-  return report.valid ? arena : knownGoodFallback(config, roundIndex);
+  if (mode === 'survival') addSurvivalContent(arena, config, rng);
+  else { addDeck(arena, roundIndex); addRaceContent(arena, config, rng); }
+  arena.spawnPoints = createRoundSpawnPoints(config, arena, entrantCount);
+  arena.features = summarize(arena);
+  const validation = validateMarbleArena(arena, config);
+  if (!validation.valid) {
+    // A malformed authored arena is an explicit technical failure. Silently
+    // replacing a championship with an empty track would change the contest.
+    throw new RangeError(`invalid-marble-arena:${JSON.stringify(validation.issues)}`);
+  }
+  return arena;
 }

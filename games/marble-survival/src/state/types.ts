@@ -26,6 +26,12 @@ export interface MarbleTraits {
   massPermille: number;
 }
 
+export interface MarbleCareer {
+  tournaments: number;
+  championships: number;
+  qualifications: number;
+}
+
 export interface MarbleCompetitor {
   id: number;
   seedRank: number;
@@ -58,6 +64,16 @@ export interface MarbleCompetitor {
   impactCount: number;
   recoveryCount: number;
   overtakes: number;
+  career?: MarbleCareer;
+  /** Independent seeded rank used only when measured physical results are exactly tied. */
+  roundSeedRank?: number;
+  /** Force residues preserve sub-millimetre-per-tick acceleration deterministically. */
+  forceRemainderX?: number;
+  forceRemainderY?: number;
+  /** Actual finish crossing recorded by the integrator, never reconstructed from final velocity. */
+  finishCrossing?: { tick: number; numerator: number; denominator: number } | null;
+  /** Marks an actual solver step; positional correction alone cannot finish. */
+  lastPhysicsTick?: number;
 }
 
 export interface MarbleConfig {
@@ -65,6 +81,7 @@ export interface MarbleConfig {
   tickRate: number;
   roundQuotas: number[];
   roundIntroTicks: number;
+  roundResultTicks: number;
   roundTimeoutTicks: number;
   intermissionTicks: number;
   worldWidth: number;
@@ -95,6 +112,9 @@ export interface ArenaBlock {
   y: number;
   width: number;
   height: number;
+  baseElevation?: number;
+  collisionHeight?: number;
+  slopeYPermille?: number;
 }
 
 export interface ArenaBumper {
@@ -106,6 +126,8 @@ export interface ArenaBumper {
   restitutionPermille: number;
   /** Optional deterministic vertical launch on an actual inbound bumper hit. */
   launchSpeed?: number;
+  baseElevation?: number;
+  collisionHeight?: number;
 }
 
 export interface ArenaHazard {
@@ -140,6 +162,52 @@ export interface ArenaSweeper {
   periodTicks: number;
   phaseTicks: number;
   restitutionPermille: number;
+  baseElevation?: number;
+  collisionHeight?: number;
+}
+
+export interface ArenaSurface {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Height at (x,y); slopes are rise/run in permille. */
+  baseElevation: number;
+  slopeXPermille: number;
+  slopeYPermille: number;
+  deactivatesAtRoundTick?: number;
+}
+
+export interface ArenaRotor {
+  id: string;
+  x: number;
+  y: number;
+  centerElevation: number;
+  halfLength: number;
+  radius: number;
+  periodTicks: number;
+  phaseTicks: number;
+  direction: 1 | -1;
+  startsAtRoundTick?: number;
+}
+
+export interface ArenaCourse {
+  mode: 'race' | 'survival';
+  title: string;
+  killElevation: number;
+}
+
+export interface RotorTransform {
+  ax: number;
+  ay: number;
+  bx: number;
+  by: number;
+  centerElevation: number;
+  velocityAX: number;
+  velocityAY: number;
+  velocityBX: number;
+  velocityBY: number;
 }
 
 export interface ArenaRamp {
@@ -168,8 +236,8 @@ export interface ArenaFeatures {
 }
 
 export interface MarbleArena {
-  schemaVersion: 2;
-  generatorVersion: 'marble-arena-v2';
+  schemaVersion: 3;
+  generatorVersion: 'marble-arena-v3';
   id: string;
   roundIndex: number;
   archetype: RoundArchetype;
@@ -186,6 +254,9 @@ export interface MarbleArena {
   windZones: ArenaWindZone[];
   sweepers: ArenaSweeper[];
   ramps: ArenaRamp[];
+  course?: ArenaCourse;
+  surfaces?: ArenaSurface[];
+  rotors?: ArenaRotor[];
   features: ArenaFeatures;
   repairCount: number;
   fallbackUsed: boolean;
@@ -223,7 +294,7 @@ export interface MarbleAction {
   confidence: ConfidenceBand;
 }
 
-export type ContactKind = 'world' | 'obstacle' | 'bumper' | 'sweeper' | 'marble';
+export type ContactKind = 'world' | 'obstacle' | 'bumper' | 'sweeper' | 'marble' | 'rotor' | 'pit-wall' | 'surface' | 'hazard';
 
 export interface PhysicsContact {
   key: string;
@@ -234,6 +305,8 @@ export interface PhysicsContact {
   /** Only populated for an actual grounded spring-bumper collision. */
   launchSpeed?: number;
   impulse: number;
+  /** Chronological terminal trigger; never a cosmetic contact or result override. */
+  lethal?: { numerator: number; denominator: number; cause: string; hazardId: string };
 }
 
 export interface IntegrityIssue {
@@ -252,18 +325,33 @@ export interface MarbleRoundResult {
   roundNumber: number;
   qualifierIds: number[];
   eliminatedIds: number[];
-  resolution: 'quota' | 'timeout' | 'last-standing';
+  resolution: 'quota' | 'timeout' | 'last-standing' | 'no-survivors';
   durationTicks: number;
 }
 
 export type MarbleResult =
   | { kind: 'champion'; championId: number; tournamentTicks: number; recordCategory: RecordCategory }
+  | { kind: 'no-winner'; reason: 'no-survivors'; tournamentTicks: number; recordCategory: RecordCategory }
   | { kind: 'technical'; reason: string; tournamentTicks: number; recordCategory: RecordCategory };
+
+export interface MarbleSeasonResult {
+  runIndex: number;
+  kind: 'champion' | 'no-winner';
+  championId: number | null;
+  tournamentTicks: number;
+}
+
+export interface MarbleSeason {
+  id: string;
+  completedTournaments: number;
+  recentResults: MarbleSeasonResult[];
+}
 
 export interface MarbleRecords {
   eligible: boolean;
   category: RecordCategory;
   fastestTournamentTicks: number | null;
+  /** Smallest measured adjacent finish interval, in 1/1000 tick (milliticks). */
   closestFinishGap: number | null;
   championStreak: number;
   lastChampionId: number | null;
@@ -278,7 +366,7 @@ export interface MarbleInfluenceState {
 
 export interface MarbleState {
   schemaVersion: 1;
-  determinismVersion: 'marble-physics-v4';
+  determinismVersion: 'marble-physics-v5';
   runId: string;
   rootSeed: string;
   tournamentSeed: string;
@@ -291,16 +379,19 @@ export interface MarbleState {
   roundNumber: number;
   currentQuota: number;
   roundIntroRemaining: number;
+  roundResultRemaining: number;
   intermissionRemaining: number;
   config: MarbleConfig;
   arena: MarbleArena;
   marbles: MarbleCompetitor[];
   activeIds: number[];
+  roundEntrantIds: number[];
   qualifiedIds: number[];
   eliminatedIds: number[];
   roundResults: MarbleRoundResult[];
   result?: MarbleResult;
   records: MarbleRecords;
+  season: MarbleSeason;
   influence: MarbleInfluenceState;
   meaningfulEventTick: number;
   droppedEvents: number;

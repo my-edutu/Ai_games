@@ -34,17 +34,34 @@ async function main() {
   let elapsedMs = 0;
   let sampler;
   let report;
-  const physicsCosts = [];
+  const authorityStepCostsMs = [];
   const originalAdvance = runtime.advance.bind(runtime);
   runtime.advance = (...args) => {
+    const isPhysicsStep=runtime.authority.state.lifecycle==='active' && runtime.authority.state.roundIntroRemaining===0;
     const start = process.hrtime.bigint();
     const result = originalAdvance(...args);
-    if (!runtime.state.paused && physicsCosts.length < 50000) physicsCosts.push(Number(process.hrtime.bigint() - start) / 1e6);
+    if (!runtime.state.paused && isPhysicsStep && authorityStepCostsMs.length < 50000) authorityStepCostsMs.push(Number(process.hrtime.bigint() - start) / 1e6);
     return result;
   };
   page.on('pageerror', error => errors.push(error.message));
   try {
     await page.addInitScript(() => {
+      // Evidence-only tap after the game's final gain node. It records the
+      // actual WebAudio output without replacing any source, cue or parameter.
+      const connect = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = function(destination, ...ports) {
+        const result = connect.call(this, destination, ...ports);
+        if (destination === this.context.destination && !window.captureAudio) {
+          const tap = this.context.createMediaStreamDestination();
+          connect.call(this, tap);
+          const recorder = new MediaRecorder(tap.stream, { mimeType: 'audio/webm;codecs=opus' });
+          const capture = { recorder, chunks: [], startedAtPageMs: performance.now() };
+          recorder.addEventListener('dataavailable', event => { if (event.data.size) capture.chunks.push(event.data); });
+          recorder.start(1000);
+          window.captureAudio = capture;
+        }
+        return result;
+      };
       window.captureFrameDeltas = [];
       let previous;
       function sampleFrame(now) {
@@ -67,11 +84,16 @@ async function main() {
         buffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
       };
     });
+    await page.click('#sound-toggle');
+    await page.waitForFunction(()=>window.MarbleAudioDirector?.getStatus().enabled&&window.captureAudio,undefined,{timeout:15000});
+    const startupFrameDeltas=await page.evaluate(()=>{const samples=window.captureFrameDeltas;window.captureFrameDeltas=[];return samples;});
+    const authorityStartedAtPageMs=await page.evaluate(()=>performance.now());
     const started = Date.now();
     let lastStage = '';
     let lastShot = 0;
     const completed = new Set();
     const renderedCompletions = [];
+    const renderedRunIds = new Set();
     let wasRenderedTerminal = false;
     runtime.state.paused = false;
     sampler = setInterval(() => {
@@ -93,10 +115,11 @@ async function main() {
     while (Date.now() - started < 660000 && renderedCompletions.length < 2) {
       const rendered = await page.evaluate(() => {
         const s=window.marbleRenderFrame?.snapshot;
-        return s ? {tick:s.tick,arena:s.arena.id,lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments} : null;
+        return s ? {tick:s.tick,arena:s.arena.id,runIndex:s.runIndex,replay:Boolean(window.marbleRenderFrame.replay),lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments} : null;
       });
-      const terminal=rendered && ['tournament-result','intermission'].includes(rendered.lifecycle);
-      if (terminal && !wasRenderedTerminal) renderedCompletions.push({atMs:Date.now()-started,...rendered});
+      const terminal=rendered && !rendered.replay && ['tournament-result','intermission'].includes(rendered.lifecycle);
+      const runKey=rendered?.runIndex??rendered?.season;
+      if (terminal && (runKey!==undefined?!renderedRunIds.has(runKey):!wasRenderedTerminal)) {renderedCompletions.push({atMs:Date.now()-started,...rendered});if(runKey!==undefined)renderedRunIds.add(runKey);}
       wasRenderedTerminal=Boolean(terminal);
       if (Date.now() - lastShot > 4000) {
         const name = `rendered-frame-${String(samples.length).padStart(3, '0')}.png`;
@@ -112,18 +135,37 @@ async function main() {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
     await page.screenshot({path:path.join(out,'last-rendered-result.png')});
+    const resultState=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,lifecycle:window.marbleRenderFrame?.snapshot.lifecycle,replay:window.marbleRenderFrame?.replay}));
     elapsedMs = Date.now() - started;
     clearInterval(sampler);
     const frameDeltas = await page.evaluate(() => window.captureFrameDeltas);
+    runtime.state.paused=true;
+    const audioCapture=await page.evaluate(async()=>{
+      const capture=window.captureAudio;
+      const stoppedAtPageMs=performance.now();
+      await new Promise(resolve=>{capture.recorder.addEventListener('stop',resolve,{once:true});capture.recorder.stop();});
+      const bytes=new Uint8Array(await new Blob(capture.chunks,{type:'audio/webm;codecs=opus'}).arrayBuffer());
+      let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+      return {base64:btoa(binary),startedAtPageMs:capture.startedAtPageMs,stoppedAtPageMs,status:window.MarbleAudioDirector.getStatus()};
+    });
+    fs.writeFileSync(path.join(out,'tournament-audio.webm'),Buffer.from(audioCapture.base64,'base64'));
+    delete audioCapture.base64;
     report = {
       sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
       seed, viewport: { width: 1280, height: 720 }, quality: 'balanced', device,
       host: { platform: os.platform(), cpu: os.cpus()[0]?.model, cpuCount: os.cpus().length, totalMemory: os.totalmem() },
-      elapsedMs, completedTournaments: completed.size, renderedCompletions, physicsAdvanceCostsMs:physicsCosts, errors, timeline, samples, frameDeltas,
-      limitations: ['Browser capture is not an intended-device performance benchmark.', 'No commercial-reference victory or spectator engagement result is inferred.'],
+      elapsedMs, completedTournaments: completed.size, renderedCompletions, resultState, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
+      audio:{...audioCapture,authorityStartedAtPageMs,file:'tournament-audio.webm',source:'Actual final WebAudio master output; separate capture, not muxed or claimed frame-synchronized.'},
+      limitations: ['Browser capture is not an intended-device performance benchmark.', 'Screenshot and audio-encoding overhead are included in live timings.', 'No commercial-reference victory or spectator engagement result is inferred.'],
     };
     fs.writeFileSync(path.join(out, 'capture-report.json'), JSON.stringify(report, null, 2));
     fs.writeFileSync(path.join(out, 'recorded-snapshots.json'), JSON.stringify(snapshots));
+    await page.click('#open-racer-studio');
+    await page.waitForFunction(()=>document.querySelector('#studio-canvas')?.dataset.renderer==='three-pbr',undefined,{timeout:60000});
+    await page.screenshot({path:path.join(out,'competitor-portrait.png')});
+    await page.click('#studio-close');
+    report.portraitCaptured=true;
+    fs.writeFileSync(path.join(out,'capture-report.json'),JSON.stringify(report,null,2));
   } finally {
     clearInterval(sampler);
     await context.close();

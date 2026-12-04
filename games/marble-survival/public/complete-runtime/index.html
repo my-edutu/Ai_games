@@ -28,7 +28,7 @@
             <option value="ultra">Ultra</option>
           </select>
         </label>
-        <a class="utility-button" href="/gauntlet.html" aria-label="View recorded comparisons and independent reviews">Progress ↗</a>
+        <a class="utility-button" href="https://marble-survival-gauntlet.mvplabx.chatgpt.site" target="_blank" rel="noopener" aria-label="View recorded comparisons and independent reviews">Progress ↗</a>
         <button id="open-racer-studio" class="utility-button" type="button" aria-label="Explore all racers" aria-haspopup="dialog" aria-controls="racer-studio">Racers</button>
         <button id="view-toggle" class="utility-button view-toggle" type="button" aria-pressed="false" aria-keyshortcuts="C" title="Toggle cinematic view (C)">Cinema ◇</button>
         <button id="sound-toggle" class="utility-button" type="button" aria-pressed="false">Sound off</button>
@@ -81,6 +81,7 @@
           <span id="camera-value">Overview</span>
           <span id="feed-value">AUTHORITY LIVE</span>
         </div>
+        <div id="replay-label" class="replay-label" hidden role="status">REPLAY <span>Recorded competition</span></div>
         <div id="champion-card" class="champion-card" hidden aria-live="polite">
           <span>Champion</span>
           <strong id="champion-name"></strong>
@@ -145,25 +146,29 @@
         <canvas id="studio-canvas" width="640" height="480" aria-label="Rotatable three-dimensional marble character preview"></canvas>
         <p id="studio-fallback" role="status">Loading 3D portrait…</p>
         <div class="studio-controls"><button id="studio-left" type="button" aria-label="Rotate racer left">↶</button><button id="studio-spin" type="button" aria-pressed="true">Pause rotation</button><button id="studio-right" type="button" aria-label="Rotate racer right">↷</button></div>
-        <span class="studio-caption">COSMETIC TURNTABLE · RACE UNAFFECTED</span>
+        <span class="studio-caption">COMPETITOR PORTRAIT</span>
       </section>
       <section class="studio-details" aria-label="Competitor data and roster">
         <div class="studio-live"><span id="studio-feed">Public race snapshot</span><strong id="studio-status">—</strong></div>
-        <div class="studio-stats"><div><span>Course</span><strong id="studio-distance">—</strong></div><div><span>Elevation</span><strong id="studio-altitude">—</strong></div></div>
+        <div class="studio-stats"><div><span>Championships</span><strong id="studio-distance">—</strong></div><div><span>Appearances</span><strong id="studio-altitude">—</strong></div></div>
         <div id="studio-progress" role="progressbar" aria-label="Selected racer course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <div class="studio-roster-heading"><h3 id="studio-roster-title">Choose your racer</h3><span id="studio-roster-count">0 racers</span></div>
+        <button id="favourite-racer" type="button" class="favourite-racer" aria-pressed="false">Follow this marble</button>
+        <p id="studio-career-note" class="studio-career-note">Series history begins with the first completed event.</p>
         <div id="studio-roster" role="group" aria-labelledby="studio-roster-title"></div>
         <p class="studio-help">Arrow keys browse racers. Escape returns to the race.</p>
       </section>
     </div>
   </dialog>
   <script src="/arena-geometry.js" defer></script>
+  <script src="/replay-director.js" defer></script>
   <script src="/renderer3d.js" type="module"></script>
   <script src="/identity-overlay.js" defer></script>
   <script src="/audio-director.js" defer></script>
   <script src="/app.js" defer></script>
   <script src="/racer-studio-model.js" defer></script>
-  <script src="/racer-portrait.js" defer></script>
+  <script src="/racer-portrait3d.js" type="module"></script>
   <script src="/racer-studio.js" defer></script>
+  <script src="/season-presentation.js" defer></script>
 </body>
 </html>
