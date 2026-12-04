@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "fern",
+      "kind": "fern",
+      "atlas": "ferns",
+      "height": 0.4277,
+      "radius": 0.6124,
+      "lods": {
+        "near": "fern-near.vgt",
+        "mid": "fern-mid.vgt",
+        "far": "fern-far.vgt"
+      }
+    },
+    {
+      "id": "fern-young",
+      "kind": "fern",
+      "atlas": "ferns",
+      "height": 0.2868,
+      "radius": 0.3375,
+      "lods": {
+        "near": "fern-young-near.vgt",
+        "mid": "fern-young-mid.vgt",
+        "far": "fern-young-far.vgt"
+      }
+    },
+    {
+      "id": "shrub",
+      "kind": "shrub",
+      "atlas": "shrub",
+      "height": 0.3951,
+      "radius": 0.188,
+      "lods": {
+        "near": "shrub-near.vgt",
+        "mid": "shrub-mid.vgt",
+        "far": "shrub-far.vgt"
+      }
+    },
+    {
+      "id": "tree",
+      "kind": "tree",
+      "atlas": "tree",
+      "height": 3.2946,
+      "radius": 3.3279,
+      "lods": {
+        "near": "tree-near.vgt",
+        "mid": "tree-mid.vgt",
+        "far": "tree-far.vgt"
+      }
+    }
+  ],
+  "atlases": [
+    {
+      "id": "ferns",
+      "color": "ferns-color.webp",
+      "surface": "ferns-surface.webp",
+      "width": 768,
+      "height": 768,
+      "transparentFraction": 0.83037
+    },
+    {
+      "id": "shrub",
+      "color": "shrub-color.webp",
+      "surface": "shrub-surface.webp",
+      "width": 768,
+      "height": 768,
+      "transparentFraction": 0.73509
+    },
+    {
+      "id": "tree",
+      "color": "tree-color.webp",
+      "surface": "tree-surface.webp",
+      "width": 1536,
+      "height": 1280,
+      "transparentFraction": 0.49935
+    }
+  ],
+  "credits": "CREDITS.md"
+}

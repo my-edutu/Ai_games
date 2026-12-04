@@ -143,7 +143,7 @@ test('third-person camera avoids opaque architecture without touching game state
   const focus=[0,1.5,0],eye=[0,7.5,15];
   const camera=clearCamera(focus,eye,buildings);
   assert.ok(camera[2]<eye[2],'Camera must shorten against an occluding building');
-  assert.ok(camera[2]>2,'Camera should preserve character framing and not collapse into target');
+  assert.ok(camera[2]>.7&&camera[2]<2.5,'Camera must remain before the wall even when preferred distance is obstructed');
   assert.deepEqual(clearCamera(focus,eye,[]),eye,'Open view must preserve intended framing');
   assert.deepEqual(clearCamera(focus,eye,[{...buildings[0],roofVisible:false}]),eye,'Cutaways should not obstruct view');
 });
@@ -221,20 +221,14 @@ test('Loop 45 phone horde warnings stay at ground height without hiding survivor
     'phone objective marker must also be ground-level');
 });
 
-test('cinematic burning buildings, damage particles and warning strobes are deterministic presentation only',()=>{
-  const g=createGame({seed:118,zombieCount:180});
-  const damaged=g.buildings.filter(b=>b.kind!=='safehouse').slice(0,4);
-  damaged.forEach(b=>{b.damage=.72;});
-  g.time.phase='night';
-  const original=JSON.stringify(g);
-  const one=new GeometryAudit(),two=new GeometryAudit();
-  drawEnvironmentVfx(one,g,12.5,damaged[0].x,damaged[0].y);
-  drawEnvironmentVfx(two,g,12.5,damaged[0].x,damaged[0].y);
-  assert.ok(one.calls>12&&one.calls<450,'effect mesh must remain finite and bounded');
-  assert.equal(one.calls,two.calls);
-  assert.ok(one.colors.has('#ffad5c'),'burning ruins should have visible thermal highlights');
-  assert.ok(one.colors.has('#44555d'),'damaged structures should have smoldering smoke');
-  assert.equal(JSON.stringify(g),original,'visual VFX may not touch authoritative AI/survival state');
+test('old building damage does not fabricate ongoing fires or giant warning beacons',()=>{
+  const g=createGame({seed:118,zombieCount:20});g.time.phase='night';g.buildings.forEach(b=>b.damage=.72);
+  const original=JSON.stringify(g),quiet=new GeometryAudit();drawEnvironmentVfx(quiet,g,12,0,0);
+  assert.equal(quiet.calls,0);
+  g.events.push({id:1,type:'barricade-hit',time:g.time.elapsed,x:0,y:0});
+  const one=new GeometryAudit(),two=new GeometryAudit();drawEnvironmentVfx(one,g,12,0,0);drawEnvironmentVfx(two,g,12,0,0);
+  assert.equal(one.calls,two.calls);assert.ok(one.calls>0&&one.calls<40);
+  g.events.pop();assert.equal(JSON.stringify(g),original);
 });
 
 test('scenario interiors have true role-specific furnishing and never modify civilians or navigation',()=>{

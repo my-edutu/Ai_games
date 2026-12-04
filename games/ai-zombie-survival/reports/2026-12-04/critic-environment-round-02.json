@@ -1,0 +1,78 @@
+{
+  "review": "Independent visual environment review",
+  "commercial_visual_gate_for_candidate_a": "FAIL",
+  "fair_matched_commercial_comparison": "UNVERIFIED",
+  "implementation_history_available_to_reviewer": false,
+  "source_key_or_other_reviews_read_before_initial_vote": false,
+  "blinding": "Limited by the DEAD ZONE title in A and recognizable biker and Oregon artwork in B. The initial preference was written before formal source disclosure.",
+  "sources_after_disclosure": {
+    "A": "Team integrated candidate on cloud SwiftShader. Uninterrupted 188.2-second video and six additional stills.",
+    "B": "Official Days Gone PC still and edited 6.006-second features sequence."
+  },
+  "review_method": "Side-by-side supplied stills, regular four-second contact samples over the A recording, additional individually timed frames, six native A stills, quarter-second B contact samples and full-resolution B details.",
+  "initial_still_preferences": {
+    "composition_and_camera": "B",
+    "physical_scale_and_infrastructure": "B",
+    "materials": "B",
+    "building_craftsmanship": "UNVERIFIED",
+    "abandonment_and_history": "B",
+    "vegetation": "B",
+    "lighting": "B",
+    "atmosphere_and_depth": "B",
+    "immersive_believability": "B"
+  },
+  "final_visible_preferences_after_motion": {
+    "composition_and_camera": "B",
+    "physical_scale_and_infrastructure": "B",
+    "materials": "B",
+    "building_craftsmanship": "B",
+    "abandonment_and_history": "B",
+    "vegetation": "B",
+    "lighting": "B",
+    "atmosphere_and_depth": "B",
+    "immersive_believability": "B"
+  },
+  "candidate_a_visible_strengths": [
+    {"time": "00:05–00:14", "observation": "Market fascia, brick block, overhead services, curb and crossing establish human scale."},
+    {"time": "01:50, 02:00, 02:39", "observation": "The corrugated Port Works aid shelter, table and sign form a recurring recognizable destination."},
+    {"time": "02:25, 02:55", "observation": "Distant layers lose contrast in fog and turn warmer toward evening."},
+    {"time": "03:00–03:03", "observation": "The warehouse doorway establishes an accessible-looking interior and street in one frame."}
+  ],
+  "candidate_a_blockers_in_priority_order": [
+    {
+      "issue": "Actors, ground and travel direction disappear behind architecture and a nearby crown.",
+      "observed_at": ["00:38", "00:39", "00:42–00:46 whole-second samples", "00:49–00:50", "00:54–00:55", "01:05–01:06"],
+      "qualification": "The street briefly returns at 00:40–00:41. This is a recurring obstruction, not one uninterrupted 17-second blind interval.",
+      "change": "Maintain sight of the torso and immediate ground through the alley, street tree and warehouse threshold. Select a different unobstructed angle if a near surface fills the view."
+    },
+    {
+      "issue": "Similar building volumes and repeated window damage overwhelm the identifying features. The aid pad and freestanding barrier give little evidence of previous work or current use.",
+      "observed_at": ["00:14", "01:50", "02:00", "02:39"],
+      "change": "Differentiate the loading bay and service entrance by construction, then connect the aid table, waiting space and supply stockpile with readable passage and use-specific debris."
+    },
+    {
+      "issue": "The street tree resolves into large solid plates and the settlement abruptly meets a bare field with repeated conifer silhouettes.",
+      "observed_at": ["01:06", "01:35", "02:25", "02:55"],
+      "change": "Build a permeable crown, root undergrowth at the curb and pavement seams, and give the middle distance a yard, access road or other continuation of port use."
+    },
+    {
+      "issue": "Rain streaks communicate weather while the pavement and shelter show little material response. Feet, tires and the trunk have weak visible grounding.",
+      "observed_at": ["01:50", "02:00", "02:55"],
+      "change": "Differentiate exposed gutter from sheltered pavement, add local accumulation and directional light, and strengthen short contact shadows around feet, tires and the trunk."
+    }
+  ],
+  "motion_limit": "At 01:57, 01:58 and 01:59 two walkers hold nearly the same positions in frame. This supports a delivery-level stepping observation, not an engine performance figure.",
+  "candidate_b_details": [
+    {"time": "00:01.17", "observation": "Timber ends, wall joints, grain, low stains, roof edge and locally retained snow explain the structure."},
+    {"time": "00:01.88", "observation": "Different roadside vehicles, overhead lines, weeds and terrain establish a transport corridor."},
+    {"time": "00:02.60", "observation": "Waterfall, trunks, shrubs and bare ground separate depth layers."},
+    {"time": "00:03.16", "observation": "Mismatched fencing, stacked wood and firelight give the camp a legible history of use."}
+  ],
+  "unverified": [
+    "Matched commercial comparison, including camera, location, weather, time of day, hardware and source selection",
+    "Engine frame rate and comparative hardware performance",
+    "AI, physical simulation, persistent world changes and sound quality",
+    "B autonomous-camera continuity",
+    "All subsequent implementation changes"
+  ]
+}

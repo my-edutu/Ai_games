@@ -16,8 +16,10 @@ test('hardware keeps original cinematic horde fog and detailed geometry',()=>{
   assert.match(hordeFragmentSource('cinematic'),/exp\(-pow\(distance\(uEye,vWorld\)/);
   assert.ok(inspectHordeSilhouette().triangles>500);
 });
-test('real renderer passes its shader tier to horde and reports it',async()=>{
+test('real renderer uses the retained skinned actor pipeline for every population',async()=>{
   const source=await readFile(new URL('../web/gauntlet3d.js',import.meta.url),'utf8');
-  assert.match(source,/createInstancedHorde\(gl,\{maxInstances:500,shaderPath\}\)/);
-  assert.match(source,/hordeShaderPath:distantHorde\.shaderPath/);
+  assert.match(source,/createRetainedActors\(gl,\{maxActors:800,software:isSoftwareGPU\}\)/);
+  assert.match(source,/actors\.update\(game,/);
+  assert.match(source,/actors\.render\(/);
+  assert.doesNotMatch(source,/distantHorde\.render\(/);
 });

@@ -28,12 +28,25 @@ test('zombie spawn positions are spatially separated', () => {
 });
 
 test('zombies damage barricades while survivors can repair them', () => {
-  let game = createGame({ seed: 21, zombieCount: 120 });
-  const initial = game.barricades.reduce((n, b) => n + b.hp, 0);
-  for (let i = 0; i < 1800; i++) game = stepGame(game, 1 / 30);
-  const final = game.barricades.reduce((n, b) => n + b.hp, 0);
-  assert.notEqual(final, initial);
-  assert.ok(game.events.some((e) => e.type === 'barricade-hit' || e.type === 'barricade-repair'));
+  let game = createGame({ seed: 21, zombieCount: 1, survivorCount: 1 });
+  for (const civilian of game.civilians) civilian.state = 'safe';
+  game.survivors[0].x = 0; game.survivors[0].y = 0; game.survivors[0].ammo = 0;
+  game.zombies[0].x = 7.55; game.zombies[0].y = 0; game.zombies[0].facing = Math.PI;
+  const initial = game.barricades[0].hp;
+  for (let i = 0; i < 60; i++) game = stepGame(game, 1 / 30);
+  assert.ok(game.barricades[0].hp < initial);
+  assert.ok(game.events.some(event => event.type === 'barricade-hit'));
+
+  game.zombies[0].health = 0;
+  game.barricades[0].hp = 40;
+  const engineer = game.survivors[0];
+  engineer.role = 'engineer'; engineer.x = 6.6; engineer.y = 0; engineer.ammo = 18; engineer.action = 'idle'; engineer.decisionTick = game.tick;
+  engineer.memory.homeResources = { ...game.resources };
+  const materials = game.resources.materials;
+  for (let i = 0; i < 90; i++) game = stepGame(game, 1 / 30);
+  assert.ok(game.barricades[0].hp > 40);
+  assert.ok(game.resources.materials < materials);
+  assert.ok(game.events.some(event => event.type === 'barricade-repair'));
 });
 
 test('day night cycle changes phase', () => {
@@ -70,11 +83,11 @@ test('close zombie attacks increase infection while causing injury', () => {
   assert.ok(game.survivors[0].health<100);
 });
 
-test('long running session spawns deterministic replacement hordes', () => {
+test('elapsed time alone does not replenish a quiet district with infected', () => {
   let game=createGame({seed:101,zombieCount:0,survivorCount:6});
   for(let i=0;i<30*46;i++) game=stepGame(game,1/30);
-  assert.ok(game.zombies.length>=18);
-  assert.ok(game.events.some(e=>e.type==='horde'));
+  assert.equal(game.zombies.length,0);
+  assert.equal(game.events.some(e=>e.type==='horde'),false);
 });
 
 test('authoritative tick ignores presentation frame delta', () => {

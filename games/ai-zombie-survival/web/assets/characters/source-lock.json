@@ -1,0 +1,638 @@
+{
+  "version": 1,
+  "upstreams": [
+    {
+      "id": "core",
+      "type": "raw",
+      "root": "https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/",
+      "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "license": "CC0-1.0",
+      "licenseDocument": "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md",
+      "files": [
+        {
+          "path": "base.obj",
+          "member": "makehuman/data/3dobjs/base.obj",
+          "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+          "bytes": 1749303
+        },
+        {
+          "path": "upstream/default.mhskel",
+          "member": "makehuman/data/rigs/default.mhskel",
+          "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+          "bytes": 117790
+        },
+        {
+          "path": "upstream/default_weights.mhw",
+          "member": "makehuman/data/rigs/default_weights.mhw",
+          "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+          "bytes": 897521
+        },
+        {
+          "path": "upstream/LICENSE.ASSETS.md",
+          "member": "LICENSE.ASSETS.md",
+          "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+          "bytes": 6962
+        },
+        {
+          "path": "upstream/LICENSE.md",
+          "member": "LICENSE.md",
+          "sha256": "edd99571ca62698f78c943fd4fffb159a413c315fa0d4819d3cec5cadaf8b4f1",
+          "bytes": 3598
+        },
+        {
+          "path": "upstream/african-female-young.target",
+          "member": "makehuman/data/targets/macrodetails/african-female-young.target",
+          "sha256": "92d61eeb3c164b421fd5a7c3537ee45e7e1a51de4d49bf312e19c3df2be1d8fc",
+          "bytes": 411735
+        },
+        {
+          "path": "upstream/african-male-young.target",
+          "member": "makehuman/data/targets/macrodetails/african-male-young.target",
+          "sha256": "894abc1fbb3d28543a51fef16f89d5d4bdf9aa2e1534413339811a3d47818b7d",
+          "bytes": 406170
+        },
+        {
+          "path": "upstream/asian-female-young.target",
+          "member": "makehuman/data/targets/macrodetails/asian-female-young.target",
+          "sha256": "095fe79694fa19e1fe98d93009ec116199bd524e081c640351a10eccf2cca1eb",
+          "bytes": 435553
+        },
+        {
+          "path": "upstream/asian-male-young.target",
+          "member": "makehuman/data/targets/macrodetails/asian-male-young.target",
+          "sha256": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc",
+          "bytes": 421040
+        },
+        {
+          "path": "upstream/caucasian-female-young.target",
+          "member": "makehuman/data/targets/macrodetails/caucasian-female-young.target",
+          "sha256": "118379f6e8ba9266247fdb8788a20e1df40a239f97ced0b9905bcbcc74f6e820",
+          "bytes": 420559
+        },
+        {
+          "path": "upstream/caucasian-male-old.target",
+          "member": "makehuman/data/targets/macrodetails/caucasian-male-old.target",
+          "sha256": "b0d2b1d58cba0358af59833740e70229265f7da1c20a11240f4123b7192cfd6d",
+          "bytes": 400125
+        },
+        {
+          "path": "upstream/caucasian-male-young.target",
+          "member": "makehuman/data/targets/macrodetails/caucasian-male-young.target",
+          "sha256": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5",
+          "bytes": 396479
+        }
+      ]
+    },
+    {
+      "id": "makehuman_system_assets",
+      "type": "zip",
+      "folder": "pack",
+      "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "catalogue": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01.mhclo",
+          "sha256": "78503ed7f56c149843d85e06e1164bc6871ce7319b2ef689237046352cc90de4",
+          "bytes": 570419,
+          "offset": 213331495,
+          "span": 199281
+        },
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01.mhmat",
+          "sha256": "043b25cefd398261b893d3dae58c81fc3e9633a25a01eafe66963591f5ad6eb6",
+          "bytes": 1345,
+          "offset": 213330782,
+          "span": 713
+        },
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01.obj",
+          "sha256": "001921d237e408c35103720d046aa37f9c5512db1a179a5ede6a065cd504ba89",
+          "bytes": 699545,
+          "offset": 214284560,
+          "span": 232896
+        },
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01_ao.png",
+          "sha256": "9402d75d71318ef3ad90ee59f8b8688effefd13b3ec56423330e005bed5cd6c0",
+          "bytes": 785596,
+          "offset": 213530776,
+          "span": 753784
+        },
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+          "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e",
+          "bytes": 5531728,
+          "offset": 206036483,
+          "span": 5525446
+        },
+        {
+          "member": "clothes/male_casualsuit01/male_casualsuit01_normal.png",
+          "sha256": "ff029fc5a3350ebc72813cdf050afcffd23064c7701d99e664572713cfa98a5f",
+          "bytes": 1738660,
+          "offset": 211561929,
+          "span": 1729786
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03.mhclo",
+          "sha256": "ce796e4cc6ac312e0426d793ccc874d0d94c085e1c06764fe096ec8d59ae94c5",
+          "bytes": 170546,
+          "offset": 169700745,
+          "span": 65374
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03.mhmat",
+          "sha256": "5fbf673d1db072aecb850ced389201ae729794deee851c0668e810e6ad082e5b",
+          "bytes": 1396,
+          "offset": 169806334,
+          "span": 741
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03.obj",
+          "sha256": "c55e02caa1f04126606eee5ac704637e9d3461bd527f26ade65e01973dc7aabb",
+          "bytes": 200956,
+          "offset": 154421238,
+          "span": 66774
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03_ao.png",
+          "sha256": "b29aebd42545b874599be527c4ec8f89b851ba76613347b0475fac5188de7aea",
+          "bytes": 2214964,
+          "offset": 164062455,
+          "span": 2202191
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03_diffuse.png",
+          "sha256": "d9079ed2e52d23e1ccce53ddc3d4397e48883729f9324c97c2737f4f79af5153",
+          "bytes": 3439064,
+          "offset": 166264646,
+          "span": 3436099
+        },
+        {
+          "member": "clothes/male_casualsuit03/male_casualsuit03_normal.png",
+          "sha256": "412c4610d3b2ea1cb04aa3c0715e747a7c9f61d865133b7d69f70eaa738cf99b",
+          "bytes": 9610278,
+          "offset": 154488012,
+          "span": 9574443
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05.mhclo",
+          "sha256": "df41c9fba3da054e35b964706ad2f8d189e65cc00a45f4a34f65235946f647f0",
+          "bytes": 217422,
+          "offset": 127913610,
+          "span": 79072
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05.mhmat",
+          "sha256": "e29fdf895bfc03ebf49f1fcb784cd41cfd8cf95beba4a0a54bc95c084b9b9528",
+          "bytes": 1396,
+          "offset": 128031723,
+          "span": 741
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05.obj",
+          "sha256": "6069dd8b828591c16f74678c235387954775b815b5b77640d24fb7c9541b85c2",
+          "bytes": 261223,
+          "offset": 129743390,
+          "span": 85242
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05_ao.png",
+          "sha256": "cf22b778ce3d2c92cf0c5e7eef2bcc2a0d9812e578d4c08a4bb428eb33eacc66",
+          "bytes": 1724222,
+          "offset": 128032464,
+          "span": 1710926
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05_diffuse.png",
+          "sha256": "d4345efe9332c23e9302f5a3bca8c895004be841b5ebea593c96189870e3852a",
+          "bytes": 3345738,
+          "offset": 139089726,
+          "span": 3337019
+        },
+        {
+          "member": "clothes/male_casualsuit05/male_casualsuit05_normal.png",
+          "sha256": "aec19a8fa1988aa178e7ead9f9c0b290fc441ed62ce47d5c4dd611a0037a796c",
+          "bytes": 9295328,
+          "offset": 129828632,
+          "span": 9261094
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06.mhclo",
+          "sha256": "9cebda22a0fa57fc556a1a77723f59b176724dc7e987c01214283677444ddcc5",
+          "bytes": 252642,
+          "offset": 173936509,
+          "span": 96242
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06.mhmat",
+          "sha256": "2210d331d0e319147280363e281a4e98d24b71e678dac243d1250f5d27e9169f",
+          "bytes": 1396,
+          "offset": 172286680,
+          "span": 741
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06.obj",
+          "sha256": "9a86386435d7557a520320b8db4cd0ffe4755040044d1925c2b5730b864a603e",
+          "bytes": 300507,
+          "offset": 172185800,
+          "span": 100880
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06_ao.png",
+          "sha256": "dc27b02602060a8df4c1117f55bde7dea952342d847003afe2c6e12145301147",
+          "bytes": 1663549,
+          "offset": 172287421,
+          "span": 1649088
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06_diffuse.png",
+          "sha256": "e9a581e0d4eb64c7a031886f2faf109a4703a3046a5fcc97ea9ce9112e99a344",
+          "bytes": 1923464,
+          "offset": 176260458,
+          "span": 1913899
+        },
+        {
+          "member": "clothes/male_casualsuit06/male_casualsuit06_normal.png",
+          "sha256": "ccdbf48a86eb922f5ccf38a7d3dc9de8828a6460c687eb84dacf8315d079a343",
+          "bytes": 2235477,
+          "offset": 174032751,
+          "span": 2227707
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01.mhclo",
+          "sha256": "77561689f0e9eb13537f67e0582ce4e8b93fc7291ea87f57fd86b38b9114d4e1",
+          "bytes": 254911,
+          "offset": 153123978,
+          "span": 93980
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01.mhmat",
+          "sha256": "9af03afa0f8cf2d24b4fceb0bd0e3c400ae0975b402e0ea491a33fa32c3b560b",
+          "bytes": 1389,
+          "offset": 153123242,
+          "span": 736
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01.obj",
+          "sha256": "d8ef4bf71aa6bd386958921c17e0eed263ef63abc8b50a2c8be6d482f6e1d3f7",
+          "bytes": 302272,
+          "offset": 142426827,
+          "span": 99732
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01_ao.png",
+          "sha256": "1ed5f23c5efab316b98a295e1be7905009e61603657577eb922b4d1c99c46810",
+          "bytes": 1205288,
+          "offset": 153217958,
+          "span": 1203196
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01_diffuse.png",
+          "sha256": "4b59b50f7a8a0325c33e86e29f160f59b2385a6f413fccc88287a1c951c39901",
+          "bytes": 3230491,
+          "offset": 142560038,
+          "span": 3223453
+        },
+        {
+          "member": "clothes/male_worksuit01/male_worksuit01_normal.png",
+          "sha256": "53f51fd31ec6760c26d377b250bfcdde84be46953f4c72821892b76d13055073",
+          "bytes": 7345267,
+          "offset": 145783491,
+          "span": 7339751
+        },
+        {
+          "member": "clothes/shoes02/shoes02.mhclo",
+          "sha256": "0d447fd6b7415d6b2603e91697336ee51ac2f00ef85878d6667e9acfb45a20fe",
+          "bytes": 110217,
+          "offset": 204651578,
+          "span": 25813
+        },
+        {
+          "member": "clothes/shoes02/shoes02.mhmat",
+          "sha256": "7f2cb19506784fbe22ba3f766f94bb13d1eee1712dd29ed10b926c5905bab924",
+          "bytes": 1184,
+          "offset": 204677391,
+          "span": 673
+        },
+        {
+          "member": "clothes/shoes02/shoes02.obj",
+          "sha256": "5726aabac42ff489998d0a769545dea013961bbb71b9c6024d75170181a98818",
+          "bytes": 125457,
+          "offset": 205958810,
+          "span": 34360
+        },
+        {
+          "member": "clothes/shoes02/shoes02_diffuse.png",
+          "sha256": "efef94ea34b0e0c2283095cb47a9e0389b55449c61a4f4972d0ad4d2bf06b4f0",
+          "bytes": 1282057,
+          "offset": 204678064,
+          "span": 1280746
+        },
+        {
+          "member": "clothes/shoes03/shoes03.mhclo",
+          "sha256": "5a388e18e6759db99bcc8c7d062a2b3bed02eecd32705731ba90063a6e35265b",
+          "bytes": 152873,
+          "offset": 178567458,
+          "span": 48702
+        },
+        {
+          "member": "clothes/shoes03/shoes03.mhmat",
+          "sha256": "0104a8ecf68aa81bca878c12f909aca45a59e265f8b49cf4e4d5e2667773776e",
+          "bytes": 1184,
+          "offset": 178566788,
+          "span": 670
+        },
+        {
+          "member": "clothes/shoes03/shoes03.obj",
+          "sha256": "b03f46c0b5cdc38e4472e4747ba267f101e1e8ae88656180b1334986646108b2",
+          "bytes": 177420,
+          "offset": 178480075,
+          "span": 49699
+        },
+        {
+          "member": "clothes/shoes03/shoes03_diffuse.png",
+          "sha256": "fe8216fbd0c34ecd3ac0e1a01970a4ccf844417be5fd1d72c527c9209256db93",
+          "bytes": 309009,
+          "offset": 178174431,
+          "span": 305644
+        },
+        {
+          "member": "eyebrows/eyebrow001/eyebrow001.mhclo",
+          "sha256": "54c8892c2ba577f4152d779ce1f20f7cd323beb8cbd9cb701796165c221b4f5b",
+          "bytes": 9141,
+          "offset": 271641277,
+          "span": 3132
+        },
+        {
+          "member": "eyebrows/eyebrow001/eyebrow001.mhmat",
+          "sha256": "976e5f4f1d3922d7a11c6e2db233f8b4584b068d00619d5749687e81c92d61fc",
+          "bytes": 1098,
+          "offset": 271781967,
+          "span": 649
+        },
+        {
+          "member": "eyebrows/eyebrow001/eyebrow001.obj",
+          "sha256": "88b13146395133f3901715e11706cdfd293e5d6087ad7c5e01efe1485a26b513",
+          "bytes": 8227,
+          "offset": 271550171,
+          "span": 2965
+        },
+        {
+          "member": "eyebrows/eyebrow001/eyebrow001.png",
+          "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b",
+          "bytes": 89619,
+          "offset": 271553136,
+          "span": 88141
+        },
+        {
+          "member": "eyes/low-poly/low-poly.mhclo",
+          "sha256": "68582e28e9176cba7cfcf35208f671b6201b8d1bc95c32decff61a3160ec34d8",
+          "bytes": 1344,
+          "offset": 280679627,
+          "span": 759
+        },
+        {
+          "member": "eyes/low-poly/low-poly.obj",
+          "sha256": "783fe1e6331162c876520b4c2bed7a8ca06354ca15497e8ebd68bb1b59f4d3de",
+          "bytes": 6604,
+          "offset": 280680386,
+          "span": 2245
+        },
+        {
+          "member": "eyes/materials/brown_eye.png",
+          "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+          "bytes": 610817,
+          "offset": 277130389,
+          "span": 607964
+        },
+        {
+          "member": "eyes/materials/brownlight_eye.png",
+          "sha256": "3f43a4de70e446186dac1760cfa01dfe36d530ed7564208455395b0ebcdf788a",
+          "bytes": 680577,
+          "offset": 278576972,
+          "span": 677887
+        },
+        {
+          "member": "eyes/materials/grey_eye.png",
+          "sha256": "ecb05613126036a3d017880fabbd570501c5f14032c186462d8f6e2d719f6c4f",
+          "bytes": 669883,
+          "offset": 275700903,
+          "span": 666863
+        },
+        {
+          "member": "hair/afro01/afro01.mhclo",
+          "sha256": "9977bd4507e2dd1408504b7a39a6f585ffa2d3ba3aa40ad4bdc2844884bbebb5",
+          "bytes": 149574,
+          "offset": 238649397,
+          "span": 51714
+        },
+        {
+          "member": "hair/afro01/afro01.mhmat",
+          "sha256": "6da1c6778df2450b135009274ed0145dc2dffbc5d8e287fc1d4c69ba539b483c",
+          "bytes": 1030,
+          "offset": 238701111,
+          "span": 613
+        },
+        {
+          "member": "hair/afro01/afro01.obj",
+          "sha256": "8344fffef15120a05a89219f31184ca2958537223fa885c885137ad1e97edcb8",
+          "bytes": 130040,
+          "offset": 238701724,
+          "span": 34815
+        },
+        {
+          "member": "hair/afro01/afro_diffuse.png",
+          "sha256": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb",
+          "bytes": 4817185,
+          "offset": 238736539,
+          "span": 4807190
+        },
+        {
+          "member": "hair/ponytail01/ponytail01.mhclo",
+          "sha256": "97fc50b12bcb3b1c7b33edddd8d427a2604ffb06fe79b31132bf47f82d7afbac",
+          "bytes": 252080,
+          "offset": 254558226,
+          "span": 82118
+        },
+        {
+          "member": "hair/ponytail01/ponytail01.mhmat",
+          "sha256": "b145f5a7c9606859ad523f5113482a1cf989cf0e26dccc2ea95c377cb1c2557f",
+          "bytes": 1305,
+          "offset": 254688243,
+          "span": 721
+        },
+        {
+          "member": "hair/ponytail01/ponytail01.obj",
+          "sha256": "d9f5fe96fbedbc8006220d87aad0e4a33d15286eb6b21f5929661cdc490ebf5a",
+          "bytes": 264384,
+          "offset": 250564341,
+          "span": 87208
+        },
+        {
+          "member": "hair/ponytail01/ponytail01_diffuse.png",
+          "sha256": "dcb364300cac06ce8bef91b2f7c0970baf310898bbdd06b0c6b884ee9306eb97",
+          "bytes": 3910782,
+          "offset": 250651549,
+          "span": 3906677
+        },
+        {
+          "member": "hair/short01/short01.mhclo",
+          "sha256": "ae1ffaa98da5753b803b3a173bede4895d2215e6bb94763f3765a71f0e984f35",
+          "bytes": 201588,
+          "offset": 236127380,
+          "span": 68452
+        },
+        {
+          "member": "hair/short01/short01.mhmat",
+          "sha256": "01e2e12ce3f3d3c859225456660acadcdd27d4f4b4d888bcbd6f11998cadd975",
+          "bytes": 1314,
+          "offset": 236195832,
+          "span": 726
+        },
+        {
+          "member": "hair/short01/short01.obj",
+          "sha256": "d998d8416f9b5d5591f1d756f4d292288d000a6951bc0f4d2e8e72727bbc44fa",
+          "bytes": 194450,
+          "offset": 236196558,
+          "span": 67147
+        },
+        {
+          "member": "hair/short01/short01_diffuse.png",
+          "sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949",
+          "bytes": 2354146,
+          "offset": 236263705,
+          "span": 2338924
+        },
+        {
+          "member": "hair/short03/short03.mhclo",
+          "sha256": "d80bbb8fd9b06721c481756fb3e1d6dce04fcfc9ca8a379edd4ea3c0d81ed17f",
+          "bytes": 69048,
+          "offset": 245989195,
+          "span": 25706
+        },
+        {
+          "member": "hair/short03/short03.mhmat",
+          "sha256": "8dcf42b677301ab6a66f96ff41751ecf88fba6c6cd7c564e6953f9c78e40a8fd",
+          "bytes": 1309,
+          "offset": 246014901,
+          "span": 718
+        },
+        {
+          "member": "hair/short03/short03.obj",
+          "sha256": "4a9fc385718f2c46fb328ab99d33e3a946cecdb717987c8b324cf2466b59bd9c",
+          "bytes": 74766,
+          "offset": 245962009,
+          "span": 27186
+        },
+        {
+          "member": "hair/short03/short03_diffuse.png",
+          "sha256": "fe6ed0bb14498a48a2e8fc07e80e2a6f62c8b67686fcd0a7a570d345faec97da",
+          "bytes": 2392930,
+          "offset": 243582434,
+          "span": 2379575
+        },
+        {
+          "member": "skins/middleage_asian_female/middleage_lightskinned_female_diffuse2.png",
+          "sha256": "39c505ca224387bef0b20cd2bf513c3997c27c7e7434447228c9991b87cb8d01",
+          "bytes": 3810424,
+          "offset": 15695549,
+          "span": 3808605
+        },
+        {
+          "member": "skins/old_caucasian_male/old_lightskinned_male_diffuse.png",
+          "sha256": "dfb2310ed3e0ad024ea7a3ad321215e2e9e2994cca64043d9f3d07c6543ec847",
+          "bytes": 4306141,
+          "offset": 71499936,
+          "span": 4301290
+        }
+      ]
+    },
+    {
+      "id": "skins01",
+      "type": "zip",
+      "folder": "skins01",
+      "url": "https://files.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip",
+      "catalogue": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "member": "skins/cutoff3d_indian_female_enhanced/indian_skin3e.png",
+          "sha256": "087daf46924f3997f05a4ba66849409b564baf9c706f10879a40afe68899f5c4",
+          "bytes": 5319221,
+          "offset": 48557550,
+          "span": 5317366
+        },
+        {
+          "member": "skins/onlytheghosts_middle_aged_eurasian_female/middleage_eurasian_female_diffuse.png",
+          "sha256": "621d572153231348c5ff1248a72721109f5b4855215c895cb15d2991a22fff84",
+          "bytes": 3645237,
+          "offset": 90541259,
+          "span": 3645894
+        }
+      ]
+    },
+    {
+      "id": "skins02",
+      "type": "zip",
+      "folder": "skins02",
+      "url": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip",
+      "catalogue": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "member": "skins/mindfront_aksel_skin/Aksel_Skin_diffuse.png",
+          "sha256": "268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60",
+          "bytes": 4247107,
+          "offset": 26780037,
+          "span": 4241555
+        },
+        {
+          "member": "skins/mindfront_skin_male_african_middleage/skin_male_african_middleage.png",
+          "sha256": "5130c59aa53fa92044030c6b1c94d8627cddc4fc2512608cbe0bc4380f5198b9",
+          "bytes": 4139484,
+          "offset": 44535597,
+          "span": 4131159
+        }
+      ]
+    },
+    {
+      "id": "equipment03",
+      "type": "zip",
+      "folder": "equipment03",
+      "url": "https://files.makehumancommunity.org/asset_packs/equipment03/equipment03_cc-by.zip",
+      "catalogue": "https://static.makehumancommunity.org/assets/assetpacks/equipment03.html",
+      "license": "CC-BY-4.0",
+      "files": [
+        {
+          "member": "clothes/mindfront_tactical_vest_female/Tactical_Vest.png",
+          "sha256": "103e3abc5fa017d55a375ef22a9ae03c56986f8b47970d613b1fdcf5fb568cdb",
+          "bytes": 23567530,
+          "offset": 94205174,
+          "span": 23432155
+        },
+        {
+          "member": "clothes/mindfront_tactical_vest_female/mindfront_tactical_vest_female.mhclo",
+          "sha256": "abc5eddec1483b89595decf26f0cb498e730a7a285ee36a8a6a4716d6061c7eb",
+          "bytes": 1364111,
+          "offset": 61271425,
+          "span": 350274
+        },
+        {
+          "member": "clothes/mindfront_tactical_vest_female/tactical_vest_female.mhmat",
+          "sha256": "b0c1d546246312c63d90602e386f08b58bdceb1e4f870f18ee15cfa049dfe7d2",
+          "bytes": 566,
+          "offset": 117637329,
+          "span": 405
+        },
+        {
+          "member": "clothes/mindfront_tactical_vest_female/tactical_vest_female.obj",
+          "sha256": "a174093471dbe3821b96f54bceaaae78345c8dee681a3eeb2f394b51b0f41358",
+          "bytes": 1690126,
+          "offset": 70484157,
+          "span": 447993
+        }
+      ]
+    }
+  ]
+}

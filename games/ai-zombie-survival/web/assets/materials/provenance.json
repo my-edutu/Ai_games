@@ -1,0 +1,105 @@
+{
+  "retrieved": "2026-12-04",
+  "provider": "Poly Haven",
+  "assets": [
+    {
+      "asset": "aerial_asphalt_01",
+      "channel": "Diffuse",
+      "filename": "aerial_asphalt_01_diffuse.jpg",
+      "bytes": 635143,
+      "sha256": "28bfd71288b364f825e0feb750e487410422d80bf3c31d32da01cae3bf085b58",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_diff_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/aerial_asphalt_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "aerial_asphalt_01",
+      "channel": "nor_gl",
+      "filename": "aerial_asphalt_01_nor_gl.jpg",
+      "bytes": 560227,
+      "sha256": "7a58cb4460f75b66359b8e19bc92585554a79c2b0009e2b9e21eccac0a58d3f6",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_nor_gl_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/aerial_asphalt_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "aerial_asphalt_01",
+      "channel": "arm",
+      "filename": "aerial_asphalt_01_arm.jpg",
+      "bytes": 166656,
+      "sha256": "95eb82c215b9a3e24cc637a7f1ad514a45d6e188d2c121f5a38315ddff03fbf6",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_asphalt_01/aerial_asphalt_01_arm_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/aerial_asphalt_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete_floor_02",
+      "channel": "Diffuse",
+      "filename": "concrete_floor_02_diffuse.jpg",
+      "bytes": 776097,
+      "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete_floor_02",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete_floor_02",
+      "channel": "nor_gl",
+      "filename": "concrete_floor_02_nor_gl.jpg",
+      "bytes": 192757,
+      "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete_floor_02",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete_floor_02",
+      "channel": "arm",
+      "filename": "concrete_floor_02_arm.jpg",
+      "bytes": 146483,
+      "sha256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_arm_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete_floor_02",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete",
+      "channel": "Diffuse",
+      "filename": "concrete_diffuse.jpg",
+      "bytes": 543902,
+      "sha256": "046c0e2aebe31e6043a6bc074e779f6a345f1d823d0ca1c69446c5cabadefa8a",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_diff_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete",
+      "channel": "nor_gl",
+      "filename": "concrete_nor_gl.jpg",
+      "bytes": 114447,
+      "sha256": "298a0e93040c9d76d239a894bdf28a9787755ea5f22baa068ffa8075369ee428",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_nor_gl_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "concrete",
+      "channel": "arm",
+      "filename": "concrete_arm.jpg",
+      "bytes": 123414,
+      "sha256": "98bd4ffb8ec52620b1053f6f576f1154caf20ee7a8786721724ea169b16582e0",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_arm_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/concrete",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    }
+  ]
+}

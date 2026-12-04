@@ -1,11 +1,15 @@
 // Real WebGL2 perspective scene. The fixed-step game simulation remains authoritative.
 import { createGame, stepGame, selectCameraEvent, applyEvidenceScenario, isEvidenceScenario, buildAudioPlan, validateWorld } from '../dist/index.js';
 import { decorateBuilding, decorateWorld, decorateSafehouseCourtyard } from './scene-art.js';
+import { buildGroundedEnvironment } from './grounded-scene.js';
+import { drawBarricade } from './barricade-art.js';
+import { worksYardCameraVolumes } from './environment-interiors.js';
 import { createSkyPass } from './sky-pass.js';
+import { evaluateLighting, lightingShaderFunctions, lightingUniformNames, bindLightingUniforms } from './lighting.js';
 import { drawTacticalMap } from './tactical-map.js';
 import { decorateActor } from './actor-art.js';
 import { decorateSetpieces } from './world-setpieces.js';
-import { clearCamera, anchorMobileAction, desktopDirectorActionRange } from './camera-rig.js';
+import { clearCamera, anchorMobileAction, desktopDirectorActionRange, createSceneCamera } from './camera-rig.js';
 import { decorateTacticalWorld } from './world-overlays.js';
 import { drawEnvironmentVfx } from './environment-vfx.js';
 import { decorateInterior } from './interior-art.js';
@@ -14,10 +18,16 @@ import { PackedVertices } from './packed-geometry.js';
 import { loadCc0Models,drawCc0Model } from './cc0-models.js';
 import { createSpatialFoley } from './audio-foley.js';
 import { createSunShadows } from './shadow-pass.js';
-import { createInstancedHorde,partitionHorde } from './instanced-horde.js';
+import { createRetainedActors } from './retained-actors.js';
+import { createVegetationPass } from './vegetation-pass.js';
+import { createStoryDirector } from './story-director.js';
+import { frustumPlanes, visibleWorldChunk, completeWorldChunks } from './world-visibility.js';
+import { availableShelterStock, drawSupplyPile } from './supply-presentation.js';
+import { recoveryCandidates } from './recovery-state.js';
 import { drawCharacterRig } from './character-rig.js';
 import { createPoseMixer } from './animation-mixer.js';
 import { materialFunctions } from './material-functions.js';
+import { createSurfaceMaterials, surfaceShaderFunctions } from './surface-materials.js';
 import { createGpuFrameTimer } from './gpu-frame-timer.js';
 import { createAdaptiveResolution } from './adaptive-resolution.js';
 import { lowSpecFragmentSource, selectMaterialShaderPath } from './low-spec-shader.js';
@@ -46,38 +56,51 @@ if(cc0Requested)loadCc0Models().then(models=>{
 let seed = Number(params.get('seed') || 2026) >>> 0 || 2026;
 let game = createGame({ seed, zombieCount: params.get('crowd') === 'dense' ? 260 : 180 });
 if (isEvidenceScenario(scenario)) { game = applyEvidenceScenario(game, scenario); if (!frozen) delete game.evidenceScenario; }
+// Exact deterministic replay for camera/asset review; never used in normal play.
+if(frozen&&params.has('inspectTick')){
+  const inspectTick=Math.max(0,Math.min(36000,Math.floor(Number(params.get('inspectTick'))||0)));
+  for(let i=0;i<inspectTick;i++)game=stepGame(game,1/30);
+}
 if(frozen&&['rain','storm'].includes(params.get('weather'))){
   game={...game,weather:{kind:params.get('weather'),intensity:.86}};
 }
-const recoveryKey='edutu-zombie-gauntlet-recovery-v1';
+const recoveryKey='edutu-zombie-gauntlet-recovery-v4';
 let resumeStatus='NEW RUN';
 if(!scenario&&!frozen&&params.get('fresh')!=='1'){
   try{
-    const payload=sessionStorage.getItem(recoveryKey);
-    if(payload&&payload.length<=700000){
-      const saved=JSON.parse(payload),g=saved.game;
-      if(saved.schema===1&&Date.now()-saved.savedAt<24*60*60*1000&&
-        g?.version===3&&['running','overrun','evacuated'].includes(g.status)&&
+    const candidates=recoveryCandidates([sessionStorage.getItem(recoveryKey),
+      localStorage.getItem(recoveryKey),localStorage.getItem(recoveryKey+'-backup')]);
+    for(const saved of candidates){
+      const g=saved.game;
+      try{if(
+        g?.version===4&&['running','overrun','evacuated'].includes(g.status)&&
         Number.isSafeInteger(g.tick)&&g.tick>=0&&Number.isSafeInteger(g.rng)&&
         Number.isFinite(g.time?.elapsed)&&g.time.elapsed>=0&&
         Object.values(g.resources||{}).every(Number.isFinite)&&
-        Array.isArray(g.survivors)&&g.survivors.length<=40&&
-        Array.isArray(g.zombies)&&g.zombies.length<=500&&
+        Array.isArray(g.waves)&&Array.isArray(g.stagedSupplies)&&g.migration&&Number.isFinite(g.migration.remaining)&&g.session&&Number.isSafeInteger(g.session.run)&&Array.isArray(g.session.history)&&g.session.history.length<=30&&
+        Array.isArray(g.survivors)&&g.survivors.length<=80&&
+        Array.isArray(g.zombies)&&g.zombies.length<=900&&
         validateWorld(g).every(issue=>issue.severity!=='error')){
-          game=g;seed=g.seed;resumeStatus='RECOVERED TICK '+g.tick;
-      }
+          game=g;seed=g.seed;resumeStatus='WORLD RESTORED';break;
+      }}catch{ /* A partially written record must not hide the previous valid world. */ }
     }
   }catch(e){console.warn('Ignoring invalid zombie recovery snapshot',String(e));}
 }
 let last = performance.now(), accumulator = 0, elapsed = 0, paused = frozen, hudShown = true, cinematic = params.get('cinema')==='1';
 hud.dataset.cinema=String(cinematic);
-let completedRuns=0, terminalSince=null;
+if(params.get('hud')==='0'){hudShown=false;hud.hidden=true;}
+let observedChapter=game.session.run;
 let lastSnapshotAt=performance.now();
 function persistGame(){
   if(scenario||frozen)return;
   try{
-    const body=JSON.stringify({schema:1,savedAt:Date.now(),game});
-    if(body.length<=700000)sessionStorage.setItem(recoveryKey,body);
+    const body=JSON.stringify({schema:3,savedAt:Date.now(),game});
+    if(body.length<=2000000){
+      sessionStorage.setItem(recoveryKey,body);
+      const previous=localStorage.getItem(recoveryKey);
+      if(previous&&previous.length<=2000000)localStorage.setItem(recoveryKey+'-backup',previous);
+      localStorage.setItem(recoveryKey,body);
+    }
   }catch(e){console.warn('Zombie recovery snapshot failed',String(e));}
 }
 window.addEventListener('pagehide',persistGame);
@@ -95,12 +118,14 @@ canvas.addEventListener('webglcontextlost',event=>{
     fallback.innerHTML='<p>3D device lost repeatedly.</p><a href="./index.html">Open the original 2.5D experience</a>';
   }
 });
-const restartDelayMs=Math.max(500,Math.min(60000,Number(params.get('restartMs'))||12000));
-let orbit = 0.67, range = 27, dragging = false, priorX = 0, cameraX = 0, cameraZ = 0, cameraFocusX = 0, cameraFocusZ = 0;
+const storyDirector=createStoryDirector();
+const sceneCamera=createSceneCamera();
+let orbit = 0.67, range = 9, dragging = false, priorX = 0, cameraX = 0, cameraZ = 0, cameraFocusX = game.survivors.find(s=>s.alive)?.x||0, cameraFocusZ = game.survivors.find(s=>s.alive)?.y||0;
 let cameraMode = ['hero','overview'].includes(params.get('view'))?params.get('view'):'director', heroIndex=0, director = undefined, fpsSmooth = 30, lastStats = 0, buffersRebuilt = 0, lastGeometryStamp = '';
-let directedRange = 21, directorRangeTarget = 21, cameraEyeDistance = 0;
+let directedRange = 8.8, directorRangeTarget = 8.8, cameraEyeDistance = 0, cameraSubjectId=null;
 const poseMixer=createPoseMixer({responseSeconds:.14,maxActors:800});
-const frameCpuMs=[],frameWallMs=[],meshBuildMs=[];
+const frameCpuMs=[],frameWallMs=[],meshBuildMs=[],simulationMs=[];
+let visibleWallSeconds=0, observedSimulationSeconds=0, slowFrames=0;
 let qualityScale=1;
 let dynamicBuildAt=0,lastDynamicTick=-1,lastDynamicFocusX=Infinity,lastDynamicFocusZ=Infinity,dynamicMeshRebuilds=0,lastDynamicCompactSignals=null;
 const percentile=(values,p=.95)=>{
@@ -187,85 +212,54 @@ const vs = [
   'layout(location=1) in vec3 aNormal;',
   'layout(location=2) in vec3 aColor;',
   'uniform mat4 uVP;',
-  'out vec3 vColor; out vec3 vNormal; out vec3 vPosition;',
-  'void main(){vColor=aColor;vNormal=aNormal;vPosition=aPosition;gl_Position=uVP*vec4(aPosition,1.0);}'
+  'out vec3 vColor; out vec3 vNormal; out vec3 vPosition; flat out float vSurface;',
+  'void main(){vSurface=floor(aColor.r*.5);vColor=vec3(aColor.r-vSurface*2.0,aColor.gb);vNormal=aNormal;vPosition=aPosition;gl_Position=uVP*vec4(aPosition,1.0);}'
 ].join('\n');
 const fs = isSoftwareGPU ? lowSpecFragmentSource : [
   '#version 300 es',
   'precision highp float;',
-  'in vec3 vColor; in vec3 vNormal; in vec3 vPosition;',
+  'in vec3 vColor; in vec3 vNormal; in vec3 vPosition; flat in float vSurface;',
   'uniform vec3 uEye; uniform vec3 uFogColor; uniform float uFog; uniform vec3 uLight; uniform float uNight; uniform float uWeatherFlash; uniform float uWetness; uniform mat4 uShadowVP; uniform sampler2D uShadowMap; uniform float uUseShadows;',
   'out vec4 fragColor;',
   ...materialFunctions,
+  ...surfaceShaderFunctions,
+  ...lightingShaderFunctions,
   'uniform float uMaterialQuality;',
-  'void main(){vec3 N=normalize(vNormal);vec3 L=normalize(uLight);',
-  'float lambert=max(dot(N,L),0.0);float wrap=max(dot(N,L)*0.65+0.35,0.0);',
-  'float skyBounce=0.10*max(N.y,0.0);float dayAmbient=mix(0.69,0.45,uNight);',
-  'vec3 sunlight=mix(vec3(1.09,0.99,0.84),vec3(0.52,0.65,0.93),uNight);',
-  'float shadow=0.0;',
+  'void main(){vec3 N=surfaceNormal(vColor,vPosition,normalize(vNormal));vec3 L=normalize(uLight);',
+  'vec4 scanned=surfaceSample(vColor,vPosition,N);vec3 baseColor=decodeAlbedo(scanned.rgb);',
+  'float lambert=max(dot(N,L),0.0);float shadow=0.0;',
   'if(uUseShadows>0.5){',
-  'vec4 sh=uShadowVP*vec4(vPosition,1.0);',
-  'vec3 p=sh.xyz/max(0.0001,sh.w)*.5+.5;',
+  'vec4 sh=uShadowVP*vec4(vPosition,1.0);vec3 p=sh.xyz/max(0.0001,sh.w)*.5+.5;',
   'if(p.x>0.0&&p.x<1.0&&p.y>0.0&&p.y<1.0&&p.z>0.0&&p.z<1.0){',
-  'float bias=max(.0025,.014*(1.0-lambert));',
-  'vec2 texel=1.0/vec2(textureSize(uShadowMap,0));',
+  'float bias=max(.0012,.004*(1.0-lambert));vec2 texel=1.0/vec2(textureSize(uShadowMap,0));',
   'for(int x=0;x<2;x++)for(int y=0;y<2;y++){',
   'vec2 offset=(vec2(float(x),float(y))-.5)*texel*2.0;',
   'shadow+=p.z-bias>texture(uShadowMap,p.xy+offset).r?1.0:0.0;',
-  '}shadow*=.25;}',
-  '}',
-  'float sunExposure=1.0-shadow*.72;',
-  'vec3 color=vColor*(dayAmbient+skyBounce+sunlight*(0.38*wrap+0.24*lambert)*sunExposure);',
+  '}shadow*=.25;}}',
+  'float sunExposure=1.0-shadow*.92;',
+  'vec3 color=shadeDiffuse(baseColor,N,vPosition,sunExposure);',
   'vec3 V=normalize(uEye-vPosition);',
-  'if(uMaterialQuality>0.5){',
-  'vec3 albedo=materialWear(vColor,vPosition,N,uWetness);',
-  'float rough=materialRoughness(albedo,vPosition,N,uWetness);',
-  'color*=albedo/max(vColor,vec3(.05));',
-  'color+=sunlight*materialSpecular(albedo,N,L,V,rough,sunExposure)*(.85-uNight*.24);',
-  '}else{',
-  'vec3 H=normalize(L+V);',
-  'float sheen=pow(max(dot(N,H),0.0),24.0)*0.065*(1.0-uNight*0.5);',
-  'color+=sunlight*sheen;',
-  '}',
-  'float rescueGlow=pow(max(0.0,1.0-length(vPosition.xz-vec2(0.0,0.0))*.065),2.0);',
-  'float medicGlow=pow(max(0.0,1.0-length(vPosition.xz-vec2(34.0,-34.0))*.065),2.0);',
-  'vec3 rescueColor=vec3(.21,.61,.71)*rescueGlow+vec3(1.0,.45,.24)*medicGlow;',
-  'color+=vColor*(rescueColor*uNight*.42);',
-  'color+=vec3(.64,.68,.85)*uWeatherFlash*.31;',
-  // Keep expensive per-fragment weathering on hardware; SwiftShader uses the simpler material fallback.
-  'if(uMaterialQuality>0.5){',
-  'float grain=fract(sin(dot(floor(vPosition.xz*2.1+vPosition.y*0.3),vec2(12.9898,78.233)))*43758.5453);',
-  'color*=0.972+0.055*grain;',
-  'float horizontal=abs(N.y);',
-  'if(vPosition.y>1.2&&horizontal<0.44){',
-  'float wallNoise=fract(sin(dot(floor(vPosition.xz*1.71+vPosition.y*.46),vec2(43.19,24.71)))*71349.24);',
-  'float macro=.5+.5*sin(vPosition.x*.33+vPosition.z*.19+vPosition.y*.49);',
-  'float streak=pow(max(0.0,sin(vPosition.x*2.4+vPosition.z*.7)),7.0)*smoothstep(2.0,10.0,vPosition.y);',
-  'float wear=clamp(.925+.075*wallNoise+.075*macro-.085*streak,.76,1.075);',
-  'color*=wear;',
-  '}',
-  'if(vPosition.y<0.25&&N.y>0.75){',
-  'float road=fract(sin(dot(floor(vPosition.xz*2.6),vec2(32.451,12.911)))*37281.314);',
-  'color*=0.91+road*.18;',
-  'vec3 R=reflect(-L,N);float glint=pow(max(dot(R,V),0.0),22.0);',
-  'color+=vec3(.22,.46,.48)*glint*uWetness*.18;',
-  '}',
-  '}',
-  'float distanceToCamera=distance(uEye,vPosition);',
-  'float haze=1.0-exp(-pow(distanceToCamera*uFog,2.0));',
-  'float sat=max(color.r,max(color.g,color.b))-min(color.r,min(color.g,color.b));',
-  'float emissive=step(.32,sat)*smoothstep(.45,.8,max(color.r,max(color.g,color.b)));',
-  'color+=color*emissive*(.08+.18*uNight);',
-  'vec3 graded=pow(clamp(color,0.0,1.0),vec3(0.90));fragColor=vec4(mix(graded,uFogColor,clamp(haze,0.0,0.66)),1.0);}'
+  'float rough=mix(materialRoughness(scanned.rgb,vPosition,N,uWetness),scanned.a,.72);',
+  'color+=uSunColor*materialSpecular(baseColor,N,L,V,rough,sunExposure)*cloudTransmission(vPosition,L);',
+  'color+=baseColor*vec3(.42,.49,.58)*uWeatherFlash*.40;',
+  'color=mix(color,uFogColor,atmosphericHaze(uEye-vPosition));',
+  'fragColor=vec4(encodeDisplay(toneMapLighting(color)),1.0);}'
 ].join('\n');
 const program = gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
 if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
 gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-const uniforms = Object.fromEntries(['uVP','uEye','uFogColor','uFog','uLight','uNight','uWeatherFlash','uWetness','uShadowVP','uShadowMap','uUseShadows','uMaterialQuality'].map(k=>[k,gl.getUniformLocation(program,k)]));
+const uniforms = Object.fromEntries([...new Set(['uVP','uEye','uWeatherFlash','uShadowVP','uShadowMap','uUseShadows','uMaterialQuality',...lightingUniformNames])].map(k=>[k,gl.getUniformLocation(program,k)]));
+const profileStage=params.get('profile')||'all';
+const surfaceMaterials=createSurfaceMaterials(gl,program,{enabled:profileStage!=='flat'});
 const drawSky=createSkyPass(gl);
 function buffer(){const vao=gl.createVertexArray(),vbo=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);const stride=9*4;for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,stride,i*12);}gl.bindVertexArray(null);return{vao,vbo,count:0};}
 const staticMesh=buffer(),movingMesh=buffer();
-const distantHorde=createInstancedHorde(gl,{maxInstances:500,shaderPath});
+const actors=createRetainedActors(gl,{maxActors:800,software:isSoftwareGPU});
+const vegetation=createVegetationPass(gl,{software:isSoftwareGPU});
+const vegetationStats=()=>Object.fromEntries(Object.entries(vegetation.snapshot()).map(([key,value])=>['vegetation'+key[0].toUpperCase()+key.slice(1),value]));
+let sceneReady=false;
+const worldLoading=document.getElementById('worldLoading');
+document.getElementById('reloadWorld')?.addEventListener('click',()=>location.reload());
 const gpuFrameTimer=createGpuFrameTimer(gl);
 const adaptiveResolution=createAdaptiveResolution({minScale:.70});
 const explicitlyShadows=['shadows','cinematic'].includes(params.get('lighting'))||
@@ -273,7 +267,7 @@ const explicitlyShadows=['shadows','cinematic'].includes(params.get('lighting'))
 const cinematicShadows=explicitlyShadows||(!isSoftwareGPU&&
   params.get('lighting')!=='off'&&params.get('quality')!=='low'&&
   (gl.getParameter(gl.MAX_TEXTURE_SIZE)||0)>=4096);
-const sunShadows=cinematicShadows?createSunShadows(gl,{resolution:640}):null;
+const sunShadows=cinematicShadows?createSunShadows(gl,{resolution:isSoftwareGPU?640:1024}):null;
 let lastShadowMatrix=null,lastShadowStamp=-1,lastShadowX=Infinity,lastShadowZ=Infinity;
 function upload(bufferObj,values){
   // Avoid a full array-of-doubles → Float32Array conversion on every animated frame.
@@ -282,7 +276,8 @@ function upload(bufferObj,values){
   gl.bufferData(gl.ARRAY_BUFFER,array,gl.DYNAMIC_DRAW);
   bufferObj.count=array.length/9;
 }
-function Mesh(){this.vertices=new PackedVertices();}
+function Mesh(){this.vertices=new PackedVertices();this.chunks=[];}
+Mesh.prototype.section=function(id,bounds,draw){const start=this.vertices.length/9;draw();this.chunks.push({id,bounds,start,count:this.vertices.length/9-start});};
 Mesh.prototype.tri=function(a,b,c,n,col){this.vertices.triangle(a,b,c,n,col);};
 Mesh.prototype.quad=function(a,b,c,d,n,col){this.tri(a,b,c,n,col);this.tri(a,c,d,n,col);};
 Mesh.prototype.box=function(x,y,z,w,h,d,color,yaw=0){
@@ -328,131 +323,10 @@ function headquartersCutaway(){
 }
 function constructStatic(){
   const m=new Mesh();
-  m.box(0,-.30,0,142,.5,112,palette.grass);
-  for(const d of game.districts)m.box(d.x,-.035,d.y,d.w,.05,d.h,({residential:'#53705b',commercial:'#737467',industrial:'#666d64',medical:'#849282',civic:'#757765',outskirts:'#63765e'})[d.kind]);
-  for(const z of [-8,26]){m.box(0,.025,z,112,.085,7,palette.road);m.box(0,.078,z,104,.009,.075,palette.mark);for(let x=-49;x<52;x+=9)m.box(x,.081,z,3.3,.012,.12,'#bcb49e');}
-  for(const x of [-17,17]){m.box(x,.028,8,7,.09,78,palette.road);m.box(x,.08,8,.075,.01,72,palette.mark);for(let z=-26;z<47;z+=9)m.box(x,.082,z,.12,.012,3.1,'#c0baa8');}
-  for(let i=-4;i<5;i++)m.box(i*.86,.09,-8,0.4,.008,5.3,'#b4a894');
-  // Pavements, warehouse loading areas and street debris.
-  for(let i=0;i<22;i++){const x=-49+(i*19)%101,z=-31+(i*31)%77;m.box(x,.08,z,2.5,.12,1.1,i%3===0?'#514e42':'#4a4d46',(i%5)*.3);}
-  for(let i=0;i<18;i++){const x=-50+(i*37)%103,z=-29+(i*23)%71;m.box(x,.14,z,.65,.28,.56,i%2?'#675b4a':'#52574f',i*.31);}
-  for(const [x,z] of [[-17,-13],[17,-13],[-17,22],[17,22],[0,29]]){
-    m.cylinder(x,2.4,z,.075,4.8,'#3c4743');
-    m.box(x,4.82,z,.85,.23,.51,game.time.phase==='night'?palette.glow:'#ffe3a8');
-    m.box(x,4.61,z,.48,.16,.36,'#3e4641');
-  }
-  for(const b of game.buildings){
-    const height=b.kind==='safehouse'?4.9:2.7+b.floors*1.25;
-    const base=buildingColor(b),damaged=1-b.damage*.30;
-    if(headquartersCutaway()&&b.kind==='safehouse'){
-      // Cinematic cutaway while survivors spawn INSIDE the HQ footprint.
-      // The normal solid roof hides every hero closeup; replace it with a readable interior courtyard.
-      m.box(b.x,.11,b.y,b.w,.18,b.h,'#748f8c');
-      const wall='#466573',light='#b5d0c3';
-      m.box(b.x-b.w*.5,.7,b.y,.18,1.35,b.h,wall);
-      m.box(b.x+b.w*.5,.7,b.y,.18,1.35,b.h,wall);
-      m.box(b.x,.70,b.y-b.h*.5,b.w,1.35,.20,wall);
-      m.box(b.x,.14,b.y+b.h*.47,b.w*.84,.05,.33,light);
-      for(const x of [-2,2])m.box(b.x+x,.29,b.y+1.6,1.3,.42,1.0,'#355b64');
-      m.box(b.x,.50,b.y-2.6,3.4,.78,1.05,'#d4ae75');
-      decorateSafehouseCourtyard(m,b,{night:game.time.phase==='night'});
-      continue;
-    }
-    if(!b.roofVisible&&b.kind!=='safehouse'){
-      // A real cutaway, not a hidden roof over a solid opaque building.
-      m.box(b.x,.18,b.y,b.w,.36,b.h,tint(base,.72));
-      m.box(b.x-b.w*.5,.88,b.y,.24,1.42,b.h,tint(base,.88));
-      m.box(b.x+b.w*.5,.88,b.y,.24,1.42,b.h,tint(base,.88));
-      m.box(b.x,.88,b.y-b.h*.5,b.w,1.42,.24,tint(base,.77));
-      m.box(b.x, .43,b.y+b.h*.3,b.w*.34,.55,.42,'#655d4a');
-      m.box(b.x-b.w*.25,.57,b.y-b.h*.14,.95,.82,1.12,'#555b54');
-      decorateInterior(m,b,game);
-      continue;
-    }
-    m.contactShadow(b.x+height*.17,b.y-height*.12,b.w*.58+height*.35,b.h*.54+height*.24,'#405047',.117);
-    m.box(b.x,height/2,b.y,b.w,height,b.h,tint(base,damaged));
-    m.box(b.x,height*.5,b.y+b.h*.50+.044,b.w*.93,height*.93,.09,tint(base,.88));
-    m.box(b.x+b.w*.50+.044,height*.54,b.y,.09,height*.87,b.h*.93,tint(base,.81));
-    // Architectural bands, ledges, doors, window grids and rooftop silhouettes.
-    m.box(b.x,height+.16,b.y,b.w+.33,.27,b.h+.3,tint(base,.65));
-    if(b.roofVisible){m.box(b.x,height+.35,b.y,b.w*.78,.22,b.h*.75,tint(base,.50));
-      if(b.kind!=='safehouse'&&b.floors>1){
-        m.box(b.x+b.w*.24,height+.63,b.y-b.h*.17,1.2,.37,1.0,'#5a625b');
-        m.box(b.x-b.w*.18,height+.65,b.y+b.h*.22,.7,.44,.7,'#4b514a');
-      }
-    }
-    for(let floor=0;floor<b.floors;floor++){
-      const yy=1.55+floor*1.27,lit=b.interiorLit||b.kind==='safehouse';
-      const glass=game.time.phase==='night'&&lit?'#ffcc72':b.kind==='safehouse'?'#84c8c0':'#8cb2b4';
-      for(let i=-1;i<=1;i++){
-        m.box(b.x+i*b.w*.23,yy,b.y+b.h/2+.025,.82,.65,.075,glass);
-        m.box(b.x+b.w/2+.025,yy,b.y+i*b.h*.22,.075,.65,.74,glass);
-        m.box(b.x+i*b.w*.23,yy,b.y+b.h/2+.074,.08,.8,.08,'#333d3b');
-      }
-      m.box(b.x,yy-.52,b.y+b.h*.5+.035,b.w*.94,.07,.09,tint(base,.48));
-    }
-    m.box(b.x,1.0,b.y+b.h*.5+.1,1.08,1.9,.14,'#292f2b');
-    // Storefront canopies, awnings and neighborhood landmarks provide nonuniform silhouettes.
-    if(['shop','supermarket','hospital','police','fuel'].includes(b.kind)){
-      const awning=b.kind==='hospital'?'#cddad3':b.kind==='police'?'#446e7c':b.kind==='fuel'?'#d8a44f':b.kind==='supermarket'?'#c88c51':'#477b73';
-      m.box(b.x,2.48,b.y+b.h*.5+.64,b.w*.84,.23,1.28,awning);
-      for(let i=-2;i<=2;i++)m.box(b.x+i*b.w*.08,2.58,b.y+b.h*.5+1.04,.14,.1,.34,'#e6d3a7');
-      m.box(b.x,2.88,b.y+b.h*.50+.13,b.w*.55,.48,.11,awning);
-    }
-    if(b.damage>.40){for(let i=0;i<4;i++)m.box(b.x-b.w*.34+i*b.w*.2,height*.78+(i%2)*.19,b.y+b.h*.5+.12,.12,.09,.1,'#594842');}
-    if(b.kind==='hospital'){m.box(b.x,3,b.y+b.h*.5+.18,1.3,.30,.1,'#c7d4c6');m.box(b.x,3,b.y+b.h*.5+.21,.3,1.27,.12,'#c7d4c6');}
-    if(b.kind==='safehouse'){
-      m.box(b.x,5.3,b.y,3.4,.45,3.4,'#a0844b');
-      m.box(b.x,5.62,b.y,.9,.31,.9,palette.glow);
-      m.box(b.x,5.97,b.y,.42,.68,.42,'#f4d18c');
-      m.box(b.x,6.39,b.y,1.3,.10,1.3,'#ffd992');
-      for(let i=0;i<4;i++){const side=i<2?-1:1;const axis=i%2?-1:1;m.box(side*4.9,.7,axis*2.3,.20,1.40,.24,'#e5b95d');}
-      for(const [dx,dz] of [[-4.5,-3.4],[4.5,-3.4],[-4.5,3.4],[4.5,3.4]])m.box(dx,2.6,dz,.37,5.25,.37,'#495248');
-    }
-  }
-  if(game.weather.kind==='rain'||game.weather.kind==='storm'){
-    // Evidence-friendly roadway puddles react only to authoritative weather.
-    for(let i=0;i<30;i++){
-      const x=-45+(i*11)%90,z=i%2===0?-8:26,wet=Math.min(1,game.weather.intensity||.4);
-      m.contactShadow(x,z,.48+wet*.68,.24+wet*.32,'#64858a',.123);
-    }
-  }
-  // Distinct hospital, residential, industrial and market facades plus the command headquarters.
-  for(const building of game.buildings)decorateBuilding(m,building,game);
-  decorateWorld(m,game,{headquartersCutaway:headquartersCutaway()});
-  decorateSetpieces(m);
-  // Ruined green belt: trees, weeds, and autumn crowns provide organic contrast to boxy buildings.
-  for(let i=0;i<48;i++){
-    const x=-54+(i*31)%110,z=-37+(i*19)%80;
-    if(Math.abs(x)<11&&Math.abs(z)<10)continue;
-    if(Math.abs(x+17)<5||Math.abs(x-17)<5||Math.abs(z+8)<5||Math.abs(z-26)<5)continue;
-    const h=2.6+(i%5)*.40;
-    m.contactShadow(x+.4,z-.3,1.25,.7,'#35473b');
-    m.cylinder(x,h*.5,z,.13,h,'#5e493c',7);
-    m.ball(x,h+.35,z,.98+(i%3)*.22,i%3===0?'#b6a165':i%3===1?'#6b805a':'#557a5a');
-    m.ball(x+.49,h-.01,z+.2,.64,i%2===0?'#a98c57':'#5d805e');
-  }
-  // Streetscape: roadside safety rails, bus stops and supply pallets.
-  for(let i=0;i<7;i++){
-    const x=-43+i*14;
-    m.box(x,.24,18.2,5.2,.44,.35,'#999281');
-    m.box(x,.66,18.2,.16,.82,.16,'#d1b777');
-    m.box(x+2,.66,18.2,.16,.82,.16,'#d1b777');
-  }
-  for(const [x,z] of [[-13,-17],[10,-19],[25,18],[-27,21]]){
-    m.box(x,.4,z,2.5,.80,1.1,'#8f7052');
-    m.box(x,.83,z,2.7,.11,1.25,'#bc985e');
-  }
-  // Clear readable district landmark: wrecked vehicles and containers.
-  const cars=[[-24,-8,0],[-8,-8,.2],[26,-8,-.1],[-17,13,1.5],[17,1,1.5],[17,31,1.5],[-2,26,0]];
-  for(let i=0;i<cars.length;i++){const [x,z,a]=cars[i],col=['#596358','#6a5d51','#596063'][i%3];
-    m.contactShadow(x+.25,z-.12,2.6,1.32,'#344644');
-    m.box(x,.72,z,3.65,.85,1.8,col,a);m.box(x,1.36,z-.1,2.0,.5,1.48,'#394747',a);
-    for(const dx of [-1.2,1.2])for(const dz of [-.82,.82])m.cylinder(x+dx, .38,z+dz,.36,.37,'#252b29',7);
-  }
-  for(let i=0;i<8;i++){const x=-44+i*11.2,z=i%2?38:-33;m.box(x,1.2,z,3.5,2.35,1.65,i%2?'#676551':'#76674d',i*.12);}
-  return m.vertices;
+  buildGroundedEnvironment(m,game,{headquartersCutaway:headquartersCutaway(),retainedVegetation:vegetation.snapshot().state==='ready'});
+  return m;
 }
+
 function part(m,x,z,yaw,dx,dy,dz,w,h,d,color){const c=Math.cos(yaw),s=Math.sin(yaw);m.box(x+dx*c+dz*s,dy,z-dx*s+dz*c,w,h,d,color,yaw);}
 function human(m,entity,infected,time){
   const body=infected?(entity.archetype==='brute'?1.34:entity.archetype==='runner'?.85:1):1;
@@ -576,39 +450,28 @@ function drawAtmosphere(m,t){
   }
 }
 function drawObjects(m,t){
-  for(const b of game.barricades)if(b.hp>0){const col=b.material==='wood'?'#846448':b.material==='metal'?'#7b8b81':'#626e69';m.box(b.x,.7,b.y,3.0,1.35,.40,col,b.angle);m.box(b.x,1.30,b.y,3.2,.16,.48,'#493f32',b.angle);}
-  for(const node of game.loot)if(node.amount>0){m.box(node.x,.25,node.y,.57,.48,.60,node.kind==='medicine'?'#c5c9b4':'#9e8157');m.box(node.x,.50,node.y,.64,.055,.64,'#4d5046');}
-  for(const s of game.survivors)human(m,s,false,t);
-  for(const c of game.civilians)if(c.state!=='safe'&&c.state!=='dead'){human(m,{...c,alive:true,role:'scout',action:c.state==='escorting'?'move':'idle',id:c.id},false,t);}
-  // Characters inside the cinematic radius keep individual articulated details;
-  // the remainder of the AUTHENTIC living horde uses one GPU instanced mesh.
-  const cost=percentile(meshBuildMs,.70);
-  const chosen=partitionHorde(game.zombies,cameraFocusX,cameraFocusZ,{
-    detailRadius:cameraMode==='hero'?17:cost>50?10:14,
-    maxDetailed:cost>65?9:cost>35?17:28,
-    maxInstances:500,range:58
-  });
-  distantHorde.update(chosen.instanced);
-  let importedCount=0;
-  for(const z of chosen.detail){
-    const actor=z.actor,model=cc0Status.data?.[actor.archetype];
-    if(cc0Requested&&model&&importedCount<3&&
-      drawCc0Model(m,model,actor,t,{maxTriangles:1600})){
-      importedCount++;
-    }else human(m,actor,true,t);
-  }
-  // True world-state visibility is not reduced; only the distant mesh representation changes.
+  for(const bar of game.barricades)drawBarricade(m,bar,game);
+  for(const node of game.loot)drawSupplyPile(m,node);
+  for(const cache of game.stagedSupplies)drawSupplyPile(m,cache);
+  // All survivor, civilian and infected meshes are retained and skinned on the GPU.
+  // This geometry stream now contains only scarce world-state props and short lived effects.
   // Combat feedback is derived only from authoritative events. Transient VFX cannot affect outcomes.
   for(const e of game.events.slice(-18)){
     const age=game.time.elapsed-e.time;if(age<0||age>.42)continue;
     const life=1-age/.42;
     if(e.type==='shot'){
-      m.ball(e.x,1.55,e.y,.18*life+.04,'#ffd28b');
+      const muzzle=actors.attachment(e.actorId,'muzzle');
+      if(!muzzle)continue;
+      const start=muzzle.position;
+      if(age<.09){
+        const tip=start.map((value,i)=>value+muzzle.direction[i]*(.13*life+.04));
+        m.bone(start,tip,.033*life+.008,'#efba72');
+        m.ball(...tip,.045*life+.012,'#ffdf9d');
+      }
       const target=game.zombies.find(z=>z.id===e.targetId);
-      if(target&&age<.15){
-        const end=[target.x,1.18,target.y],start=[e.x,1.63,e.y];
-        m.bone(start,end,.016*life+.01,'#fce3a3');
-        m.ball(...end,.11*life+.04,'#f9b275');
+      if(target&&age<.065){
+        const end=[target.x,1.18,target.y];
+        m.bone(start,end,.006*life+.003,'#c5bb91');
       }
     }else if(e.type==='barricade-hit'||e.type==='kill'){
       const x=e.x,z=e.y;
@@ -617,66 +480,57 @@ function drawObjects(m,t){
         m.box(x+Math.cos(angle)*dist,.35+(i%3)*.15+age*1.3,z+Math.sin(angle)*dist,
           .08*life+.025,.11*life+.025,.075*life+.02,e.type==='kill'?'#80483f':'#c19e68');
       }
-    }else if(e.type==='rescue'||e.type==='safehouse-upgrade'){
-      const radius=.8+age*3.8;
-      for(let i=0;i<12;i++){
-        const a=i*Math.PI/6;
-        const cx=e.x+radius*Math.cos(a),cz=e.y+radius*Math.sin(a);
-        m.box(cx,.13+age*1.1,cz,.08,.06,.34,'#f5d58b',-a);
-      }
+
     }
   }
   drawEnvironmentVfx(m,game,t,cameraFocusX,cameraFocusZ);
-  decorateTacticalWorld(m,game,t,cameraFocusX,cameraFocusZ,{compactSignals:innerWidth<=740});
+  if(params.get('tactical')==='1')decorateTacticalWorld(m,game,t,cameraFocusX,cameraFocusZ,{compactSignals:innerWidth<=740});
   drawAtmosphere(m,t);
 }
 function rebuildStatic(force=false){
-  const stamp=(headquartersCutaway()?'cutaway|':'solid|')+game.time.phase+'|'+game.weather.kind+'|'+Math.round(game.weather.intensity*3)+'|'+game.safeHouse.level+'|'+game.buildings.map(b=>b.roofVisible?'1':'0').join('')+'|'+game.buildings.map(b=>Math.floor(b.damage*3)).join('');
-  if(force||stamp!==lastGeometryStamp){upload(staticMesh,constructStatic());lastGeometryStamp=stamp;buffersRebuilt++;}
+  const stamp=game.time.phase+'|'+game.safeHouse.level+'|'+game.safeHouse.features.join(',')+'|'+game.buildings.map(b=>Math.floor(b.damage*3)).join('');
+  if(force||stamp!==lastGeometryStamp){const mesh=constructStatic();upload(staticMesh,mesh.vertices);staticMesh.chunks=completeWorldChunks(mesh.chunks,staticMesh.count);lastGeometryStamp=stamp;buffersRebuilt++;}
 }
 function selectFocus(dt){
-  director=selectCameraEvent(game,director);
-  let focus={x:game.safeHouse.x,y:game.safeHouse.y};
-  if(cameraMode==='director'&&director.targetId){
-    focus=game.survivors.find(s=>s.id===director.targetId)||game.civilians.find(c=>c.id===director.targetId)||game.barricades.find(b=>b.id===director.targetId)||focus;
+  director=storyDirector.update(game);
+  let focus=game.survivors.find(s=>s.id===director.targetId&&s.alive)||game.survivors.find(s=>s.alive)||game.safeHouse;
+  if(cameraMode==='hero'){
+    if(!game.survivors[heroIndex]?.alive)heroIndex=Math.max(0,game.survivors.findIndex(s=>s.alive));
+    focus=game.survivors[heroIndex]||game.safeHouse;
   }
-  if(cameraMode==='director'&&director.mode==='horde-overview'){
-    // Actual infected positions, not a staged fake: isolate the densest dangerous approach
-    // so a 3D horde is seen at character scale rather than as distant specks around rooftops.
-    const approach=game.zombies.filter(z=>z.health>0&&z.distanceToSafeHouse<36)
-      .sort((a,b)=>a.distanceToSafeHouse-b.distanceToSafeHouse).slice(0,40);
-    if(approach.length){
-      const x=approach.reduce((v,z)=>v+z.x,0)/approach.length;
-      const y=approach.reduce((v,z)=>v+z.y,0)/approach.length;
-      focus={x,y};
-    }
+  if(cameraMode==='overview')focus=game.safeHouse;
+  // Distant subject changes are deliberate cuts; do not fly through intervening walls.
+  if(focus.id!==cameraSubjectId&&Math.hypot(focus.x-cameraFocusX,focus.y-cameraFocusZ)>9){
+    cameraFocusX=focus.x;cameraFocusZ=focus.y;
+    if(Number.isFinite(focus.facing))orbit=Math.PI/2-focus.facing+Math.PI+.30;
   }
-  if(cameraMode==='director'&&director.mode==='failure'){focus={x:0,y:0};}
-  if(cameraMode==='hero'){focus=game.survivors[heroIndex]||focus;}
-  if(cameraMode==='overview'){focus={x:0,y:0};}
-  // A 390px director defense shot previously framed a blank wall while the
-  // actual squad was cut off at the bottom-right. Keep a nearby living actor
-  // central without modifying their autonomous actions or the chosen event.
-  if(cameraMode==='director'&&innerWidth<=740&&
-     ['defense','squad','survivor-follow'].includes(director.mode)){
-    focus=anchorMobileAction(focus,game.survivors);
-  }
-  const a=Math.min(1,dt*(reducedMotion?2:1.75));
+  cameraSubjectId=focus.id||null;
+  const a=1-Math.exp(-Math.max(0,dt)*(reducedMotion?7:5.5));
   cameraFocusX+=(focus.x-cameraFocusX)*a;cameraFocusZ+=(focus.y-cameraFocusZ)*a;
-  const directorZoom=({rescue:15,interior:15,scavenge:18,'near-death':13,'survivor-follow':17,
-    defense:22,'horde-overview':27,failure:30,squad:21})[director.mode]??21;
-  const desired=cameraMode==='hero'?14:cameraMode==='overview'?57:
-    cameraMode==='director'?desktopDirectorActionRange(director.mode,directorZoom,{width:innerWidth,height:innerHeight}):range;
+  const desired=cameraMode==='hero'?7.6:cameraMode==='overview'?48:
+    cameraMode==='director'?director.range:range;
   directorRangeTarget=desired;
-  directedRange+=(desired-directedRange)*Math.min(1,dt*(reducedMotion?3:1.9));
+  directedRange+=(desired-directedRange)*(1-Math.exp(-Math.max(0,dt)*1.8));
+  if(cameraMode!=='manual'&&cameraMode!=='overview'&&Number.isFinite(focus.facing)){
+    // Stay behind the subject, but let a turn finish before moving the camera around them.
+    const desiredOrbit=Math.PI/2-focus.facing+Math.PI+.30;
+    const turn=Math.atan2(Math.sin(desiredOrbit-orbit),Math.cos(desiredOrbit-orbit));
+    orbit+=Math.max(-.26*dt,Math.min(.26*dt,turn*(1-Math.exp(-dt*.48))));
+  }
+}
+function featuredSurvivor(){
+  return (cameraMode==='hero'?game.survivors[heroIndex]:game.survivors.find(s=>s.id===director?.targetId&&s.alive))||game.survivors.find(s=>s.alive);
 }
 function renderEventChronicle(){
   const el=document.getElementById('eventTape');
   if(!el)return;
-  const important=new Set(['shot','kill','rescue','near-death','horde','safehouse-upgrade','heal','barricade-hit','phase','milestone','resource-low','recovery']);
+  const important=new Set(['rescue','near-death','horde','safehouse-upgrade','assist','deposit','survivor-lost','chapter-ended','successor-arrival','harvest','civilian-found','phase','milestone','resource-low']);
   const events=game.events.filter(e=>important.has(e.type)).slice(-3).reverse();
   const labels={
-    shot:'WEAPON DISCHARGED',kill:'INFECTED NEUTRALIZED',rescue:'CIVILIAN EXTRACTED',
+    'civilian-found':'Heard someone calling',deposit:'Brought supplies home',assist:'Helped a friend',
+    'survivor-lost':'Did not make it home','chapter-ended':'The group was lost',
+    'successor-arrival':'New people reached the district',harvest:'Gathered food or water',
+    shot:'Shots nearby',kill:'Survived an encounter',rescue:'Brought someone to safety',
     'near-death':'SURVIVOR CRITICAL',horde:'HORDE ALERT','safehouse-upgrade':'HQ FORTIFIED',
     heal:'MEDICAL ASSIST','barricade-hit':'PERIMETER BREACHED',phase:'DAY CYCLE CHANGED',
     milestone:'SURVIVAL MILESTONE','resource-low':'SUPPLY WARNING',recovery:'SQUAD RECOVERY'
@@ -686,7 +540,7 @@ function renderEventChronicle(){
     const row=document.createElement('div');
     row.className='eventItem waiting';
     const label=document.createElement('span');label.className='eventText';
-    label.textContent='● WAITING FOR FIRST CONTACT';
+    label.textContent='The district is quiet. Their story is beginning.';
     row.append(label);fragment.append(row);
   }
   for(const e of events){
@@ -696,7 +550,7 @@ function renderEventChronicle(){
     const time=document.createElement('span');time.className='eventTime';
     const sec=Math.max(0,Math.floor(e.time));
     time.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
-    const label=document.createElement('span');label.className='eventText';label.textContent=labels[e.type]||e.type.toUpperCase();
+    const label=document.createElement('span');label.className='eventText';label.textContent=(game.survivors.find(s=>s.id===e.actorId)?.name?game.survivors.find(s=>s.id===e.actorId).name+' · ':'')+(labels[e.type]||e.type.replaceAll('-',' '));
     row.append(time,label);fragment.append(row);
   }
   el.replaceChildren(fragment);
@@ -713,11 +567,12 @@ quickRoster.addEventListener('click',event=>{
   if(hud.dataset.mobilePanel!=='none')setMobilePanel('none');
 });
 function renderQuickRoster(){
-  const present=new Set(game.survivors.map(v=>v.id));
+  const living=game.survivors.filter(member=>member.alive);
+  const present=new Set(living.map(v=>v.id));
   for(const [id,button] of quickRosterCache){
     if(!present.has(id)){button.remove();quickRosterCache.delete(id);}
   }
-  for(const member of game.survivors){
+  for(const member of living){
     let button=quickRosterCache.get(member.id);
     if(!button){
       button=document.createElement('button');button.type='button';
@@ -737,7 +592,7 @@ function renderQuickRoster(){
     button.title=member.name+' / '+member.role+' / '+Math.round(member.health)+' HP';
     button.querySelector('i').style.width=Math.max(8,Math.min(94,Math.round(member.health)))+'%';
   }
-  document.getElementById('rosterLive').textContent=game.survivors.filter(v=>v.alive).length+' CONNECTED';
+  document.getElementById('rosterLive').textContent=(game.survivors.filter(v=>v.alive).length+game.civilians.filter(v=>v.state==='safe').length)+' people call this home.';
 }
 squadCards.addEventListener('click',event=>{
   const card=event.target.closest('button[data-survivor-id]');
@@ -793,7 +648,7 @@ function setMobilePanel(value,{focus=false}={}){
     document.getElementById('rosterToggle').setAttribute('aria-expanded','false');
     if(cinematic){cinematic=false;hud.dataset.cinema='false';
       const cinema=document.getElementById('cinemaMode');
-      cinema.setAttribute('aria-pressed','false');cinema.textContent='▣ CINEMA';}
+      cinema.setAttribute('aria-pressed','false');cinema.textContent='Minimal view';}
     if(focus)document.querySelector('#'+(next==='survival'?'survivalPanel':'intelPanel')+' .panelClose')?.focus();
   }
 }
@@ -817,7 +672,7 @@ function setMobilePanel(value,{focus=false}={}){
   hud.dataset.cinema=String(cinematic);
   const btn=document.getElementById('cinemaMode');
   btn.setAttribute('aria-pressed',String(cinematic));
-  btn.innerHTML=cinematic?'▣ FULL HUD':'▣ CINEMA';
+  btn.textContent=cinematic?'Full view':'Minimal view';
   if(cinematic&& !squadPanel.hidden){
     squadPanel.hidden=true;
     document.getElementById('rosterToggle').setAttribute('aria-expanded','false');
@@ -825,39 +680,52 @@ function setMobilePanel(value,{focus=false}={}){
 }
 document.getElementById('cinemaMode').setAttribute('aria-pressed',String(cinematic));
 document.getElementById('togglePause').setAttribute('aria-pressed',String(paused));
-document.getElementById('liveLabel').textContent=paused?'PAUSED / SIMULATION':'LIVE / SIMULATION';
+document.getElementById('liveLabel').textContent=paused?'PAUSED':'AUTONOMOUS WORLD';
 function toggleRoster(){
   squadPanel.hidden=!squadPanel.hidden;
   document.getElementById('rosterToggle').setAttribute('aria-expanded',String(!squadPanel.hidden));
   if(!squadPanel.hidden)renderSquad();
 }
-function restartRun(){
-  seed=(seed+1)>>>0||1;completedRuns++;resumeStatus='NEW RUN';game=createGame({seed,zombieCount:params.get('crowd')==='dense'?260:180});
-  audioEventsSeen=0;cameraMode='director';cameraFocusX=0;cameraFocusZ=0;directedRange=21;lastDynamicTick=-1;
-  terminalSince=null;accumulator=0;director=undefined;lastGeometryStamp='';poseMixer.reset();
-  try{sessionStorage.removeItem(recoveryKey);}catch{}
-}
 function render(now){
   const cpuStart=performance.now();
-  const wallMs=Math.max(0,now-last);
-  const delta=Math.min(.09,wallMs/1000);last=now;if(!paused)elapsed+=delta;
-  if(wallMs>0&&wallMs<500){
-    frameWallMs.push(wallMs);
-    if(frameWallMs.length>100)frameWallMs.shift();
-    const fpsMeasured=1000/Math.max(1,percentile(frameWallMs,.5));
-    fpsSmooth=Math.max(1,Math.min(120,fpsSmooth*.84+fpsMeasured*.16));
+  if(!sceneReady){
+    const characterStatus=actors.snapshot(),surfaceStatus=surfaceMaterials.snapshot(),plants=vegetation.snapshot();
+    if(characterStatus.characterAssetState==='ready'&&surfaceStatus.surfaceTexturesLoaded===surfaceStatus.surfaceTexturesExpected&&plants.state==='ready'){
+      sceneReady=true;last=now;frameWallMs.length=0;
+      if(worldLoading)worldLoading.hidden=true;
+    }else{
+      if(characterStatus.characterAssetState==='failed'||surfaceStatus.surfaceTextureFailures.length||plants.state==='error'){
+        document.getElementById('worldLoadingMessage').textContent='Unable to prepare this district. Reload to try again.';
+        document.getElementById('reloadWorld').hidden=false;
+      }
+      last=now;
+      try{localStorage.setItem('zombie-gauntlet-live',JSON.stringify({renderer:'WebGL2',sceneReady:false,...characterStatus,...surfaceStatus,...vegetationStats()}));}catch{}
+      requestAnimationFrame(render);return;
+    }
   }
-  if(!paused&&game.status==='running'){
-    accumulator+=delta;
+  const wallMs=Math.max(0,now-last);
+  const delta=Math.min(.25,wallMs/1000);last=now;if(!paused)elapsed+=delta;
+  if(wallMs>0){
+    frameWallMs.push(wallMs);
+    if(frameWallMs.length>180)frameWallMs.shift();
+    // Include stalls: omitting frames above 500 ms would make a frozen scene look fast.
+    fpsSmooth=1000/(frameWallMs.reduce((sum,v)=>sum+v,0)/frameWallMs.length);
+    if(wallMs>50)slowFrames++;
+  }
+  if(!paused){
+    visibleWallSeconds+=wallMs/1000;
+    accumulator+=Math.min(.25,wallMs/1000);
     let limit=0;
-    while(accumulator>=fixed&&limit++<4){game=stepGame(game,fixed);accumulator-=fixed;}
-    if(game.status!=='running')persistGame();
+    const before=game.time.elapsed,started=performance.now();
+    while(accumulator>=fixed&&limit++<8){game=stepGame(game,fixed);accumulator-=fixed;}
+    observedSimulationSeconds+=Math.max(0,game.time.elapsed-before);
+    simulationMs.push(performance.now()-started);if(simulationMs.length>180)simulationMs.shift();
+    if(game.session.run!==observedChapter){
+      observedChapter=game.session.run;storyDirector.reset();actors.reset();
+      lastDynamicTick=-1;lastGeometryStamp='';persistGame();
+    }
   }
   if(!paused&&now-lastSnapshotAt>=6000){lastSnapshotAt=now;persistGame();}
-  if(!paused&&!frozen&&game.status!=='running'){
-    if(terminalSince===null)terminalSince=now;
-    else if(now-terminalSince>=restartDelayMs)restartRun();
-  }
   selectFocus(delta);
   updateAudio();
   // GPU queries are polled before selecting this frame's presentation-only pixel budget.
@@ -868,29 +736,31 @@ function render(now){
   const dpi=Math.min(1.6,devicePixelRatio||1)*qualityScale;
   const w=Math.max(1,Math.round(innerWidth*dpi)),h=Math.max(1,Math.round(innerHeight*dpi));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
-  const night=game.time.phase==='night',sunset=game.time.phase==='sunset';
-  const sky=night?[.044,.080,.167]:sunset?[.73,.39,.29]:[.58,.76,.83];
+  const lighting=evaluateLighting(game);
   gpuFrameTimer.begin();
-  gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  drawSky(game);
+  gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const actualRange=cameraMode==='manual'?range:directedRange;
-  const target=[cameraFocusX,1.5,cameraFocusZ];
-  const requestedEye=[cameraFocusX+Math.sin(orbit)*actualRange,actualRange*(cameraMode==='hero'?.48:.51),cameraFocusZ+Math.cos(orbit)*actualRange];
-  const eye=clearCamera(target,requestedEye,game.buildings);
+  const target=[cameraFocusX,1.25,cameraFocusZ];
+  const height=cameraMode==='overview'?actualRange*.62:2.2+actualRange*.20;
+  const requestedEye=[cameraFocusX+Math.sin(orbit)*actualRange,height,cameraFocusZ+Math.cos(orbit)*actualRange];
+  const refugeBuilding=game.buildings.find(b=>b.kind==='safehouse');
+  const eye=sceneCamera.solve(target,requestedEye,game.buildings,{dt:delta,roomId:featuredSurvivor()?.insideBuildingId,
+    volumes:refugeBuilding?worksYardCameraVolumes(refugeBuilding):[]});
   cameraEyeDistance=Math.hypot(eye[0]-target[0],eye[1]-target[1],eye[2]-target[2]);
   const vp=multiply(perspective(Math.PI/3,w/h,.1,230),lookAt(eye,target));
+  drawSky(game,{eye,target,aspect:w/h,fovY:Math.PI/3,lighting});
+  gl.useProgram(program);
   gl.uniformMatrix4fv(uniforms.uVP,false,new Float32Array(vp));
   gl.uniform3fv(uniforms.uEye,new Float32Array(eye));
-  gl.uniform3fv(uniforms.uLight,new Float32Array(night?[.45,.9,.35]:[-.58,1,.48]));
-  gl.uniform1f(uniforms.uNight,night?1:0);
+  bindLightingUniforms(gl,uniforms,lighting,{cloudTexture:drawSky.cloudTexture,textureUnit:1});
   gl.uniform1f(uniforms.uMaterialQuality,isSoftwareGPU?0:1);
   const lightning=game.weather.kind==='storm'&&Math.sin(game.time.elapsed*.65)>0.965?
     Math.pow(Math.max(0,Math.sin(game.time.elapsed*23)),6):0;
   gl.uniform1f(uniforms.uWeatherFlash,lightning);
-  gl.uniform1f(uniforms.uWetness,(['rain','storm'].includes(game.weather.kind)?Math.max(0,Math.min(1,game.weather.intensity)):.0));
-  gl.uniform3fv(uniforms.uFogColor,new Float32Array(sky));
-  gl.uniform1f(uniforms.uFog,night?.010:.003+(game.weather.kind==='fog'?.006:0));
+
   rebuildStatic();
+  actors.update(game,{cameraX:cameraFocusX,cameraZ:cameraFocusZ,time:game.time.elapsed,frameSeconds:paused?0:delta,vp,eye});
+  vegetation.update(game,{vp,eye,time:game.time.elapsed});
   // Decouple expensive vertex rebuilding from display refresh and reuse frozen scene buffers.
   // The fixed-step authoritative AI still advances at the same simulation frequency.
   const focusChanged=Math.hypot(cameraFocusX-lastDynamicFocusX,cameraFocusZ-lastDynamicFocusZ)>.20;
@@ -912,28 +782,37 @@ function render(now){
   const useShadows=Boolean(sunShadows?.available);
   if(useShadows&&(dynamicMeshRebuilds!==lastShadowStamp||
     Math.hypot(cameraFocusX-lastShadowX,cameraFocusZ-lastShadowZ)>1)){
-      lastShadowMatrix=sunShadows.render([staticMesh,movingMesh],cameraFocusX,cameraFocusZ,w,h);
+      lastShadowMatrix=sunShadows.render([staticMesh,movingMesh],cameraFocusX,cameraFocusZ,w,h,vp=>{actors.renderShadow({vp});vegetation.renderShadow({vp,lighting});},lighting.lightDirection);
       lastShadowStamp=dynamicMeshRebuilds;lastShadowX=cameraFocusX;lastShadowZ=cameraFocusZ;
   }
   gl.useProgram(program);
+  surfaceMaterials.bind();
   gl.uniform1f(uniforms.uUseShadows,useShadows?1:0);
   if(useShadows&&lastShadowMatrix){
     gl.uniformMatrix4fv(uniforms.uShadowVP,false,new Float32Array(lastShadowMatrix));
     gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,sunShadows.texture);
     gl.uniform1i(uniforms.uShadowMap,2);
   }
-  for(const b of [staticMesh,movingMesh]){gl.bindVertexArray(b.vao);gl.drawArrays(gl.TRIANGLES,0,b.count);}
-  distantHorde.render({vp,eye,sky,night,fog:night?.010:.003+(game.weather.kind==='fog'?.006:0),time:elapsed});
+  let worldSubmitted=0,worldDrawCalls=0;
+  if(!['actors','sky'].includes(profileStage)){
+    const planes=frustumPlanes(vp);gl.bindVertexArray(staticMesh.vao);
+    for(const chunk of staticMesh.chunks||[{start:0,count:staticMesh.count}])if(visibleWorldChunk(chunk.bounds,planes)){
+      gl.drawArrays(gl.TRIANGLES,chunk.start,chunk.count);worldSubmitted+=chunk.count;worldDrawCalls++;
+    }
+    gl.bindVertexArray(movingMesh.vao);gl.drawArrays(gl.TRIANGLES,0,movingMesh.count);worldSubmitted+=movingMesh.count;
+  }
+  if(!['world','sky'].includes(profileStage))actors.render({vp,eye,lighting,cloudTexture:drawSky.cloudTexture,shadowVP:lastShadowMatrix,shadowMap:sunShadows?.texture,useShadows});
+  if(!['actors','sky'].includes(profileStage))vegetation.render({vp,eye,lighting,cloudTexture:drawSky.cloudTexture,shadowVP:lastShadowMatrix,shadowMap:sunShadows?.texture,useShadows});
   gpuFrameTimer.end();
   frameCpuMs.push(performance.now()-cpuStart);
   if(frameCpuMs.length>180)frameCpuMs.shift();
   if(now-lastStats>450){
     lastStats=now;renderSquad();renderQuickRoster();renderEventChronicle();
-    const spotted=drawTacticalMap(document.getElementById('miniMap'),game,cameraFocusX,cameraFocusZ);
-    hud.querySelector('#mapCount').textContent='TRACKING '+spotted;const living=game.survivors.filter(s=>s.alive).length,infected=game.zombies.filter(z=>z.health>0).length;
+    const spotted=drawTacticalMap(document.getElementById('miniMap'),game,cameraFocusX,cameraFocusZ,featuredSurvivor()?.id);
+    hud.querySelector('#mapCount').textContent=spotted+' LAST SEEN';const living=game.survivors.filter(s=>s.alive).length,infected=game.zombies.filter(z=>z.health>0).length;
     hud.dataset.phase=game.time.phase;
     hud.dataset.sim=paused?'paused':'running';
-    document.getElementById('liveLabel').textContent=paused?'PAUSED / SIMULATION':'LIVE / SIMULATION';
+    document.getElementById('liveLabel').textContent=paused?'PAUSED':'AUTONOMOUS WORLD';
     document.getElementById('focus').setAttribute('aria-pressed',String(cameraMode==='director'));
     document.getElementById('hero').setAttribute('aria-pressed',String(cameraMode==='hero'));
     document.getElementById('mobileAlive').textContent=String(living);
@@ -943,29 +822,43 @@ function render(now){
     hud.querySelector('#people').textContent=living+' SURVIVORS';
     hud.querySelector('#infected').textContent=infected+' INFECTED';
     const baseIntegrity=Math.max(0,Math.min(100,game.safeHouse.integrity));
-    hud.querySelector('#integrity').textContent=Math.round(baseIntegrity)+'% BASE';
+    hud.querySelector('#integrity').textContent=Math.round(baseIntegrity)+'% REFUGE';
     hud.querySelector('#baseFill').style.width=baseIntegrity+'%';
     document.getElementById('mobileBase').textContent=Math.round(baseIntegrity)+'%';
     hud.querySelector('#goal').textContent=game.objective.label;
     hud.querySelector('#objectiveType').textContent=game.objective.kind.toUpperCase();
     const objProgress=game.objective.progress<=1?game.objective.progress*100:game.objective.progress;
     hud.querySelector('#objectiveFill').style.width=Math.max(0,Math.min(100,objProgress||0))+'%';
-    hud.querySelector('#resources').textContent='SUPPLIES  '+Math.floor(game.resources.food)+' FOOD  /  '+
-      Math.floor(game.resources.ammo)+' AMMO  /  '+Math.floor(game.resources.medicine)+' MEDICAL';
-    for(const [id,key,warning] of [['resFood','food',8],['resAmmo','ammo',15],['resMed','medicine',3]]){
+    hud.querySelector('#resources').textContent='SUPPLIES  '+Math.floor(availableShelterStock(game,'food'))+' FOOD  /  '+
+      Math.floor(availableShelterStock(game,'ammo'))+' AMMO  /  '+Math.floor(availableShelterStock(game,'medicine'))+' MEDICAL';
+    for(const [id,key,warning] of [['resFood','food',8],['resWater','water',10],['resAmmo','ammo',15],['resMed','medicine',3]]){
       const element=document.getElementById(id);
-      const value=Math.floor(game.resources[key]);
+      const value=Math.floor(availableShelterStock(game,key));
       element.textContent=String(value);
+      const staged=game.stagedSupplies.filter(cache=>cache.kind===key).reduce((sum,cache)=>sum+cache.amount,0);
+      element.title=Math.floor(game.resources[key])+' in storage'+(staged>0?' + '+staged.toFixed(1).replace(/\.0$/,'')+' in the yard':'');
       element.parentElement.dataset.low=String(value<=warning);
     }
-    hud.querySelector('#status').textContent=game.status==='running'?(resumeStatus==='NEW RUN'?'RUN '+(completedRuns+1)+' · AUTONOMOUS LIVE':resumeStatus):'RUN '+(completedRuns+1)+' ENDED · RESTART PENDING';
-    const featured=game.survivors.find(v=>v.id===director?.targetId&&v.alive)||game.survivors.find(v=>v.alive);
-    hud.querySelector('#decisionName').textContent=featured?featured.name.toUpperCase()+' / '+featured.role.toUpperCase():'SQUAD LOST';
-    hud.querySelector('#decision').textContent=featured?.intent||'The survivors are down. Preparing a new run.';
-    hud.querySelector('#cinemaActor').textContent=featured?
-      featured.name.toUpperCase()+' / '+featured.role.toUpperCase():'LAST SURVIVOR DOWN';
-    hud.querySelector('#cinemaIntent').textContent=featured?.intent||
-      'An autonomous run is ending. Preparing the next chapter.';
+    hud.querySelector('#status').textContent='CHAPTER '+game.session.run+(paused?' / PAUSED':'');
+    const featured=featuredSurvivor();
+    hud.querySelector('#decisionName').textContent=featured?featured.name+' / '+featured.role:'The refuge fell';
+    hud.querySelector('#decision').textContent=featured?.intent||'Their history remains. Other survivors are approaching this same world.';
+    hud.querySelector('#cinemaActor').textContent=featured?.name||'A chapter ended';
+    hud.querySelector('#cinemaIntent').textContent=featured?.intent||'The world continues.';
+    const health=Math.max(0,Math.min(100,featured?.health||0));
+    hud.querySelector('#focusHealth').textContent=String(Math.round(health));
+    hud.querySelector('#focusHealthFill').style.width=health+'%';
+    for(const key of ['hunger','thirst','fatigue']){
+      const node=document.getElementById('focus'+key[0].toUpperCase()+key.slice(1));
+      const need=Math.round(featured?.[key]||0);node.textContent=String(need);node.parentElement.dataset.urgent=String(need>65);
+    }
+    hud.querySelector('#focusCarry').textContent=featured?.carrying>0?'CARRYING '+Math.floor(featured.carrying)+' '+(featured.carryingKind||'SUPPLIES').toUpperCase():featured?'AMMO '+featured.ammo:'';
+    const place=game.buildings.find(b=>b.id===featured?.insideBuildingId);
+    const district=game.districts.find(d=>featured&&Math.abs(d.x-featured.x)<d.w*.5&&Math.abs(d.y-featured.y)<d.h*.5);
+    hud.querySelector('#focusPlace').textContent=(place?.kind||district?.kind||'THE STREETS').toUpperCase();
+    const bond=[...(featured?.relationships||[])].sort((a,b)=>b.bond-a.bond)[0];
+    const friend=bond&&game.survivors.find(s=>s.id===bond.survivorId);
+    hud.querySelector('#focusRelationship').textContent=friend&&bond.bond>65?(friend.alive?'Trusts '+friend.name:'Remembers '+friend.name):featured?'Every journey leaves a mark.':'';
     const latest=game.events[game.events.length-1];
     const captions={shot:'Shots fired',kill:'Infected neutralized',rescue:'Civilian brought to safety',loot:'Supplies recovered',heal:'Medical aid administered','barricade-hit':'Barricade under attack','barricade-repair':'Defensive position repaired',horde:'Horde approaching',phase:'Day cycle advanced','safehouse-upgrade':'Safe house fortified'};
     hud.querySelector('#action').textContent=latest?'LATEST · '+(captions[latest.type]||latest.type.replaceAll('-',' ').toUpperCase()):'LATEST · Surveillance established';
@@ -981,26 +874,26 @@ function render(now){
     alert.hidden=!crisisActive;
     if(crisisActive){
       const baseCritical=baseIntegrity<45;
-      const headline=baseCritical?'BASE INTEGRITY CRITICAL':'HORDE PRESSURE CRITICAL';
+      const headline=baseCritical?'BASE INTEGRITY CRITICAL':'DANGER AT THE REFUGE';
       const detail=baseCritical?'Defensive integrity '+Math.round(baseIntegrity)+'%':
-        pressure+'% pressure · squad intervention underway';
+        'Stay close. The perimeter is under pressure.';
       if(document.getElementById('alertLabel').textContent!==headline)
         document.getElementById('alertLabel').textContent=headline;
       if(document.getElementById('alertDetail').textContent!==detail)
         document.getElementById('alertDetail').textContent=detail;
     }
-    hud.querySelector('#cameraLabel').textContent=(
-      cameraMode==='director'?director.mode.replaceAll('-',' '):cameraMode
-    ).toUpperCase();
-    hud.querySelector('#wave').textContent=String(game.time.day).padStart(2,'0')+' / '+game.progression.pattern.replaceAll('-',' ').toUpperCase();
+    hud.querySelector('#cameraLabel').textContent=cameraMode==='manual'?'LOOKING AROUND':cameraMode==='overview'?'THE DISTRICT':'FOLLOWING';
+    hud.querySelector('#wave').textContent='REFUGE LEVEL '+game.safeHouse.level;
     hud.querySelector('.aiMeter').setAttribute('aria-label','Zombie pressure '+pressure+' percent');
     const sortedCosts=[...frameCpuMs].sort((a,b)=>a-b);
     const cpuP95=sortedCosts[Math.min(sortedCosts.length-1,Math.floor(sortedCosts.length*.95))]??0;
-    const tris=Math.round((staticMesh.count+movingMesh.count)/3)+distantHorde.triangles;
+    const actorStats=actors.snapshot();
+    const plantStats=vegetationStats();
+    const tris=Math.round(worldSubmitted/3)+(actorStats.actorTriangles||0)+(actorStats.actorContactTriangles||0)+(plantStats.vegetationTriangles||0);
     hud.querySelector('#fps').textContent=Math.round(fpsSmooth)+' FPS · '+cpuP95.toFixed(1)+'ms CPU P95 · '+tris.toLocaleString()+' TRIANGLES';
     hud.querySelector('#fpsCompact').textContent=Math.round(fpsSmooth)+' FPS';
     verdict.textContent='WEBGL2 TRUE 3D • '+(paused?'PAUSED':'SIMULATION LIVE');
-    try{localStorage.setItem('zombie-gauntlet-live',JSON.stringify({time:Date.now(),day:game.time.day,tick:game.tick,alive:living,zombies:infected,fps:Math.round(fpsSmooth),frameCpuP95Ms:Math.round(cpuP95*10)/10,triangles:tris,rendererGpu:isSoftwareGPU?'software':'hardware',gpuHordeInstances:distantHorde.count,gpuHordeTriangles:distantHorde.triangles,hordeShaderPath:distantHorde.shaderPath,cc0AssetState:cc0Status.state,dynamicShadows:!!sunShadows?.available,renderScale:qualityScale,resolutionBudgetReason:resolutionBudget.reason,dynamicRebuilds:dynamicMeshRebuilds,cameraMode,cameraRangeTarget:Math.round(directorRangeTarget*100)/100,cameraEyeDistance:Math.round(cameraEyeDistance*100)/100,cameraFocusX:Math.round(cameraFocusX*100)/100,cameraFocusZ:Math.round(cameraFocusZ*100)/100,meshBuildP95Ms:Math.round(percentile(meshBuildMs)*10)/10,...gpuFrameTimer.snapshot(),shaderPath,phase:game.time.phase,seed,renderer:'WebGL2',status:game.status}));}catch{}
+    try{localStorage.setItem('zombie-gauntlet-live',JSON.stringify({time:Date.now(),day:game.time.day,tick:game.tick,alive:living,zombies:infected,fps:Math.round(fpsSmooth),frameCpuP95Ms:Math.round(cpuP95*10)/10,triangles:tris,sceneReady,rendererGpu:isSoftwareGPU?'software':'hardware',...actorStats,...plantStats,worldSubmittedTriangles:Math.round(worldSubmitted/3),worldTotalTriangles:Math.round(staticMesh.count/3),worldDrawCalls,frameWallP50Ms:percentile(frameWallMs,.5),frameWallP95Ms:percentile(frameWallMs,.95),frameWallP99Ms:percentile(frameWallMs,.99),slowFrames,simulationP95Ms:percentile(simulationMs,.95),simulationSpeed:visibleWallSeconds>0?observedSimulationSeconds/visibleWallSeconds:0,chapter:game.session.run,cc0AssetState:cc0Status.state,dynamicShadows:!!sunShadows?.available,renderScale:qualityScale,resolutionBudgetReason:resolutionBudget.reason,dynamicRebuilds:dynamicMeshRebuilds,cameraMode,cameraRangeTarget:Math.round(directorRangeTarget*100)/100,cameraEyeDistance:Math.round(cameraEyeDistance*100)/100,cameraEye:eye.map(value=>Math.round(value*1000)/1000),cameraTarget:target,cameraSubjectId,cameraFocusX:Math.round(cameraFocusX*100)/100,cameraFocusZ:Math.round(cameraFocusZ*100)/100,meshBuildP95Ms:Math.round(percentile(meshBuildMs)*10)/10,...gpuFrameTimer.snapshot(),...surfaceMaterials.snapshot(),profileStage,shaderPath,phase:game.time.phase,seed,renderer:'WebGL2',status:game.status}));}catch{}
   }
   requestAnimationFrame(render);
 }
@@ -1008,14 +901,14 @@ canvas.addEventListener('pointerdown',e=>{dragging=true;priorX=e.clientX;canvas.
 canvas.addEventListener('pointermove',e=>{if(dragging){orbit+=(e.clientX-priorX)*.006;priorX=e.clientX;cameraMode='manual';}});
 canvas.addEventListener('pointerup',()=>dragging=false);
 canvas.addEventListener('pointercancel',()=>dragging=false);
-canvas.addEventListener('wheel',e=>{e.preventDefault();range=Math.max(19,Math.min(91,range+e.deltaY*.036));},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();range=Math.max(3.8,Math.min(65,range+e.deltaY*.016));cameraMode='manual';},{passive:false});
 function togglePause(){
   paused=!paused;
   hud.dataset.sim=paused?'paused':'running';
   document.getElementById('togglePause').setAttribute('aria-pressed',String(paused));
-  document.getElementById('liveLabel').textContent=paused?'PAUSED / SIMULATION':'LIVE / SIMULATION';
+  document.getElementById('liveLabel').textContent=paused?'PAUSED':'AUTONOMOUS WORLD';
   verdict.textContent='WEBGL2 TRUE 3D • '+(paused?'PAUSED':'SIMULATION LIVE');
-  document.querySelector('#togglePause').textContent=paused?'⏵ RESUME':'⏯ PAUSE';
+  document.querySelector('#togglePause').textContent=paused?'Resume':'Pause';
   // Immediately publish the current *authoritative* tick at the exact pause boundary.
   // An older cached HUD tick must not be mistaken for continued AI progression.
   try{
@@ -1034,7 +927,6 @@ document.addEventListener('keydown',e=>{
   if(e.key.toLowerCase()==='n'){heroIndex=(heroIndex+1)%Math.max(1,game.survivors.length);cameraMode='hero';}
   if(e.key.toLowerCase()==='s')toggleRoster();
   if(e.key.toLowerCase()==='m')toggleCinema();
-  if(e.key.toLowerCase()==='r'){restartRun();}
   if(e.key==='Escape'){setMobilePanel('none');setMobileTools(false);squadPanel.hidden=true;
     document.getElementById('rosterToggle').setAttribute('aria-expanded','false');}
 });

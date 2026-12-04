@@ -37,28 +37,8 @@ function brightFlare(m,x,z,t,color){
   m.box(x,3.16,z,.56,.14,.51,color);
 }
 export function drawEnvironmentVfx(m,game,time,cameraX,cameraZ){
-  let sites=0;
-  for(const [index,b] of game.buildings.entries()){
-    if(b.kind==='safehouse'||b.damage<.41)continue;
-    const dist=Math.hypot(b.x-cameraX,b.y-cameraZ);
-    if(dist>31)continue;
-    // More severe building damage increases smoldering, independent of gameplay fires.
-    if(sites>=7)break;
-    sites++;
-    const x=b.x+b.w*.28,z=b.y+b.h*.33;
-    const intensity=Math.max(.3,Math.min(1,(b.damage-.3)*2.5));
-    smokeColumn(m,x,z,time+index*.2,intensity);
-    if(b.damage>.53){
-      fire(m,x,z,time+index,Math.max(.6,intensity));
-      embers(m,x,z,time,index);
-    }
-  }
-  // Quarantine strobes guide camera readability in rain or night; no synthetic events.
-  const night=game.time.phase==='night',rain=game.weather.kind==='storm';
-  if(night||rain)for(const [x,z] of [[-8,-7],[8,-7],[-8,7],[8,7]]){
-    if(Math.hypot(x-cameraX,z-cameraZ)>32)continue;
-    brightFlare(m,x,z,time,'#f96670');
-  }
+  // Persistent building damage does not imply a perpetual active fire.
+  // Quarantine beacons and opaque smoke balls were cosmetic and obscured the people.
   // On heavy horde events, light particulate debris remains bounded to the local action.
   const recent=game.events.filter(e=>e.type==='horde'||e.type==='barricade-hit').slice(-4);
   for(const e of recent){

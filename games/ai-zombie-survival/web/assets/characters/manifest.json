@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "credits": "CREDITS.md",
+  "looks": [
+    {
+      "id": "tidewatch",
+      "kind": "survivor",
+      "atlas": "tidewatch.webp",
+      "lods": {
+        "near": "tidewatch-near.zac",
+        "mid": "tidewatch-mid.zac",
+        "far": "tidewatch-far.zac"
+      }
+    },
+    {
+      "id": "quay",
+      "kind": "survivor",
+      "atlas": "quay.webp",
+      "lods": {
+        "near": "quay-near.zac",
+        "mid": "quay-mid.zac",
+        "far": "quay-far.zac"
+      }
+    },
+    {
+      "id": "ridge",
+      "kind": "survivor",
+      "atlas": "ridge.webp",
+      "lods": {
+        "near": "ridge-near.zac",
+        "mid": "ridge-mid.zac",
+        "far": "ridge-far.zac"
+      }
+    },
+    {
+      "id": "washed",
+      "kind": "infected",
+      "atlas": "washed.webp",
+      "lods": {
+        "near": "washed-near.zac",
+        "mid": "washed-mid.zac",
+        "far": "washed-far.zac"
+      }
+    },
+    {
+      "id": "stranded",
+      "kind": "infected",
+      "atlas": "stranded.webp",
+      "lods": {
+        "near": "stranded-near.zac",
+        "mid": "stranded-mid.zac",
+        "far": "stranded-far.zac"
+      }
+    }
+  ]
+}

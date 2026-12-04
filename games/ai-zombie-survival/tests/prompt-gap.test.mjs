@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createGame,stepGame,validateWorld,selectCameraEvent,survivorPose,zombiePose} from '../dist/index.js';
 
-test('world contains physical rescue civilians and authoritative objective',()=>{const g=createGame({seed:2026,zombieCount:0});assert.ok(g.civilians.length>=3);assert.ok(g.civilians.every(c=>c.state==='trapped'));assert.equal(g.objective.kind,'rescue');assert.ok(g.objective.targetId);});
+test('world contains rescue civilians while initial objective reveals no hidden person',()=>{const g=createGame({seed:2026,zombieCount:0});assert.ok(g.civilians.length>=3);assert.ok(g.civilians.every(c=>c.state==='trapped'));assert.equal(g.objective.kind,'rescue');assert.equal(g.objective.targetId,null);assert.ok(g.survivors.every(s=>s.memory.civilians.length===0));});
 
 test('survivors can complete a physical rescue and score it',()=>{let g=createGame({seed:2026,zombieCount:0});for(let i=0;i<30*80&&g.score.rescued===0;i++)g=stepGame(g,1/30);assert.ok(g.score.rescued>0);assert.ok(g.civilians.some(c=>c.state==='safe'));assert.ok(g.events.some(e=>e.type==='rescue'));});
 

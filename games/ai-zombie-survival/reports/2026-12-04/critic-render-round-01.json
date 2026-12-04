@@ -1,0 +1,145 @@
+{
+  "review": "Independent source-blind rendered visual and motion review, round 01",
+  "inspected": [
+    "candidate-A.jpg",
+    "candidate-A-motion.mp4",
+    "candidate-B.png",
+    "candidate-B-later.png",
+    "candidate-B-motion.webm",
+    "conditions.json"
+  ],
+  "participatedInImplementation": false,
+  "displayedStillPreference": {
+    "overall": "A",
+    "professionalPresentation": "A",
+    "spatialConviction": "A",
+    "immersion": "A",
+    "likelyVisualEngagement": "A",
+    "engagementBasis": "Visual inference from the displayed encounter. Player retention, controls, and long-session engagement were not measured."
+  },
+  "visibleBquality": "FAIL",
+  "capturedBmotion": "FAIL",
+  "fairblindbenchmark": "UNVERIFIED",
+  "pairedMotionComparison": "UNVERIFIED",
+  "gameFrameRateOnTargetHardware": "UNVERIFIED",
+  "basis": "A puts two distinct bodies and their relationship in the foreground and separates timber, snow, ground, rock and distant trees by shape, light and value. B communicates the courtyard perimeter and pressure from a crowd, but its looped bodies, copied facades and disconnected fire effects fail the requested visual standard.",
+  "comparisonConditions": "The stills and videos display at 1280 × 720. A includes a 6.006 s edited montage. Its snowy, foggy on-foot shot at the dwelling runs from 1.001 s to the cut at 1.668 s. B is a 55.92 s elevated, clear-dawn group encounter in a refuge courtyard, rendered with software WebGL. Camera distance, FOV, weather, light, population, overlay treatment, duration and editing were not matched.",
+  "motionEvidence": {
+    "videoSeconds": 55.92,
+    "encodedFrames": 1398,
+    "nominalFPS": 25,
+    "method": "Decoded every adjacent frame in the original video with FFmpeg. After scaling luma to 256 × 144, compared central region x=35..234, y=32..125. A substantial transition changes more than 10% of sampled pixels by more than 5 of 255 luma levels. Inspected native-size decoded frames at event boundaries and a timestamped sequence across the whole clip.",
+    "substantialTransitions": 49,
+    "totalAdjacentPairs": 1397,
+    "lastSubstantialTransitionSeconds": 48.56,
+    "visibleLateHoldsSeconds": [
+      [
+        41.52,
+        48.56
+      ],
+      [
+        48.56,
+        55.92
+      ]
+    ],
+    "interpretation": "The threshold measures visible changes in this recording. Rendering, capture and encoding contributions cannot be separated from it."
+  },
+  "motionDimensions": {
+    "footSlide": "A treadmill-like stride is visible. Exact stance drift in world units is unverified. See blocker 2.",
+    "bodyStiffness": "Upright pelvis and chest barely react while knees change phase. See blockers 2 and 5.",
+    "threatOrientation": "Broad advance is legible. Individual acquisition is weak and the foreground aim and tracer visibly diverge. See blockers 3 and 5.",
+    "weight": "Weak body-weight transfer and firing recovery. See blockers 2 and 3.",
+    "groundContact": "Low contact-shadow definition and little visible sole roll. Geometric suspension is unverified. See blockers 2 and 7.",
+    "cameraMovement": "The camera changes azimuth and advances in visible steps. Near cover and the lower edge obscure the foreground figure. See blockers 1 and 4.",
+    "occlusion": "Useful courtyard layering, then prolonged foreground-wall masking. Actual collision geometry is unverified. See blocker 4.",
+    "sceneContinuity": "The spatial layout persists through most camera movement. Startup texture replacement and long combat holds interrupt temporal continuity. See blocker 1."
+  },
+  "strengths": [
+    "B makes the refuge boundary, exterior street and incoming crowd understandable in a single wide frame.",
+    "The restrained HUD identifies the leader, current task and survivor count. Its warning corresponds to a visibly denser perimeter.",
+    "A uses the nearby timber wall and distant tree layers to frame two distinct figures. Across the snow shot, a whole-body turn, impact reaction and follow-through remain legible alongside the same landmarks."
+  ],
+  "blockers": [
+    {
+      "id": 1,
+      "severity": "critical",
+      "title": "Combat freezes in the delivered recording",
+      "region": "Whole viewport",
+      "time": "0.00–2.12, 38.64–55.92 s",
+      "observation": "The first frame is white, followed by a HUD-only frame and an untextured courtyard. Textured surfaces appear together at 2.12 s. Later, the figures and firing effects hold their poses from 41.52 to 48.56 s and again from 48.56 s to the 55.92 s end. The nominal 25 fps stream does not deliver continuous observable motion.",
+      "remedy": "Ready the visible environment before opening the capture. Profile simulation, drawing and capture separately on the intended device. Record a continuous movement and combat pass at the target frame-rate budget and verify the delivered video for repeated poses and long frame intervals."
+    },
+    {
+      "id": 2,
+      "severity": "critical",
+      "title": "Locomotion lacks a planted stance and convincing weight",
+      "region": "Teal survivor in the front center and two actors behind",
+      "time": "2.92–6.28 s",
+      "observation": "The front actor changes from a nearly straight support leg to deeply flexed, crossing legs while remaining beside the same wall tip. The trunk stays upright and travels little over the floor. The dark shoes lack a readable contact patch, ankle roll or transfer of body weight. This reads as stepping on a treadmill. The sparse frames cannot establish a world-space slip distance or prove a vertical gap beneath a sole.",
+      "remedy": "Couple stride length and phase to measured travel, blend into a genuine idle at low speed, lock the planted foot in world space, and shift the pelvis over the supporting leg. Add a local sole shadow and verify a stop, turn, and restart with the feet visible against a fixed ground mark."
+    },
+    {
+      "id": 3,
+      "severity": "critical",
+      "title": "The weapon, hands, muzzle flash and tracer disagree",
+      "region": "Foreground shooter and right-hand street",
+      "time": "19.92, 24.12, 29.60 and 34.40 s",
+      "observation": "At 24.12 s the yellow flash is at the base of the neck around (464, 512). The black barrel ends around (599, 441), and the bright line leaves the neck at a shallower angle than the barrel. At 34.40 s the barrel points nearly horizontally right, the line runs steeply down-right, and the extended second hand is empty below the weapon. A firing exchange loses its source and intended direction.",
+      "remedy": "Give the held item one authored grip pair and one muzzle transform. Pose the torso into the aim, constrain both hands, and derive the flash and tracer endpoints from the displayed muzzle and resolved aim. Show a short recovery and a readable target response. Compare the same firing frame from front, side, and rear."
+    },
+    {
+      "id": 4,
+      "severity": "major",
+      "title": "The follow camera loses the foreground actor at cover",
+      "region": "Near end of the diagonal wall, then lower edge",
+      "time": "7.08–12.12 s",
+      "observation": "The near wall hides the lower body at 7.08 s. At 8.36 s the wall end cuts through the silhouette. At 10.20 s the actor fills the bottom edge, and around 11.16–12.12 s little more than a head is intermittently visible there. The broadly coherent pan around the courtyard gives no settled view of that actor and the approaching threat together. The images establish screen overlap, while the exact collision path remains uncertain.",
+      "remedy": "Follow the upper torso with a damped target, reserve space toward the threat, and slide the camera or locally fade an obstructing wall before it masks the actor. Check the actual walk path through the opening against actor radius and wall endpoints. Play the entry once with the full body and nearest threat in frame."
+    },
+    {
+      "id": 5,
+      "severity": "major",
+      "title": "An approaching crowd reads as repeated mannequins",
+      "region": "Right street row and center background",
+      "time": "23.04–30.20 and 38.64–48.56 s",
+      "observation": "The crowd does advance on the refuge. The nearest figures share the same grey outfit, proportions, slightly bent knees, hanging arms and broadly forward-facing torsos. Several overlap in pairs, and their head, chest and arms give little indication of the particular survivor each is pursuing. A target vector for each figure cannot be recovered from this view.",
+      "remedy": "Author distinct silhouettes and gait families, vary spacing and step phase, and show gaze, torso turn, approach, and recoil directed toward a particular actor or obstacle. Stage one readable close encounter before asking the background crowd to carry the visual threat."
+    },
+    {
+      "id": 6,
+      "severity": "major",
+      "title": "The district repeats the same facade and surface treatment",
+      "region": "Building fronts across the frame, refuge furniture and roofline",
+      "time": "Both B stills and 24.12–41.52 s",
+      "observation": "Continuous brown vertical bands, identical dark teal window grids and green awnings recur across blocks. The refuge reads as a box of thin walls lined with light-topped blocks. An isolated low-sided sphere above the right-center roofline has no readable support. The street offers few material changes or landmarks that explain how people use the place.",
+      "remedy": "Finish one representative street at encounter distance. Give doors and windows depth, change building silhouettes and uses, weather contact edges, model curb and drain transitions, and place identifiable refuge equipment. Inspect sky silhouettes and give each visible object a credible support or visual explanation."
+    },
+    {
+      "id": 7,
+      "severity": "major",
+      "title": "Foreground, middle distance and background receive similar light",
+      "region": "Shoes and furniture on the courtyard floor, distant blocks and skyline",
+      "time": "Both B stills and 24.12, 34.40 and 41.52 s",
+      "observation": "People and thin props meet a similarly bright floor with little readable cast or contact shadow. Distant walls retain nearly the same local contrast and brown cast as the near wall. The uninterrupted purple gradient makes the district look shallow. A uses overlapping vegetation, terrain, material response and decreasing contrast to separate its depth planes.",
+      "remedy": "Give the dawn light a coherent direction and sky fill, differentiate surface roughness, add grounding shadows at feet and prop bases, and reduce contrast with distance across actual depth planes. Verify the same composition at full size and reduced size, with the near threat readable in both."
+    }
+  ],
+  "recapture": "Retain the AAA reference standard. Supply source-blind A and B stills and continuous clips of the same on-foot action, matched for camera height, FOV, distance, actor screen height, weather, illumination, population, overlay treatment, output resolution and playback speed. Include visible foot plants, a turn, an occluder, and one complete threat response. Review capture frame pacing independently of the image comparison.",
+  "decision": "A wins the displayed still and motion preference. Return B for another implementation and capture pass. A matched, continuous benchmark win remains unverified.",
+  "displayedMotionPreference": "A",
+  "pairedMotionComparisonScope": "Matched, continuous A/B evidence. The displayed clips support an observational preference for A.",
+  "motionEvidenceA": {
+    "videoSeconds": 6.006,
+    "encodedFrames": 180,
+    "nominalFPS": 29.97002997,
+    "editedMontage": true,
+    "substantialTransitions": 157,
+    "totalAdjacentPairs": 179,
+    "snowShotStartSeconds": 1.001,
+    "snowShotCutAwaySeconds": 1.668,
+    "snowShotFrameCount": 20,
+    "snowShotWithinShotSubstantialTransitions": 19,
+    "observation": "Frames 30–49 show the survivor raising the tool, closing the separation, rotating through contact around 1.268–1.335 s, following through and lowering the arms. The other figure recoils in the corresponding direction. Both people remain legible against the wall and tree landmarks. Their feet are largely outside the frame. Continuity within this short shot is visible. Sustained locomotion and frame rate over gameplay are unverified.",
+    "criterion": "Same scaled-luma criterion as motionEvidence. Changes across the full montage include edits and camera movement. The snow shot figures count only its 19 internal adjacent pairs."
+  }
+}

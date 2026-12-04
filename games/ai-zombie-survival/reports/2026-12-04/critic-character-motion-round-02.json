@@ -1,0 +1,297 @@
+{
+  "status": "complete_independent_review",
+  "static_preference": "B",
+  "static_preference_recorded_before_motion_or_source_disclosure": true,
+  "blinding": "Limited by A's visible title and B's recognizable character and art.",
+  "fair_matched_benchmark": "UNVERIFIED",
+  "conditions_differ": [
+    "location",
+    "camera position",
+    "weather",
+    "time of day",
+    "hardware",
+    "capture/editing method",
+    "control mode"
+  ],
+  "static_evidence": {
+    "A": "HUD names Mara and an approaching infected. Large tan, gray and dark surfaces occupy the view, with no identifiable character, target, grip or foot.",
+    "B": "A rider has a readable pistol/handlebar pose, slung long gun and contact points at the bike. Two upright threats and a fallen figure are separated on the road."
+  },
+  "role": "Character, motion, camera and spectator-experience critic",
+  "motion_preference": "B for observable body performance, virtual-equipment presentation, action readability and shot composition",
+  "professional_commercial_survival_bar_for_A": "FAIL",
+  "matched_comparative_claims": {
+    "AI": "UNVERIFIED",
+    "physics": "UNVERIFIED",
+    "game_FPS_or_relative_performance": "UNVERIFIED",
+    "sustained_foot_planting": "UNVERIFIED"
+  },
+  "source_disclosure": "After initial preference. A is the supplied integrated candidate, described as a cloud SwiftShader autonomous recording. B is official Days Gone PC features material and combines edited player footage and cinematic shots.",
+  "scope": "review-packet-05 supplied footage only. No credit assigned to unsupplied revisions.",
+  "inputs": {
+    "A": {
+      "name": "candidate-a-motion.webm",
+      "codec": "VP8",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "duration_seconds": 188.2,
+      "encoded_frames_decoded": 4705,
+      "encoded_rate": "25/1",
+      "first_and_last_pts_seconds": [
+        0.0,
+        188.16
+      ],
+      "sha256": "035b57246cf47b4e761925e6b5388ba30d3646b189cf893f634549992e578fde"
+    },
+    "B": {
+      "name": "candidate-b-motion.mp4",
+      "codec": "H.264",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "duration_seconds": 6.006,
+      "encoded_frames_decoded": 180,
+      "encoded_rate": "30000/1001",
+      "sha256": "e71c48495d2b1053b6f410b71757021fca4826b02f2e60320fac96e95dce25bf"
+    }
+  },
+  "inspection_method": {
+    "A": "All frames decoded. Full-range two-second samples and 393 material-image-change samples visually examined. 186 selected native-resolution frames plus contiguous native regions inspected. Change samples selected when mean RGB difference above 3/255 from last retained central world crop at 384 × 216.",
+    "B": "All 180 successive frames visually examined on native-cadence sheets with additional full-resolution action frames.",
+    "coordinates": "native 1280 × 720 pixels with top-left origin.",
+    "timing": "media presentation timestamps. Actual renderer FPS and simulation tick rate remain unmeasured."
+  },
+  "findings_A": [
+    {
+      "id": "A1",
+      "category": "cast continuity",
+      "t": [
+        9.4,
+        10.0
+      ],
+      "evidence": "Foreground dark olive outfit with pack gives way to white shirt/blue overalls, and the figure behind the low wall changes appearance simultaneously. Mara stays selected. Visual substitution is clear. Implementation cause unverified."
+    },
+    {
+      "id": "A2",
+      "category": "camera occlusion",
+      "examples": [
+        37.08,
+        39.32,
+        41.16,
+        43.56,
+        46.44,
+        53.4,
+        55.68,
+        64.4,
+        65.56,
+        147.48
+      ],
+      "evidence": "Street reappears at 39.32 and 55.68. Close planes and walls hide actor/target during the surrounding shots. Leaves obscure the action again around 65.56."
+    },
+    {
+      "id": "A3",
+      "category": "virtual grip contact",
+      "t": [
+        63.32,
+        67.76,
+        69.44
+      ],
+      "evidence": "At 67.76 the foreground dark-jacket forward hand is near (502,418). The horizontal prop lies about 24 px above the visible hand at that x. Broad one-handed carry is legible in other views."
+    },
+    {
+      "id": "A4",
+      "category": "medical action, turn and root travel",
+      "t": [
+        70.68,
+        70.72,
+        70.96
+      ],
+      "evidence": "Two matching overalls flank a tight group. In adjacent frames health 73 becomes 100 and dressing becomes escort. A folded-knee dark jacket appears about 75 px farther left relative to the striped vest, without continuous pivot, push-off or care gesture. Tracking a unique individual is uncertain where the models match."
+    },
+    {
+      "id": "A5",
+      "category": "gait, anchoring and escort identity",
+      "t": [
+        119.68,
+        120.64,
+        123.12,
+        123.64,
+        123.68,
+        124.36
+      ],
+      "evidence": "Clothed/hair silhouettes and bent-knee gait phases match closely. At 123.12–123.64 the bodies are nearly frozen, followed by roughly 28 px apparent relative travel. A second figure is no longer discernible by 124.36, without a visible handover. Physical plant/rig implementation cannot be identified from these held frames."
+    },
+    {
+      "id": "A6",
+      "category": "camera and shot result",
+      "t": [
+        179.68,
+        180.08,
+        180.48,
+        181.24,
+        181.72,
+        182.04,
+        182.08,
+        182.8,
+        183.12
+      ],
+      "evidence": "Doorway establishes two bodies. At 180.48 the pale doorway figure is gone with red flecks. At 181.72 a yellow flash is attached to the visible barrel near (724,285), with a line leading toward an upright figure behind the right window. Flash holds through 182.04. Rear view conceals grips. Body response and target outcome remain unclear. At 183.12 the camera cuts outside."
+    },
+    {
+      "id": "A7",
+      "category": "anatomy and infected silhouette",
+      "t": [
+        63.32,
+        180.08
+      ],
+      "evidence": "Proportions read as broadly human. Two pale approaching figures by the corner and the front-facing figure in the warehouse doorway hold upright torsos and arms close to their sides. Clothing and face color signal a type, but the posture communicates little immediate threat at spectator distance."
+    }
+  ],
+  "findings_B": [
+    {
+      "category": "swing and contact",
+      "t": [
+        1.001,
+        1.235,
+        1.401,
+        1.635
+      ],
+      "evidence": "Lift, contact and follow-through remain in one shot. Target head/shoulder position changes sequentially."
+    },
+    {
+      "category": "attachment and reaction",
+      "t": [
+        2.536,
+        2.703,
+        2.803,
+        2.903
+      ],
+      "evidence": "Foreground hands and barrel are visible together with the approaching figure. A barrel flash is followed by changing torso and arm positions."
+    },
+    {
+      "category": "turn",
+      "t": [
+        3.203,
+        3.403,
+        3.503,
+        4.204
+      ],
+      "evidence": "Torso rotates from back view to profile and near-front view, with slung equipment moving with the torso. Foliage and crop prevent continuous foot-contact assessment."
+    },
+    {
+      "category": "editing limit",
+      "cut_times_approximate_s": [
+        1.001,
+        1.668,
+        2.436,
+        3.07,
+        4.238,
+        4.605,
+        5.305,
+        5.806
+      ],
+      "evidence": "The six-second edited sample cannot establish autonomous decisions, sustained joint/foot fidelity, physics or comparable performance."
+    }
+  ],
+  "pixel_measurements": [
+    {
+      "source": "A",
+      "t_first_last": [
+        123.12,
+        123.64
+      ],
+      "native_crop_xywh": [
+        460,
+        280,
+        266,
+        190
+      ],
+      "samples": 14,
+      "first_last_rgb_MAD_out_of_255": 0.638,
+      "percent_pixels_max_channel_delta_over_12": 0.01
+    },
+    {
+      "source": "A",
+      "t_first_last": [
+        123.12,
+        123.68
+      ],
+      "method": "Normalized cross-correlation of 25 × 25 luminance patches in source-size decoded JPEGs, independently checked against the native source views.",
+      "pavement_center_xy": [
+        570,
+        470
+      ],
+      "pavement_motion_xy": [
+        -31,
+        -4
+      ],
+      "pavement_correlation": 0.994,
+      "follower_head_center_xy": [
+        600,
+        334
+      ],
+      "head_motion_xy": [
+        -3,
+        0
+      ],
+      "head_correlation": 0.88,
+      "approx_relative_x_px": 28
+    },
+    {
+      "source": "A",
+      "t_first_last": [
+        181.72,
+        182.04
+      ],
+      "native_crop_xywh": [
+        695,
+        263,
+        70,
+        48
+      ],
+      "samples": 9,
+      "first_last_rgb_MAD_out_of_255": 1.653,
+      "percent_pixels_max_channel_delta_over_12": 1.16
+    }
+  ],
+  "revision_requests": [
+    {
+      "priority": 1,
+      "area": "spectator camera",
+      "request": "Evaluate camera volume plus visibility of actor and action partner against walls, doors, counters and foliage. Hold a readable shot across each event.",
+      "verification": "Repeat the wall and tree paths and the doorway sequence in continuous footage."
+    },
+    {
+      "priority": 2,
+      "area": "character identity",
+      "request": "Persist individual silhouettes and loadouts from first visible frame and distinguish the civilian and escort.",
+      "verification": "HUD-hidden opening and two-person escort remain identifiable through distance and view changes."
+    },
+    {
+      "priority": 3,
+      "area": "locomotion and presentation timing",
+      "request": "Render continuous weight transfer, stance anchoring, toe-off and shaped turns. Trace camera and animation time separately from simulation updates.",
+      "verification": "An ordinary-speed uninterrupted full-body walk, pivot and stop with marked ground shows the contact intervals and no abrupt root jump."
+    },
+    {
+      "priority": 4,
+      "area": "actions and equipment",
+      "request": "Stage dressing, escort arrival and virtual weapon attachments through visible start, contact and finish. Time flash and response in presentation time.",
+      "verification": "Show an unobstructed dressing, rescue handover and shooter/target sequence, including the formerly disconnected hand and held flash."
+    },
+    {
+      "priority": 5,
+      "area": "new evidence",
+      "request": "Capture the revised integrated build on documented hardware at real time with an uninterrupted route and HUD-hidden action examples.",
+      "verification": "Independent viewers can identify actor, physical action and consequence."
+    }
+  ],
+  "evidence_files": [
+    "evidence/camera.jpg",
+    "evidence/cast-and-motion.jpg",
+    "evidence/equipment-and-contact.jpg"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "retrieved": "2026-12-04",
+  "provider": "Poly Haven",
+  "assets": [
+    {
+      "asset": "sparse_grass",
+      "channel": "diffuse",
+      "filename": "sparse_grass_diffuse.jpg",
+      "bytes": 955945,
+      "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/sparse_grass",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "sparse_grass",
+      "channel": "nor_gl",
+      "filename": "sparse_grass_nor_gl.jpg",
+      "bytes": 1440314,
+      "sha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_nor_gl_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/sparse_grass",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "sparse_grass",
+      "channel": "arm",
+      "filename": "sparse_grass_arm.jpg",
+      "bytes": 978007,
+      "sha256": "209f6793060a176272ace42cabab21fdf21fe963f79267988320614b374414a8",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_arm_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/sparse_grass",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "forrest_ground_01",
+      "channel": "diffuse",
+      "filename": "forrest_ground_01_diffuse.jpg",
+      "bytes": 833711,
+      "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "forrest_ground_01",
+      "channel": "nor_gl",
+      "filename": "forrest_ground_01_nor_gl.jpg",
+      "bytes": 1428763,
+      "sha256": "32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    },
+    {
+      "asset": "forrest_ground_01",
+      "channel": "arm",
+      "filename": "forrest_ground_01_arm.jpg",
+      "bytes": 296969,
+      "sha256": "22eb09a2ed951377f339c08be9f1665f0db7391ed9ba0b0e91e55aea2dbef315",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_arm_1k.jpg",
+      "assetPage": "https://polyhaven.com/a/forrest_ground_01",
+      "license": "CC0-1.0",
+      "licenseSource": "https://polyhaven.com/license"
+    }
+  ]
+}

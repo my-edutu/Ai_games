@@ -58,9 +58,10 @@ export function createSunShadows(gl,{resolution=640}={}){
   }return o;};
   return {
     available:true,texture:depth,resolution:size,
-    render(meshes,cameraX,cameraZ,canvasWidth,canvasHeight){
-      const target=[cameraX,0,cameraZ],eye=[cameraX-55,84,cameraZ+45];
-      const lightVP=mul(ortho(-77,77,-68,68,2,180),view(eye,target));
+    render(meshes,cameraX,cameraZ,canvasWidth,canvasHeight,drawActors,lightDirection=[-.58,1,.48]){
+      const direction=norm(lightDirection);
+      const target=[cameraX,0,cameraZ],eye=target.map((value,i)=>value+direction[i]*110);
+      const lightVP=mul(ortho(-32,32,-28,28,2,180),view(eye,target));
       const prevProgram=gl.getParameter(gl.CURRENT_PROGRAM);
       gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.viewport(0,0,size,size);
       gl.clearDepth(1);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
@@ -68,6 +69,7 @@ export function createSunShadows(gl,{resolution=640}={}){
       for(const mesh of meshes)if(mesh.count){
         gl.bindVertexArray(mesh.vao);gl.drawArrays(gl.TRIANGLES,0,mesh.count);
       }
+      if(drawActors)drawActors(lightVP);
       gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
       gl.viewport(0,0,canvasWidth,canvasHeight);gl.useProgram(prevProgram);
       return lightVP;
