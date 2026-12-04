@@ -1,0 +1,147 @@
+{
+  "sampleCount": 70,
+  "intervalCount": 366,
+  "submittedFramesPerSecond": 1.0605316517479189,
+  "frameIntervalMs": {
+    "p50": 30.299999999813735,
+    "p95": 4786.299999999814,
+    "p99": 10473.200000000186,
+    "max": 34685.299999999814
+  },
+  "maxSampledSameMatchStateLagSeconds": 27.7,
+  "samplesWithPreviousMatchStillRendered": 1,
+  "hostRssBytes": {
+    "min": 105693184,
+    "max": 176332800
+  },
+  "browserReportedHeapBytes": {
+    "min": 50400000,
+    "max": 50400000
+  },
+  "outcomes": [
+    {
+      "matchId": 1,
+      "winner": "ember",
+      "tick": 3112,
+      "time": 155.6,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 0
+        },
+        {
+          "id": "nyx",
+          "kills": 0
+        },
+        {
+          "id": "cove",
+          "kills": 2
+        },
+        {
+          "id": "rivet",
+          "kills": 2
+        },
+        {
+          "id": "lux",
+          "kills": 0
+        },
+        {
+          "id": "kestrel",
+          "kills": 0
+        },
+        {
+          "id": "mako",
+          "kills": 2
+        },
+        {
+          "id": "ember",
+          "kills": 2
+        },
+        {
+          "id": "ion",
+          "kills": 0
+        },
+        {
+          "id": "sable",
+          "kills": 1
+        },
+        {
+          "id": "tala",
+          "kills": 1
+        },
+        {
+          "id": "flint",
+          "kills": 1
+        }
+      ],
+      "checksum": "a665ab65"
+    },
+    {
+      "matchId": 2,
+      "winner": "cove",
+      "tick": 2748,
+      "time": 137.4,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 0
+        },
+        {
+          "id": "nyx",
+          "kills": 0
+        },
+        {
+          "id": "cove",
+          "kills": 5
+        },
+        {
+          "id": "rivet",
+          "kills": 0
+        },
+        {
+          "id": "lux",
+          "kills": 1
+        },
+        {
+          "id": "kestrel",
+          "kills": 0
+        },
+        {
+          "id": "mako",
+          "kills": 2
+        },
+        {
+          "id": "ember",
+          "kills": 1
+        },
+        {
+          "id": "ion",
+          "kills": 0
+        },
+        {
+          "id": "sable",
+          "kills": 1
+        },
+        {
+          "id": "tala",
+          "kills": 0
+        },
+        {
+          "id": "flint",
+          "kills": 1
+        }
+      ],
+      "checksum": "1b3374a9"
+    }
+  ],
+  "errors": [],
+  "verdict": "FAIL sustained motion and output freshness; no commercial-quality or deployment-hardware claim",
+  "limits": [
+    "Software ANGLE/SwiftShader, no physicalGPU",
+    "CPU test campaigns overlapped parts of this diagnostic recording; not an isolated capacity benchmark",
+    "Frame intervals measure actual callback delivery; encoded25fps video contains duplicated frames",
+    "Browser heap is coarse performance.memory reporting, not full browser/GPUresident memory",
+    "Source hashes at recording start identify earlier candidate, subsequent source repairs need newcaptures",
+    "First recorder did not preserve compiledmodule bytes; exact final-head replay is unverified"
+  ]
+}

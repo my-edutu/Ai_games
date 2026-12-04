@@ -1,0 +1,431 @@
+{
+  "status": "passed",
+  "sourceUnchanged": true,
+  "main": {
+    "matches": 24,
+    "steps": 76533,
+    "wallSeconds": 179.002321453,
+    "cpu": {
+      "user": 178785071,
+      "system": 1113870
+    },
+    "coverageGaps": 0,
+    "matchDurationSeconds": {
+      "min": 119.4,
+      "median": 153.4,
+      "mean": 151.23541666666668,
+      "max": 173.4
+    },
+    "draws": 0,
+    "eliminations": 264,
+    "combatEliminations": 264,
+    "wins": {
+      "cove": 4,
+      "ember": 3,
+      "flint": 0,
+      "ion": 0,
+      "kestrel": 1,
+      "lux": 3,
+      "mako": 3,
+      "nyx": 5,
+      "rivet": 0,
+      "sable": 0,
+      "sol": 0,
+      "tala": 5
+    },
+    "titles": [
+      {
+        "id": 1,
+        "champions": [
+          "cove"
+        ],
+        "leaders": [
+          {
+            "id": "cove",
+            "rank": 1,
+            "points": 20
+          },
+          {
+            "id": "tala",
+            "rank": 2,
+            "points": 19
+          },
+          {
+            "id": "mako",
+            "rank": 3,
+            "points": 15
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "champions": [
+          "tala"
+        ],
+        "leaders": [
+          {
+            "id": "tala",
+            "rank": 1,
+            "points": 22
+          },
+          {
+            "id": "nyx",
+            "rank": 2,
+            "points": 21
+          },
+          {
+            "id": "mako",
+            "rank": 3,
+            "points": 15
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "champions": [
+          "ember"
+        ],
+        "leaders": [
+          {
+            "id": "ember",
+            "rank": 1,
+            "points": 28
+          },
+          {
+            "id": "tala",
+            "rank": 2,
+            "points": 19
+          },
+          {
+            "id": "cove",
+            "rank": 3,
+            "points": 15
+          },
+          {
+            "id": "mako",
+            "rank": 3,
+            "points": 15
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "champions": [
+          "nyx"
+        ],
+        "leaders": [
+          {
+            "id": "nyx",
+            "rank": 1,
+            "points": 23
+          },
+          {
+            "id": "cove",
+            "rank": 2,
+            "points": 20
+          },
+          {
+            "id": "ember",
+            "rank": 2,
+            "points": 20
+          }
+        ]
+      }
+    ],
+    "season": {
+      "id": 1,
+      "championshipIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "standings": [
+        {
+          "id": "tala",
+          "name": "TALA NOVA",
+          "rank": 1,
+          "points": 78,
+          "placementPoints": 42,
+          "eliminations": 36,
+          "wins": 5,
+          "appearances": 24
+        },
+        {
+          "id": "cove",
+          "name": "COVE MARIN",
+          "rank": 2,
+          "points": 64,
+          "placementPoints": 33,
+          "eliminations": 31,
+          "wins": 4,
+          "appearances": 24
+        },
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 3,
+          "points": 63,
+          "placementPoints": 39,
+          "eliminations": 24,
+          "wins": 5,
+          "appearances": 24
+        },
+        {
+          "id": "ember",
+          "name": "EMBER ROOK",
+          "rank": 4,
+          "points": 55,
+          "placementPoints": 28,
+          "eliminations": 27,
+          "wins": 3,
+          "appearances": 24
+        },
+        {
+          "id": "mako",
+          "name": "MAKO FINCH",
+          "rank": 5,
+          "points": 51,
+          "placementPoints": 29,
+          "eliminations": 22,
+          "wins": 3,
+          "appearances": 24
+        },
+        {
+          "id": "lux",
+          "name": "LUX ARDEN",
+          "rank": 6,
+          "points": 38,
+          "placementPoints": 24,
+          "eliminations": 14,
+          "wins": 3,
+          "appearances": 24
+        },
+        {
+          "id": "kestrel",
+          "name": "KESTREL VOSS",
+          "rank": 7,
+          "points": 36,
+          "placementPoints": 9,
+          "eliminations": 27,
+          "wins": 1,
+          "appearances": 24
+        },
+        {
+          "id": "sable",
+          "name": "SABLE CROSS",
+          "rank": 8,
+          "points": 29,
+          "placementPoints": 5,
+          "eliminations": 24,
+          "wins": 0,
+          "appearances": 24
+        },
+        {
+          "id": "rivet",
+          "name": "RIVET KNOX",
+          "rank": 9,
+          "points": 27,
+          "placementPoints": 11,
+          "eliminations": 16,
+          "wins": 0,
+          "appearances": 24
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 9,
+          "points": 27,
+          "placementPoints": 8,
+          "eliminations": 19,
+          "wins": 0,
+          "appearances": 24
+        },
+        {
+          "id": "ion",
+          "name": "ION MERCER",
+          "rank": 11,
+          "points": 26,
+          "placementPoints": 11,
+          "eliminations": 15,
+          "wins": 0,
+          "appearances": 24
+        },
+        {
+          "id": "flint",
+          "name": "FLINT QUILL",
+          "rank": 12,
+          "points": 10,
+          "placementPoints": 1,
+          "eliminations": 9,
+          "wins": 0,
+          "appearances": 24
+        }
+      ],
+      "championIds": [
+        "tala"
+      ]
+    },
+    "restoreChecks": [
+      {
+        "fromMatchId": 6,
+        "continuationSteps": 260,
+        "fullLedgerComparisons": 14,
+        "pass": true
+      },
+      {
+        "fromMatchId": 24,
+        "continuationSteps": 260,
+        "fullLedgerComparisons": 14,
+        "pass": true
+      }
+    ],
+    "timings": {
+      "step": {
+        "count": 76533,
+        "totalMs": 13112.584122999979,
+        "meanMs": 0.17133242030235296,
+        "p50Ms": 0.037015,
+        "p95Ms": 0.802559,
+        "p99Ms": 1.688963,
+        "maxMs": 99.300119
+      },
+      "immutableSnapshot": {
+        "count": 76533,
+        "totalMs": 96153.94052299921,
+        "meanMs": 1.2563722906850536,
+        "p50Ms": 1.035449,
+        "p95Ms": 1.877517,
+        "p99Ms": 3.496654,
+        "maxMs": 222.007873
+      },
+      "competitionObserve": {
+        "count": 76533,
+        "totalMs": 67089.33790499983,
+        "meanMs": 0.8766066651640447,
+        "p50Ms": 0.702999,
+        "p95Ms": 1.334249,
+        "p99Ms": 2.585041,
+        "maxMs": 124.155197
+      }
+    },
+    "maxLedgerCheckpointBytes": 60276,
+    "maximumCollections": {
+      "careers": 12,
+      "rivalries": 65,
+      "recentMatches": 24,
+      "recentChampionships": 4,
+      "championshipRounds": 6,
+      "seasonChampionships": 4
+    },
+    "memory": {
+      "initial": {
+        "step": 0,
+        "rss": 47312896,
+        "heapTotal": 13946880,
+        "heapUsed": 8665816,
+        "external": 6541079,
+        "arrayBuffers": 2643817
+      },
+      "final": {
+        "rss": 237191168,
+        "heapTotal": 174641152,
+        "heapUsed": 89232912,
+        "external": 6391369,
+        "arrayBuffers": 2462595
+      },
+      "maxRSS": 237191168,
+      "maxSampledHeapUsed": 103813328
+    },
+    "livingStrategyTicks": {
+      "deploy": 17280,
+      "engage": 67816,
+      "reposition": 60384,
+      "reload": 76053,
+      "evade": 134512,
+      "rotate": 45692,
+      "scavenge": 28326,
+      "heal": 20161,
+      "track": 4808,
+      "hold": 9256,
+      "explore": 14850
+    }
+  },
+  "supplemental": [
+    {
+      "case": "population-2-a",
+      "seed": "independent-population-2-a-20261204",
+      "population": 2,
+      "winner": "nyx",
+      "seconds": 118,
+      "combatEliminations": 1,
+      "allEliminations": 1,
+      "coverageGaps": 0
+    },
+    {
+      "case": "population-2-b",
+      "seed": "independent-population-2-b-20261204",
+      "population": 2,
+      "winner": "nyx",
+      "seconds": 112.6,
+      "combatEliminations": 1,
+      "allEliminations": 1,
+      "coverageGaps": 0
+    },
+    {
+      "case": "population-6-a",
+      "seed": "independent-population-6-a-20261204",
+      "population": 6,
+      "winner": "rivet",
+      "seconds": 163,
+      "combatEliminations": 5,
+      "allEliminations": 5,
+      "coverageGaps": 0
+    },
+    {
+      "case": "population-6-b",
+      "seed": "independent-population-6-b-20261204",
+      "population": 6,
+      "winner": "cove",
+      "seconds": 160.4,
+      "combatEliminations": 5,
+      "allEliminations": 5,
+      "coverageGaps": 0
+    }
+  ],
+  "boundaryCheckpoints": [
+    {
+      "label": "match-6-final",
+      "file": "/workspace/scratch/772ac78fb88b/competition-campaign-r2/match-6-final.json",
+      "bytes": 59144,
+      "sha256": "b4cf3641fa843fc70b65fd84acbda8b25efa2939233ffd6755191bb72de35450",
+      "matchId": 6,
+      "tick": 3128,
+      "phase": "intermission",
+      "authorityChecksum": "e4c78e04",
+      "competitionChecksum": "95367eb0"
+    },
+    {
+      "label": "match-24-final",
+      "file": "/workspace/scratch/772ac78fb88b/competition-campaign-r2/match-24-final.json",
+      "bytes": 92520,
+      "sha256": "767aae84407c9c8761751cac653ce29633bc2749d448ee0babe06f7e243305b4",
+      "matchId": 24,
+      "tick": 2568,
+      "phase": "intermission",
+      "authorityChecksum": "2ba43a25",
+      "competitionChecksum": "00330736"
+    },
+    {
+      "label": "match-25-countdown",
+      "file": "/workspace/scratch/772ac78fb88b/competition-campaign-r2/match-25-countdown.json",
+      "bytes": 56626,
+      "sha256": "67461464857cc3b512740988101332f348033ec515a713a6d34342ffff95cc6b",
+      "matchId": 25,
+      "tick": 0,
+      "phase": "countdown",
+      "authorityChecksum": "069a4527",
+      "competitionChecksum": "cfed4cdf"
+    }
+  ]
+}

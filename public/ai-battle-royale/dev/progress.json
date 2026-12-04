@@ -1,104 +1,163 @@
 {
-  "updated": "2026-10-30T22:16:18+00:00",
-  "status": "ACTIVE GAUNTLET — character construction and rendering diagnosis",
-  "summary": "The fresh blind character review preferred the new original Ember in all supplied views and accepted basic static two-handed weapon contact. Sixteen matched real-render frames preserve the evidence. The absolute commercial bar still fails. The next pass is addressing heal/reload clarity and eliminated-body grounding; continuous software rendering remains inadequate.",
+  "updated": "2026-12-04T16:52:45.064793+00:00",
+  "status": "ACTIVE GAUNTLET — commercial quality not achieved",
+  "summary": "Actual before-and-after full-match recordings are preserved. The candidate adds stable individual policies, equipment interactions, competition history and durable paired recovery. Independent critics have required several repair rounds. The commercial visual bar and sustained spectator output remain below the required standard; fresh rendering on an isolated CI runner is pending.",
   "verified": [
-    "Published checkpoint: TypeScript build and all 25 focused authority/presentation tests passed. Follow-up source changes are under review.",
-    "Published checkpoint: all four browser checks passed for actual WebGL, read-only API, controls, authority, phone framing and progress page. These are frozen-frame/control checks, not continuous playback evidence.",
-    "Fresh independent engineering reviews accepted checkpoint, renderer/lifecycle and material-ownership repairs.",
-    "Actual high-tier gameplay, character and phone captures saved with match/tick metadata and zero page errors.",
-    "Latest independent visual gate confirmed selected characters are unobstructed and the phone panels do not collide in the supplied frames."
+    "Unchanged PR #57 baseline: 25 existing checks passed; two real-time outcomes were recorded before source changes. Tala then Cove won. The capture ended with a screenshot timeout; the complete footage survived.",
+    "Integrated r1: two real-time outcomes recorded at 1280×720. Ember won at 155.6 simulation seconds and Cove at 137.4. No page errors were recorded. This demonstrates match completion, not viewing quality.",
+    "Current source suite: 98 checks passed with zero failures. These include real authority and ledger recovery, process-death ownership, presentation lifecycle, locomotion invariants and evidence-export integrity.",
+    "Independent competition repair: 23 focused checks and seven external probes pass. A genuine 24-match default twelve-agent season plus four smaller-population matches completed with zero event gaps. Per-final paired recovery and independent event-derived accounting agreed.",
+    "Season 1: Tala 78 points, Cove 64, Nyx 63. All 24 matches had a surviving winner, with 264 competitor-credited eliminations. The accelerated 179-second campaign is not a rendered season or extended real-time soak.",
+    "Independent motion source retest accepted the recoil/hit impulse repair, including dropped intervals, duplicate-event suppression and unchanged no-event transforms. Actual rendered fluidity remains unverified.",
+    "No physical GPU is exposed in this workspace. New local Chromium launches fail before opening a page with a Unix-socket permission error. A separate CI rendering run is being prepared; target-device performance remains unverified.",
+    "Fresh independent authority retest: all six unchanged corruption probes reject. Eleven focused restore tests pass; genuine match 6, 24 and 25 states restore exactly, and match 24 plus 160 steps exactly reproduces the saved match 25 countdown."
   ],
   "gaps": [
-    "FAIL: character anatomy, hands/weapon contact, clothing construction, facial forms and material separation remain below the fixed commercial bar.",
-    "FAIL: environment still needs richer surface detail, foliage masses, varied scenery and deeper architectural finish.",
-    "FAIL: sustained software rendering remains poor; still-frame/control passes are not a frame-rate or motion-quality pass. No physical GPU is exposed in this environment.",
-    "Actual full-match motion, target-device performance and all-character/all-state visual inspection remain unverified.",
-    "Selected reference video asset endpoint unavailable; official Fortnite stills inspected directly. No blind commercial gameplay win established.",
-    "Durable host recovery, real broadcast integration and production soak/canary remain open.",
-    "ultracode unavailable; native builder/critic subagents performed the review loops."
+    "COMMERCIAL BAR FAILS: sparse planar environment, visibly primitive character construction and limited material/lighting depth remain below Apex, Fortnite and PUBG references.",
+    "SUSTAINED OUTPUT FAILS: integrated r1 delivered about 1.06 submitted frames/s in a diagnostic run, with a p95 callback interval of 4.79 seconds and a maximum of 34.69 seconds. Encoded 25 fps is not game rendering performance. CPU checks overlapped parts of the run, so it is not an isolated capacity benchmark.",
+    "Latest season, rivalry and roster changes need fresh rendered verification. New local browser processes are blocked before page load. CI evidence is pending.",
+    "Fair blind commercial full-match motion, sound quality, intended-hardware capacity and long-running broadcast endurance are unverified. Maximum sustainable competitor count has not been established.",
+    "Traversable elevation and interiors, jumping and climbing, physical projectiles, body collision, finite reserve ammunition, hearing and long-term learned policy improvement are not implemented. Longshot counterplay remains a balance concern.",
+    "Direct YouTube/Twitch publishing, external video-output watchdogs and distributed durable leadership are not implemented. Host health does not establish fresh video output."
   ],
   "captures": [
     {
+      "url": "/royale/dev/captures/20261204-integrated-r1-opening.png",
+      "caption": "Integrated r1 actual 1280×720 opening. Bundled fonts render. The focus card overlaps the final roster row; this candidate fails layout review."
+    },
+    {
+      "url": "/royale/dev/captures/20261204-integrated-r1-final.png",
+      "caption": "Integrated r1 actual match 2 outcome. Cove wins with 5 eliminations. Visible header incorrectly says match 3/6; this ordinal defect was subsequently repaired and separately retested."
+    },
+    {
       "url": "/royale/dev/captures/round-5-a-front.png",
-      "caption": "New Ember — independent blind critic preferred this coherent head, clothing and equipment construction. Commercial finish remains below bar."
+      "caption": "Historical PR57 checkpoint: Ember revision — independent blind critic preferred this coherent head, clothing and equipment construction. Commercial finish remains below bar."
     },
     {
       "url": "/royale/dev/captures/round-5-grip-a-grip.png",
-      "caption": "Matched opposite-side closeup — basic static two-hand weapon contact accepted; motion contact still unverified."
+      "caption": "Historical PR57 checkpoint: Matched opposite-side closeup — basic static two-hand weapon contact accepted; motion contact still unverified."
     },
     {
       "url": "/royale/dev/captures/round-5-b-front.png",
-      "caption": "Previous Ember at the identical authority snapshot, camera and lighting — retained blind comparison control."
+      "caption": "Historical PR57 checkpoint: Previous Ember at the identical authority snapshot, camera and lighting — retained blind comparison control."
     },
     {
       "url": "/royale/dev/captures/round-4-game.png",
-      "caption": "Current high-tier actual match — new architecture, coherent street layout and clear selected-contender framing."
+      "caption": "Historical PR57 checkpoint: high-tier actual match — new architecture, coherent street layout and clear selected-contender framing."
     },
     {
       "url": "/royale/dev/captures/round-4-character.png",
-      "caption": "Current original combatant — revised stock, grip, fore-end and stance. Commercial character fidelity still FAILS."
+      "caption": "Historical PR57 checkpoint: original combatant — revised stock, grip, fore-end and stance. Commercial character fidelity still FAILS."
     },
     {
       "url": "/royale/dev/captures/round-4-phone.png",
-      "caption": "Current phone frame — selected body/feet clear of HUD; storm and minimap no longer overlap."
+      "caption": "Historical PR57 checkpoint: phone frame — selected body/feet clear of HUD; storm and minimap no longer overlap."
     },
     {
       "url": "/royale/dev/captures/build-revised.png",
-      "caption": "Earlier revision — improved camera and ground, before distinct roof/facade/road pass."
+      "caption": "Historical PR57 checkpoint: Earlier revision — improved camera and ground, before distinct roof/facade/road pass."
     },
     {
       "url": "/royale/dev/captures/character-revised.png",
-      "caption": "Earlier character revision — improved anatomy; critic still rejected weapon/shoulder/grip coherence."
+      "caption": "Historical PR57 checkpoint: Earlier character revision — improved anatomy; critic still rejected weapon/shoulder/grip coherence."
     },
     {
       "url": "/royale/dev/captures/build-camera.png",
-      "caption": "Rejected camera revision — wall obscured the observed fighter."
+      "caption": "Historical PR57 checkpoint: Rejected camera revision — wall obscured the observed fighter."
     },
     {
       "url": "/royale/dev/captures/character-initial.png",
-      "caption": "Rejected initial character — disconnected block silhouette and unclear grip."
+      "caption": "Historical PR57 checkpoint: Rejected initial character — disconnected block silhouette and unclear grip."
     },
     {
       "url": "/royale/dev/captures/build-initial.png",
-      "caption": "Rejected first gameplay capture — empty ground and clipped fighters."
+      "caption": "Historical PR57 checkpoint: Rejected first gameplay capture — empty ground and clipped fighters."
     }
   ],
   "reviews": [
     {
-      "piece": "Matched original-character comparison",
+      "piece": "Independent authority restore repair, third review",
+      "verdict": "SCOPED ENGINEERING PASS",
+      "finding": "Original kill accounting, RNG continuation, chronology and lifecycle contradictions reject. A further review found incorrect retained elimination attribution; that repair now rejects both unchanged real-match mutations while preserving clipped event tails, ties, trades, mixed damage and terminal storm draws. This is state-integrity evidence, not a gameplay or visual pass."
+    },
+    {
+      "piece": "Independent competition campaign and repaired history review",
+      "verdict": "SCOPED ENGINEERING PASS; NEW PRESENTATION PENDING",
+      "finding": "All six reproduced history/ordinal defects were independently retested. Twenty-eight genuine matches completed, including a full 24-match season. Every primary-season result reconciled with events; saved match 6 and 24 continuations matched. Revised title, season and rivalry pixels still require inspection."
+    },
+    {
+      "piece": "Independent motion impulse repair retest",
+      "verdict": "SCOPED SOURCE PASS; RENDERED MOTION OPEN",
+      "finding": "The critic reproduced lost flash/recoil/hit feedback in the exact older file. Increasing new event ticks now respond once before decay, including slow intervals; duplicate and older ticks do not retrigger. Eight focused tests and additional pose comparisons passed. The unchanged stalled recording cannot prove fluidity."
+    },
+    {
+      "piece": "Fresh blind A/B motion review, December 4",
+      "verdict": "UI IMPROVEMENT; MOTION NOT VERIFIED; COMMERCIAL BAR FAILS",
+      "finding": "Before source reveal, the independent critic preferred A (integrated r1) over B (unchanged baseline) for readable combat and interface state. Repeated/stalled frames prevent a defensible gait or foot-contact winner. The official PUBG motion sample has stronger anatomy/equipment definition, but cropped feet and unmatched cameras prevent a controlled foot-placement comparison."
+    },
+    {
+      "piece": "Independent integrated recorded-view review",
+      "verdict": "FAIL: CONTINUOUS SPECTATOR VIEWING",
+      "finding": "All 44 eight-second samples plus a contiguous camera-cut sequence were inspected. Long scene/timer holds, HUD overlap, weak opponent framing and an incorrect intermission match ordinal were reproduced. Later source repairs do not retroactively improve this recording."
+    },
+    {
+      "piece": "Independent host and presentation repair review",
+      "verdict": "SCOPED ENGINEERING ACCEPTANCE",
+      "finding": "32 focused checks passed after independent reproduction and repair of ownership publication/reclaim failures, failed-listen leaks, duplicate shutdown, empty-league binding and delayed-font lifecycle races. This does not approve frame freshness or production broadcasting."
+    },
+    {
+      "piece": "December 4 independent baseline visual critique",
+      "verdict": "COMMERCIAL BAR NOT ACHIEVED",
+      "finding": "Fresh critic inspected neutral A/B pixel sheets, preferring official Fortnite environment finish and Apex character presentation. It explicitly rejected a controlled anatomical conclusion from unmatched camera scale; source recognition weakens blinding. Motion and complete-match entertainment remain unverified."
+    },
+    {
+      "piece": "Historical PR57 review: Matched original-character comparison",
       "verdict": "NEW CHARACTER WINS INTERNAL A/B; COMMERCIAL BAR FAILS",
       "finding": "Fresh critic inspected 16 matched real-render frames without source/version labels and preferred A (new Ember) throughout. Basic static two-hand attachment passes. Garment/anatomy/material finish, explicit heal/reload interactions and terminal-pose grounding remain gaps. Frozen-position running frames do not prove locomotion."
     },
     {
-      "piece": "Controlled continuous rendering baseline",
+      "piece": "Historical PR57 review: Controlled continuous rendering baseline",
       "verdict": "FAIL / DIAGNOSIS IN PROGRESS",
       "finding": "Unfrozen baseline: 8 frames/11.58 s; a repeat achieved 16/10.05 s, demonstrating large host variance. Lower resolution, conservative instance culling and normal GPU launch flags did not establish usable playback or a robust gain. Client snapshots can advance before actually rendered ticks; end-of-probe rendered lag remained 5.10–6.25 seconds in two controls. These experimental changes were not landed."
     },
     {
-      "piece": "Authority",
+      "piece": "Historical PR57 review: Authority",
       "verdict": "SCOPED ENGINEERING PASS",
       "finding": "Two independent critiques exposed checkpoint yaw, action/resource, lifecycle and strict-schema defects. Repairs and 11 authority regression checks pass."
     },
     {
-      "piece": "Presentation recovery",
+      "piece": "Historical PR57 review: Presentation recovery",
       "verdict": "SCOPED ENGINEERING PASS",
       "finding": "Independent review reproduced and verified repair of render freezes, context-loss status, late fetch/JSON races, BFCache restoration, restart cursors and an early-recovery deadlock."
     },
     {
-      "piece": "Software graphics materials",
+      "piece": "Historical PR57 review: Software graphics materials",
       "verdict": "SCOPED ENGINEERING PASS / PERFORMANCE OPEN",
       "finding": "Independent review accepted material sharing, animation, restoration and disposal. Actual continuous software rendering remains too slow."
     },
     {
-      "piece": "Blind internal version comparison",
+      "piece": "Historical PR57 review: Blind internal version comparison",
       "verdict": "REVISED VERSIONS PREFERRED",
       "finding": "Fresh critics picked the revised world and character captures with version labels concealed. This comparison did not beat the commercial references and was not a controlled gameplay A/B."
     },
     {
-      "piece": "Current integrated visual gate",
+      "piece": "Historical PR57 review: integrated visual gate",
       "verdict": "FULL BAR FAILS",
       "finding": "Selected-character readability and phone panel placement pass in the latest stills. Character construction and environment finish remain substantially below the reference; motion and completeness require further evidence."
+    }
+  ],
+  "recordings": [
+    {
+      "url": "/royale/dev/captures/20261204-baseline-matches.mp4",
+      "poster": "/royale/dev/captures/20261204-baseline-opening.png",
+      "caption": "Unchanged baseline, 290.64 seconds, 1280×720. Tala wins match 1; Cove wins match 2. Software rendering stalls and missing text are actual defects. The capture ended with a screenshot timeout; no audio was captured. Encoded video frame rate is not game rendering performance.",
+      "type": "video/mp4"
+    },
+    {
+      "url": "/royale/dev/captures/20261204-integrated-r1-matches.mp4",
+      "poster": "/royale/dev/captures/20261204-integrated-r1-opening.png",
+      "caption": "Integrated r1: complete real-time session with Ember then Cove winning. Severe actual output stalls retained, including the delayed first victory presentation. No audio. Current source contains subsequent critic-requested repairs; see source hashes and limitations.",
+      "type": "video/mp4"
     }
   ]
 }

@@ -1,0 +1,30 @@
+## Focused restore tests
+
+✔ independent A1: restore rejects population-incompatible and unearned elimination totals (13.355655ms)
+✔ independent A2: every checkpoint retains mandatory generation and evidenced combat streams (41.787663ms)
+✔ independent A3: event timestamps and lifecycle declarations agree with the saved match (5.91248ms)
+✔ independent A4: later firing cannot justify credit without a hit in the complete death tick (2.841248ms)
+✔ independent A4: storm credit requires storm exposure at the fixed death position (3.290633ms)
+✔ complete retained damage evidence rejects credit to a smaller same-tick contributor (2.111618ms)
+✔ retained causes preserve equal contributions and both lawful mixed storm/bullet outcomes (7.08897ms)
+✔ terminal storm retains priority over a simultaneous shot even at the safe center (5.669655ms)
+✔ a clipped first death tick may legitimately omit the credited shot (209.52002ms)
+✔ genuine initial, first-shot, terminal and rollover states retain exact continuation (436.019601ms)
+✔ retained elimination evidence accounts for trades, storm deaths and bounded event tails (281.31828ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1165.004257
+
+
+## Saved campaign checkpoints
+
+{"name":"match-6-final","checkpointChecksum":"5455c1e6","exactCheckpoint":true,"exactPublicSnapshot":true}
+{"name":"match-24-final","checkpointChecksum":"def7c00c","exactCheckpoint":true,"exactPublicSnapshot":true}
+{"name":"match-25-countdown","checkpointChecksum":"f9bdcff4","exactCheckpoint":true,"exactPublicSnapshot":true}
+{"continuation":"match-24-final plus 160 steps equals saved match-25-countdown","exact":true}
+

@@ -1,0 +1,21 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+test('an unchanged progress response does not stop later updates or recording display',async()=>{
+  const elements=new Map(),timers=[];
+  const element=tag=>({tag,textContent:'',children:[],append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},setAttribute(k,v){this[k]=v;}});
+  const document={getElementById(id){if(!elements.has(id))elements.set(id,element('div'));return elements.get(id);},createElement:element};
+  const base={updated:'a',status:'one',summary:'initial',verified:[],gaps:[],captures:[],reviews:[]};
+  const responses=[base,base,{...base,updated:'b',status:'two',recordings:[{url:'/royale/dev/captures/actual-match.mp4',caption:'Actual match',type:'video/mp4'}]}];
+  let reads=0;
+  const context=vm.createContext({document,fetch:async()=>({ok:true,json:async()=>responses[Math.min(reads++,2)]}),setTimeout:fn=>timers.push(fn)});
+  vm.runInContext(fs.readFileSync('public/ai-battle-royale/dev/progress.js','utf8'),context);
+  const settle=()=>new Promise(resolve=>setImmediate(resolve));await settle();
+  assert.equal(timers.length,1);await timers.shift()();await settle();
+  assert.equal(timers.length,1,'unchanged response must schedule another refresh');await timers.shift()();await settle();
+  assert.equal(elements.get('status').textContent,'two');
+  const recording=elements.get('recordings').children[0].children[0];
+  assert.equal(recording.tag,'video');assert.equal(recording.src,'/royale/dev/captures/actual-match.mp4');assert.equal(recording.controls,true);
+});

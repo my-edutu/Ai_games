@@ -1,0 +1,74 @@
+name: AI Battle Royale verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'games/ai-battle-royale/**'
+      - 'public/ai-battle-royale/**'
+      - 'scripts/*battle-royale*'
+      - 'scripts/lib/royale-durability.cjs'
+      - 'tests/battle-royale/**'
+      - 'tests/browser/battle-royale-stream.spec.cjs'
+      - 'playwright.royale.config.cjs'
+      - '.github/workflows/battle-royale.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'packages/seeded-rng/**'
+      - 'packages/replay/**'
+  push:
+    branches: ['feat/battle-royale-gauntlet-20261204']
+    paths:
+      - 'games/ai-battle-royale/src/**'
+      - 'public/ai-battle-royale/**'
+      - '!public/ai-battle-royale/dev/**'
+      - 'scripts/*battle-royale*'
+      - 'scripts/lib/royale-durability.cjs'
+      - 'tests/battle-royale/**'
+      - 'tests/browser/battle-royale-stream.spec.cjs'
+      - 'playwright.royale.config.cjs'
+      - '.github/workflows/battle-royale.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'packages/seeded-rng/**'
+      - 'packages/replay/**'
+permissions:
+  contents: read
+jobs:
+  royale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:royale
+      - run: npx playwright install --with-deps chromium
+        id: browser-install
+      - run: npm run test:royale:browser
+      - name: Record two actual autonomous matches
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' && github.event_name == 'push' }}
+        timeout-minutes: 12
+        run: node scripts/record-battle-royale-session.cjs --out=artifacts/royale-session --matches=2 --max-seconds=600
+      - name: Capture genuine championship and season boundaries
+        if: ${{ !cancelled() && steps.browser-install.outcome == 'success' && github.event_name == 'push' }}
+        timeout-minutes: 7
+        run: node scripts/capture-battle-royale-checkpoints.cjs --out=artifacts/royale-checkpoints
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && github.event_name == 'push' }}
+        with:
+          name: battle-royale-rendered-evidence
+          path: artifacts/royale-*
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: battle-royale-browser-failure
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 14

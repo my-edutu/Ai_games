@@ -1,0 +1,4833 @@
+{
+  "baseCommit": "490dc0e8f58183c3008ac5023c45783bb12e7422",
+  "sourceHashes": {
+    "public/ai-battle-royale/app.js": "e6a14c9b3ec7ed70d0e67b5637211152fef35097dfa3f5c226f6d26a301241b1",
+    "public/ai-battle-royale/broadcast.js": "b297e56731c43fc93b30d9da0b4131f2c99b56d06c7ac267d0e74beb24a01d31",
+    "public/ai-battle-royale/characters.js": "2d061fbfe937715d13a7435c2634704567e2af346644af6c8fe34d3f54747f3e",
+    "public/ai-battle-royale/world.js": "0be525807be427078e8e189b198a4d35cbae0cc0a5ed34e0fc06d3d0ac1f4ce2",
+    "public/ai-battle-royale/index.html": "07c9258ae0be9c1b456505d88845b5792169ec8105a12e7155f2d8490e5014cc",
+    "public/ai-battle-royale/styles.css": "bf5d1472d087b654dedb0cac7eab818926e09f86b7da6735937a646102ac6bcf",
+    "games/ai-battle-royale/src/runtime.ts": "0fde3a8ddf07b9ba8f78221fab8d26c0635c6f5002e1eb289ce653d7260144fc",
+    "games/ai-battle-royale/src/policy.ts": "f7ef68e3bab9d29895814bf37d43f99e109da796f6666515508906ccb679c43b",
+    "games/ai-battle-royale/src/competition.ts": "160d69329d637cc6707ed41ff1ffaff6690676c87101b7f8a412902d9330fcab"
+  },
+  "seed": "last-light-outpost-06",
+  "agents": 12,
+  "quality": "auto",
+  "startedAt": "2026-12-04T16:09:19.155Z",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "method": "Actual WebGL presentation and real-time 20Hz authority. Authority held at tick zero only until first rendered frame. One continuous browser video; no clock acceleration. Software-renderer evidence is not deployment-GPU capacity.",
+  "results": [
+    {
+      "matchId": 1,
+      "winner": "ember",
+      "tick": 3112,
+      "time": 155.6,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 0
+        },
+        {
+          "id": "nyx",
+          "kills": 0
+        },
+        {
+          "id": "cove",
+          "kills": 2
+        },
+        {
+          "id": "rivet",
+          "kills": 2
+        },
+        {
+          "id": "lux",
+          "kills": 0
+        },
+        {
+          "id": "kestrel",
+          "kills": 0
+        },
+        {
+          "id": "mako",
+          "kills": 2
+        },
+        {
+          "id": "ember",
+          "kills": 2
+        },
+        {
+          "id": "ion",
+          "kills": 0
+        },
+        {
+          "id": "sable",
+          "kills": 1
+        },
+        {
+          "id": "tala",
+          "kills": 1
+        },
+        {
+          "id": "flint",
+          "kills": 1
+        }
+      ],
+      "checksum": "a665ab65"
+    },
+    {
+      "matchId": 2,
+      "winner": "cove",
+      "tick": 2748,
+      "time": 137.4,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 0
+        },
+        {
+          "id": "nyx",
+          "kills": 0
+        },
+        {
+          "id": "cove",
+          "kills": 5
+        },
+        {
+          "id": "rivet",
+          "kills": 0
+        },
+        {
+          "id": "lux",
+          "kills": 1
+        },
+        {
+          "id": "kestrel",
+          "kills": 0
+        },
+        {
+          "id": "mako",
+          "kills": 2
+        },
+        {
+          "id": "ember",
+          "kills": 1
+        },
+        {
+          "id": "ion",
+          "kills": 0
+        },
+        {
+          "id": "sable",
+          "kills": 1
+        },
+        {
+          "id": "tala",
+          "kills": 0
+        },
+        {
+          "id": "flint",
+          "kills": 1
+        }
+      ],
+      "checksum": "1b3374a9"
+    }
+  ],
+  "samples": [
+    {
+      "wallTime": 1796400565740,
+      "browserMs": 6455.600000000093,
+      "intervals": [
+        42.40000000037253,
+        819.0999999996275,
+        434.8000000002794,
+        13.399999999906868,
+        58.39999999990687,
+        4637.100000000093
+      ],
+      "metrics": {
+        "frames": 7,
+        "renderedMatch": 1,
+        "renderedTick": 0,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 7.899999999906868,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 486,
+        "triangles": 397372,
+        "geometries": 408,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 0,
+      "phase": "countdown",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "Awaiting deployment",
+      "camera": {
+        "position": [
+          7,
+          83.7,
+          24
+        ],
+        "rotation": [
+          -1.3704157011844416,
+          0,
+          0,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400567769,
+      "browserMs": 8484.5,
+      "intervals": [
+        10.600000000093132,
+        8.299999999813735,
+        11.600000000093132,
+        16.799999999813735,
+        158.20000000018626,
+        44.89999999990687,
+        187.39999999990687,
+        1335.5,
+        12.700000000186265,
+        11.100000000093132,
+        20.600000000093132,
+        16.199999999720603,
+        15.899999999906868,
+        180.70000000018626
+      ],
+      "metrics": {
+        "frames": 21,
+        "renderedMatch": 1,
+        "renderedTick": 4,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 6.5,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 486,
+        "triangles": 397372,
+        "geometries": 408,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 4,
+      "phase": "countdown",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "Awaiting deployment",
+      "camera": {
+        "position": [
+          7,
+          83.7,
+          24
+        ],
+        "rotation": [
+          -1.3704157011844416,
+          0,
+          0,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400569975,
+      "browserMs": 10690.600000000093,
+      "intervals": [
+        203.29999999981374,
+        201.20000000018626,
+        211.89999999990687,
+        1584.6000000000931
+      ],
+      "metrics": {
+        "frames": 25,
+        "renderedMatch": 1,
+        "renderedTick": 21,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11.600000000093132,
+        "buildMs": 790.1000000000931,
+        "fps": 7,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 486,
+        "triangles": 397372,
+        "geometries": 408,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 21,
+      "phase": "countdown",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "Awaiting deployment",
+      "camera": {
+        "position": [
+          7,
+          83.7,
+          24
+        ],
+        "rotation": [
+          -1.3704157011844416,
+          0,
+          0,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400572598,
+      "browserMs": 13313.299999999814,
+      "intervals": [
+        13.799999999813735,
+        11.300000000279397,
+        11.5,
+        14.100000000093132,
+        240.79999999981374,
+        66.20000000018626,
+        2264.5999999996275
+      ],
+      "metrics": {
+        "frames": 32,
+        "renderedMatch": 1,
+        "renderedTick": 60,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 12,
+        "buildMs": 790.1000000000931,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 156,
+        "triangles": 240726,
+        "geometries": 409,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 60,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -20.600223100910306,
+          35.722049584912476,
+          1.857460095144841
+        ],
+        "rotation": [
+          -1.633735500681745,
+          -0.02800431621913934,
+          -2.7234916305901615,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400574749,
+      "browserMs": 15465.299999999814,
+      "intervals": [
+        19.200000000186265,
+        10.299999999813735,
+        52.3000000002794,
+        13.199999999720603,
+        223.3000000002794,
+        1054.6000000000931,
+        25.399999999906868,
+        13.699999999720603,
+        14.700000000186265,
+        204.20000000018626,
+        13.399999999906868
+      ],
+      "metrics": {
+        "frames": 43,
+        "renderedMatch": 1,
+        "renderedTick": 129,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 519.5,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 456,
+        "triangles": 383184,
+        "geometries": 429,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 129,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "EMBER ROOK",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          43.77296986542973,
+          7.8,
+          -32.252722806285405
+        ],
+        "rotation": [
+          -2.805397605612384,
+          0.8451498795449225,
+          2.885893187858981,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400576955,
+      "browserMs": 17671,
+      "intervals": [
+        521.3999999999069,
+        10.899999999906868,
+        678.7000000001863,
+        8.699999999720603,
+        118.5,
+        445.3000000002794,
+        15.399999999906868
+      ],
+      "metrics": {
+        "frames": 50,
+        "renderedMatch": 1,
+        "renderedTick": 165,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 926.1000000000931,
+        "buildMs": 790.1000000000931,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 416,
+        "triangles": 354224,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 165,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "EMBER ROOK",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          42.065402031151294,
+          7.8,
+          -31.277580727491866
+        ],
+        "rotation": [
+          -2.7290050229239617,
+          0.9145852809230245,
+          2.8077690122079106,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400580701,
+      "browserMs": 21416.299999999814,
+      "intervals": [
+        936.1000000000931,
+        14,
+        44.6999999997206,
+        659.9000000003725,
+        11.699999999720603,
+        133.3000000002794,
+        2861.6999999997206
+      ],
+      "metrics": {
+        "frames": 57,
+        "renderedMatch": 1,
+        "renderedTick": 207,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 10.399999999906868,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 348,
+        "triangles": 323792,
+        "geometries": 423,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 207,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "EMBER ROOK",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          37.73086284377533,
+          7.8,
+          -39.27675678033515
+        ],
+        "rotation": [
+          -2.8276871820379568,
+          0.6270847382569252,
+          2.953354051741589,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400583020,
+      "browserMs": 23735.799999999814,
+      "intervals": [
+        15.5,
+        8.600000000093132,
+        28.299999999813735,
+        20.700000000186265,
+        2241
+      ],
+      "metrics": {
+        "frames": 62,
+        "renderedMatch": 1,
+        "renderedTick": 260,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 15.700000000186265,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 429,
+        "triangles": 373356,
+        "geometries": 423,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 260,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          50.17811048743184,
+          7.8,
+          -28.718478961135812
+        ],
+        "rotation": [
+          -2.687264153139143,
+          0.9797020905694149,
+          2.756321409006088,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400587954,
+      "browserMs": 28670.100000000093,
+      "intervals": [
+        25.5,
+        16.200000000186265,
+        21.799999999813735,
+        16.5,
+        624.5,
+        12.5,
+        149.60000000009313,
+        4069.5
+      ],
+      "metrics": {
+        "frames": 70,
+        "renderedMatch": 1,
+        "renderedTick": 321,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 13.899999999906868,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 413,
+        "triangles": 367270,
+        "geometries": 428,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 321,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "LUX ARDEN",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -57.433126929209976,
+          7.8,
+          -8.60326601493928
+        ],
+        "rotation": [
+          -1.90103985381319,
+          -1.3540644563045234,
+          -1.9083694670947542,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400591261,
+      "browserMs": 31976.600000000093,
+      "intervals": [
+        19.799999999813735,
+        7.300000000279397,
+        13.199999999720603,
+        14.399999999906868,
+        45.3000000002794,
+        3212.100000000093
+      ],
+      "metrics": {
+        "frames": 76,
+        "renderedMatch": 1,
+        "renderedTick": 397,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 8.299999999813735,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 287,
+        "triangles": 307550,
+        "geometries": 429,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 397,
+      "phase": "running",
+      "remaining": 11,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -43.52714093314606,
+          7.8,
+          11.169045357072008
+        ],
+        "rotation": [
+          -0.42872283062593053,
+          -0.8193541542380689,
+          -0.32233949673477574,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400593596,
+      "browserMs": 34311.39999999991,
+      "intervals": [
+        12.899999999906868,
+        16.100000000093132,
+        37.5,
+        2241
+      ],
+      "metrics": {
+        "frames": 80,
+        "renderedMatch": 1,
+        "renderedTick": 461,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 35.5,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 394,
+        "triangles": 351064,
+        "geometries": 428,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 461,
+      "phase": "running",
+      "remaining": 11,
+      "heap": 50400000,
+      "focus": "NYX VALE",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -42.639042612456024,
+          7.8,
+          52.06752635115024
+        ],
+        "rotation": [
+          -0.3319944216141447,
+          -0.8527103181522575,
+          -0.25401514544650183,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400596943,
+      "browserMs": 37658.5,
+      "intervals": [
+        52.09999999962747,
+        24.40000000037253,
+        9.399999999906868,
+        15.299999999813735,
+        949.2000000001863,
+        5.7999999998137355,
+        2299.899999999907
+      ],
+      "metrics": {
+        "frames": 87,
+        "renderedMatch": 1,
+        "renderedTick": 519,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 26.600000000093132,
+        "buildMs": 790.1000000000931,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 392,
+        "triangles": 358210,
+        "geometries": 429,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 519,
+      "phase": "running",
+      "remaining": 11,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -16.37247651839494,
+          7.8,
+          59.86154016792405
+        ],
+        "rotation": [
+          -0.23914651827444985,
+          -0.08699894712238099,
+          -0.021181497478349486,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400601275,
+      "browserMs": 41990.89999999991,
+      "intervals": [
+        32.90000000037253,
+        16,
+        17.699999999720603,
+        393.20000000018626,
+        9,
+        109.5,
+        1258.6000000000931,
+        13.899999999906868,
+        2492.100000000093
+      ],
+      "metrics": {
+        "frames": 96,
+        "renderedMatch": 1,
+        "renderedTick": 596,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 16.199999999720603,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 270,
+        "triangles": 285000,
+        "geometries": 429,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 596,
+      "phase": "running",
+      "remaining": 11,
+      "heap": 50400000,
+      "focus": "KESTREL VOSS",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -45.44962158024622,
+          7.8,
+          11.189157420600452
+        ],
+        "rotation": [
+          -0.7391366467118514,
+          -1.2960957321266466,
+          -0.7201492365104563,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400603966,
+      "browserMs": 44681.5,
+      "intervals": [
+        19.09999999962747,
+        17.200000000186265,
+        16.100000000093132,
+        38.1999999997206,
+        2610.4000000003725
+      ],
+      "metrics": {
+        "frames": 101,
+        "renderedMatch": 1,
+        "renderedTick": 649,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.699999999720603,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 195,
+        "triangles": 260500,
+        "geometries": 433,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 649,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -6.972378940437338,
+          7.8,
+          18.33014423983808
+        ],
+        "rotation": [
+          -0.22049756194859413,
+          0.07216106006676183,
+          0.01615887863050694,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400606706,
+      "browserMs": 47421.89999999991,
+      "intervals": [
+        7.5,
+        31,
+        14.599999999627471,
+        25,
+        810.3000000002794,
+        16.699999999720603,
+        1829.5
+      ],
+      "metrics": {
+        "frames": 108,
+        "renderedMatch": 1,
+        "renderedTick": 716,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11.5,
+        "buildMs": 790.1000000000931,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 437,
+        "triangles": 383136,
+        "geometries": 434,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 716,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -32.03545388880501,
+          7.8,
+          68.73002426528679
+        ],
+        "rotation": [
+          -0.24179339972645722,
+          -0.42496975183915436,
+          -0.10133082036551527,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400609248,
+      "browserMs": 49964.10000000009,
+      "intervals": [
+        16.5,
+        144.10000000009313,
+        2383.399999999907
+      ],
+      "metrics": {
+        "frames": 111,
+        "renderedMatch": 1,
+        "renderedTick": 754,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 9.5,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 346,
+        "triangles": 336296,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 754,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -37.287989192700614,
+          7.8,
+          63.32977991642921
+        ],
+        "rotation": [
+          -0.33885109328732393,
+          -0.8385243348175467,
+          -0.256332319576159,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400612274,
+      "browserMs": 52989.700000000186,
+      "intervals": [
+        21.300000000279397,
+        19.299999999813735,
+        27.700000000186265,
+        875.2999999998137,
+        14.600000000093132
+      ],
+      "metrics": {
+        "frames": 116,
+        "renderedMatch": 1,
+        "renderedTick": 814,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 2077.2000000001863,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 311,
+        "triangles": 315508,
+        "geometries": 444,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 814,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          0.47223852874524697,
+          7.8,
+          -35.4050174934983
+        ],
+        "rotation": [
+          -2.900262817988526,
+          -0.1992864836451644,
+          -3.0929054730990435,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400615625,
+      "browserMs": 56340.39999999991,
+      "intervals": [
+        2079,
+        18.399999999906868,
+        3319.399999999907
+      ],
+      "metrics": {
+        "frames": 119,
+        "renderedMatch": 1,
+        "renderedTick": 859,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11,
+        "buildMs": 790.1000000000931,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 359,
+        "triangles": 342246,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 859,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "NYX VALE",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -51.980400434801126,
+          7.8,
+          26.62018531434113
+        ],
+        "rotation": [
+          -0.4559275042626683,
+          -1.0524391403974878,
+          -0.4026892313605961,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400619403,
+      "browserMs": 60118.39999999991,
+      "intervals": [
+        36,
+        25.300000000279397,
+        9.899999999906868,
+        23.399999999906868,
+        3689.8000000002794
+      ],
+      "metrics": {
+        "frames": 124,
+        "renderedMatch": 1,
+        "renderedTick": 921,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 4.599999999627471,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 339,
+        "triangles": 339282,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 921,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "NYX VALE",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -51.86690523358403,
+          7.8,
+          22.858301297272874
+        ],
+        "rotation": [
+          -1.1944042100009904,
+          -1.3385815463187605,
+          -1.1850112179655485,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400621831,
+      "browserMs": 62547.200000000186,
+      "intervals": [
+        24.899999999906868,
+        23.399999999906868,
+        15.299999999813735,
+        717.2000000001863,
+        14.799999999813735,
+        1624.5
+      ],
+      "metrics": {
+        "frames": 130,
+        "renderedMatch": 1,
+        "renderedTick": 1007,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 13.200000000186265,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 215,
+        "triangles": 269836,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1007,
+      "phase": "running",
+      "remaining": 8,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -28.729873924856243,
+          7.8,
+          -14.003283056622136
+        ],
+        "rotation": [
+          -2.617855704693425,
+          -1.1191168826248756,
+          -2.662375157881118,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400625616,
+      "browserMs": 66332.20000000019,
+      "intervals": [
+        37.700000000186265,
+        11.100000000093132,
+        295.6999999997206,
+        20.100000000093132,
+        1050.8999999999069,
+        15.100000000093132,
+        19.5,
+        228.5,
+        14.600000000093132,
+        215.39999999990687,
+        1870.6000000000931
+      ],
+      "metrics": {
+        "frames": 141,
+        "renderedMatch": 1,
+        "renderedTick": 1076,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 19.200000000186265,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 347,
+        "triangles": 339594,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1076,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          47.77097101520526,
+          7.8,
+          35.921994504270984
+        ],
+        "rotation": [
+          -0.34962263836399954,
+          0.8803589089365383,
+          0.27402422930995896,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400629118,
+      "browserMs": 69834.1000000001,
+      "intervals": [
+        26.299999999813735,
+        9.700000000186265,
+        31.5,
+        1571,
+        10.700000000186265,
+        13.5,
+        29,
+        61.39999999990687,
+        1763.2999999998137
+      ],
+      "metrics": {
+        "frames": 150,
+        "renderedMatch": 1,
+        "renderedTick": 1146,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 4.5,
+        "buildMs": 790.1000000000931,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 395,
+        "triangles": 368314,
+        "geometries": 441,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1146,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "TALA NOVA",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          2.5466277882396677,
+          7.8,
+          65.909520587048
+        ],
+        "rotation": [
+          -0.20572025866005056,
+          0.19301966693162934,
+          0.04000686770040807,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400632226,
+      "browserMs": 72941.70000000019,
+      "intervals": [
+        11.600000000093132,
+        18,
+        529.2999999998137,
+        9.5,
+        1095.4000000003725,
+        11.799999999813735,
+        10.5,
+        11.5,
+        1403
+      ],
+      "metrics": {
+        "frames": 159,
+        "renderedMatch": 1,
+        "renderedTick": 1215,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11.600000000093132,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 330,
+        "triangles": 336822,
+        "geometries": 441,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1215,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -9.928983561008272,
+          7.8,
+          61.097926000763486
+        ],
+        "rotation": [
+          -0.24408033411087415,
+          -0.4788437019854305,
+          -0.11424893118800757,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400634243,
+      "browserMs": 74958.6000000001,
+      "intervals": [
+        19.899999999906868,
+        25.100000000093132,
+        19.600000000093132,
+        1960.8999999999069
+      ],
+      "metrics": {
+        "frames": 163,
+        "renderedMatch": 1,
+        "renderedTick": 1242,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.1000000000931323,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 236,
+        "triangles": 298578,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1242,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -20.133569452912443,
+          7.8,
+          52.56882114406478
+        ],
+        "rotation": [
+          -0.42734989808907375,
+          -1.0675166087583772,
+          -0.37959926706272085,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400638825,
+      "browserMs": 79540.5,
+      "intervals": [
+        7.2000000001862645,
+        14.5,
+        15.099999999627471,
+        677.2000000001863,
+        12.600000000093132,
+        3845.6999999997206
+      ],
+      "metrics": {
+        "frames": 169,
+        "renderedMatch": 1,
+        "renderedTick": 1295,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 12.600000000093132,
+        "buildMs": 790.1000000000931,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 231,
+        "triangles": 299594,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1295,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -17.833424216176997,
+          7.8,
+          -6.764114380419357
+        ],
+        "rotation": [
+          -2.7636297557627474,
+          -0.9381883403542484,
+          -2.8316917594232494,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400643264,
+      "browserMs": 83979.79999999981,
+      "intervals": [
+        30.5,
+        19.800000000279397,
+        8,
+        4381.199999999721
+      ],
+      "metrics": {
+        "frames": 173,
+        "renderedMatch": 1,
+        "renderedTick": 1370,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 12.400000000372529,
+        "buildMs": 790.1000000000931,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 349,
+        "triangles": 353328,
+        "geometries": 444,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1370,
+      "phase": "running",
+      "remaining": 6,
+      "heap": 50400000,
+      "focus": "TALA NOVA",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -5.415612131256921,
+          7.8,
+          61.19872595258602
+        ],
+        "rotation": [
+          -0.2207460609228446,
+          -0.08613129109388583,
+          -0.01930182682445925,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400649192,
+      "browserMs": 89907.8999999999,
+      "intervals": [
+        20.90000000037253,
+        10.599999999627471,
+        187.20000000018626,
+        5695.700000000186
+      ],
+      "metrics": {
+        "frames": 177,
+        "renderedMatch": 1,
+        "renderedTick": 1453,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 26.09999999962747,
+        "buildMs": 790.1000000000931,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 233,
+        "triangles": 291114,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1453,
+      "phase": "running",
+      "remaining": 6,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          16.68470421981869,
+          7.8,
+          35.81181490259936
+        ],
+        "rotation": [
+          -0.23748958814846652,
+          0.37835931059716976,
+          0.08917802227148662,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400651495,
+      "browserMs": 92210.8999999999,
+      "intervals": [
+        37.299999999813735,
+        116.89999999990687
+      ],
+      "metrics": {
+        "frames": 179,
+        "renderedMatch": 1,
+        "renderedTick": 1556,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 2175,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 280,
+        "triangles": 320970,
+        "geometries": 444,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1556,
+      "phase": "running",
+      "remaining": 6,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          26.883863621555495,
+          7.8,
+          8.587398930722834
+        ],
+        "rotation": [
+          -0.9160366589261781,
+          1.2921836380285396,
+          0.8969491611743521,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400657405,
+      "browserMs": 98120.8999999999,
+      "intervals": [
+        2178.5,
+        5889.100000000093
+      ],
+      "metrics": {
+        "frames": 181,
+        "renderedMatch": 1,
+        "renderedTick": 1608,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 17.399999999906868,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 308,
+        "triangles": 351012,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1608,
+      "phase": "running",
+      "remaining": 6,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          23.836913672599195,
+          7.8,
+          6.035217872117143
+        ],
+        "rotation": [
+          -2.510279599858549,
+          1.1850502213491023,
+          2.5461939958211346,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400661035,
+      "browserMs": 101750.5,
+      "intervals": [
+        19.5,
+        35.299999999813735,
+        49.10000000009313
+      ],
+      "metrics": {
+        "frames": 184,
+        "renderedMatch": 1,
+        "renderedTick": 1706,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3543,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 235,
+        "triangles": 303930,
+        "geometries": 445,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1706,
+      "phase": "running",
+      "remaining": 5,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          41.385079308584054,
+          7.8,
+          -16.924272953109046
+        ],
+        "rotation": [
+          -2.9158026352085686,
+          0.22674375937714356,
+          3.08999902624215,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400663516,
+      "browserMs": 104231.79999999981,
+      "intervals": [
+        3551.2000000001863,
+        18.399999999906868,
+        2422.5
+      ],
+      "metrics": {
+        "frames": 187,
+        "renderedMatch": 1,
+        "renderedTick": 1780,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 32.200000000186265,
+        "buildMs": 790.1000000000931,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 256,
+        "triangles": 311000,
+        "geometries": 447,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1780,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          38.912846458016986,
+          7.8,
+          -16.71178539031834
+        ],
+        "rotation": [
+          -2.909536895991903,
+          0.31952796269888495,
+          3.067498311166814,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400666743,
+      "browserMs": 107458.8999999999,
+      "intervals": [
+        34.5,
+        70.20000000018626,
+        456.6999999997206,
+        23.700000000186265,
+        2650.100000000093
+      ],
+      "metrics": {
+        "frames": 192,
+        "renderedMatch": 1,
+        "renderedTick": 1837,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 24,
+        "buildMs": 790.1000000000931,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 297,
+        "triangles": 330296,
+        "geometries": 445,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1837,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          5.898975186901957,
+          7.8,
+          53.16993001182953
+        ],
+        "rotation": [
+          -0.22122012532165503,
+          0.10782221934837695,
+          0.02419763310228158,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400677271,
+      "browserMs": 117986.8999999999,
+      "intervals": [
+        39.799999999813735,
+        29.200000000186265,
+        26.799999999813735
+      ],
+      "metrics": {
+        "frames": 195,
+        "renderedMatch": 1,
+        "renderedTick": 1883,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 10456.299999999814,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 298,
+        "triangles": 325572,
+        "geometries": 447,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1883,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          5.766938043256499,
+          7.8,
+          53.189400649376175
+        ],
+        "rotation": [
+          -0.22104201013033428,
+          0.10011369372985546,
+          0.02245559133562352,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400703877,
+      "browserMs": 144592.8999999999,
+      "intervals": [
+        10473.200000000186,
+        26571.19999999972
+      ],
+      "metrics": {
+        "frames": 197,
+        "renderedMatch": 1,
+        "renderedTick": 2083,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 217,
+        "triangles": 289624,
+        "geometries": 445,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 2083,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "TALA NOVA",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -33.39227916549887,
+          7.8,
+          7.729536260588141
+        ],
+        "rotation": [
+          -0.5170552526943465,
+          -1.1887646836151384,
+          -0.48553249036268414,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400738657,
+      "browserMs": 179372.3999999999,
+      "intervals": [
+        20,
+        31.200000000186265,
+        48.5,
+        34685.299999999814
+      ],
+      "metrics": {
+        "frames": 201,
+        "renderedMatch": 1,
+        "renderedTick": 2558,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 12.5,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 358,
+        "triangles": 367080,
+        "geometries": 446,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 2558,
+      "phase": "running",
+      "remaining": 3,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "Completing magazine change",
+      "camera": {
+        "position": [
+          32.59175431516069,
+          7.8,
+          -1.021619596035512
+        ],
+        "rotation": [
+          -1.71005218190635,
+          1.348696501520382,
+          1.7135119984576843,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400750814,
+      "browserMs": 191529.2999999998,
+      "intervals": [
+        39.10000000009313,
+        58.60000000009313,
+        12047.5
+      ],
+      "metrics": {
+        "frames": 204,
+        "renderedMatch": 1,
+        "renderedTick": 3112,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 24.100000000093132,
+        "buildMs": 790.1000000000931,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 307,
+        "triangles": 343384,
+        "geometries": 447,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 3112,
+      "phase": "intermission",
+      "remaining": 1,
+      "heap": 50400000,
+      "focus": "EMBER ROOK",
+      "director": "MATCH WINNER",
+      "camera": {
+        "position": [
+          23.02442969134968,
+          7.8,
+          12.101996450595774
+        ],
+        "rotation": [
+          -0.7535129471774499,
+          1.2463001229788424,
+          0.7268259059516458,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400764618,
+      "browserMs": 205333.7000000002,
+      "intervals": [
+        48.799999999813735,
+        29,
+        1434.7000000001863
+      ],
+      "metrics": {
+        "frames": 207,
+        "renderedMatch": 2,
+        "renderedTick": 124,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 12316.100000000093,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 464,
+        "triangles": 385412,
+        "geometries": 379,
+        "textures": 35
+      },
+      "matchId": 2,
+      "tick": 124,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -53.67243902270785,
+          7.8,
+          -29.25094109261496
+        ],
+        "rotation": [
+          -2.7975782717104387,
+          -0.9585283352731817,
+          -2.8564036021436197,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400769157,
+      "browserMs": 209872.7000000002,
+      "intervals": [
+        12332.799999999814,
+        18.200000000186265,
+        4492.5
+      ],
+      "metrics": {
+        "frames": 210,
+        "renderedMatch": 2,
+        "renderedTick": 389,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11.600000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 371,
+        "triangles": 348070,
+        "geometries": 412,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 389,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "LUX ARDEN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          27.445411533980156,
+          7.8,
+          -43.23668713531842
+        ],
+        "rotation": [
+          -2.85746673561244,
+          0.736695485408062,
+          2.9478570643166955,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400772578,
+      "browserMs": 213293.7000000002,
+      "intervals": [
+        24.699999999720603,
+        20,
+        14.100000000093132,
+        452.39999999990687,
+        280.10000000009313,
+        11.600000000093132,
+        2620.2000000001863
+      ],
+      "metrics": {
+        "frames": 217,
+        "renderedMatch": 2,
+        "renderedTick": 488,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 9.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 364,
+        "triangles": 347612,
+        "geometries": 421,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 488,
+      "phase": "running",
+      "remaining": 12,
+      "heap": 50400000,
+      "focus": "LUX ARDEN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          22.520609522722992,
+          7.8,
+          -43.054585243447505
+        ],
+        "rotation": [
+          -2.8718344142436854,
+          0.549252242589716,
+          2.9982372106428365,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400775665,
+      "browserMs": 216380.3999999999,
+      "intervals": [
+        11.699999999720603,
+        16,
+        18.700000000186265,
+        41.39999999990687,
+        23.399999999906868,
+        2977.899999999907
+      ],
+      "metrics": {
+        "frames": 223,
+        "renderedMatch": 2,
+        "renderedTick": 540,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 7,
+        "buildMs": 1384.8999999999069,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 416,
+        "triangles": 368416,
+        "geometries": 424,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 540,
+      "phase": "running",
+      "remaining": 11,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -54.63803964706104,
+          7.8,
+          -29.403170855024477
+        ],
+        "rotation": [
+          -2.7262020651231844,
+          -0.9996636329993401,
+          -2.7862851045602595,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400777897,
+      "browserMs": 218613.1000000001,
+      "intervals": [
+        9.200000000186265,
+        6.7999999998137355,
+        22.300000000279397,
+        9.399999999906868,
+        596.5,
+        1577.7999999998137
+      ],
+      "metrics": {
+        "frames": 229,
+        "renderedMatch": 2,
+        "renderedTick": 611,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 14.100000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 387,
+        "triangles": 368790,
+        "geometries": 426,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 611,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "EMBER ROOK",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          44.31629973697152,
+          7.8,
+          12.456286853110104
+        ],
+        "rotation": [
+          -0.676855468130992,
+          1.2150563182605993,
+          0.6455251785572785,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400780025,
+      "browserMs": 220740.6000000001,
+      "intervals": [
+        26,
+        29.700000000186265,
+        301.89999999990687,
+        28.300000000279397,
+        628.1999999997206,
+        17.200000000186265,
+        527.3999999999069,
+        16.299999999813735,
+        102.8000000002794
+      ],
+      "metrics": {
+        "frames": 238,
+        "renderedMatch": 2,
+        "renderedTick": 667,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 467.39999999990687,
+        "buildMs": 1384.8999999999069,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 321,
+        "triangles": 330046,
+        "geometries": 432,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 667,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -9.984566964812132,
+          7.8,
+          33.476801627364566
+        ],
+        "rotation": [
+          -0.267178749313773,
+          -0.1631220768130607,
+          -0.044423292120674356,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400783335,
+      "browserMs": 224051.1000000001,
+      "intervals": [
+        470.1999999997206,
+        16.700000000186265,
+        1498.1000000000931,
+        8.899999999906868,
+        37.700000000186265,
+        30.299999999813735,
+        6.100000000093132,
+        216.1999999997206,
+        1465.8000000002794
+      ],
+      "metrics": {
+        "frames": 247,
+        "renderedMatch": 2,
+        "renderedTick": 718,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 27.899999999906868,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 338,
+        "triangles": 339088,
+        "geometries": 432,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 718,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -7.912761084764397,
+          7.8,
+          40.51091041935437
+        ],
+        "rotation": [
+          -0.23779996793423205,
+          0.040966389347711456,
+          0.009926582976001614,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400786349,
+      "browserMs": 227065.2999999998,
+      "intervals": [
+        52.6999999997206,
+        11.5,
+        31.200000000186265,
+        357.10000000009313,
+        13.600000000093132,
+        622.5,
+        7.599999999627471,
+        1940.4000000003725
+      ],
+      "metrics": {
+        "frames": 255,
+        "renderedMatch": 2,
+        "renderedTick": 769,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 5,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 390,
+        "triangles": 361974,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 769,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -31.318096641686033,
+          7.8,
+          45.41931977675065
+        ],
+        "rotation": [
+          -0.2872666370041824,
+          -0.48055782490701565,
+          -0.1357337165048911,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400788395,
+      "browserMs": 229111.1000000001,
+      "intervals": [
+        14,
+        8,
+        14.299999999813735,
+        11.399999999906868,
+        473.39999999990687,
+        12.200000000186265,
+        899.1000000000931,
+        12.699999999720603
+      ],
+      "metrics": {
+        "frames": 263,
+        "renderedMatch": 2,
+        "renderedTick": 828,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 606.1000000000931,
+        "buildMs": 1384.8999999999069,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 371,
+        "triangles": 346410,
+        "geometries": 446,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 828,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -29.117441305173713,
+          7.8,
+          44.058946409684125
+        ],
+        "rotation": [
+          -0.2824991370362514,
+          -0.43566718575291075,
+          -0.12188782459701823,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400791105,
+      "browserMs": 231821.1000000001,
+      "intervals": [
+        608.1000000000931,
+        9.399999999906868,
+        96.90000000037253,
+        499.29999999981374,
+        26.799999999813735,
+        917.6000000000931,
+        7.7000000001862645,
+        1146.6000000000931
+      ],
+      "metrics": {
+        "frames": 271,
+        "renderedMatch": 2,
+        "renderedTick": 874,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.7999999998137355,
+        "buildMs": 1384.8999999999069,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 241,
+        "triangles": 294842,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 874,
+      "phase": "running",
+      "remaining": 10,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -11.816274859448892,
+          7.8,
+          38.76554814071801
+        ],
+        "rotation": [
+          -0.29453568868270197,
+          0.2936640027860851,
+          0.08758606731789857,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400793386,
+      "browserMs": 234101.7999999998,
+      "intervals": [
+        8.399999999906868,
+        28.100000000093132,
+        14.799999999813735,
+        291.20000000018626,
+        12.099999999627471,
+        1252.1000000000931,
+        21.899999999906868,
+        15.5,
+        19.90000000037253,
+        18
+      ],
+      "metrics": {
+        "frames": 281,
+        "renderedMatch": 2,
+        "renderedTick": 924,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 602.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 393,
+        "triangles": 359392,
+        "geometries": 440,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 924,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -25.394595500605792,
+          7.8,
+          57.94429950181471
+        ],
+        "rotation": [
+          -0.2446591436301028,
+          -0.47024617136498426,
+          -0.11264376342011755,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400796221,
+      "browserMs": 236936.8999999999,
+      "intervals": [
+        604.5999999996275,
+        15.200000000186265,
+        656.5,
+        15.299999999813735,
+        49.200000000186265,
+        796.2999999998137,
+        21,
+        1271.8000000002794
+      ],
+      "metrics": {
+        "frames": 289,
+        "renderedMatch": 2,
+        "renderedTick": 972,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 7.600000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 4,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 412,
+        "triangles": 382296,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 972,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -42.734336434391835,
+          7.8,
+          39.67605638575936
+        ],
+        "rotation": [
+          -0.36538631982514813,
+          -0.9562277980795143,
+          -0.3029431922060749,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400799353,
+      "browserMs": 240068.5,
+      "intervals": [
+        15.199999999720603,
+        9.700000000186265,
+        15.600000000093132,
+        767.2999999998137,
+        16.100000000093132,
+        2309.899999999907
+      ],
+      "metrics": {
+        "frames": 295,
+        "renderedMatch": 2,
+        "renderedTick": 1007,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.300000000279397,
+        "buildMs": 1384.8999999999069,
+        "fps": 3,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 357,
+        "triangles": 353114,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1007,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -43.7021250551443,
+          7.8,
+          38.4017345136897
+        ],
+        "rotation": [
+          -0.5030795822043017,
+          -1.1122615677771006,
+          -0.4584037206085432,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400801836,
+      "browserMs": 242551.8999999999,
+      "intervals": [
+        9,
+        14.800000000279397,
+        18.199999999720603,
+        251.5,
+        14,
+        636.1000000000931,
+        14.799999999813735,
+        118.3000000002794
+      ],
+      "metrics": {
+        "frames": 303,
+        "renderedMatch": 2,
+        "renderedTick": 1057,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 1412.2999999998137,
+        "buildMs": 1384.8999999999069,
+        "fps": 7,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 386,
+        "triangles": 361946,
+        "geometries": 444,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1057,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -36.9535719903199,
+          7.8,
+          43.67214753449505
+        ],
+        "rotation": [
+          -0.28978677690027305,
+          -0.5269885821059885,
+          -0.1488555156307832,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400805408,
+      "browserMs": 246123.5,
+      "intervals": [
+        1421.5,
+        9.899999999906868,
+        1105.8999999999069,
+        16.100000000093132,
+        2423.5
+      ],
+      "metrics": {
+        "frames": 308,
+        "renderedMatch": 2,
+        "renderedTick": 1106,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 6.7999999998137355,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 281,
+        "triangles": 315266,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1106,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -15.821518240125188,
+          7.8,
+          33.09338779528347
+        ],
+        "rotation": [
+          -0.2123229174944583,
+          -0.24323196512355574,
+          -0.051871963182219136,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400808093,
+      "browserMs": 248808.7999999998,
+      "intervals": [
+        14.799999999813735,
+        26.5,
+        10.900000000372529,
+        1362.0999999996275,
+        25.90000000037253
+      ],
+      "metrics": {
+        "frames": 313,
+        "renderedMatch": 2,
+        "renderedTick": 1172,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 1252,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 172,
+        "triangles": 266678,
+        "geometries": 441,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1172,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "ION MERCER",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -1.225960408747675,
+          7.8,
+          9.348485206653969
+        ],
+        "rotation": [
+          -2.4926752285468385,
+          1.2014819088516406,
+          2.525946865841931,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400810605,
+      "browserMs": 251320.2999999998,
+      "intervals": [
+        1253.8999999999069,
+        8.600000000093132,
+        2496.0999999996275
+      ],
+      "metrics": {
+        "frames": 316,
+        "renderedMatch": 2,
+        "renderedTick": 1202,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 4.900000000372529,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 312,
+        "triangles": 338408,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1202,
+      "phase": "running",
+      "remaining": 9,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          -38.92567954523595,
+          7.8,
+          -11.227858947067737
+        ],
+        "rotation": [
+          -2.7422013057969097,
+          -1.0676116059459608,
+          -2.78742369567424,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400812869,
+      "browserMs": 253584.5,
+      "intervals": [
+        36.700000000186265,
+        7.7000000001862645,
+        9,
+        20.5
+      ],
+      "metrics": {
+        "frames": 320,
+        "renderedMatch": 2,
+        "renderedTick": 1244,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 2195.2999999998137,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 301,
+        "triangles": 327492,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1244,
+      "phase": "running",
+      "remaining": 8,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -38.440187157461494,
+          7.8,
+          -12.559685302494202
+        ],
+        "rotation": [
+          -2.7811625897462853,
+          -1.0106477982612905,
+          -2.8325288399108413,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400814909,
+      "browserMs": 255624.7999999998,
+      "intervals": [
+        2211.5,
+        1973.8999999999069
+      ],
+      "metrics": {
+        "frames": 322,
+        "renderedMatch": 2,
+        "renderedTick": 1287,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 50,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 411,
+        "triangles": 376946,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1287,
+      "phase": "running",
+      "remaining": 8,
+      "heap": 50400000,
+      "focus": "FLINT QUILL",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -28.788082429870187,
+          7.8,
+          57.00598508579423
+        ],
+        "rotation": [
+          -0.2215312809499788,
+          -0.3672802652621108,
+          -0.08069881530791338,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400820604,
+      "browserMs": 261319.3999999999,
+      "intervals": [
+        56.39999999990687,
+        19.899999999906868,
+        30.300000000279397,
+        5607.899999999907
+      ],
+      "metrics": {
+        "frames": 326,
+        "renderedMatch": 2,
+        "renderedTick": 1322,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 30.199999999720603,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 400,
+        "triangles": 376918,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1322,
+      "phase": "running",
+      "remaining": 7,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          -35.91980956207804,
+          7.8,
+          46.266342298425215
+        ],
+        "rotation": [
+          -0.2757771035840662,
+          -0.641600287163857,
+          -0.16777003755593212,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400828023,
+      "browserMs": 268739.1000000001,
+      "intervals": [
+        40.5,
+        25.100000000093132,
+        38.89999999990687,
+        7335
+      ],
+      "metrics": {
+        "frames": 330,
+        "renderedMatch": 2,
+        "renderedTick": 1431,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 10.399999999906868,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 364,
+        "triangles": 367530,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1431,
+      "phase": "running",
+      "remaining": 6,
+      "heap": 50400000,
+      "focus": "SABLE CROSS",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          -26.29444006163397,
+          7.8,
+          50.54987405463643
+        ],
+        "rotation": [
+          -0.28735886416844797,
+          -0.6919442829990259,
+          -0.18637580092505057,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400833479,
+      "browserMs": 274195,
+      "intervals": [
+        26.699999999720603,
+        17.200000000186265,
+        62,
+        5330.799999999814
+      ],
+      "metrics": {
+        "frames": 334,
+        "renderedMatch": 2,
+        "renderedTick": 1561,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 29.600000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 350,
+        "triangles": 362004,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1561,
+      "phase": "running",
+      "remaining": 5,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          41.61768479129287,
+          7.8,
+          -21.79237380581202
+        ],
+        "rotation": [
+          -2.686764526489229,
+          1.0509161938346339,
+          2.740219029311606,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400838634,
+      "browserMs": 279350.1000000001,
+      "intervals": [
+        40.8000000002794,
+        117.29999999981374,
+        4987.800000000279
+      ],
+      "metrics": {
+        "frames": 337,
+        "renderedMatch": 2,
+        "renderedTick": 1661,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 38.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 347,
+        "triangles": 362126,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1661,
+      "phase": "running",
+      "remaining": 5,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          39.022735471455874,
+          7.8,
+          -19.301931174978634
+        ],
+        "rotation": [
+          -2.775160261100428,
+          0.9915258470937374,
+          2.8308396121064594,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400844515,
+      "browserMs": 285231.1000000001,
+      "intervals": [
+        48.59999999962747,
+        33.3000000002794,
+        18.699999999720603,
+        5796.9000000003725
+      ],
+      "metrics": {
+        "frames": 341,
+        "renderedMatch": 2,
+        "renderedTick": 1755,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 22.399999999906868,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 275,
+        "triangles": 331482,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1755,
+      "phase": "running",
+      "remaining": 5,
+      "heap": 50400000,
+      "focus": "RIVET KNOX",
+      "director": "UNDER PRESSURE \u00b7 LOW HEALTH",
+      "camera": {
+        "position": [
+          0.6679473781777858,
+          7.8,
+          -21.947032255524725
+        ],
+        "rotation": [
+          -2.873468799457791,
+          0.15796312651726288,
+          3.0984011059609062,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400849514,
+      "browserMs": 290230,
+      "intervals": [
+        57.59999999962747,
+        39.60000000009313,
+        17.399999999906868,
+        4865.4000000003725
+      ],
+      "metrics": {
+        "frames": 345,
+        "renderedMatch": 2,
+        "renderedTick": 1870,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 41.299999999813735,
+        "buildMs": 1384.8999999999069,
+        "fps": 2,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 354,
+        "triangles": 382196,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1870,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          11.297013052274165,
+          7.8,
+          -35.420486026166
+        ],
+        "rotation": [
+          -2.9111378615086663,
+          0.30106920021981987,
+          3.072129100870005,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400852520,
+      "browserMs": 293235.7999999998,
+      "intervals": [
+        127.59999999962747,
+        2902.3000000002794
+      ],
+      "metrics": {
+        "frames": 347,
+        "renderedMatch": 2,
+        "renderedTick": 1966,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 17.100000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 296,
+        "triangles": 330746,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1966,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          33.578248391114506,
+          7.8,
+          14.645982602868102
+        ],
+        "rotation": [
+          -0.6145483875529714,
+          1.229589312402085,
+          0.5868669527542306,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400854985,
+      "browserMs": 295700.7999999998,
+      "intervals": [
+        39,
+        18.199999999720603,
+        12.600000000093132
+      ],
+      "metrics": {
+        "frames": 350,
+        "renderedMatch": 2,
+        "renderedTick": 2018,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 2412.399999999907,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 298,
+        "triangles": 330688,
+        "geometries": 440,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2018,
+      "phase": "running",
+      "remaining": 4,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "LIVE ENGAGEMENT",
+      "camera": {
+        "position": [
+          32.874312628802926,
+          7.8,
+          16.007720092980076
+        ],
+        "rotation": [
+          -0.5139734448780907,
+          1.1618978356592513,
+          0.4779768890663804,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400861493,
+      "browserMs": 302208.3999999999,
+      "intervals": [
+        2429.600000000093,
+        6476.899999999907
+      ],
+      "metrics": {
+        "frames": 352,
+        "renderedMatch": 2,
+        "renderedTick": 2068,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 13.399999999906868,
+        "buildMs": 1384.8999999999069,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 320,
+        "triangles": 345680,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2068,
+      "phase": "running",
+      "remaining": 3,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "ELIMINATION CONFIRMED",
+      "camera": {
+        "position": [
+          34.00928339618906,
+          7.8,
+          3.4315219699715183
+        ],
+        "rotation": [
+          -1.6496386182475273,
+          1.379451367516211,
+          1.6510980560065491,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400866745,
+      "browserMs": 307460.7999999998,
+      "intervals": [
+        18.899999999906868,
+        17.700000000186265,
+        5192.200000000186
+      ],
+      "metrics": {
+        "frames": 355,
+        "renderedMatch": 2,
+        "renderedTick": 2178,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 37.09999999962747,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 212,
+        "triangles": 284540,
+        "geometries": 437,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2178,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          7.446316215447382,
+          7.8,
+          22.363700347800187
+        ],
+        "rotation": [
+          -0.208556963594463,
+          0.06384616039701232,
+          0.013502039750046,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400873498,
+      "browserMs": 314213.6000000001,
+      "intervals": [
+        41.59999999962747,
+        22.90000000037253,
+        6705.0999999996275
+      ],
+      "metrics": {
+        "frames": 358,
+        "renderedMatch": 2,
+        "renderedTick": 2276,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 20.200000000186265,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 208,
+        "triangles": 283560,
+        "geometries": 436,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2276,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          19.418678208749192,
+          7.8,
+          14.705117060123172
+        ],
+        "rotation": [
+          -0.3032181228418437,
+          0.6192860472477552,
+          0.17964636562830516,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400879737,
+      "browserMs": 320453,
+      "intervals": [
+        32,
+        43.700000000186265,
+        6160.100000000093
+      ],
+      "metrics": {
+        "frames": 361,
+        "renderedMatch": 2,
+        "renderedTick": 2406,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 23.799999999813735,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 344,
+        "triangles": 362196,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2406,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "MAKO FINCH",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          37.46000340966974,
+          7.8,
+          -7.998915716458985
+        ],
+        "rotation": [
+          -2.5618044455784568,
+          1.2385628752373803,
+          2.587279625399175,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400885415,
+      "browserMs": 326130.3999999999,
+      "intervals": [
+        34.89999999990687,
+        27.399999999906868,
+        5622
+      ],
+      "metrics": {
+        "frames": 364,
+        "renderedMatch": 2,
+        "renderedTick": 2519,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 16.899999999906868,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 257,
+        "triangles": 314848,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2519,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          28.30704618095903,
+          7.8,
+          7.348072034774113
+        ],
+        "rotation": [
+          -0.562990357324306,
+          1.1306009736705194,
+          0.518790686701651,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400890259,
+      "browserMs": 330974.6000000001,
+      "intervals": [
+        38.200000000186265,
+        29.100000000093132,
+        4786.299999999814
+      ],
+      "metrics": {
+        "frames": 367,
+        "renderedMatch": 2,
+        "renderedTick": 2624,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 7.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 267,
+        "triangles": 329810,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2624,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          26.41926815771098,
+          7.8,
+          8.982698422844631
+        ],
+        "rotation": [
+          -2.3431268623018107,
+          1.2001178121094287,
+          2.378285549961515,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400894770,
+      "browserMs": 335485.5,
+      "intervals": [
+        20,
+        13.299999999813735,
+        4476.5
+      ],
+      "metrics": {
+        "frames": 370,
+        "renderedMatch": 2,
+        "renderedTick": 2706,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 8.600000000093132,
+        "buildMs": 1384.8999999999069,
+        "fps": 0,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 267,
+        "triangles": 329810,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2706,
+      "phase": "running",
+      "remaining": 2,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "FINAL TWO",
+      "camera": {
+        "position": [
+          26.81960574468057,
+          7.8,
+          11.251897640471835
+        ],
+        "rotation": [
+          -2.4658668478902306,
+          1.1913032150029699,
+          2.5015671469847733,
+          "XYZ"
+        ]
+      }
+    },
+    {
+      "wallTime": 1796400899678,
+      "browserMs": 340394.2000000002,
+      "intervals": [
+        16.200000000186265,
+        16.299999999813735,
+        4864.300000000279
+      ],
+      "metrics": {
+        "frames": 373,
+        "renderedMatch": 2,
+        "renderedTick": 2748,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 20.5,
+        "buildMs": 1384.8999999999069,
+        "fps": 1,
+        "softwareGraphics": true,
+        "antialias": false,
+        "drawCalls": 210,
+        "triangles": 299142,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2748,
+      "phase": "intermission",
+      "remaining": 1,
+      "heap": 50400000,
+      "focus": "COVE MARIN",
+      "director": "MATCH WINNER",
+      "camera": {
+        "position": [
+          24.111658030423445,
+          7.8,
+          6.531504051139605
+        ],
+        "rotation": [
+          -2.802126598199483,
+          0.8395772103817246,
+          2.8845468210041085,
+          "XYZ"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "renderer": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "attributes": {
+      "alpha": true,
+      "antialias": false,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36",
+    "logicalCPUs": 9,
+    "fontReady": true,
+    "title": "COVE MARIN"
+  },
+  "authorityStartedAt": "2026-12-04T16:09:27.547Z",
+  "competition": {
+    "schemaVersion": 1,
+    "recordedMatches": 2,
+    "rankedMatches": 2,
+    "scoring": {
+      "elimination": 1,
+      "placements": [
+        6,
+        3,
+        1
+      ],
+      "matchesPerChampionship": 6,
+      "championshipsPerSeason": 4
+    },
+    "observation": {
+      "matchId": 2,
+      "tick": 2748,
+      "checksum": "8ff7a6a6",
+      "complete": true,
+      "issues": [],
+      "firstObservedMatchId": 1,
+      "missingMatches": 0,
+      "unfinishedMatches": 0
+    },
+    "careers": [
+      {
+        "id": "cove",
+        "name": "COVE MARIN",
+        "archetype": "support",
+        "color": "#44d8c5",
+        "appearances": 2,
+        "wins": 1,
+        "eliminations": 7,
+        "topThree": 2,
+        "placements": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 1,
+        "bestWinStreak": 1,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "ember",
+        "name": "EMBER ROOK",
+        "archetype": "support",
+        "color": "#f987bc",
+        "appearances": 2,
+        "wins": 1,
+        "eliminations": 3,
+        "topThree": 1,
+        "placements": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 1,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "flint",
+        "name": "FLINT QUILL",
+        "archetype": "heavy",
+        "color": "#ff9e68",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 2,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "ion",
+        "name": "ION MERCER",
+        "archetype": "recon",
+        "color": "#7fafff",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "kestrel",
+        "name": "KESTREL VOSS",
+        "archetype": "vanguard",
+        "color": "#b5ef42",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "lux",
+        "name": "LUX ARDEN",
+        "archetype": "recon",
+        "color": "#f5f5dc",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 1,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "mako",
+        "name": "MAKO FINCH",
+        "archetype": "heavy",
+        "color": "#55b8ee",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 4,
+        "topThree": 2,
+        "placements": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "nyx",
+        "name": "NYX VALE",
+        "archetype": "recon",
+        "color": "#ae8dff",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "rivet",
+        "name": "RIVET KNOX",
+        "archetype": "heavy",
+        "color": "#ffc66b",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 2,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "sable",
+        "name": "SABLE CROSS",
+        "archetype": "vanguard",
+        "color": "#dfb77f",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 2,
+        "topThree": 1,
+        "placements": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "sol",
+        "name": "SOL REYES",
+        "archetype": "vanguard",
+        "color": "#ff704b",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "tala",
+        "name": "TALA NOVA",
+        "archetype": "support",
+        "color": "#65df9d",
+        "appearances": 2,
+        "wins": 0,
+        "eliminations": 1,
+        "topThree": 0,
+        "placements": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      }
+    ],
+    "championship": {
+      "id": 1,
+      "seasonId": 1,
+      "matchNumber": 3,
+      "matchesCompleted": 2,
+      "status": "active",
+      "standings": [
+        {
+          "id": "cove",
+          "name": "COVE MARIN",
+          "rank": 1,
+          "points": 16,
+          "placementPoints": 9,
+          "eliminations": 7,
+          "wins": 1,
+          "appearances": 2
+        },
+        {
+          "id": "ember",
+          "name": "EMBER ROOK",
+          "rank": 2,
+          "points": 9,
+          "placementPoints": 6,
+          "eliminations": 3,
+          "wins": 1,
+          "appearances": 2
+        },
+        {
+          "id": "mako",
+          "name": "MAKO FINCH",
+          "rank": 3,
+          "points": 8,
+          "placementPoints": 4,
+          "eliminations": 4,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "sable",
+          "name": "SABLE CROSS",
+          "rank": 4,
+          "points": 3,
+          "placementPoints": 1,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "flint",
+          "name": "FLINT QUILL",
+          "rank": 5,
+          "points": 2,
+          "placementPoints": 0,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "rivet",
+          "name": "RIVET KNOX",
+          "rank": 5,
+          "points": 2,
+          "placementPoints": 0,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "lux",
+          "name": "LUX ARDEN",
+          "rank": 7,
+          "points": 1,
+          "placementPoints": 0,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "tala",
+          "name": "TALA NOVA",
+          "rank": 7,
+          "points": 1,
+          "placementPoints": 0,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "ion",
+          "name": "ION MERCER",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "kestrel",
+          "name": "KESTREL VOSS",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        }
+      ],
+      "championIds": []
+    },
+    "season": {
+      "id": 1,
+      "championshipNumber": 1,
+      "championshipsCompleted": 0,
+      "matchesCompleted": 2,
+      "status": "active",
+      "standings": [
+        {
+          "id": "cove",
+          "name": "COVE MARIN",
+          "rank": 1,
+          "points": 16,
+          "placementPoints": 9,
+          "eliminations": 7,
+          "wins": 1,
+          "appearances": 2
+        },
+        {
+          "id": "ember",
+          "name": "EMBER ROOK",
+          "rank": 2,
+          "points": 9,
+          "placementPoints": 6,
+          "eliminations": 3,
+          "wins": 1,
+          "appearances": 2
+        },
+        {
+          "id": "mako",
+          "name": "MAKO FINCH",
+          "rank": 3,
+          "points": 8,
+          "placementPoints": 4,
+          "eliminations": 4,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "sable",
+          "name": "SABLE CROSS",
+          "rank": 4,
+          "points": 3,
+          "placementPoints": 1,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "flint",
+          "name": "FLINT QUILL",
+          "rank": 5,
+          "points": 2,
+          "placementPoints": 0,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "rivet",
+          "name": "RIVET KNOX",
+          "rank": 5,
+          "points": 2,
+          "placementPoints": 0,
+          "eliminations": 2,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "lux",
+          "name": "LUX ARDEN",
+          "rank": 7,
+          "points": 1,
+          "placementPoints": 0,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "tala",
+          "name": "TALA NOVA",
+          "rank": 7,
+          "points": 1,
+          "placementPoints": 0,
+          "eliminations": 1,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "ion",
+          "name": "ION MERCER",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "kestrel",
+          "name": "KESTREL VOSS",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 9,
+          "points": 0,
+          "placementPoints": 0,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 2
+        }
+      ],
+      "championIds": []
+    },
+    "recentMatches": [
+      {
+        "matchId": 1,
+        "tick": 3112,
+        "winner": "ember",
+        "complete": true,
+        "issues": [],
+        "entries": [
+          {
+            "id": "cove",
+            "placement": 2,
+            "kills": 2
+          },
+          {
+            "id": "ember",
+            "placement": 1,
+            "kills": 2
+          },
+          {
+            "id": "flint",
+            "placement": 7,
+            "kills": 1
+          },
+          {
+            "id": "ion",
+            "placement": 8,
+            "kills": 0
+          },
+          {
+            "id": "kestrel",
+            "placement": 11,
+            "kills": 0
+          },
+          {
+            "id": "lux",
+            "placement": 12,
+            "kills": 0
+          },
+          {
+            "id": "mako",
+            "placement": 3,
+            "kills": 2
+          },
+          {
+            "id": "nyx",
+            "placement": 9,
+            "kills": 0
+          },
+          {
+            "id": "rivet",
+            "placement": 6,
+            "kills": 2
+          },
+          {
+            "id": "sable",
+            "placement": 5,
+            "kills": 1
+          },
+          {
+            "id": "sol",
+            "placement": 10,
+            "kills": 0
+          },
+          {
+            "id": "tala",
+            "placement": 4,
+            "kills": 1
+          }
+        ],
+        "eliminations": [
+          {
+            "id": 355,
+            "tick": 356,
+            "actor": "rivet",
+            "target": "lux"
+          },
+          {
+            "id": 585,
+            "tick": 616,
+            "actor": "rivet",
+            "target": "kestrel"
+          },
+          {
+            "id": 660,
+            "tick": 712,
+            "actor": "flint",
+            "target": "sol"
+          },
+          {
+            "id": 827,
+            "tick": 952,
+            "actor": "cove",
+            "target": "nyx"
+          },
+          {
+            "id": 874,
+            "tick": 1048,
+            "actor": "sable",
+            "target": "ion"
+          },
+          {
+            "id": 1042,
+            "tick": 1368,
+            "actor": "tala",
+            "target": "flint"
+          },
+          {
+            "id": 1107,
+            "tick": 1676,
+            "actor": "mako",
+            "target": "rivet"
+          },
+          {
+            "id": 1115,
+            "tick": 1744,
+            "actor": "mako",
+            "target": "sable"
+          },
+          {
+            "id": 1241,
+            "tick": 2504,
+            "actor": "ember",
+            "target": "tala"
+          },
+          {
+            "id": 1278,
+            "tick": 2956,
+            "actor": "cove",
+            "target": "mako"
+          },
+          {
+            "id": 1296,
+            "tick": 3112,
+            "actor": "ember",
+            "target": "cove"
+          }
+        ]
+      },
+      {
+        "matchId": 2,
+        "tick": 2748,
+        "winner": "cove",
+        "complete": true,
+        "issues": [],
+        "entries": [
+          {
+            "id": "cove",
+            "placement": 1,
+            "kills": 5
+          },
+          {
+            "id": "ember",
+            "placement": 4,
+            "kills": 1
+          },
+          {
+            "id": "flint",
+            "placement": 8,
+            "kills": 1
+          },
+          {
+            "id": "ion",
+            "placement": 9,
+            "kills": 0
+          },
+          {
+            "id": "kestrel",
+            "placement": 11,
+            "kills": 0
+          },
+          {
+            "id": "lux",
+            "placement": 6,
+            "kills": 1
+          },
+          {
+            "id": "mako",
+            "placement": 2,
+            "kills": 2
+          },
+          {
+            "id": "nyx",
+            "placement": 7,
+            "kills": 0
+          },
+          {
+            "id": "rivet",
+            "placement": 5,
+            "kills": 0
+          },
+          {
+            "id": "sable",
+            "placement": 3,
+            "kills": 1
+          },
+          {
+            "id": "sol",
+            "placement": 12,
+            "kills": 0
+          },
+          {
+            "id": "tala",
+            "placement": 10,
+            "kills": 0
+          }
+        ],
+        "eliminations": [
+          {
+            "id": 551,
+            "tick": 528,
+            "actor": "cove",
+            "target": "sol"
+          },
+          {
+            "id": 593,
+            "tick": 596,
+            "actor": "ember",
+            "target": "kestrel"
+          },
+          {
+            "id": 806,
+            "tick": 900,
+            "actor": "flint",
+            "target": "tala"
+          },
+          {
+            "id": 1009,
+            "tick": 1204,
+            "actor": "cove",
+            "target": "ion"
+          },
+          {
+            "id": 1074,
+            "tick": 1321,
+            "actor": "sable",
+            "target": "flint"
+          },
+          {
+            "id": 1084,
+            "tick": 1357,
+            "actor": "lux",
+            "target": "nyx"
+          },
+          {
+            "id": 1146,
+            "tick": 1524,
+            "actor": "mako",
+            "target": "lux"
+          },
+          {
+            "id": 1222,
+            "tick": 1820,
+            "actor": "cove",
+            "target": "rivet"
+          },
+          {
+            "id": 1280,
+            "tick": 2060,
+            "actor": "mako",
+            "target": "ember"
+          },
+          {
+            "id": 1286,
+            "tick": 2092,
+            "actor": "cove",
+            "target": "sable"
+          },
+          {
+            "id": 1318,
+            "tick": 2748,
+            "actor": "cove",
+            "target": "mako"
+          }
+        ]
+      }
+    ],
+    "recentChampionships": [],
+    "lastSeason": null,
+    "rivalries": [
+      {
+        "a": "cove",
+        "b": "ember",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 1,
+        "lastTick": 3112,
+        "lastKiller": "ember"
+      },
+      {
+        "a": "cove",
+        "b": "ion",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 1204,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "mako",
+        "aEliminatedB": 2,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 2748,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "nyx",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 952,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "rivet",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 1820,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "sable",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 2092,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "cove",
+        "b": "sol",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 528,
+        "lastKiller": "cove"
+      },
+      {
+        "a": "ember",
+        "b": "kestrel",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 596,
+        "lastKiller": "ember"
+      },
+      {
+        "a": "ember",
+        "b": "mako",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 2,
+        "lastTick": 2060,
+        "lastKiller": "mako"
+      },
+      {
+        "a": "ember",
+        "b": "tala",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 2504,
+        "lastKiller": "ember"
+      },
+      {
+        "a": "flint",
+        "b": "sable",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 2,
+        "lastTick": 1321,
+        "lastKiller": "sable"
+      },
+      {
+        "a": "flint",
+        "b": "sol",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 712,
+        "lastKiller": "flint"
+      },
+      {
+        "a": "flint",
+        "b": "tala",
+        "aEliminatedB": 1,
+        "bEliminatedA": 1,
+        "lastMatchId": 2,
+        "lastTick": 900,
+        "lastKiller": "flint"
+      },
+      {
+        "a": "ion",
+        "b": "sable",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 1,
+        "lastTick": 1048,
+        "lastKiller": "sable"
+      },
+      {
+        "a": "kestrel",
+        "b": "rivet",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 1,
+        "lastTick": 616,
+        "lastKiller": "rivet"
+      },
+      {
+        "a": "lux",
+        "b": "mako",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 2,
+        "lastTick": 1524,
+        "lastKiller": "mako"
+      },
+      {
+        "a": "lux",
+        "b": "nyx",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 2,
+        "lastTick": 1357,
+        "lastKiller": "lux"
+      },
+      {
+        "a": "lux",
+        "b": "rivet",
+        "aEliminatedB": 0,
+        "bEliminatedA": 1,
+        "lastMatchId": 1,
+        "lastTick": 356,
+        "lastKiller": "rivet"
+      },
+      {
+        "a": "mako",
+        "b": "rivet",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 1676,
+        "lastKiller": "mako"
+      },
+      {
+        "a": "mako",
+        "b": "sable",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 1744,
+        "lastKiller": "mako"
+      }
+    ],
+    "checksum": "eb951e14"
+  },
+  "video": "/royale/dev/captures/20261204-integrated-r1-matches.mp4",
+  "endedAt": "2026-12-04T16:15:04.143Z",
+  "telemetry": {
+    "sampleCount": 70,
+    "intervalCount": 366,
+    "submittedFramesPerSecond": 1.0605316517479189,
+    "frameIntervalMs": {
+      "p50": 30.299999999813735,
+      "p95": 4786.299999999814,
+      "p99": 10473.200000000186,
+      "max": 34685.299999999814
+    },
+    "maxSampledSameMatchStateLagSeconds": 27.7,
+    "samplesWithPreviousMatchStillRendered": 1,
+    "hostRssBytes": {
+      "min": 105693184,
+      "max": 176332800
+    },
+    "browserReportedHeapBytes": {
+      "min": 50400000,
+      "max": 50400000
+    },
+    "outcomes": [
+      {
+        "matchId": 1,
+        "winner": "ember",
+        "tick": 3112,
+        "time": 155.6,
+        "kills": [
+          {
+            "id": "sol",
+            "kills": 0
+          },
+          {
+            "id": "nyx",
+            "kills": 0
+          },
+          {
+            "id": "cove",
+            "kills": 2
+          },
+          {
+            "id": "rivet",
+            "kills": 2
+          },
+          {
+            "id": "lux",
+            "kills": 0
+          },
+          {
+            "id": "kestrel",
+            "kills": 0
+          },
+          {
+            "id": "mako",
+            "kills": 2
+          },
+          {
+            "id": "ember",
+            "kills": 2
+          },
+          {
+            "id": "ion",
+            "kills": 0
+          },
+          {
+            "id": "sable",
+            "kills": 1
+          },
+          {
+            "id": "tala",
+            "kills": 1
+          },
+          {
+            "id": "flint",
+            "kills": 1
+          }
+        ],
+        "checksum": "a665ab65"
+      },
+      {
+        "matchId": 2,
+        "winner": "cove",
+        "tick": 2748,
+        "time": 137.4,
+        "kills": [
+          {
+            "id": "sol",
+            "kills": 0
+          },
+          {
+            "id": "nyx",
+            "kills": 0
+          },
+          {
+            "id": "cove",
+            "kills": 5
+          },
+          {
+            "id": "rivet",
+            "kills": 0
+          },
+          {
+            "id": "lux",
+            "kills": 1
+          },
+          {
+            "id": "kestrel",
+            "kills": 0
+          },
+          {
+            "id": "mako",
+            "kills": 2
+          },
+          {
+            "id": "ember",
+            "kills": 1
+          },
+          {
+            "id": "ion",
+            "kills": 0
+          },
+          {
+            "id": "sable",
+            "kills": 1
+          },
+          {
+            "id": "tala",
+            "kills": 0
+          },
+          {
+            "id": "flint",
+            "kills": 1
+          }
+        ],
+        "checksum": "1b3374a9"
+      }
+    ],
+    "errors": [],
+    "verdict": "FAIL sustained motion and output freshness; no commercial-quality or deployment-hardware claim",
+    "limits": [
+      "Software ANGLE/SwiftShader, no physicalGPU",
+      "CPU test campaigns overlapped parts of this diagnostic recording; not an isolated capacity benchmark",
+      "Frame intervals measure actual callback delivery; encoded25fps video contains duplicated frames",
+      "Browser heap is coarse performance.memory reporting, not full browser/GPUresident memory",
+      "Source hashes at recording start identify earlier candidate, subsequent source repairs need newcaptures",
+      "First recorder did not preserve compiledmodule bytes; exact final-head replay is unverified"
+    ]
+  },
+  "durationSeconds": 347.56
+}

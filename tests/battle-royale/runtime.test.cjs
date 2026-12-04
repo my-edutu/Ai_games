@@ -94,7 +94,7 @@ test('fully closed storm yields a truthful draw even for overlapping center surv
   c.state.tick = 259; c.state.phaseTicks = 0; c.state.phase = 'running'; c.state.winner = null;
   for (const a of c.state.agents) {
     a.x = 7; a.z = 7; a.hp = 100; a.shield = 75; a.alive = true;
-    a.path = []; a.goal = { x: 7, z: 7 }; a.action = 'healing'; a.busyUntil = 300;
+    a.path = []; a.goal = { x: 7, z: 7 }; a.action = 'healing'; a.strategy = 'heal'; a.medkits = 1; a.busyUntil = 300;
   }
   const { checksum: ignored, ...payload } = c; c.checksum = checksum(payload);
   const restored = BattleRoyaleRuntime.restore(c); restored.step();
@@ -185,6 +185,6 @@ test('strict restore preserves genuine checkpoints across countdown, combat and 
     r.step();
   }
   assert.ok(restoredCount > 280); assert.ok(r.snapshot().matchId >= 4);
-  const publicKeys = ['id','name','archetype','color','x','z','yaw','hp','shield','kills','alive','weapon','ammo','intent','action','hitTick','fireTick','targetId'];
+  const publicKeys = ['id','name','archetype','color','x','z','yaw','hp','shield','kills','alive','weapon','ammo','intent','action','hitTick','fireTick','targetId','personality','strategy'];
   assert.deepEqual(Object.keys(r.snapshot().agents[0]).sort(), publicKeys.sort());
 });

@@ -4,6 +4,7 @@
 const {chromium}=require('@playwright/test');
 const fs=require('node:fs');
 const path=require('node:path');
+const crypto=require('node:crypto');
 
 async function capture() {
   const prefixArg=process.argv.find(arg=>arg.startsWith('--prefix='));
@@ -15,6 +16,7 @@ async function capture() {
   const output=path.resolve(__dirname,'../public/ai-battle-royale/dev/captures');
   fs.mkdirSync(output,{recursive:true});
   const errors=[],evidence={capturedAt:new Date().toISOString(),source:url.origin+url.pathname,quality:high?'high':'low',captures:[]};
+  evidence.sourceHashes=Object.fromEntries(['public/ai-battle-royale/app.js','public/ai-battle-royale/characters.js','public/ai-battle-royale/world.js','public/ai-battle-royale/index.html','public/ai-battle-royale/styles.css','dist/games/ai-battle-royale/src/runtime.js','dist/games/ai-battle-royale/src/competition.js'].map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'..',file))).digest('hex')]));
   let browser;
   try {
     browser=await chromium.launch({headless:true,executablePath:chromium.executablePath(),args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
@@ -32,11 +34,15 @@ async function capture() {
     async function save(page,label) {
       const filename=`${prefix}-${label}.png`;
       await page.screenshot({path:path.join(output,filename),timeout:30000});
-      const state=await page.evaluate(()=>({matchId:window.royaleInspection.snapshot.matchId,tick:window.royaleInspection.snapshot.tick,metrics:window.royaleInspection.metrics}));
+      const state=await page.evaluate(()=>({matchId:window.royaleInspection.snapshot.matchId,tick:window.royaleInspection.snapshot.tick,metrics:window.royaleInspection.metrics,labels:{championship:document.getElementById('competition-stage').textContent,result:document.getElementById('result-context').textContent},layout:Object.fromEntries(['.roster-panel','.focus-card','.camera-controls','.map-panel','.storm-status'].map(selector=>{const r=document.querySelector(selector).getBoundingClientRect();return[selector,{x:r.x,y:r.y,width:r.width,height:r.height}];}))}));
       evidence.captures.push({filename,...state});console.log(filename,JSON.stringify(state));
     }
-    const desktop=await openView({width:1280,height:800});
+    const desktop=await openView({width:1280,height:720});
     await save(desktop,'game');
+    await desktop.getByRole('button',{name:'STANDINGS',exact:true}).click();
+    await desktop.getByRole('button',{name:'SEASON',exact:true}).click();
+    await save(desktop,'season-standings');
+    await desktop.getByRole('button',{name:'Close standings',exact:true}).click();
     const id=await desktop.evaluate(()=>{
       const view=window.royaleInspection,agents=view.snapshot.agents.filter(a=>a.alive);
       const score=a=>(a.action==='healing'||a.action==='reloading'?-5:0)+(a.archetype==='support'?2:0);

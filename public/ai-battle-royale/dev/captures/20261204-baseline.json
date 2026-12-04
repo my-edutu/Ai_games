@@ -1,0 +1,913 @@
+{
+  "sourceCommit": "490dc0e8f58183c3008ac5023c45783bb12e7422",
+  "seed": "last-light-outpost-06",
+  "startedAt": "2026-12-04T15:47:09.950Z",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "method": "Real-time original authority and continuous original WebGL renderer; simulation held only at tick 0 until first rendered frame; no accelerated clock.",
+  "renderer": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "attributes": {
+      "alpha": true,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "high-performance",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": false,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36",
+    "logicalCPUs": 9
+  },
+  "recordingDurationSeconds": 290.64,
+  "recording": "20261204-baseline-matches.mp4",
+  "recordingMethod": "Original Playwright WebM converted to H.264 at identical 1280x720 and timing; no audio captured; no retouching. Encoded 25 fps contains duplicated frames and is not rendering FPS.",
+  "samples": [
+    {
+      "elapsedMs": 5320,
+      "serverMatch": 1,
+      "serverTick": 105,
+      "metrics": {
+        "frames": 29,
+        "renderedMatch": 1,
+        "renderedTick": 60,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 59.5,
+        "buildMs": 635.6999999999534,
+        "fps": 7,
+        "drawCalls": 395,
+        "triangles": 366234,
+        "geometries": 331,
+        "textures": 32
+      },
+      "matchId": 1,
+      "tick": 60,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 10862,
+      "serverMatch": 1,
+      "serverTick": 215,
+      "metrics": {
+        "frames": 46,
+        "renderedMatch": 1,
+        "renderedTick": 185,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 7.699999999953434,
+        "buildMs": 635.6999999999534,
+        "fps": 6,
+        "drawCalls": 427,
+        "triangles": 358560,
+        "geometries": 435,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 185,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 16706,
+      "serverMatch": 1,
+      "serverTick": 330,
+      "metrics": {
+        "frames": 65,
+        "renderedMatch": 1,
+        "renderedTick": 288,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 19.5,
+        "buildMs": 635.6999999999534,
+        "fps": 5,
+        "drawCalls": 351,
+        "triangles": 337356,
+        "geometries": 399,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 288,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 22726,
+      "serverMatch": 1,
+      "serverTick": 450,
+      "metrics": {
+        "frames": 85,
+        "renderedMatch": 1,
+        "renderedTick": 422,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.5,
+        "buildMs": 635.6999999999534,
+        "fps": 6,
+        "drawCalls": 397,
+        "triangles": 361442,
+        "geometries": 406,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 422,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 29363,
+      "serverMatch": 1,
+      "serverTick": 581,
+      "metrics": {
+        "frames": 106,
+        "renderedMatch": 1,
+        "renderedTick": 548,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.7999999998137355,
+        "buildMs": 635.6999999999534,
+        "fps": 3,
+        "drawCalls": 407,
+        "triangles": 367206,
+        "geometries": 404,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 548,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 34928,
+      "serverMatch": 1,
+      "serverTick": 692,
+      "metrics": {
+        "frames": 123,
+        "renderedMatch": 1,
+        "renderedTick": 658,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 13,
+        "buildMs": 635.6999999999534,
+        "fps": 1,
+        "drawCalls": 403,
+        "triangles": 366904,
+        "geometries": 400,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 658,
+      "remaining": 9,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 43166,
+      "serverMatch": 1,
+      "serverTick": 855,
+      "metrics": {
+        "frames": 147,
+        "renderedMatch": 1,
+        "renderedTick": 819,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 6.800000000046566,
+        "buildMs": 635.6999999999534,
+        "fps": 7,
+        "drawCalls": 392,
+        "triangles": 362108,
+        "geometries": 415,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 819,
+      "remaining": 9,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 48208,
+      "serverMatch": 1,
+      "serverTick": 955,
+      "metrics": {
+        "frames": 166,
+        "renderedMatch": 1,
+        "renderedTick": 934,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.7000000001862645,
+        "buildMs": 635.6999999999534,
+        "fps": 5,
+        "drawCalls": 366,
+        "triangles": 362140,
+        "geometries": 401,
+        "textures": 36
+      },
+      "matchId": 1,
+      "tick": 934,
+      "remaining": 7,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 54425,
+      "serverMatch": 1,
+      "serverTick": 1077,
+      "metrics": {
+        "frames": 180,
+        "renderedMatch": 1,
+        "renderedTick": 1036,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 14.899999999906868,
+        "buildMs": 635.6999999999534,
+        "fps": 3,
+        "drawCalls": 438,
+        "triangles": 376302,
+        "geometries": 433,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1036,
+      "remaining": 7,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 59477,
+      "serverMatch": 1,
+      "serverTick": 1177,
+      "metrics": {
+        "frames": 200,
+        "renderedMatch": 1,
+        "renderedTick": 1175,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 6.199999999953434,
+        "buildMs": 635.6999999999534,
+        "fps": 1,
+        "drawCalls": 425,
+        "triangles": 376184,
+        "geometries": 424,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1175,
+      "remaining": 7,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 64518,
+      "serverMatch": 1,
+      "serverTick": 1277,
+      "metrics": {
+        "frames": 210,
+        "renderedMatch": 1,
+        "renderedTick": 1239,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 18.800000000046566,
+        "buildMs": 635.6999999999534,
+        "fps": 7,
+        "drawCalls": 416,
+        "triangles": 376194,
+        "geometries": 414,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1239,
+      "remaining": 7,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 70910,
+      "serverMatch": 1,
+      "serverTick": 1404,
+      "metrics": {
+        "frames": 229,
+        "renderedMatch": 1,
+        "renderedTick": 1373,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 11.699999999953434,
+        "buildMs": 635.6999999999534,
+        "fps": 2,
+        "drawCalls": 359,
+        "triangles": 358132,
+        "geometries": 415,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1373,
+      "remaining": 6,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 80648,
+      "serverMatch": 1,
+      "serverTick": 1597,
+      "metrics": {
+        "frames": 257,
+        "renderedMatch": 1,
+        "renderedTick": 1563,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 13.199999999953434,
+        "buildMs": 635.6999999999534,
+        "fps": 1,
+        "drawCalls": 396,
+        "triangles": 374456,
+        "geometries": 412,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1563,
+      "remaining": 4,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 87445,
+      "serverMatch": 1,
+      "serverTick": 1732,
+      "metrics": {
+        "frames": 274,
+        "renderedMatch": 1,
+        "renderedTick": 1688,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 30.800000000046566,
+        "buildMs": 635.6999999999534,
+        "fps": 3,
+        "drawCalls": 377,
+        "triangles": 370882,
+        "geometries": 412,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1688,
+      "remaining": 3,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 92450,
+      "serverMatch": 1,
+      "serverTick": 1831,
+      "metrics": {
+        "frames": 287,
+        "renderedMatch": 1,
+        "renderedTick": 1829,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 8.399999999906868,
+        "buildMs": 635.6999999999534,
+        "fps": 0,
+        "drawCalls": 376,
+        "triangles": 368870,
+        "geometries": 424,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1829,
+      "remaining": 3,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 97765,
+      "serverMatch": 1,
+      "serverTick": 1936,
+      "metrics": {
+        "frames": 294,
+        "renderedMatch": 1,
+        "renderedTick": 1907,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.199999999953434,
+        "buildMs": 635.6999999999534,
+        "fps": 3,
+        "drawCalls": 261,
+        "triangles": 309854,
+        "geometries": 417,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 1907,
+      "remaining": 2,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 103506,
+      "serverMatch": 1,
+      "serverTick": 2004,
+      "metrics": {
+        "frames": 306,
+        "renderedMatch": 1,
+        "renderedTick": 2004,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 5.800000000046566,
+        "buildMs": 635.6999999999534,
+        "fps": 3,
+        "drawCalls": 272,
+        "triangles": 308638,
+        "geometries": 420,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 2004,
+      "remaining": 1,
+      "phase": "intermission",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 108512,
+      "serverMatch": 1,
+      "serverTick": 2004,
+      "metrics": {
+        "frames": 319,
+        "renderedMatch": 1,
+        "renderedTick": 2004,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.4000000001396984,
+        "buildMs": 635.6999999999534,
+        "fps": 2,
+        "drawCalls": 261,
+        "triangles": 307172,
+        "geometries": 410,
+        "textures": 37
+      },
+      "matchId": 1,
+      "tick": 2004,
+      "remaining": 1,
+      "phase": "intermission",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 119707,
+      "serverMatch": 2,
+      "serverTick": 206,
+      "metrics": {
+        "frames": 328,
+        "renderedMatch": 2,
+        "renderedTick": 152,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 2616.5999999998603,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 482,
+        "triangles": 369422,
+        "geometries": 412,
+        "textures": 32
+      },
+      "matchId": 2,
+      "tick": 152,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 129639,
+      "serverMatch": 2,
+      "serverTick": 401,
+      "metrics": {
+        "frames": 337,
+        "renderedMatch": 2,
+        "renderedTick": 302,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 23.699999999953434,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 436,
+        "triangles": 356522,
+        "geometries": 435,
+        "textures": 35
+      },
+      "matchId": 2,
+      "tick": 302,
+      "remaining": 12,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 138562,
+      "serverMatch": 2,
+      "serverTick": 573,
+      "metrics": {
+        "frames": 344,
+        "renderedMatch": 2,
+        "renderedTick": 432,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 41,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 426,
+        "triangles": 367734,
+        "geometries": 435,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 432,
+      "remaining": 11,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 147030,
+      "serverMatch": 2,
+      "serverTick": 736,
+      "metrics": {
+        "frames": 350,
+        "renderedMatch": 2,
+        "renderedTick": 605,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 17.699999999953434,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 388,
+        "triangles": 353644,
+        "geometries": 426,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 605,
+      "remaining": 10,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 155225,
+      "serverMatch": 2,
+      "serverTick": 898,
+      "metrics": {
+        "frames": 357,
+        "renderedMatch": 2,
+        "renderedTick": 797,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 10.5,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 336,
+        "triangles": 321834,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 797,
+      "remaining": 9,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 164409,
+      "serverMatch": 2,
+      "serverTick": 1075,
+      "metrics": {
+        "frames": 363,
+        "renderedMatch": 2,
+        "renderedTick": 935,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 21.300000000046566,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 393,
+        "triangles": 363254,
+        "geometries": 438,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 935,
+      "remaining": 8,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 190492,
+      "serverMatch": 2,
+      "serverTick": 1580,
+      "metrics": {
+        "frames": 381,
+        "renderedMatch": 2,
+        "renderedTick": 1385,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 56.0999999998603,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 337,
+        "triangles": 339844,
+        "geometries": 443,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1385,
+      "remaining": 3,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 202335,
+      "serverMatch": 2,
+      "serverTick": 1808,
+      "metrics": {
+        "frames": 387,
+        "renderedMatch": 2,
+        "renderedTick": 1628,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 8897.600000000093,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 292,
+        "triangles": 339186,
+        "geometries": 420,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1628,
+      "remaining": 3,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 214657,
+      "serverMatch": 2,
+      "serverTick": 2041,
+      "metrics": {
+        "frames": 390,
+        "renderedMatch": 2,
+        "renderedTick": 1813,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 30.199999999720603,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 335,
+        "triangles": 335680,
+        "geometries": 474,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 1813,
+      "remaining": 2,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 225838,
+      "serverMatch": 2,
+      "serverTick": 2256,
+      "metrics": {
+        "frames": 394,
+        "renderedMatch": 2,
+        "renderedTick": 2046,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 36.700000000186265,
+        "buildMs": 813.8000000000466,
+        "fps": 2,
+        "drawCalls": 282,
+        "triangles": 324696,
+        "geometries": 445,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2046,
+      "remaining": 2,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 237946,
+      "serverMatch": 2,
+      "serverTick": 2485,
+      "metrics": {
+        "frames": 399,
+        "renderedMatch": 2,
+        "renderedTick": 2269,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 3.7000000001862645,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 190,
+        "triangles": 286100,
+        "geometries": 417,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2269,
+      "remaining": 2,
+      "phase": "running",
+      "heap": 53500000
+    },
+    {
+      "elapsedMs": 247384,
+      "serverMatch": 2,
+      "serverTick": 2614,
+      "metrics": {
+        "frames": 406,
+        "renderedMatch": 2,
+        "renderedTick": 2525,
+        "frozen": false,
+        "renderState": "healthy",
+        "recoveryAttempts": 0,
+        "frameMs": 6.2999999998137355,
+        "buildMs": 813.8000000000466,
+        "fps": 1,
+        "drawCalls": 172,
+        "triangles": 270760,
+        "geometries": 421,
+        "textures": 37
+      },
+      "matchId": 2,
+      "tick": 2525,
+      "remaining": 2,
+      "phase": "running",
+      "heap": 53500000
+    }
+  ],
+  "results": [
+    {
+      "matchId": 1,
+      "winner": "tala",
+      "tick": 2004,
+      "time": 100.2,
+      "remaining": 1,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 1
+        },
+        {
+          "id": "nyx",
+          "kills": 0
+        },
+        {
+          "id": "cove",
+          "kills": 1
+        },
+        {
+          "id": "rivet",
+          "kills": 0
+        },
+        {
+          "id": "lux",
+          "kills": 1
+        },
+        {
+          "id": "kestrel",
+          "kills": 0
+        },
+        {
+          "id": "mako",
+          "kills": 1
+        },
+        {
+          "id": "ember",
+          "kills": 2
+        },
+        {
+          "id": "ion",
+          "kills": 0
+        },
+        {
+          "id": "sable",
+          "kills": 1
+        },
+        {
+          "id": "tala",
+          "kills": 4
+        },
+        {
+          "id": "flint",
+          "kills": 0
+        }
+      ],
+      "checksum": "673d09aa"
+    },
+    {
+      "matchId": 2,
+      "winner": "cove",
+      "tick": 2614,
+      "time": 130.7,
+      "remaining": 1,
+      "kills": [
+        {
+          "id": "sol",
+          "kills": 0
+        },
+        {
+          "id": "nyx",
+          "kills": 2
+        },
+        {
+          "id": "cove",
+          "kills": 4
+        },
+        {
+          "id": "rivet",
+          "kills": 0
+        },
+        {
+          "id": "lux",
+          "kills": 0
+        },
+        {
+          "id": "kestrel",
+          "kills": 2
+        },
+        {
+          "id": "mako",
+          "kills": 0
+        },
+        {
+          "id": "ember",
+          "kills": 0
+        },
+        {
+          "id": "ion",
+          "kills": 1
+        },
+        {
+          "id": "sable",
+          "kills": 0
+        },
+        {
+          "id": "tala",
+          "kills": 0
+        },
+        {
+          "id": "flint",
+          "kills": 2
+        }
+      ],
+      "checksum": "7db155c6"
+    }
+  ],
+  "submittedFramesPerSecondBetweenSamples": 1.5574393548813537,
+  "largestSampledRenderLagSeconds": 11.4,
+  "captureStatus": "FAILED: screenshot timeout; recording preserved. Missing HTML glyphs and software rendering stalls are retained. Complete outcomes were observed through temporal frame sheets, not fluent playback.",
+  "errors": [
+    "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at /workspace/scratch/772ac78fb88b/observe-baseline.cjs:30:47"
+  ],
+  "commercialVerdict": "NOT ACHIEVED; no matched commercial motion comparison",
+  "limitations": [
+    "Software renderer only; no target-hardware capacity conclusion.",
+    "Font-control diagnosis subsequently found Arial and generic sans-serif metrics empty in this environment.",
+    "No full frame-interval percentile sample survived the capture timeout.",
+    "Two matches are not a long-run reliability or balance sample."
+  ]
+}

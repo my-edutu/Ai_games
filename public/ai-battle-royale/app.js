@@ -2,6 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import {createBattlefield} from './world.js';
 import {createCombatant} from './characters.js';
 import {createAudio} from './audio.js';
+import {createBroadcastDirector} from './broadcast.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('arena');
@@ -14,9 +15,13 @@ let reducedMotion = reducedQuery.matches, lowQuality = innerWidth < 700 || query
 $('reduced-motion').checked = reducedMotion; $('low-quality').checked = lowQuality;
 let snapshot, previous, receivedAt = 0, matchId = null, world, focusedId = null;
 let mode = 'director', lastSwitch = 0, lastAnnouncedStage = -1, announcementUntil = 0, cameraReady = false, viewYaw = .6;
+const broadcastDirector=createBroadcastDirector();
+let broadcastShot={reason:'',shot:'establishing'};
+let standingsScope='championship',standingsRowsKey='';
 let renderer, scene, camera, sun, animationId, pollTimer, disposed = false, suspended = false, frameCount = 0, inspectionFrozen = false, renderedMatch = null, renderedTick = null;
-let activePoll, activePollTimeout, lifecycle = 0, retryTimer, contextTimer, contextLost = false, worldNeedsReset = true;
+let activePoll, activePollTimeout, lifecycle = 0, retryTimer, contextTimer, fontTimer, contextLost = false, worldNeedsReset = true;
 let renderState = 'starting', renderFailures = 0, lastFrameMs = 0, lastBuildMs = 0;
+let softwareGraphics = null;
 const maxRenderRetries = 3, contextRecoveryMs = 12000, listeners = new AbortController();
 let rosterListeners = new AbortController();
 let lastFrame = performance.now(), elapsed = 0, frames = 0, framesAt = performance.now(), measuredFps = 0;
@@ -116,11 +121,12 @@ function releaseRenderer() {
   renderer=scene=camera=sun=selectedRing=zoneWall=zoneRing=undefined;
 }
 function stopWork() {
-  lifecycle++;clearTimeout(pollTimer);clearTimeout(activePollTimeout);clearTimeout(retryTimer);clearTimeout(contextTimer);
+  lifecycle++;clearTimeout(pollTimer);clearTimeout(activePollTimeout);clearTimeout(retryTimer);clearTimeout(contextTimer);clearTimeout(fontTimer);
   pollTimer=activePollTimeout=retryTimer=contextTimer=undefined;
   activePoll?.abort();activePoll=undefined;cancelAnimationFrame(animationId);animationId=undefined;
 }
 function resetContinuity(next) {
+  broadcastDirector.reset();
   clearEffects();effectCursor=0;audio.reset();lastAnnouncedStage=-1;announcementUntil=0;lastSwitch=0;
   matchId=next.matchId;cameraReady=false;elapsed=0;renderedMatch=renderedTick=null;worldNeedsReset=true;
 }
@@ -144,10 +150,24 @@ function recoverRenderer() {
     lastFrame=performance.now();animationId=requestAnimationFrame(frame);
   }catch(error) {failRender(error,'rebuild');}
 }
+function detectSoftwareGraphics() {
+  // Antialias is immutable once a canvas owns its context. Probe a separate,
+  // disposable context before creating the game context, not after its first frame.
+  let probe;
+  try {
+    probe=document.createElement('canvas').getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+    const debug=probe?.getExtension('WEBGL_debug_renderer_info');
+    return !!debug&&/swiftshader|llvmpipe|software/i.test(String(probe.getParameter(debug.UNMASKED_RENDERER_WEBGL)));
+  } catch { return false; }
+  finally { probe?.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
 function setup() {
+  if(softwareGraphics===null){
+    softwareGraphics=detectSoftwareGraphics();
+    if(softwareGraphics&&query.get('quality')!=='high')lowQuality=true;
+    $('low-quality').checked=lowQuality;
+  }
   renderer = new THREE.WebGLRenderer({canvas, antialias:!lowQuality, alpha:false, powerPreference:'high-performance'});
-  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
-  if(debug&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL))){lowQuality=true;$('low-quality').checked=true;}
   renderer.setPixelRatio(Math.min(devicePixelRatio, lowQuality ? .75 : 1.5));
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.shadowMap.enabled = !lowQuality; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -171,7 +191,7 @@ function setup() {
 function nameplate(agent) {
   const label = document.createElement('canvas'); label.width=256;label.height=64;
   const ctx=label.getContext('2d');ctx.fillStyle='rgba(10,30,34,.82)';ctx.roundRect(9,5,238,49,7);ctx.fill();
-  ctx.fillStyle=agent.color;ctx.fillRect(9,5,5,49);ctx.font='700 23px Arial';ctx.textAlign='center';ctx.fillStyle='#f2f8df';ctx.fillText(agent.name.toUpperCase(),128,38);
+  ctx.fillStyle=agent.color;ctx.fillRect(9,5,5,49);ctx.font='700 23px "Last Light Sans", "DejaVu Sans", sans-serif';ctx.textAlign='center';ctx.fillStyle='#f2f8df';ctx.fillText(agent.name.toUpperCase(),128,38);
   const texture=new THREE.CanvasTexture(label);texture.colorSpace=THREE.SRGBColorSpace;
   const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false,depthWrite:false}));sprite.position.set(0,3.8,0);sprite.scale.set(3,.75,1);return sprite;
 }
@@ -219,17 +239,30 @@ function buildRoster(agents) {
   }
 }
 function pickFocus(next) {
-  const alive=next.agents.filter(a=>a.alive);const current=next.agents.find(a=>a.id===focusedId);
-  if(next.phase==='intermission'&&next.winner) {focusedId=next.winner;return;}
-  if (!current || !current.alive) {focusedId=alive.sort((a,b)=>b.kills-a.kills)[0]?.id||next.agents[0]?.id;cameraReady=false;lastSwitch=next.time;return;}
-  if(mode!=='director'||next.time-lastSwitch<16) return;
-  let best=current,bestScore=-Infinity;
-  for(const agent of alive) {
-    const enemyDistance=Math.min(...alive.filter(other=>other.id!==agent.id).map(other=>Math.hypot(other.x-agent.x,other.z-agent.z)),80);
-    const score=(agent.action==='firing'?50:0)+(agent.targetId?20:0)+agent.kills*3-enemyDistance*.8+(agent.id===focusedId?10:0);
-    if(score>bestScore){best=agent;bestScore=score;}
-  }
-  if(focusedId!==best.id)cameraReady=false;focusedId=best.id;lastSwitch=next.time;
+  broadcastShot=broadcastDirector.select(next,{mode,focusedId});
+  if(broadcastShot.cut){cameraReady=false;lastSwitch=next.time;}
+  focusedId=broadcastShot.id;
+}
+function updateCompetition(next){
+  const league=next.competition;if(!league)return;
+  const championship=league.championship,leaders=championship.standings.filter(a=>a.rank===1&&a.appearances>0);
+  $('competition-stage').textContent=`SEASON ${league.season.id} · CHAMPIONSHIP ${championship.id} · MATCH ${championship.matchNumber}/6`;
+  $('series-leader').textContent=leaders.length?`${leaders.length>1?'JOINT LEAD':'SERIES LEAD'} · ${leaders[0].name}${leaders.length>1?` +${leaders.length-1}`:''} · ${leaders[0].points} PTS`:'A NEW CHAMPIONSHIP';
+  const career=league.careers.find(a=>a.id===focusedId),standing=championship.standings.find(a=>a.id===focusedId);
+  $('career-line').textContent=career?`${career.wins} CAREER ${career.wins===1?'WIN':'WINS'} · ${standing?.points||0} SERIES PTS${career.winStreak>1?` · ${career.winStreak} WIN STREAK`:''}`:'FIRST APPEARANCE';
+  const rivalry=(league.rivalries||[]).filter(r=>r.a===focusedId||r.b===focusedId).sort((a,b)=>(b.aEliminatedB+b.bEliminatedA)-(a.aEliminatedB+a.bEliminatedA)||b.lastMatchId-a.lastMatchId)[0];
+  const rivalId=rivalry?(rivalry.a===focusedId?rivalry.b:rivalry.a):null;
+  $('rivalry-line').hidden=!rivalry;
+  if(rivalry)$('rivalry-line').textContent=`VS ${league.careers.find(a=>a.id===rivalId)?.name||rivalId} · ${rivalry.a===focusedId?rivalry.aEliminatedB:rivalry.bEliminatedA}–${rivalry.a===focusedId?rivalry.bEliminatedA:rivalry.aEliminatedB} ELIMS`;
+  const board=standingsScope==='season'?league.season:championship;
+  $('standings-title').textContent=`${standingsScope.toUpperCase()} ${board.id}`;
+  $('standings-stage').textContent=`${board.matchesCompleted}/${standingsScope==='season'?24:6} scored matches · 1 point per elimination · placement 6/3/1`;
+  $('standings-coverage').textContent=league.observation&&!league.observation.complete?'PARTIAL OBSERVATION · this match is excluded from title scoring':league.lastSeason?`Completed season ${league.lastSeason.id}: ${league.lastSeason.championIds.map(id=>league.careers.find(a=>a.id===id)?.name||id).join(' / ')}`:'Only fully observed matches count toward titles.';
+  const rowsKey=JSON.stringify([standingsScope,board.id,board.standings]);
+  if(rowsKey!==standingsRowsKey){standingsRowsKey=rowsKey;$('standings-rows').replaceChildren(...board.standings.map(row=>{const line=document.createElement('div');line.className='standing-row';const rank=document.createElement('b'),name=document.createElement('span'),points=document.createElement('strong');rank.textContent=row.rank===null?'—':String(row.rank);name.textContent=row.name;points.textContent=`${row.points} PTS`;line.append(rank,name,points);return line;}));}
+  const latest=league.recentMatches?.at(-1);
+  const title=league.season.status==='complete'?{...league.season,label:'SEASON'}:championship.status==='complete'?{...championship,label:'CHAMPIONSHIP'}:null;
+  $('result-context').textContent=title?`${title.label} ${title.id} · ${title.championIds.length>1?'SHARED TITLE':'CHAMPION'}: ${title.championIds.map(id=>league.careers.find(a=>a.id===id)?.name||id).join(' / ')}`:latest?`CHAMPIONSHIP ${championship.id} · ${championship.matchesCompleted}/6 MATCHES RECORDED${latest.complete?'':' · RESULT UNSCORED'}`:`CHAMPIONSHIP ${championship.id}`;
 }
 function updateHUD(next) {
   if(!next)return;
@@ -237,6 +270,7 @@ function updateHUD(next) {
   document.querySelector('.out-of').textContent=`/ ${next.agents.length}`;
   $('match-id').textContent=String(next.matchId).padStart(2,'0');
   $('match-clock').textContent=clock(next.time);
+  $('director-cue').textContent=mode==='director'?broadcastShot.reason:mode==='follow'?'FOLLOWING YOUR CONTENDER':'TACTICAL VIEW';
   $('zone-time').textContent=clock(next.zone.secondsToShrink);
   $('zone-stage').textContent=`PHASE ${String(next.zone.stage+1).padStart(2,'0')}`;
   $('zone-label').textContent=next.zone.stage>0?'STORM CLOSING':'STORM APPROACHING';
@@ -247,7 +281,7 @@ function updateHUD(next) {
   }
   const agent=next.agents.find(a=>a.id===focusedId)||next.agents[0];
   if(agent){
-    $('focus-name').textContent=agent.name.toUpperCase();$('focus-type').textContent=shortName(agent.archetype);$('focus-kills').textContent=`${agent.kills} ELIMS`;
+    $('focus-name').textContent=agent.name.toUpperCase();$('focus-type').textContent=shortName(agent.personality||agent.archetype);$('focus-kills').textContent=`${agent.kills} ELIMS`;
     $('health-bar').style.width=`${Math.max(0,agent.hp)}%`;$('shield-bar').style.width=`${Math.min(100,agent.shield/75*100)}%`;
     $('health-value').textContent=`${Math.ceil(agent.hp)} HP`;$('focus-intent').textContent=agent.alive?agent.intent:'ELIMINATED';
     $('weapon-name').textContent=shortName(agent.weapon);$('ammo').replaceChildren(document.createTextNode(String(agent.ammo)));const rounds=document.createElement('small');rounds.textContent=agent.action==='reloading'?'RELOADING':'ROUNDS';$('ammo').append(rounds);
@@ -256,14 +290,15 @@ function updateHUD(next) {
   const reports=next.events.filter(event=>!['shot','hit','move','reload','heal','loot'].includes(event.kind)).slice(-4).reverse();
   $('events').replaceChildren(...reports.map(event=>{const row=document.createElement('div');row.className='event-row';row.textContent=event.text;return row;}));
   if(next.phase==='countdown') {
-    $('announce-kicker').textContent='TWELVE MINDS. ONE SURVIVOR.';$('announce-title').textContent=`DEPLOYING IN ${Math.ceil(next.countdown)}`;isVisible($('announcement'),true);
+    $('announce-kicker').textContent=`${next.agents.length} MINDS. ONE SURVIVOR.`;$('announce-title').textContent=`DEPLOYING IN ${Math.ceil(next.countdown)}`;isVisible($('announcement'),true);
   }else if(next.zone.stage!==lastAnnouncedStage&&next.phase==='running') {
     lastAnnouncedStage=next.zone.stage;announcementUntil=performance.now()+3500;
     $('announce-kicker').textContent=next.zone.stage?'THE STORM IS MOVING':'WELCOME TO CINDER COAST';
     $('announce-title').textContent=next.zone.stage?'STAY IN THE LIGHT':'LET THE HUNT BEGIN';isVisible($('announcement'),true);
   }else if(performance.now()>announcementUntil) isVisible($('announcement'),false);
   const result=next.phase==='intermission';isVisible($('result'),resultVisible(next));
-  if(result){const winner=next.agents.find(a=>a.id===next.winner);$('winner-name').textContent=winner?winner.name.toUpperCase():'NO SURVIVORS';$('winner-detail').textContent=winner?`${winner.kills} ELIMINATIONS · ${clock(next.time)} SURVIVED`:'THE STORM CLAIMED THE FIELD';$('restart-time').textContent=Math.ceil(next.countdown);}
+  if(result){const winner=next.agents.find(a=>a.id===next.winner);$('result-heading').textContent=winner?'LAST ONE STANDING':'MATCH DRAW';$('winner-name').textContent=winner?winner.name.toUpperCase():'NO SURVIVORS';$('winner-detail').textContent=winner?`${winner.kills} ELIMINATIONS · ${clock(next.time)} SURVIVED`:'NO COMPETITOR SURVIVED';$('restart-time').textContent=Math.ceil(next.countdown);}
+  updateCompetition(next);
   drawMap(next);
 }
 function drawMap(next) {
@@ -276,15 +311,20 @@ function drawMap(next) {
   ctx.save();ctx.beginPath();ctx.rect(0,0,w,w);ctx.arc(pos(next.zone.x),pos(next.zone.z),next.zone.radius*scale,0,Math.PI*2,true);ctx.fillStyle='#255f735e';ctx.fill('evenodd');ctx.restore();
   ctx.strokeStyle='#deffae';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(pos(next.zone.x),pos(next.zone.z),next.zone.radius*scale,0,Math.PI*2);ctx.stroke();
   for(const a of next.agents){if(!a.alive)continue;ctx.fillStyle=a.id===focusedId?'#f8ffdf':a.color;ctx.beginPath();ctx.arc(pos(a.x),pos(a.z),a.id===focusedId?6:3.5,0,Math.PI*2);ctx.fill();if(a.id===focusedId){ctx.strokeStyle='#e0ff7e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(pos(a.x),pos(a.z),11,0,Math.PI*2);ctx.stroke();}}
-  ctx.font='bold 18px Arial';ctx.fillStyle='#edffdd';ctx.textAlign='center';ctx.fillText('N',w/2,22);
+  ctx.font='700 18px "Last Light Sans", "DejaVu Sans", sans-serif';ctx.fillStyle='#edffdd';ctx.textAlign='center';ctx.fillText('N',w/2,22);
 }
 function acceptEffects(next) {
   for(const event of next.events){
     if(event.id<=effectCursor)continue;effectCursor=event.id;
     if(event.kind==='shot'){
-      const a=next.agents.find(v=>v.id===event.actor),b=next.agents.find(v=>v.id===event.target);if(!a||!b)continue;
-      const geometry=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,1.8,a.z),new THREE.Vector3(b.x,1.5,b.z)]);
+      if(next.tick-event.tick<0||next.tick-event.tick>6||!event.shot)continue; // Old backlog is not fresh live action.
+      const shot=event.shot;
+      const start=new THREE.Vector3(shot.origin.x,shot.origin.y,shot.origin.z),end=new THREE.Vector3(shot.end.x,shot.end.y,shot.end.z);
+      const actor=actors.get(event.actor),muzzle=actor?.group.userData.muzzle;
+      if(muzzle?.getWorldPosition){const point=muzzle.getWorldPosition(new THREE.Vector3());if(point.distanceTo(start)<2)start.copy(point);}
+      const geometry=new THREE.BufferGeometry().setFromPoints([start,end]);
       const line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:0xffeb9c,transparent:true,opacity:.85}));fx.add(line);effects.push({mesh:line,life:.13,max:.13});
+      if(shot.hit){const impact=new THREE.Mesh(new THREE.SphereGeometry(.085,6,4),new THREE.MeshBasicMaterial({color:0xc5f4ef,transparent:true,opacity:.8,depthWrite:false}));impact.position.copy(end);fx.add(impact);effects.push({mesh:impact,life:.12,max:.12});}
     }else if(['elimination','eliminated'].includes(event.kind)){
       const ring=new THREE.Mesh(new THREE.RingGeometry(.1,.24,24),new THREE.MeshBasicMaterial({color:0xffcf96,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(event.x,.06,event.z);fx.add(ring);effects.push({mesh:ring,life:.7,max:.7,expand:true});
     }
@@ -344,7 +384,7 @@ function cameraUpdate(dt) {
   // Frame the whole contender above the compact phone controls, including both feet.
   const phone=innerWidth<=560;
   targetPosition.y=mode==='follow'?(phone?1.5:2.5):(phone?2.1:4);
-  if(mode==='tactical'){
+  if(mode==='tactical'||mode==='director'&&broadcastShot.shot==='establishing'){
     desiredCamera.set(snapshot.zone.x,Math.max(60,snapshot.zone.radius*1.35)*zoom,snapshot.zone.z+17);targetPosition.set(snapshot.zone.x,0,snapshot.zone.z);
   }else {
     if(!cameraReady)viewYaw=Math.atan2(-agent.x,-agent.z);
@@ -374,13 +414,13 @@ function cameraUpdate(dt) {
 }
 function drawFrame(now) {
   const started=performance.now();
-  const dt=Math.min((now-lastFrame)/1000,.05);lastFrame=now;elapsed+=dt;
+  const frameDelta=Math.max(0,(now-lastFrame)/1000),dt=Math.min(frameDelta,.25);lastFrame=now;elapsed+=frameDelta;
   if(snapshot && !worldNeedsReset){
     const alpha=Math.min(1,(now-receivedAt)/100);
     for(const agent of snapshot.agents){
       const actor=actors.get(agent.id);if(!actor)continue;const old=previous?.agents.find(a=>a.id===agent.id)||agent;
       actor.group.position.set(THREE.MathUtils.lerp(old.x,agent.x,alpha),0,THREE.MathUtils.lerp(old.z,agent.z,alpha));
-      actor.group.rotation.y=angleLerp(actor.group.rotation.y,agent.yaw,1-Math.exp(-dt*10));actor.group.userData.reducedMotion=reducedMotion;actor.group.userData.reducedFlash=reducedMotion;actor.update(agent,dt,elapsed);
+      actor.group.rotation.y=angleLerp(actor.group.rotation.y,agent.yaw,1-Math.exp(-dt*10));actor.group.userData.reducedMotion=reducedMotion;actor.group.userData.reducedFlash=reducedMotion;actor.update(agent,frameDelta,elapsed,actor.group.position);
       actor.label.visible=agent.alive&&(mode==='tactical'||agent.id!==focusedId);actor.label.material.opacity=agent.id===focusedId?1:.72;
       // Keep nameplates legible without obscuring a close observer camera.
       const distance=camera.position.distanceTo(actor.group.position);actor.label.scale.setScalar(Math.max(.75,Math.min(1.7,distance/28)));actor.label.scale.multiply(new THREE.Vector3(3,.75,1));
@@ -423,6 +463,9 @@ function nextAgent(){if(!snapshot)return;const alive=snapshot.agents.filter(a=>a
 function toggleClean(){const clean=app.classList.toggle('clean');$('restore-ui').hidden=!clean;$('clean').setAttribute('aria-label',clean?'Show interface':'Hide interface');}
 for(const button of document.querySelectorAll('[data-camera]'))on(button,'click',()=>setMode(button.dataset.camera));
 on($('next-agent'),'click',nextAgent);
+on($('standings-toggle'),'click',()=>{const show=$('standings-panel').hidden;$('standings-panel').hidden=!show;$('standings-toggle').setAttribute('aria-expanded',String(show));});
+on($('close-standings'),'click',()=>{$('standings-panel').hidden=true;$('standings-toggle').setAttribute('aria-expanded','false');});
+for(const scope of ['championship','season'])on($(`standings-${scope}`),'click',()=>{standingsScope=scope;for(const key of ['championship','season'])$(`standings-${key}`).setAttribute('aria-pressed',String(key===scope));if(snapshot)updateCompetition(snapshot);});
 function setSoundLabel(enabled) {$('sound').setAttribute('aria-pressed',String(enabled));$('sound').setAttribute('aria-label',enabled?'Mute sound':'Enable sound');$('sound').querySelector('span').textContent=enabled?'SOUND ON':'SOUND OFF';}
 on($('sound'),'click',async()=>{const owner=audio,generation=lifecycle,enabled=await owner.toggle();if(!disposed&&!suspended&&owner===audio&&generation===lifecycle)setSoundLabel(enabled);});
 on($('clean'),'click',toggleClean);on($('restore-ui'),'click',toggleClean);
@@ -465,17 +508,23 @@ on(window,'pageshow',event=>{
   audio=createAudio();setSoundLabel(false);frames=0;framesAt=lastFrame=performance.now();
   startPresentation();
 });
-function startPresentation() {
+function startPresentation(generation=lifecycle) {
+  if(!active()||generation!==lifecycle||renderer)return;
   try {setup();lastFrame=performance.now();animationId=requestAnimationFrame(frame);}
   catch(error) {failRender(error,'startup');}
   updateStatus();poll();
 }
-startPresentation();
+if(document.fonts?.load){
+  const generation=lifecycle;
+  fontTimer=setTimeout(()=>startPresentation(generation),3000);
+  const ready=()=>{clearTimeout(fontTimer);startPresentation(generation);};
+  Promise.all([document.fonts.load('400 20px "Last Light Sans"'),document.fonts.load('700 20px "Last Light Sans"')]).then(ready,ready);
+}else startPresentation();
 // Read-only development instrumentation, deliberately outside the normal spectator surface.
 if(inspectionEnabled) {
   window.royaleInspection = {
     get snapshot(){return snapshot;},
-    get metrics(){return {frames:frameCount,renderedMatch,renderedTick,frozen:inspectionFrozen,renderState,recoveryAttempts:renderFailures,frameMs:lastFrameMs,buildMs:lastBuildMs,fps:Math.round(measuredFps),drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,geometries:renderer?.info.memory.geometries,textures:renderer?.info.memory.textures};},
+    get metrics(){return {frames:frameCount,renderedMatch,renderedTick,frozen:inspectionFrozen,renderState,recoveryAttempts:renderFailures,frameMs:lastFrameMs,buildMs:lastBuildMs,fps:Math.round(measuredFps),softwareGraphics,antialias:renderer?.getContext().getContextAttributes?.()?.antialias,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,geometries:renderer?.info.memory.geometries,textures:renderer?.info.memory.textures};},
     setCamera:setMode,focus(id){focusedId=id;setMode('follow');cameraReady=false;updateHUD(snapshot);},freeze:freezeInspection,renderOnce,
     portrait(id){
       freezeInspection();const actor=actors.get(id);if(!actor||!renderer||contextLost)return false;

@@ -1,0 +1,377 @@
+{
+  "name": "population-2-b",
+  "seed": "independent-population-2-b-20261204",
+  "config": {
+    "agentCount": 2,
+    "matchTicks": 3600,
+    "intermissionTicks": 160
+  },
+  "observationStrideTicks": 1,
+  "outcomes": [
+    {
+      "case": "population-2-b",
+      "matchId": 1,
+      "tick": 2252,
+      "seconds": 112.6,
+      "winner": "nyx",
+      "authorityChecksum": "98e22cf6",
+      "competitionChecksum": "028c1950",
+      "entries": [
+        {
+          "id": "nyx",
+          "kills": 1,
+          "placement": 1
+        },
+        {
+          "id": "sol",
+          "kills": 0,
+          "placement": 2
+        }
+      ],
+      "eliminations": [
+        {
+          "id": 101,
+          "tick": 2252,
+          "actor": "nyx",
+          "target": "sol"
+        }
+      ],
+      "eventKinds": {
+        "deployment": 1,
+        "start": 1,
+        "loot": 3,
+        "shot": 86,
+        "storm": 3,
+        "reload": 6,
+        "elimination": 1,
+        "result": 1
+      },
+      "livingStrategyTicks": {
+        "sol": {
+          "personality": "aggressive",
+          "livingTicks": 2252,
+          "strategies": {
+            "deploy": 60,
+            "explore": 1008,
+            "engage": 264,
+            "track": 328,
+            "reposition": 304,
+            "scavenge": 40,
+            "evade": 160,
+            "reload": 88
+          },
+          "actions": {
+            "idle": 60,
+            "running": 1909,
+            "aiming": 135,
+            "firing": 60,
+            "reloading": 88
+          }
+        },
+        "nyx": {
+          "personality": "cautious",
+          "livingTicks": 2252,
+          "strategies": {
+            "deploy": 60,
+            "scavenge": 400,
+            "explore": 776,
+            "rotate": 312,
+            "engage": 72,
+            "reposition": 40,
+            "evade": 352,
+            "reload": 240
+          },
+          "actions": {
+            "idle": 60,
+            "running": 1847,
+            "aiming": 81,
+            "firing": 24,
+            "reloading": 240
+          }
+        }
+      },
+      "memory": {
+        "rss": 246317056,
+        "heapTotal": 178982912,
+        "heapUsed": 96904536,
+        "external": 6607369,
+        "arrayBuffers": 2678595
+      }
+    }
+  ],
+  "coverageGaps": 0,
+  "restoreChecks": [],
+  "memorySamples": [
+    {
+      "step": 0,
+      "rss": 245297152,
+      "heapTotal": 178786304,
+      "heapUsed": 83976616,
+      "external": 6607369,
+      "arrayBuffers": 2678595
+    },
+    {
+      "step": 1000,
+      "matchId": 1,
+      "tick": 1000,
+      "rss": 251846656,
+      "heapTotal": 177934336,
+      "heapUsed": 95916696,
+      "external": 6607369,
+      "arrayBuffers": 2678595
+    },
+    {
+      "step": 2000,
+      "matchId": 1,
+      "tick": 2000,
+      "rss": 246317056,
+      "heapTotal": 178982912,
+      "heapUsed": 100966768,
+      "external": 6607369,
+      "arrayBuffers": 2678595
+    }
+  ],
+  "maxLedgerCheckpointBytes": 1840,
+  "maximumCollections": {
+    "careers": 2,
+    "rivalries": 1,
+    "recentMatches": 1,
+    "recentChampionships": 0,
+    "championshipRounds": 1,
+    "seasonChampionships": 0
+  },
+  "independentChecks": 1,
+  "steps": 2252,
+  "elapsedWallSeconds": 2.188906869,
+  "cpuUsageMicroseconds": {
+    "user": 2246361,
+    "system": 36663
+  },
+  "finalMemory": {
+    "rss": 246972416,
+    "heapTotal": 179412992,
+    "heapUsed": 107179576,
+    "external": 6607369,
+    "arrayBuffers": 2678595
+  },
+  "finalCompetition": {
+    "schemaVersion": 1,
+    "recordedMatches": 1,
+    "rankedMatches": 1,
+    "scoring": {
+      "elimination": 1,
+      "placements": [
+        6,
+        3,
+        1
+      ],
+      "matchesPerChampionship": 6,
+      "championshipsPerSeason": 4
+    },
+    "observation": {
+      "matchId": 1,
+      "tick": 2252,
+      "checksum": "98e22cf6",
+      "complete": true,
+      "issues": [],
+      "firstObservedMatchId": 1,
+      "missingMatches": 0,
+      "unfinishedMatches": 0
+    },
+    "careers": [
+      {
+        "id": "nyx",
+        "name": "NYX VALE",
+        "archetype": "recon",
+        "color": "#ae8dff",
+        "appearances": 1,
+        "wins": 1,
+        "eliminations": 1,
+        "topThree": 1,
+        "placements": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 1,
+        "bestWinStreak": 1,
+        "championships": 0,
+        "seasons": 0
+      },
+      {
+        "id": "sol",
+        "name": "SOL REYES",
+        "archetype": "vanguard",
+        "color": "#ff704b",
+        "appearances": 1,
+        "wins": 0,
+        "eliminations": 0,
+        "topThree": 1,
+        "placements": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "unplaced": 0,
+        "winStreak": 0,
+        "bestWinStreak": 0,
+        "championships": 0,
+        "seasons": 0
+      }
+    ],
+    "championship": {
+      "id": 1,
+      "seasonId": 1,
+      "matchNumber": 1,
+      "matchesCompleted": 1,
+      "status": "active",
+      "standings": [
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 1,
+          "points": 7,
+          "placementPoints": 6,
+          "eliminations": 1,
+          "wins": 1,
+          "appearances": 1
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 2,
+          "points": 3,
+          "placementPoints": 3,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        }
+      ],
+      "championIds": []
+    },
+    "season": {
+      "id": 1,
+      "championshipNumber": 1,
+      "championshipsCompleted": 0,
+      "matchesCompleted": 1,
+      "status": "active",
+      "standings": [
+        {
+          "id": "nyx",
+          "name": "NYX VALE",
+          "rank": 1,
+          "points": 7,
+          "placementPoints": 6,
+          "eliminations": 1,
+          "wins": 1,
+          "appearances": 1
+        },
+        {
+          "id": "sol",
+          "name": "SOL REYES",
+          "rank": 2,
+          "points": 3,
+          "placementPoints": 3,
+          "eliminations": 0,
+          "wins": 0,
+          "appearances": 1
+        }
+      ],
+      "championIds": []
+    },
+    "recentMatches": [
+      {
+        "matchId": 1,
+        "tick": 2252,
+        "winner": "nyx",
+        "complete": true,
+        "issues": [],
+        "entries": [
+          {
+            "id": "nyx",
+            "placement": 1,
+            "kills": 1
+          },
+          {
+            "id": "sol",
+            "placement": 2,
+            "kills": 0
+          }
+        ],
+        "eliminations": [
+          {
+            "id": 101,
+            "tick": 2252,
+            "actor": "nyx",
+            "target": "sol"
+          }
+        ]
+      }
+    ],
+    "recentChampionships": [],
+    "lastSeason": null,
+    "rivalries": [
+      {
+        "a": "nyx",
+        "b": "sol",
+        "aEliminatedB": 1,
+        "bEliminatedA": 0,
+        "lastMatchId": 1,
+        "lastTick": 2252,
+        "lastKiller": "nyx"
+      }
+    ],
+    "checksum": "028c1950"
+  },
+  "timings": {
+    "step": {
+      "count": 2252,
+      "totalMs": 134.21823300000017,
+      "meanMs": 0.05959957060390771,
+      "p50Ms": 0.015243,
+      "p95Ms": 0.285941,
+      "p99Ms": 0.5179,
+      "maxMs": 5.144807
+    },
+    "immutableSnapshot": {
+      "count": 2252,
+      "totalMs": 1190.8815889999994,
+      "meanMs": 0.5288106523090583,
+      "p50Ms": 0.328274,
+      "p95Ms": 1.487169,
+      "p99Ms": 1.675813,
+      "maxMs": 6.371142
+    },
+    "competitionObserve": {
+      "count": 2252,
+      "totalMs": 839.576240000002,
+      "meanMs": 0.3728136056838375,
+      "p50Ms": 0.232871,
+      "p95Ms": 1.033316,
+      "p99Ms": 1.207278,
+      "maxMs": 15.208093
+    }
+  },
+  "maxRSS": 251846656,
+  "maxSampledHeapUsed": 107179576,
+  "recordedMatches": 1
+}
