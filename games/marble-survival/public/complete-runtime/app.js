@@ -22,11 +22,11 @@ const arenaStageNumber = document.getElementById('arena-stage-number');
 const stageJourneySteps = Array.from(document.querySelectorAll('[data-stage-step]'));
 const arenaThreat = document.getElementById('arena-threat');
 const BIOME_BROADCAST = Object.freeze({
-  'seeding-sprint': Object.freeze({ title: 'AURORA SPEEDWAY', subtitle: 'Neon horizons. Thirty-two contenders. One survivor.' }),
-  'gate-gauntlet': Object.freeze({ title: 'NEON IRONWORKS', subtitle: 'Industrial sky gates and electric springboards.' }),
-  'hazard-circuit': Object.freeze({ title: 'INFERNO CIRCUIT', subtitle: 'Molten reactors. One mistake changes everything.' }),
-  'final-four': Object.freeze({ title: 'SKYLINE SHOWDOWN', subtitle: 'An orbital arena. Four competitors. No margin.' }),
-  championship: Object.freeze({ title: 'CROWN OF THE COSMOS', subtitle: 'The final race beneath the golden observatory.' }),
+  'seeding-sprint': Object.freeze({ title: 'THE SUNLIT VIADUCT', subtitle: 'A descent above the sea. Find the line. Carry the momentum.' }),
+  'gate-gauntlet': Object.freeze({ title: 'CLOCKWORK GARDENS', subtitle: 'Read the machinery. Find the opening.' }),
+  'hazard-circuit': Object.freeze({ title: 'TIDEFALL ARENA', subtitle: 'The platform gives way. Stay in the contest.' }),
+  'final-four': Object.freeze({ title: 'THE SKYBRIDGE', subtitle: 'Four contenders. Two places in the final.' }),
+  championship: Object.freeze({ title: 'THE OBSERVATORY FINAL', subtitle: 'Two marbles. One championship.' }),
 });
 const cameraValue = document.getElementById('camera-value');
 const feedValue = document.getElementById('feed-value');
@@ -64,11 +64,11 @@ const PALETTE = Object.freeze({
 });
 
 const ROUND_LABELS = Object.freeze({
-  'seeding-sprint': 'Seeding Sprint',
-  'gate-gauntlet': 'Gate Gauntlet',
-  'hazard-circuit': 'Hazard Circuit',
-  'final-four': 'Final Four',
-  championship: 'Championship',
+  'seeding-sprint': 'Downhill qualifying',
+  'gate-gauntlet': 'Mechanical qualifying',
+  'hazard-circuit': 'Survival elimination',
+  'final-four': 'Semifinal',
+  championship: 'Championship final',
 });
 
 const CAMERA_LABELS = Object.freeze({
@@ -82,6 +82,7 @@ const CAMERA_LABELS = Object.freeze({
 const IMPORTANT_EVENTS = new Set([
   'round-started', 'round-live', 'shield-recovery', 'marble-launched', 'marble-pit-falling', 'marble-eliminated',
   'marble-qualified', 'round-resolved', 'tournament-champion', 'intermission-started',
+  'tournament-no-winner',
 ]);
 
 let snapshot = null;
@@ -591,10 +592,14 @@ function renderHud(next) {
   const directive = next.camera.directive || { mode: 'overview', focusIds: [], zoomPermille: 1000 };
   focusIds = new Set(directive.focusIds || []);
   roundName.textContent = ROUND_LABELS[next.arena.archetype] || next.arena.archetype;
-  roundIndex.textContent = `Round ${next.round.number} · ${next.round.index + 1}/5`;
+  roundIndex.textContent = `EVENT ${next.round.index + 1} OF 5`;
   remainingValue.textContent = String(next.round.remaining);
   qualifiedValue.textContent = String(next.round.qualified);
-  qualificationValue.textContent = `${next.round.qualified}/${next.round.quota} locked · ${Math.max(0, next.round.quota - next.round.qualified)} spots open`;
+  const survival = next.arena.course?.mode === 'survival';
+  qualificationValue.textContent = survival ? `Last ${next.round.quota} survive` : `First ${next.round.quota} advance`;
+  if (next.round.introRemaining > 0) qualificationValue.textContent += ` · ${Math.ceil(next.round.introRemaining / 60)}`;
+  if (next.lifecycle === 'round-result') qualificationValue.textContent = 'Round complete';
+  if (next.lifecycle === 'tournament-result' || next.lifecycle === 'intermission') qualificationValue.textContent = 'Championship complete';
   const qualificationPercent = Math.round(Math.min(1, next.round.qualified / Math.max(1, next.round.quota)) * 100);
   if (qualificationMeter && qualificationMeterFill) {
     qualificationMeter.setAttribute('aria-valuenow', String(qualificationPercent));
@@ -614,7 +619,7 @@ function renderHud(next) {
       if(currentStageIdentity===stageId)shell.classList.remove('stage-entering');
     },1350);
   }
-  if (arenaBiomeTitle) arenaBiomeTitle.textContent = biome.title;
+  if (arenaBiomeTitle) arenaBiomeTitle.textContent = next.arena.course?.title || biome.title;
   if (arenaBiomeSubtitle) arenaBiomeSubtitle.textContent = biome.subtitle;
   if (arenaStageNumber) arenaStageNumber.textContent = String(next.round.number).padStart(2, '0');
   // Live tournament phase is read-only official data. Never infer completion
@@ -645,7 +650,7 @@ function renderHud(next) {
   shell.dataset.hudArena = String(next.arena.id);
   shell.dataset.hudArchetype = String(next.arena.archetype);
   cameraValue.textContent = CAMERA_LABELS[directive.mode] || directive.mode;
-  feedValue.textContent = next.lifecycle === 'quarantined' ? 'AUTHORITY STOPPED' : 'AUTHORITY LIVE';
+  feedValue.textContent = next.lifecycle === 'quarantined' ? 'EVENT PAUSED' : 'LIVE';
 
   // The broadcast refreshes ~10x/second. Replacing every <li> on every
   // snapshot detaches its button mid-click, drops keyboard focus and makes
@@ -677,6 +682,8 @@ function renderHud(next) {
     }
     item.dataset.status=entry.status;
     item.dataset.inspected=String(selectedSpotlightId===entry.id);
+    const publicMarble=next.marbles.find(marble=>marble.id===entry.id);
+    item.style.setProperty('--racer-color',PALETTE[publicMarble?.palette]||'#72b9ae');
     // A live in-row progress rail shows *public authoritative* course
     // distance, not an extrapolated/simulated client rank. Keep the keyed
     // DOM node stable while advancing the visual bar each snapshot.
@@ -726,9 +733,14 @@ function renderHud(next) {
     const champion = next.marbles.find((marble) => marble.id === championId);
     championName.textContent = champion ? `#${champion.number} ${champion.name}` : `Marble #${championId + 1}`;
     championCard.hidden = false;
+    const titles=champion?.career?.championships;
+    const record=document.getElementById('champion-record');
+    if(record)record.textContent=titles?`${titles} championship${titles===1?'':'s'} · Coastal series`:'Coastal Championship';
   } else {
     championCard.hidden = true;
   }
+  const seasonContext=document.getElementById('season-context');
+  if(seasonContext&&next.season)seasonContext.textContent=`COASTAL SERIES · ${next.season.completedTournaments} EVENTS COMPLETED`;
 }
 
 function describeEvent(event, next) {
@@ -791,6 +803,8 @@ function acceptSnapshot(next) {
   previousSnapshot = discontinuity ? null : snapshot;
   snapshot = next;
   snapshotReceivedAt = performance.now();
+  window.marbleLatestSnapshot = next;
+  window.dispatchEvent(new CustomEvent('marble-snapshot', { detail: next }));
   renderHud(next);
   playNewAudio(next.events || []);
 }
@@ -801,7 +815,7 @@ async function refreshSnapshot() {
     if (!response.ok) throw new Error(`snapshot ${response.status}`);
     const next = await response.json();
     acceptSnapshot(next);
-    connection.textContent = 'Authority connected';
+    connection.textContent = 'LIVE';
     connection.className = 'status-pill connected';
   } catch {
     connection.textContent = 'Connection lost';

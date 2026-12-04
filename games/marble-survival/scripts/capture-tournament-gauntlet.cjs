@@ -34,6 +34,14 @@ async function main() {
   let elapsedMs = 0;
   let sampler;
   let report;
+  const physicsCosts = [];
+  const originalAdvance = runtime.advance.bind(runtime);
+  runtime.advance = (...args) => {
+    const start = process.hrtime.bigint();
+    const result = originalAdvance(...args);
+    if (!runtime.state.paused && physicsCosts.length < 50000) physicsCosts.push(Number(process.hrtime.bigint() - start) / 1e6);
+    return result;
+  };
   page.on('pageerror', error => errors.push(error.message));
   try {
     await page.addInitScript(() => {
@@ -63,6 +71,8 @@ async function main() {
     let lastStage = '';
     let lastShot = 0;
     const completed = new Set();
+    const renderedCompletions = [];
+    let wasRenderedTerminal = false;
     runtime.state.paused = false;
     sampler = setInterval(() => {
       const state = runtime.authority.state;
@@ -78,12 +88,18 @@ async function main() {
       };
       timeline.push(row);
       console.log(JSON.stringify(row));
-      if (state.lifecycle === 'tournament-result') completed.add(state.runIndex);
+      if (state.result && ['champion','no-winner'].includes(state.result.kind)) completed.add(state.runIndex);
     }, 50);
-    while (Date.now() - started < 240000 && completed.size < 2) {
-      if (Date.now() - lastShot > 2000) {
-        const state = runtime.authority.state;
-        const name = `scene-${String(samples.length).padStart(3, '0')}-r${state.roundIndex}-t${state.tick}.png`;
+    while (Date.now() - started < 660000 && renderedCompletions.length < 2) {
+      const rendered = await page.evaluate(() => {
+        const s=window.marbleRenderFrame?.snapshot;
+        return s ? {tick:s.tick,arena:s.arena.id,lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments} : null;
+      });
+      const terminal=rendered && ['tournament-result','intermission'].includes(rendered.lifecycle);
+      if (terminal && !wasRenderedTerminal) renderedCompletions.push({atMs:Date.now()-started,...rendered});
+      wasRenderedTerminal=Boolean(terminal);
+      if (Date.now() - lastShot > 4000) {
+        const name = `rendered-frame-${String(samples.length).padStart(3, '0')}.png`;
         await page.screenshot({ path: path.join(out, name) });
         samples.push(await page.evaluate(() => ({
           telemetry: window.marbleRenderTelemetry,
@@ -95,6 +111,7 @@ async function main() {
       }
       await new Promise(resolve => setTimeout(resolve, 100));
     }
+    await page.screenshot({path:path.join(out,'last-rendered-result.png')});
     elapsedMs = Date.now() - started;
     clearInterval(sampler);
     const frameDeltas = await page.evaluate(() => window.captureFrameDeltas);
@@ -102,7 +119,7 @@ async function main() {
       sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
       seed, viewport: { width: 1280, height: 720 }, quality: 'balanced', device,
       host: { platform: os.platform(), cpu: os.cpus()[0]?.model, cpuCount: os.cpus().length, totalMemory: os.totalmem() },
-      elapsedMs, completedTournaments: completed.size, errors, timeline, samples, frameDeltas,
+      elapsedMs, completedTournaments: completed.size, renderedCompletions, physicsAdvanceCostsMs:physicsCosts, errors, timeline, samples, frameDeltas,
       limitations: ['Browser capture is not an intended-device performance benchmark.', 'No commercial-reference victory or spectator engagement result is inferred.'],
     };
     fs.writeFileSync(path.join(out, 'capture-report.json'), JSON.stringify(report, null, 2));
@@ -113,8 +130,8 @@ async function main() {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
   }
-  if (!report || report.completedTournaments < 2 || errors.length) throw new Error('Capture did not complete two clean rendered tournaments; inspect evidence.');
-  console.log(`Recorded ${report.completedTournaments} tournaments in ${elapsedMs}ms at ${out}`);
+  if (!report || report.renderedCompletions.length < 2 || errors.length) throw new Error('Capture did not complete two clean rendered tournaments; inspect evidence.');
+  console.log(`Recorded ${report.renderedCompletions.length} rendered tournament conclusions (${report.completedTournaments} authoritative results) in ${elapsedMs}ms at ${out}`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

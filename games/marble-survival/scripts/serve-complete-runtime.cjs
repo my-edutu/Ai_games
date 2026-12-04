@@ -6,9 +6,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const STATIC_ROOT = path.resolve(__dirname, '../public/complete-runtime');
+const THREE_BUILD_ROOT = path.dirname(require.resolve('three'));
+const VENDOR_MODULES = new Set(['three.module.js', 'three.core.js']);
 const COMPILED_RUNTIME = path.resolve(__dirname, '../../../dist/games/marble-survival/src/index.js');
 const SECURITY_HEADERS = Object.freeze({
-  'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
+  'content-security-policy': "default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
   'cross-origin-opener-policy': 'same-origin',
   'cross-origin-resource-policy': 'same-origin',
   'referrer-policy': 'no-referrer',
@@ -77,6 +79,10 @@ async function readJson(request, limit = 16 * 1024) {
 }
 
 function safeStaticPath(urlPath) {
+  if (urlPath.startsWith('/vendor/')) {
+    const moduleName = urlPath.slice('/vendor/'.length);
+    return VENDOR_MODULES.has(moduleName) ? path.join(THREE_BUILD_ROOT, moduleName) : null;
+  }
   const clean = urlPath === '/' ? '/index.html' : urlPath;
   const normalized = path.posix.normalize(clean).replace(/^\.\.(\/|\\|$)/, '');
   const target = path.resolve(STATIC_ROOT, `.${normalized}`);
@@ -368,6 +374,11 @@ function createServer(options = {}) {
         '.css': 'text/css; charset=utf-8',
         '.js': 'text/javascript; charset=utf-8',
         '.svg': 'image/svg+xml',
+        '.json': 'application/json; charset=utf-8',
+        '.webm': 'video/webm',
+        '.mp4': 'video/mp4',
+        '.jpg': 'image/jpeg',
+        '.png': 'image/png',
       };
       response.writeHead(200, {
         ...SECURITY_HEADERS,

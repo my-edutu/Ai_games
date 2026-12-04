@@ -48,10 +48,10 @@
   function selectedMarbles(marbles, activeSnapshot) {
     if (!activeSnapshot) return [];
     const visible = marbles.filter((marble) => marble.status !== 'eliminated');
-    const selectedIds = new Set((activeSnapshot.leaderboard || []).slice(0, activeSnapshot.round.remaining <= 8 ? 8 : 6).map((entry) => entry.id));
+    const selectedIds = new Set((activeSnapshot.leaderboard || []).filter(entry => !['eliminated','qualified'].includes(entry.status)).slice(0, 3).map((entry) => entry.id));
     for (const id of activeSnapshot.camera.directive?.focusIds || []) selectedIds.add(id);
     if (activeSnapshot.camera.championId !== null) selectedIds.add(activeSnapshot.camera.championId);
-    if (activeSnapshot.round.remaining <= 8) for (const marble of visible) selectedIds.add(marble.id);
+    if (activeSnapshot.round.remaining <= 2) for (const marble of visible) selectedIds.add(marble.id);
     return visible.filter((marble) => selectedIds.has(marble.id));
   }
 
@@ -168,7 +168,7 @@
     if (frame === lastFrame && paintKey === lastPaintKey) return;
     context.clearRect(0, 0, width, height);
     const activeSnapshot = frame.snapshot;
-    const selected = selectedMarbles(frame.marbles, activeSnapshot);
+    const selected = selectedMarbles(frame.marbles, activeSnapshot).slice(0,4);
     const focusIds = new Set(activeSnapshot.camera.directive.focusIds || []);
     const lateRound = activeSnapshot.round.index >= 3;
     for (const marble of selected) {

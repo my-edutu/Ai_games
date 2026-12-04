@@ -20,7 +20,7 @@ jobs:
     # Playwright 1.55 is pinned by the catalogue. Keep its supported runner OS
     # pinned too: ubuntu-latest moved to 26.04 and cannot install this browser.
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
