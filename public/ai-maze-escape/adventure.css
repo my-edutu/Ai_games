@@ -15,4 +15,12 @@
 @media(max-height:500px) and (min-width:600px){.masthead{top:13px;left:20px;right:16px}.brand strong{font-size:20px}.series{font-size:9px}.brand-emblem{font-size:30px}.place{top:75px;left:24px}.place p{font-size:11px}#objective-card{left:24px;bottom:55px;max-width:295px}#goal-title{font-size:20px;margin:5px 0}#objective{font-size:12px;line-height:1.5;max-width:290px}.intent-line{margin-top:7px;font-size:12px}#discovery-strip{left:24px;bottom:20px;font-size:10px}.field-controls{right:16px;bottom:13px}#caption-wrap{bottom:19px;max-width:32vw;left:56%}#caption{font-size:12px}#chapter-reveal{top:23%}.journal,.map{max-height:65vh;overflow:auto}.settings{max-height:75vh;overflow:auto}#graphics-status{top:100px;right:20px;left:auto;width:260px}}
 
 #restore-interface{position:absolute;z-index:15;right:18px;bottom:18px;min-height:44px;padding:10px 16px;background:#0a2029cc;border:1px solid #a8c2bd55;border-radius:3px;font-size:12px;opacity:.55}#restore-interface:hover,#restore-interface:focus-visible{opacity:1}
+#transient-messages{display:contents}
+@media(max-width:740px) and (min-height:501px){
+  /* The live caption and graphics notice share a flow, so either may wrap
+     without covering the other or the objective below. */
+  #transient-messages{display:flex;flex-direction:column;gap:12px;position:absolute;top:140px;left:21px;right:21px;z-index:12;pointer-events:none}
+  #transient-messages #caption-wrap{position:static;transform:none;min-width:0;max-width:100%;width:100%}
+  #transient-messages #graphics-status{position:static;max-width:100%;width:100%;pointer-events:auto}
+}
 @media(max-width:350px){.masthead{gap:4px;left:12px;right:10px}.brand-emblem{display:none}.brand strong{font-size:18px}.brand{gap:0}.controls{gap:0}.series{letter-spacing:1px}.journal,.map{max-height:55vh;overflow:auto}}

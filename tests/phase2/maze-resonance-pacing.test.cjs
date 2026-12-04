@@ -102,3 +102,138 @@ test('losing sight of an unresolved threat does not cancel an already chosen saf
  observation.adventure.dangerMemory=[{id:'threat-1',cell:9,tick:10,mode:'patrol'}];
  assert.equal(chooseAdventureAction(observation,belief,5,intent).action.targetCell,7,'a new observed calm patrol can release the retreat plan');
 });
+
+test('a remembered threat blocking the known task cannot hand control to generic exploration',()=>{
+ const {observation,belief}=observationFixture();
+ observation.threats=[];
+ observation.adventure.dangerMemory=[{id:'threat-1',cell:7,tick:9,mode:'search'}];
+ const blocked=chooseAdventureAction(observation,belief,5);
+ assert.ok(blocked,'the adventure must retain its actual task instead of returning null');
+ assert.equal(blocked.action.kind,'wait');
+ observation.tick=24;
+ const reassess=chooseAdventureAction(observation,belief,5);
+ assert.equal(reassess.action.kind,'move');assert.equal(reassess.action.targetCell,7,
+  'the bounded sighting memory must not create a permanent wait');
+});
+
+test('an obstructed task can be approached along its learned safe prefix to obtain a fresh observation',()=>{
+ const {observation,belief}=observationFixture();
+ observation.threats=[];
+ observation.adventure.inscriptions[0].cell=9;
+ observation.adventure.dangerMemory=[{id:'threat-1',cell:9,tick:9,mode:'search'}];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.ok(decision);assert.equal(decision.action.kind,'move');
+ assert.equal(decision.action.targetCell,11);
+ assert.deepEqual(decision.plannedPath,[6,11,12,13],
+  'stop at a known observation point before the remembered guardian and its reach');
+ assert.equal(decision.targetCell,13);
+});
+
+test('recent danger does not suppress legitimate frontier exploration when no concrete task is known',()=>{
+ const {observation,belief}=observationFixture();
+ observation.threats=[];observation.adventure.inscriptions=[];
+ observation.adventure.dangerMemory=[{id:'threat-1',cell:7,tick:9,mode:'search'}];
+ belief.cells[12].neighbors.push(17);belief.frontiers=[17];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11);
+ assert.equal(decision.targetCell,17);
+});
+
+test('blocked work beside a stunned guardian is reassessed from cover instead of an exposed corridor',()=>{
+ const {observation,belief,connect}=observationFixture();
+ connect(7,8);connect(8,3);
+ observation.adventure.hidden=false;observation.adventure.coverCells=[11];
+ observation.adventure.inscriptions[0].cell=3;
+ observation.threats=[{id:'threat-1',cell:8,lastSeenTick:10,mode:'stunned',alert:0}];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11);
+ assert.equal(decision.targetCell,11);
+});
+
+test('a cover approach cannot cross an observed open guardian sightline merely because cover is nearby',()=>{
+ const {observation,belief,connect}=observationFixture();connect(7,8);connect(8,9);
+ observation.adventure.hidden=false;observation.adventure.coverCells=[2];
+ observation.adventure.inscriptions=[];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11,
+  'the turn away from the sightline is available; the route through exposed cell7 is not safe shelter');
+});
+
+test('a recovery beside the same visible stunned body permits an immediate physical step away',()=>{
+ const {observation,belief}=observationFixture();
+ observation.adventure.hidden=false;observation.adventure.coverCells=[];
+ observation.threats=[{id:'threat-1',cell:6,lastSeenTick:10,mode:'stunned',alert:0}];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.equal(decision.action.kind,'move');
+ assert.ok([7,11].includes(decision.action.targetCell),
+  'a conservative reach buffer cannot imprison Pip on the guardian’s own cell');
+});
+
+test('arrival at cover and a subsequent wait cannot indefinitely suppress a learned observation approach',()=>{
+ const {observation,belief}=observationFixture();
+ observation.threats=[];observation.recentCells=[11,6];
+ observation.adventure.inscriptions[0].cell=9;
+ observation.adventure.dangerMemory=[{id:'threat-1',cell:9,tick:9,mode:'search'}];
+ for(const targetCell of [6,null]){
+  const decision=chooseAdventureAction(observation,belief,5,{mode:'evading-threat',targetCell});
+  assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11);
+  assert.deepEqual(decision.plannedPath,[6,11,12,13]);
+ }
+});
+
+test('an unfinished legal cover approach still resists reversing back toward unresolved danger',()=>{
+ const {observation,belief}=observationFixture();
+ observation.threats=[];observation.recentCells=[11,6];
+ observation.adventure.coverCells=[6,2];observation.adventure.inscriptions[0].cell=9;
+ observation.adventure.dangerMemory=[{id:'threat-1',cell:9,tick:9,mode:'search'}];
+ const decision=chooseAdventureAction(observation,belief,5,{mode:'evading-threat',targetCell:2});
+ assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,7);
+ assert.equal(decision.targetCell,2,'the chosen shelter is still ahead and its approach is legal');
+});
+
+test('a failed hiding place remains legal transit while real walls and closed doors remain impassable',()=>{
+ const setup=()=>{
+  const f=observationFixture();
+  f.observation.adventure.hidden=false;f.observation.adventure.coverCells=[11];
+  f.observation.adventure.failedCoverCells=[11];f.observation.adventure.inscriptions[0].cell=9;
+  f.observation.threats=[{id:'threat-1',cell:7,lastSeenTick:10,mode:'stunned',alert:0}];
+  return f;
+ };
+ const transit=setup(),decision=chooseAdventureAction(transit.observation,transit.belief,5);
+ assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11);
+ assert.equal(decision.targetCell,9,'cross the floor toward the plaque; do not select it as a hiding destination');
+ const solid=setup();solid.belief.cells[11].blocked=true;
+ assert.equal(chooseAdventureAction(solid.observation,solid.belief,5).action.kind,'wait');
+ const closed=setup();closed.belief.doors.barrier={id:'barrier',a:6,b:11,open:false,requiredKeyId:null,lastSeenTick:10};
+ assert.equal(chooseAdventureAction(closed.observation,closed.belief,5).action.kind,'wait');
+});
+
+test('failed hiding memory still excludes that alcove when choosing a hiding destination',()=>{
+ const {observation,belief}=observationFixture();
+ observation.adventure.hidden=false;observation.adventure.inscriptions=[];
+ observation.adventure.coverCells=[11,2];observation.adventure.failedCoverCells=[11];
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.equal(decision.action.kind,'move');assert.equal(decision.targetCell,2);
+ assert.equal(decision.action.targetCell,7,'use the still-valid shelter instead of the closer failed hiding place');
+});
+
+test('an unreachable highest-ranked escape neighbor cannot discard the remaining legal choices',()=>{
+ for(const known of [false,true]){
+  const {observation,belief,connect}=observationFixture();
+  observation.adventure.hidden=false;observation.adventure.coverCells=[];observation.adventure.inscriptions=[];
+  if(known){connect(6,5);belief.cells[5].visits=0;}else belief.cells[6].neighbors.push(5);
+  belief.doors.barrier={id:'barrier',a:6,b:5,open:false,requiredKeyId:null,lastSeenTick:10};
+  const decision=chooseAdventureAction(observation,belief,5);
+  assert.ok(decision,'retain adventure control after rejecting the unreachable candidate');
+  assert.equal(decision.action.kind,'move');assert.equal(decision.action.targetCell,11);
+ }
+});
+
+test('if every escape choice is physically blocked the adventure deliberately waits instead of returning null',()=>{
+ const {observation,belief}=observationFixture();
+ observation.adventure.hidden=false;observation.adventure.coverCells=[];observation.adventure.inscriptions=[];
+ belief.cells[6].neighbors.push(5);belief.cells[7].blocked=true;belief.cells[11].blocked=true;
+ belief.doors.barrier={id:'barrier',a:6,b:5,open:false,requiredKeyId:null,lastSeenTick:10};
+ const decision=chooseAdventureAction(observation,belief,5);
+ assert.ok(decision);assert.equal(decision.action.kind,'wait');
+});

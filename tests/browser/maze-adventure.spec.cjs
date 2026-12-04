@@ -58,11 +58,12 @@ test('WebGL failure retains a readable live objective on a narrow viewport',asyn
   await page.goto('/maze');await expect(page.locator('#graphics-status')).toBeVisible();
   await page.waitForFunction(()=>window.__MAZE_PUBLIC_STATE__?.tick>0);
   const result=await page.evaluate(()=>{
-    const a=document.getElementById('objective-card').getBoundingClientRect(),b=document.getElementById('graphics-status').getBoundingClientRect();
-    return{a:a.toJSON(),b:b.toJSON(),overlap:Math.min(a.right,b.right)>Math.max(a.left,b.left)
-      &&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top),tick:window.__MAZE_PUBLIC_STATE__.tick};
+    const a=document.getElementById('objective-card').getBoundingClientRect(),b=document.getElementById('graphics-status').getBoundingClientRect(),
+      c=document.getElementById('caption-wrap').getBoundingClientRect();
+    const overlap=(x,y)=>Math.min(x.right,y.right)>Math.max(x.left,y.left)&&Math.min(x.bottom,y.bottom)>Math.max(x.top,y.top);
+    return{a:a.toJSON(),b:b.toJSON(),c:c.toJSON(),overlap:overlap(a,b),captionOverlap:overlap(c,b),tick:window.__MAZE_PUBLIC_STATE__.tick};
   });
-  expect(result.overlap).toBe(false);expect(result.b.left).toBeGreaterThanOrEqual(0);expect(result.b.right).toBeLessThanOrEqual(320);
+  expect(result.overlap).toBe(false);expect(result.captionOverlap).toBe(false);expect(result.b.left).toBeGreaterThanOrEqual(0);expect(result.b.right).toBeLessThanOrEqual(320);
   await page.waitForFunction(tick=>window.__MAZE_PUBLIC_STATE__?.tick>tick,result.tick);
   await save(page,'fallback-320',{bounds:result});
 });
