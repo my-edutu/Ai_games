@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "updated": "4 December 2026 \u00b7 R1 captured in Chromium ANGLE / SwiftShader \u00b7 physical phones unverified",
+  "currentLabel": "Last recorded round: R1 \u00b7 rejected",
+  "captureNote": "Working-tree source changed during R1; no immutable capture identity. R1 is diagnostic, not a scored preference round. Portrait video is the independent UI critic capture. Later district stills are intentionally not labeled as valid district evidence.",
+  "districts": [
+    {
+      "name": "Yaba / R1",
+      "image": "round-1/desktop.png",
+      "detail": "Actual inherited working scene; repetitive composition rejected."
+    },
+    {
+      "name": "Selected district bug / R1",
+      "image": "round-1/desktop-district-3.png",
+      "detail": "HUD says Oshodi but geometry is Yaba. Retained as failure evidence."
+    },
+    {
+      "name": "Night / R1",
+      "image": "round-1/desktop-district-4.png",
+      "detail": "Global tint without convincing local night illumination; rejected."
+    }
+  ],
+  "critics": [
+    {
+      "role": "Environment",
+      "verdict": "R1 REJECTED",
+      "summary": "Actual screenshots and decoded video frames remain below the commercial environment benchmark. Practice district captures were mislabeled by a rendering bug.",
+      "issues": [
+        "Portrait outer-lane clipping; five selected districts show Yaba geometry.",
+        "Repeated fa\u00e7ades, weak contact shadows, flat water and lighting.",
+        "Long held frames in the recorded software-rendered output."
+      ],
+      "report": "reports/CRITIC_ENVIRONMENT_R1.md"
+    },
+    {
+      "role": "Movement & autonomy",
+      "verdict": "R1 REJECTED",
+      "summary": "Independent collision tests found useful correctness evidence and reproducible scoring/presentation defects.",
+      "issues": [
+        "A collided encounter could still earn a clean-clear bonus.",
+        "Contact caused the struck bus/barrier to disappear immediately.",
+        "Eight-pattern repetition and input telemetry gaps remain material."
+      ],
+      "report": "reports/CRITIC_ENGINE_R1.md"
+    },
+    {
+      "role": "Character & interface",
+      "verdict": "R1 REJECTED",
+      "summary": "The critic inspected actual portrait interface recordings and action frames. Smooth commercial movement remains unverified.",
+      "issues": [
+        "Tutorial covered lower-body contact and overlapped touch controls.",
+        "Wardrobe showed swatches without a live outfit preview.",
+        "Small secondary targets, rigid close-up shapes and weak grounding."
+      ],
+      "report": "reports/CRITIC_CHARACTER_UI_R1.md"
+    }
+  ],
+  "measurements": [
+    {
+      "label": "R1 landscape / recording",
+      "calls": 32,
+      "triangles": "56,256",
+      "p95": "1349.9 ms",
+      "load": "1640 ms"
+    },
+    {
+      "label": "R1 landscape / final capture",
+      "calls": 36,
+      "triangles": "56,862",
+      "p95": "1266.6 ms",
+      "load": "1640 ms"
+    },
+    {
+      "label": "Low portrait / no recording",
+      "calls": 33,
+      "triangles": "53,078",
+      "p95": "183.3 ms",
+      "load": "485 ms"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Raw desktop capture measurements",
+      "path": "metrics/desktop-metrics.json"
+    },
+    {
+      "label": "Independent portrait review timeline",
+      "path": "metrics/timeline.json"
+    },
+    {
+      "label": "No-recording software render sample",
+      "path": "metrics/perf-no-recording.json"
+    },
+    {
+      "label": "Reference source URLs",
+      "path": "reference/source-manifest.json"
+    }
+  ],
+  "gaps": [
+    "A valid matched commercial motion comparison and repeated independent preference rounds have not been completed.",
+    "Representative physical phones, input-to-display measurements, thermal tests and real touchscreen play remain unavailable.",
+    "Unfamiliar human enjoyment tests, spectator retention evidence and Lagos-informed cultural review remain outstanding.",
+    "Environment finish, character transitions, varied connected route challenges and meaningful long-term progression still require further development.",
+    "A browser watch mode is available; no unattended livestream production service or global competitive leaderboard is claimed.",
+    "Source revisions must be frozen and fingerprints preserved before subsequent scored recordings."
+  ],
+  "files": [
+    {
+      "path": "acceptance.md",
+      "bytes": 6699,
+      "sha256": "2034a8aea09306dd30d73954b11efd96ab35683c32ca077648e0c043be8144eb"
+    },
+    {
+      "path": "metrics/desktop-metrics.json",
+      "bytes": 43368,
+      "sha256": "d05dd6f6c41ffef0fd6e8a7840b028cbbded26dc5e09022ba4edf5e425041ebd"
+    },
+    {
+      "path": "metrics/timeline.json",
+      "bytes": 63810,
+      "sha256": "1397e43da042e7b3f6b819e0f33b8d138511d94673c1f3726a94e2437417132e"
+    },
+    {
+      "path": "metrics/perf-no-recording.json",
+      "bytes": 3334,
+      "sha256": "3d3693dff701901e09a32fc8a4ef6849f24efbee37012e51e8de4bfef59de098"
+    },
+    {
+      "path": "current/portrait.mp4",
+      "bytes": 792354,
+      "sha256": "b32df5aabd8ca113aa5fe7796dd6cac0d815e590cf8082aa51e84d234b8e1627"
+    },
+    {
+      "path": "current/desktop.mp4",
+      "bytes": 8906153,
+      "sha256": "ac8bb20f5303ec078bcb294c6972f70e70c415708c7a91c64e35ce461e51f660"
+    },
+    {
+      "path": "current/portrait.png",
+      "bytes": 96780,
+      "sha256": "9632cc695d94cd9d634a2d7e74ab8cf5f9815e5ce417a2153d63a1efb563c97e"
+    },
+    {
+      "path": "current/desktop.png",
+      "bytes": 242810,
+      "sha256": "dcc8b226cd82d7e4d3a4d63c3c40c97bf01aece22a4b6914c5e353f2274caa12"
+    },
+    {
+      "path": "baseline/portrait.mp4",
+      "bytes": 735195,
+      "sha256": "78930ab1d9d83cd8407354bcfb20b4b67ff4515ad990857e8b175bcaad2af1f8"
+    },
+    {
+      "path": "baseline/desktop.mp4",
+      "bytes": 1309309,
+      "sha256": "4fbc59d7c62e176cfa348bfcc7a257d3bb4afc816de5bce264f0902fdd16f536"
+    },
+    {
+      "path": "baseline/portrait.png",
+      "bytes": 171257,
+      "sha256": "3282275f5af4b88b067cee9e2c2281ef6eba7475793d46da5487cde063899d4f"
+    },
+    {
+      "path": "baseline/desktop.png",
+      "bytes": 655634,
+      "sha256": "f65ce558d1936fd63d5574ffb9d0d5bd689be1cbc28bd9e0e71771a9f8c6d2a3"
+    },
+    {
+      "path": "reports/CRITIC_ENVIRONMENT_R1.md",
+      "bytes": 22773,
+      "sha256": "57ca96bcb52302941e503b19bd986fb94225b206e60b35ab809fb71e60be4950"
+    },
+    {
+      "path": "reports/CRITIC_ENGINE_R1.md",
+      "bytes": 17574,
+      "sha256": "541630cd1dbb65287f8cd3c287dfe6011f16eca4a5963f7ab1b0ce6395258350"
+    },
+    {
+      "path": "reports/CRITIC_CHARACTER_UI_R1.md",
+      "bytes": 25445,
+      "sha256": "e75b038f7e0d88828a3f86f70d1becbc3bdfbb9f1ddd9d77f3601dff9d9bf0be"
+    },
+    {
+      "path": "reference/source-manifest.json",
+      "bytes": 1592,
+      "sha256": "2d4631ed3ae474d93a23a41020dce63c8d731d2ab852996c5891cfb0e8f6744f"
+    },
+    {
+      "path": "reference/subway-city.webp",
+      "bytes": 25922,
+      "sha256": "34d4986dd5a363437a1988530de7db908d7001321f4d9e307581b443bfab89a4"
+    },
+    {
+      "path": "round-1/desktop-district-5.png",
+      "bytes": 242305,
+      "sha256": "89da2636443be76bd9e59cd718aede38e49fd6b7610481c71cc957b2756c6e0a"
+    },
+    {
+      "path": "round-1/desktop-district-4.png",
+      "bytes": 229044,
+      "sha256": "cec87db63c9c35cb692c5f4a88b680b50ba58fd5b8ba0898fa53e1967ee6e5e1"
+    },
+    {
+      "path": "round-1/portrait.mp4",
+      "bytes": 792354,
+      "sha256": "b32df5aabd8ca113aa5fe7796dd6cac0d815e590cf8082aa51e84d234b8e1627"
+    },
+    {
+      "path": "round-1/desktop-district-1.png",
+      "bytes": 243562,
+      "sha256": "3b3e6c0947e162922426ed61aa93fd4833e1a239b0a1927353d9234665e0cdff"
+    },
+    {
+      "path": "round-1/desktop.mp4",
+      "bytes": 8906153,
+      "sha256": "ac8bb20f5303ec078bcb294c6972f70e70c415708c7a91c64e35ce461e51f660"
+    },
+    {
+      "path": "round-1/portrait.png",
+      "bytes": 96780,
+      "sha256": "9632cc695d94cd9d634a2d7e74ab8cf5f9815e5ce417a2153d63a1efb563c97e"
+    },
+    {
+      "path": "round-1/desktop.png",
+      "bytes": 242810,
+      "sha256": "dcc8b226cd82d7e4d3a4d63c3c40c97bf01aece22a4b6914c5e353f2274caa12"
+    },
+    {
+      "path": "round-1/desktop-district-3.png",
+      "bytes": 253944,
+      "sha256": "4d8fe22e6cfa011258aee4c98165087015675a10d0cba8b316d6998d06b7ffba"
+    },
+    {
+      "path": "round-1/desktop-district-2.png",
+      "bytes": 224705,
+      "sha256": "b46703fc7b5738aa3c555214c41fe09d3c268b72b936c69800d33654691ad40c"
+    }
+  ]
+}

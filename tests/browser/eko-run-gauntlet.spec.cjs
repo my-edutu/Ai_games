@@ -23,7 +23,7 @@ test.describe('Eko Run 3D Gauntlet slice', () => {
     const failures = [];
     page.on('pageerror', error => failures.push(error.message));
     expect((await page.request.post(ROOT+'/eko/control',{data:{resetPreview:true,mode:'ai'}})).ok()).toBeTruthy();
-    await page.goto(ROOT + '/eko/', { waitUntil: 'domcontentloaded' });
+    await page.goto(ROOT + '/eko/legacy', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#connection')).toContainText('CONNECTED', { timeout: 20000 });
     await expect(page.locator('#state')).toHaveText('RUN LIVE');
     // Desktop is game-first: keep dev configuration behind a real settings drawer.
@@ -113,7 +113,7 @@ test.describe('Eko Run 3D Gauntlet slice', () => {
 
   test('Tayo outfit changes preserve the same authoritative player physics', async ({ page }) => {
     await page.request.post(ROOT+'/eko/control',{data:{resetPreview:true,mode:'ai'}});
-    await page.goto(ROOT+'/eko/',{waitUntil:'domcontentloaded'});
+    await page.goto(ROOT+'/eko/legacy',{waitUntil:'domcontentloaded'});
     await expect(page.locator('#connection')).toContainText('CONNECTED',{timeout:20000});
     await page.locator('#mode').click();
     await expect(page.locator('#mode')).toContainText('SWITCH TO AI');
@@ -141,7 +141,7 @@ test.describe('Eko Run 3D Gauntlet slice', () => {
     const reset = await page.request.post(ROOT+'/eko/control',{data:{resetPreview:true,mode:'ai'}});
     expect(reset.ok()).toBeTruthy();
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(ROOT + '/eko/', { waitUntil: 'domcontentloaded' });
+    await page.goto(ROOT + '/eko/legacy', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#connection')).toContainText('CONNECTED', { timeout: 20000 });
     await expect(page.locator('[data-control="Space"]')).toBeHidden();
     await expect(page.locator('#mode')).toBeVisible();
@@ -188,7 +188,7 @@ test.describe('Eko Run 3D Gauntlet slice', () => {
   });
 
   test('Gauntlet progress captures actual WebGL image pixels for honest in-browser review', async ({ page }) => {
-    await page.goto(ROOT+'/eko/progress',{waitUntil:'domcontentloaded'});
+    await page.goto(ROOT+'/eko/progress/legacy',{waitUntil:'domcontentloaded'});
     await page.locator('#open-preview').click();
     await expect(page.locator('#live-frame')).toHaveClass(/ready/,{timeout:25000});
     await expect(page.frameLocator('#live-frame').locator('#connection')).toContainText('CONNECTED',{timeout:25000});
@@ -221,7 +221,7 @@ test.describe('Eko Run 3D Gauntlet slice', () => {
   });
 
   test('progress dashboard shows grounded claims and live authority', async ({ page }) => {
-    await page.goto(ROOT+'/eko/progress');
+    await page.goto(ROOT+'/eko/progress/legacy');
     await expect.poll(async () => Number(await page.locator('#iterations').innerText())).toBeGreaterThanOrEqual(4);
     await expect(page.locator('#open')).not.toHaveText('—');
     await expect(page.locator('#tick')).not.toHaveText('—');

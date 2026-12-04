@@ -39,7 +39,9 @@ after(async () => {
 
 test('serves actual Three.js rendering, browser HUD and a verifiable Gauntlet page', async () => {
   for (const [resource, expected] of [
-    ['/eko/', 'EKO RUN'], ['/eko/app.js', 'WebGLRenderer'],
+    ['/eko/', 'Eko Street Run'], ['/eko/legacy', 'EKO RUN'], ['/eko/app.js', 'WebGLRenderer'],
+    ['/eko/endless/main.js', 'WebGLRenderer'], ['/eko/endless/runner-worker.js', 'stepRun'],
+    ['/eko/endless/authority.mjs', 'sweptContact'],
     ['/eko/character-craft.js', 'createTayoActor'],
     ['/eko/static-batch.js', 'batchDistrictGeometry'],
     ['/eko/material-craft.js', 'createEkoSurfaceKit'],
@@ -53,7 +55,7 @@ test('serves actual Three.js rendering, browser HUD and a verifiable Gauntlet pa
     ['/eko/hazard-sculpt.js', 'sculptStreetHazard'],
     ['/eko/district-landmarks.js', 'buildDistrictLandmarks'],
     ['/eko/camera-director.js', 'computeCameraShot'],
-    ['/vendor/three.module.js', 'THREE'], ['/eko/progress', 'Gauntlet progress board'],
+    ['/vendor/three.module.js', 'THREE'], ['/eko/progress', 'Visual Development Journal'], ['/eko/progress/legacy', 'Gauntlet progress board'], ['/eko/endless/evidence/manifest.json', 'captureNote'],
     ['/eko/gauntlet.json', 'iterations']
   ]) {
     const response = await fetch(ROOT + resource);

@@ -1,0 +1,10 @@
+const $=id=>document.getElementById(id);
+const path='/eko/endless/evidence/';
+for(const b of document.querySelectorAll('[data-format]'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('[data-format]'))x.classList.toggle('active',x===b);const f=b.dataset.format;document.querySelector('.comparison').classList.toggle('portrait',f==='portrait');for(const [id,round] of [['before-video','baseline'],['after-video','current']]){const v=$(id);v.pause();v.src=path+round+'/'+f+'.mp4';v.poster=path+round+'/'+f+'.png';v.load();}});
+function node(tag,text,className){const e=document.createElement(tag);if(text)e.textContent=text;if(className)e.className=className;return e;}
+async function load(){const r=await fetch(path+'manifest.json');if(!r.ok)throw Error('Evidence manifest unavailable');const m=await r.json();$('updated').textContent=m.updated;$('after-revision').textContent=m.currentLabel;$('after-video').poster=path+'current/desktop.png';
+ for(const d of m.districts){const f=node('figure'),i=node('img');i.src=path+d.image;i.alt=d.name+' — actual Eko render';i.loading='lazy';f.append(i,node('h3',d.name),node('p',d.detail));$('districts').append(f);}
+ for(const c of m.critics){const a=node('article',null,'critic'),left=node('div'),right=node('div');left.append(node('h3',c.role),node('span',c.verdict,'verdict'));right.append(node('p',c.summary));const ul=node('ul');for(const issue of c.issues)ul.append(node('li',issue));right.append(ul);if(c.report){const link=node('a','Read the full evidence and verdict');link.href=path+c.report;right.append(link);}a.append(left,right);$('critic-list').append(a);}
+ for(const sample of m.measurements){const tr=node('tr');for(const val of [sample.label,sample.calls,sample.triangles,sample.p95,sample.load])tr.append(node('td',String(val)));$('metrics').append(tr);}
+ for(const d of m.downloads){const a=node('a',d.label);a.href=path+d.path;$('downloads').append(a);}for(const gap of m.gaps)$('gaps').append(node('li',gap));
+}catchLoad();async function catchLoad(){try{await load();}catch(e){$('updated').textContent='Evidence manifest unavailable. Please retry shortly.';console.error(e);}}

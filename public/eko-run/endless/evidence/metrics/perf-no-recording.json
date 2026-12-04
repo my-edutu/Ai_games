@@ -1,0 +1,139 @@
+{
+  "version": "eko-endless-v1",
+  "screen": "hud",
+  "mode": "ai",
+  "epoch": 1,
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "rasterWidth": 331,
+    "rasterHeight": 717
+  },
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "quality": "low",
+  "condition": "morning",
+  "loadingMs": 484.89999999990687,
+  "renderer": {
+    "frames": 265,
+    "drawCalls": 33,
+    "triangles": 53078,
+    "geometries": 34,
+    "textures": 4,
+    "frameIntervals": {
+      "count": 246,
+      "p50": 66.70000000000073,
+      "p95": 183.29999999999927,
+      "p99": 250,
+      "max": 416.59999999999854
+    },
+    "measurement": "rAF/render-call intervals, not physical display-present timing"
+  },
+  "hero": {
+    "rig": "23-bone smooth weighted surfaces with two-bone leg IK",
+    "provenance": "Eko Run original authored geometry, textile marks and motion; no external asset or likeness.",
+    "outfitIds": [
+      "lagos-streetwear",
+      "yoruba-agbada-fila",
+      "igbo-isi-agu-red-cap",
+      "hausa-baban-riga-cap"
+    ],
+    "strideDistance": 5.2,
+    "contactDistance": 0.72,
+    "bones": 23,
+    "activeOutfit": "lagos-streetwear",
+    "drawCalls": 8,
+    "triangles": 10322,
+    "allocatedTriangles": 14754,
+    "authoredSurfaces": 138,
+    "state": "run",
+    "stridePhase": 0.7519507761534072,
+    "footContacts": [
+      false,
+      false
+    ],
+    "heightPx": 112.89438200381932,
+    "centerX": 195.00000000791243
+  },
+  "city": {
+    "version": "eko-city-1",
+    "quality": "low",
+    "disposed": false,
+    "district": "yaba",
+    "segments": 7,
+    "segmentLength": 32,
+    "frontDistance": 204.88985596400227,
+    "backDistance": 19.110144035997735,
+    "triangles": 41294,
+    "geometryBytes": 4191168,
+    "geometries": 18,
+    "drawCallsEstimate": 19,
+    "textureBytes": 5592405.333333333,
+    "ambientPedestrians": 8,
+    "ambientTraffic": 2,
+    "buildMsLatest": 18.59999999962747,
+    "buildMsMax": 48.200000000186265
+  },
+  "audio": {
+    "enabled": false,
+    "activeVoices": 0,
+    "voiceLimit": 28,
+    "context": "not-created",
+    "provenance": "original-synthesized-no-samples"
+  },
+  "simulation": {
+    "tick": 1199,
+    "distance": 243.427092,
+    "district": {
+      "index": 0,
+      "id": "yaba",
+      "name": "Yaba Morning"
+    },
+    "score": 3700,
+    "coinCount": 38,
+    "lives": 3,
+    "phase": "running",
+    "player": {
+      "x": 0,
+      "y": 0,
+      "vy": 0,
+      "vx": 0,
+      "lane": 1,
+      "targetLane": 1,
+      "slideTicks": 0,
+      "hitTicks": 0,
+      "stumbleTicks": 0,
+      "grounded": true,
+      "action": "run"
+    },
+    "visibleHazards": 3
+  },
+  "worker": {
+    "logicalTickRate": 60,
+    "snapshotRate": 30,
+    "totalSteps": 1199,
+    "decisions": 200,
+    "pilotActions": 7,
+    "maximumTickMs": 17.600000000093132,
+    "maximumDebtMs": 70,
+    "inputOverflows": 0,
+    "catchupBatches": 0,
+    "timingDebtMs": 5,
+    "intent": "Prepare to jump"
+  },
+  "input": {
+    "sent": 0,
+    "observedEventLatencyMs": {
+      "count": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "method": "DOM input to received action event; excludes actual display latency"
+  },
+  "memory": {
+    "usedJSHeapSize": 35100000,
+    "totalJSHeapSize": 56800000
+  },
+  "errors": [],
+  "contextLosses": 0
+}
