@@ -1,0 +1,40 @@
+name: Marble premium tournament capture
+
+on:
+  push:
+    branches: ['feat/marble-premium-gauntlet-20261204']
+    paths:
+      - 'games/marble-survival/**'
+      - '.github/workflows/marble-premium-gauntlet.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marble-premium-capture-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  record-production-tournaments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Record two complete autonomous tournaments using production authority
+        run: node games/marble-survival/scripts/capture-tournament-gauntlet.cjs
+      - name: Retain actual gameplay recording, snapshots, errors and measurements
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: marble-premium-tournament-evidence
+          path: artifacts/marble-tournament-gauntlet/
+          if-no-files-found: error
+          retention-days: 30
