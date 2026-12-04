@@ -13,7 +13,7 @@ import { observedSceneHierarchy } from './scene-hierarchy.mjs';
 import { originalGuardianGatewayClearSightlineFrame } from './guardian-clear-sightline-frame.mjs';
 import { sourceOriginalGuardianThresholdSignature } from './source-original-guardian-threshold-signature.mjs';
 import { originalMeshPath } from './mesh-provenance.mjs';
-import { GUARDIAN_TRANSMISSION_LAYOUT, originalGuardianHoistPocketLoadPath } from './guardian-transmission-layout.mjs';
+import { GUARDIAN_TRANSMISSION_LAYOUT, originalGuardianHoistPocketLoadPath, clockworkGuardianSealLeafLayout } from './guardian-transmission-layout.mjs';
 import { observedClockworkRoofContinuity, observedRetainedOriginalCapRoofContact, observedSourceEarnedColdFrameContinuation, holdIncomingStructuralShell, observedPrebuiltVoidShaftRelease, observedQueuedOriginalCapAtFirstRender, reconcileRecordedOriginalCapCrossing,
   observedStagedOriginalCapBeforeRecordedCrossing } from './crossfloor-arrival.mjs';
 import { observedSourcePhysicalArrivalPalette, observedSourceGatewayDeparturePresence, sourceAlignedIncomingShaftOpacity, sourceOwnedOriginalArchitectureCoverage, observedSourceSuccessorRaisedDeck, observedSourceFloorNineRouteSupport, observedSourceRetainedRaisedExit, observedSourceAirborneSuccessorApproach, observedSourceOriginalVisibilityWindow, observedRetainedSourceOriginalOpticalRoom, SOURCE_GATEWAY_RAISED_OPTICAL_MAX_TICKS, observedCertifiedOriginalGatewayOpticalLease, observedReturnedSharedRoomPalette } from './source-physical-arrival-palette.mjs';
@@ -3239,10 +3239,12 @@ export function createTowerWorld(){
         // after an alpha animation or after the source changes to Floor 9.
         // Closed source collision is UNCHANGED until the genuine winch finishes.
         // Still exactly six instanced components per leaf and one metal draw.
-        const lattice=[];
-        for(const [x,width] of [[1.54,.105],[2.35,.11],[2.9,.16]])
+        const compactLeaf=theme==='clockwork'&&p.id==='f8:cap'
+          ?clockworkGuardianSealLeafLayout(side):null;
+        const lattice=compactLeaf?.pieces??[];
+        if(!compactLeaf)for(const [x,width] of [[1.54,.105],[2.35,.11],[2.9,.16]])
           lattice.push({p:[side*x,2.13,0],s:[width,4.12,.28]});
-        for(const [y,thickness] of [[.17,.14],[2.13,.11],[4.09,.14]]){
+        if(!compactLeaf)for(const [y,thickness] of [[.17,.14],[2.13,.11],[4.09,.14]]){
           const waistBrace=y===2.13;
           lattice.push({p:[side*(waistBrace?2.34:1.56),y,0],
             s:[waistBrace?1.1:3.08,thickness,.28]});
@@ -3250,7 +3252,8 @@ export function createTowerWorld(){
         const grille=instanced(wing,bevel(),materials.copper,lattice);
         grille.name=side<0?'GuardianSealBronzeLatticeLeft':'GuardianSealBronzeLatticeRight';
         grille.userData.ambientDetail=true;
-        block(wing,materials.edge,[side*2.82,2.13,.19],[.13,3.6,.075]);
+        block(wing,materials.edge,compactLeaf?.trim.p??[side*2.82,2.13,.19],
+          compactLeaf?.trim.s??[.13,3.6,.075]);
         wings.push({side,wing});
       }
       // A large faceted lock is a shape cue, not color-only state feedback.
