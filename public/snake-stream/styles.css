@@ -113,3 +113,53 @@ h1 em { color: var(--accent); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
+
+
+/* Compact editorial chapter: independent of WebGL, built from actual public
+   snapshots. A readable field note without blocking the creature or controls. */
+.field-note {
+  position: absolute;
+  left: clamp(14px, 2.6vw, 38px);
+  bottom: clamp(16px, 3.2vh, 36px);
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: min(350px, calc(100% - 32px));
+  padding: 14px 18px 15px 15px;
+  color: #f2f0dc;
+  background: linear-gradient(112deg, rgba(11,30,25,.88), rgba(18,39,29,.66));
+  border: 1px solid rgba(232,224,177,.24);
+  border-left: 2px solid rgba(216,192,128,.85);
+  border-radius: 4px 15px 15px 4px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.19);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  pointer-events: none;
+}
+.field-note-marker { color: #ddc98e; font-size: 23px; line-height: 1.1; }
+.field-note-body { display: flex; flex-direction: column; min-width: 0; gap: 5px; }
+.field-note-kicker { color: #cfcead; font: 600 9px/1.3 system-ui, sans-serif; letter-spacing: .14em; }
+#field-note-chapter { color: #a8bba7; }
+.field-note strong { font: 500 clamp(16px, 1.6vw, 22px)/1.12 Georgia, serif; letter-spacing: .015em; }
+#field-note-detail { color: #d5ddcd; font: 400 12px/1.45 system-ui, sans-serif; }
+.field-note[data-kind="danger"] { border-left-color: #f29c7c; }
+.field-note[data-kind="danger"] .field-note-marker { color: #ffb48e; }
+.field-note[data-kind="harvest"] { border-left-color: #d8d38d; }
+#broadcast.clean-feed .field-note { display: none; }
+@media (max-width: 680px) {
+  .field-note {
+    bottom: 12px;
+    left: 12px;
+    width: min(295px, calc(100% - 24px));
+    padding: 10px 12px;
+    gap: 8px;
+    background: rgba(12,29,23,.83);
+  }
+  .field-note-kicker { font-size: 8px; }
+  .field-note strong { font-size: 15px; }
+  #field-note-detail { font-size: 11px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .field-note { backdrop-filter: none; -webkit-backdrop-filter: none; background: #13291f; }
+}
