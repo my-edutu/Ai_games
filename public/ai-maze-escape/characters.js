@@ -149,7 +149,7 @@ function rig(name, { balanced = false } = {}) {
 }
 function motionState(options) {
   const result = typeof options.result === 'string' ? options.result : options.result?.reason ?? options.result?.status ?? options.result?.outcome;
-  return {time:finite(options.time), delta:Math.max(0,Math.min(.1,finite(options.delta,1/60))), moving:!!options.moving,
+  return {time:finite(options.time), delta:Math.max(0,Math.min(Number.isFinite(options.presentationDelta)?1:.1,finite(options.presentationDelta,finite(options.delta,1/60)))), moving:!!options.moving,
     danger:Math.min(1,Math.max(0,finite(Number(options.danger)))), reduced:!!options.reducedMotion,
     win:['escaped','escape','won','win','success'].includes(result), lose:['capture','trap-death','timer-expired','stagnation','caught','failed','failure','lost','loss','dead','timeout','exhausted'].includes(result)};
 }
@@ -221,10 +221,18 @@ export function createExplorer(options = {}) {
     const knee=pivot(hip,`knee ${side}`,[0,-.225,0]);
     ball(knee,brass,[0,0,0],[.086,.08,.085]);
     tube(knee,dark,[0,-.085,0],.067,.14);
-    rounded(knee,rubber,[0,-.17,.035],[.205,.18,.32],.055);
-    rounded(knee,rubber,[0,-.235,.048],[.213,.065,.333],.025);
-    rounded(knee,teal,[0,-.135,.175],[.13,.055,.025],.012);
-    legs.push({hip,knee});
+    if(options.adventure){
+      const ankle=pivot(knee,`ankle ${side}`,[0,-.17,.035]);
+      rounded(ankle,rubber,[0,0,0],[.205,.18,.32],.055);
+      rounded(ankle,rubber,[0,-.065,.013],[.213,.065,.333],.025);
+      rounded(ankle,teal,[0,.035,.14],[.13,.055,.025],.012);
+      legs.push({hip,knee,ankle});
+    }else{
+      rounded(knee,rubber,[0,-.17,.035],[.205,.18,.32],.055);
+      rounded(knee,rubber,[0,-.235,.048],[.213,.065,.333],.025);
+      rounded(knee,teal,[0,-.135,.175],[.13,.055,.025],.012);
+      legs.push({hip,knee});
+    }
   }
   const arms=[];
   for (const side of [-1,1]) {
@@ -304,7 +312,7 @@ export function createExplorer(options = {}) {
     const s=motionState(options), amount=s.reduced?0:1;
     face(group,options.heading,s.delta,s.reduced);
     stride=approach(stride,s.moving&&!s.win&&!s.lose?1:0,10,s.delta);
-    gait += s.delta*(8.5+s.danger*3)*stride;
+    gait += Number.isFinite(options.travelDistance)?Math.max(0,options.travelDistance)*TAU/.96:s.delta*(8.5+s.danger*3)*stride;
     const step=Math.sin(gait)*stride*amount, idle=Math.sin(s.time*2.4)*amount;
     const turn=Number.isFinite(options.heading)?Math.atan2(Math.sin(options.heading-group.rotation.y),Math.cos(options.heading-group.rotation.y)):0;
     const rest=(1-stride)*amount;

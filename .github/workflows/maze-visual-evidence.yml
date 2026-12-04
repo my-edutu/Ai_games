@@ -2,19 +2,26 @@ name: AI Maze Escape Visual Evidence
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/maze-3d-gauntlet]
     paths:
       - 'public/ai-maze-escape/**'
       - 'games/ai-maze-escape/**'
       - 'tests/browser/maze-review.spec.cjs'
       - 'tests/browser/maze-3d.spec.cjs'
       - 'tests/browser/maze-tgc01.spec.cjs'
+      - 'tests/browser/maze-adventure.spec.cjs'
+      - 'tests/phase2/maze-resonance-*.test.cjs'
+      - 'playwright.maze-*.config.cjs'
       - 'tests/foundation/maze-guardian-court-fixture.test.cjs'
       - 'tests/phase3/maze-*.test.cjs'
       - 'scripts/capture-maze-3d.cjs'
       - 'scripts/audit-maze-flagship-chapter.cjs'
       - 'scripts/maze-flagship-chapter.cjs'
       - 'scripts/serve-maze-stream.cjs'
+      - 'scripts/maze-adventure-config.cjs'
+      - 'scripts/maze-browser-worker.cjs'
+      - 'scripts/export-maze-preview.cjs'
+      - 'scripts/capture-maze-adventure.cjs'
       - '.github/workflows/maze-visual-evidence.yml'
   workflow_dispatch:
 
@@ -101,10 +108,10 @@ jobs:
       # Keep its failure fatal, but still gather unaltered images for diagnosis.
       - name: Verify six real Maze run resets and strict geometry budget
         id: geometry
-        run: npx playwright test tests/browser/maze-3d.spec.cjs --grep 'six real run transitions' --workers=1 --reporter=list
+        run: npx playwright test tests/browser/maze-3d.spec.cjs --config=playwright.maze-3d.config.cjs --grep 'six real run transitions' --workers=1 --reporter=list
       - name: Capture source-bound Maze browser evidence
         if: success() || steps.geometry.outcome == 'failure'
-        run: npx playwright test tests/browser/maze-review.spec.cjs --workers=1 --reporter=list
+        run: npx playwright test tests/browser/maze-review.spec.cjs --config=playwright.maze-3d.config.cjs --workers=1 --reporter=list
       - name: Verify authored court playthrough in all four native viewports
         if: success() || steps.geometry.outcome == 'failure'
         run: npx playwright test tests/browser/maze-tgc01.spec.cjs --config=playwright.maze-3d.config.cjs --workers=1 --reporter=list
@@ -119,5 +126,37 @@ jobs:
         with:
           name: ai-maze-escape-focused-visual-evidence
           path: artifacts/maze-phase3
+          if-no-files-found: warn
+          retention-days: 30
+  adventure-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.16.0'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify actual adventure rules, persistence, bounded host and browser authority
+        run: node --test tests/phase2/maze-resonance-*.test.cjs tests/phase3/maze-adventure-*.test.cjs tests/phase3/maze-browser-preview.test.cjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: maze-chromium-headless-1.55.0-${{ runner.os }}
+      - run: npx playwright install chromium --only-shell
+      - name: Verify actual public rendering, controls, fallback and six real run transitions
+        run: npx playwright test --config=playwright.maze-adventure.config.cjs
+      - name: Build exact compiled browser preview
+        run: node scripts/export-maze-preview.cjs
+      - name: Preserve native regression evidence without declaring a quality pass
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ai-maze-escape-adventure-native-regressions
+          path: artifacts/maze-adventure/native-regressions
           if-no-files-found: warn
           retention-days: 30

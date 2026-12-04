@@ -1,3 +1,4 @@
+import{solveResonanceWorld}from '../adventure/solver';
 import type{MazeConfig}from '../../../../packages/game-contracts/src/index';
 import type{NamedRng}from '../../../../packages/seeded-rng/src/index';
 import type{MazeDoor,MazeWorld}from '../state/types';
@@ -342,6 +343,7 @@ export function populateMazeContent(base:MazeWorld,config:MazeConfig,rng:NamedRn
 
 export interface MazeInventorySolution{cells:number[];keyOrder:string[];doorOrder:string[];expansions:number;guardianOrder?:string[]}
 export function solveMazeWithInventory(world:MazeWorld):MazeInventorySolution|null{
+  if(world.adventure)return solveResonanceWorld(world);
   const keyIndex=new Map(world.keys.map((key,index)=>[key.id,index] as const));
   // Validation models a capability acquired at a genuine straight counter
   // vantage. It does not drive the AI or predict timed patrol movement; the
@@ -416,8 +418,9 @@ export function solveMazeWithInventory(world:MazeWorld):MazeInventorySolution|nu
 
 export interface MazeContentValidation{valid:boolean;reasons:string[];solutionExists:boolean;keyOrderValid:boolean;safeSpawn:boolean;solutionLength:number}
 export function validateMazeContent(world:MazeWorld,options:{minimumThreatResponseDistance?:number}={}):MazeContentValidation{
-  const reasons=[...validateGeneratedMaze(world).reasons],solution=solveMazeWithInventory(world),keyOrderValid=!!solution&&world.doors.every(door=>(door.requiredGuardianId?solution.guardianOrder?.includes(door.requiredGuardianId):door.requiredKeyId!==null&&solution.keyOrder.indexOf(door.requiredKeyId)>=0)&&solution.doorOrder.indexOf(door.id)>=0),minimum=options.minimumThreatResponseDistance??2,safeSpawn=world.threats.every(threat=>shortestDistance(world,world.start,threat.cell)>=minimum);
+  const reasons=[...validateGeneratedMaze(world).reasons],solution=solveMazeWithInventory(world),keyOrderValid=!!solution&&world.doors.every(door=>(door.requiredMechanismId?!!world.adventure&&door.requiredMechanismId==='twin-sluice':door.requiredGuardianId?solution.guardianOrder?.includes(door.requiredGuardianId):door.requiredKeyId!==null&&solution.keyOrder.indexOf(door.requiredKeyId)>=0)&&solution.doorOrder.indexOf(door.id)>=0),minimum=options.minimumThreatResponseDistance??2,safeSpawn=world.threats.every(threat=>shortestDistance(world,world.start,threat.cell)>=minimum);
   for(const door of world.doors)if(door.requiredGuardianId){const guardian=world.threats.find(threat=>threat.id===door.requiredGuardianId);if(door.requiredKeyId!==null||!guardian?.active||guardian.route.length<2)reasons.push('guardian-door-dependency');if(door.open&&!guardian?.lanternParried)reasons.push('guardian-door-unearned-release');}
+  for(const door of world.doors)if(door.requiredMechanismId){if(!world.adventure||door.requiredMechanismId!=='twin-sluice'||door.id!==world.adventure.bridgeId||door.requiredKeyId!==null)reasons.push('mechanism-door-dependency');if(door.open&&!world.adventure?.solved)reasons.push('mechanism-door-unearned-release');}
   if(!solution)reasons.push('content-unsolved');if(!keyOrderValid)reasons.push('key-order');if(!safeSpawn)reasons.push('unsafe-threat-spawn');
   const occupied=[world.start,world.exit,...world.keys.map(key=>key.cell),...world.traps,...world.threats.map(threat=>threat.cell),...world.blockedCells];if(new Set(occupied).size!==occupied.length)reasons.push('content-overlap');
   for(const trap of world.traps)if(trap===world.start||trap===world.exit)reasons.push('trap-clearance');

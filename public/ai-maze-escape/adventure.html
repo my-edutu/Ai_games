@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1b22"><meta name="color-scheme" content="dark">
+  <title>Tideglass — AI Maze Escape</title>
+  <meta name="description" content="Follow Pip into a forgotten tidal observatory. An autonomous puzzle adventure of discovery, ancient machinery and watchful guardians.">
+  <link rel="preload" href="/maze/fonts/tideglass-sans.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/maze/fonts/tideglass-serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/maze/adventure.css">
+</head>
+<body>
+<main id="broadcast" aria-label="AI Maze Escape autonomous adventure">
+  <canvas id="maze" aria-label="Pip explores the forgotten waterworks" data-testid="maze-canvas"></canvas>
+  <div class="cinema-shade" aria-hidden="true"></div>
+  <button id="restore-interface" type="button" hidden aria-label="Restore interface">Show interface</button>
+  <header class="masthead">
+    <a class="brand" href="/maze" aria-label="AI Maze Escape"><span class="brand-emblem" aria-hidden="true">◇</span><span><span class="series">AI MAZE ESCAPE</span><strong>Tideglass</strong></span></a>
+    <nav class="controls" aria-label="Presentation controls">
+      <button id="sound-toggle" type="button" aria-label="Enable sound" aria-pressed="false" title="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 5-5 4H3v6h3l5 4V5Z M15 8a6 6 0 0 1 0 8 M18 5a10 10 0 0 1 0 14"/></svg></button>
+      <button id="camera-toggle" type="button" aria-label="Switch to overview camera" aria-pressed="false" title="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg></button>
+      <button id="fullscreen-toggle" type="button" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5"/></svg></button>
+      <details id="settings-panel"><summary aria-label="Presentation settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16 M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></summary>
+        <div class="settings sheet"><h2>Set the atmosphere</h2>
+          <button id="motion-toggle" type="button" aria-pressed="false">Reduced motion <span></span></button>
+          <button id="contrast-toggle" type="button" aria-pressed="false">Higher contrast <span></span></button>
+          <button id="feed-toggle" type="button" aria-pressed="false">Clean picture <span></span></button>
+          <a href="/maze/progress">The making of Tideglass ↗</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <section class="place" aria-label="Current location"><span class="place-rule"></span><div><p id="district-title">The drowned observatory</p><span id="connection"><i></i> AUTONOMOUS EXPEDITION</span></div></section>
+  <section id="chapter-reveal" aria-live="polite" hidden><span>A FORGOTTEN PLACE</span><h2 id="reveal-title"></h2></section>
+  <section id="objective-card" aria-label="Current objective" data-testid="hud"><p class="eyebrow" id="goal-label">PIP'S EXPEDITION</p><h1 id="goal-title">Discover a way through</h1><p id="objective" data-testid="objective">Read the ruins. Restore the waterworks. Find a way home.</p><div class="intent-line"><span id="intent-indicator"></span><span id="intent" data-testid="ai-intent">Finding his bearings</span></div></section>
+  <section id="discovery-strip" aria-label="Discoveries"><span id="clue-count">No inscriptions read</span><span class="discovery-divider"></span><span id="mechanism-state">The mechanisms are silent</span></section>
+  <section id="caption-wrap" aria-live="polite" aria-atomic="true"><span id="caption" data-testid="captions"></span></section>
+  <div class="field-controls">
+    <details id="journal-panel"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4V4Z M13 7a3 3 0 0 1 3-3h5v14h-4a4 4 0 0 0-4 3"/></svg><span>Field notes</span><span id="note-count">0</span></summary><div class="journal sheet"><p class="eyebrow">PIP'S FIELD JOURNAL</p><h2>What we know</h2><ul id="notes"><li>The ruins have not yet revealed their secrets.</li></ul><p id="setback-note"></p></div></details>
+    <details id="map-panel"><summary aria-label="Show discovered map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Z M9 3v16 M15 5v16"/></svg><span>Map</span></summary><div class="map sheet"><p class="eyebrow">ONLY THE PATHS PIP HAS DISCOVERED</p><canvas id="minimap" aria-label="Map of discovered passages"></canvas></div></details>
+  </div>
+  <section id="scene-card" hidden role="status"><span id="scene-kicker">THE ADVENTURE CONTINUES</span><h2 id="scene-title">Entering Tideglass</h2><p id="scene-message">The lantern will guide us.</p></section>
+  <div id="graphics-status" hidden role="status"><span>3D view interrupted. The discovered map continues.</span><button id="retry-3d" type="button">Restore 3D</button></div>
+  <span class="sr-only" id="tick" data-testid="tick">0</span><span class="sr-only" id="progress" data-testid="progress">0%</span>
+</main>
+<script type="module" src="/maze/adventure-app.js"></script>
+</body></html>

@@ -1,3 +1,4 @@
+import{chooseAdventureAction}from './adventure-policy';
 import type { MazeAction, MazeIntentMode } from '../../../../packages/game-contracts/src/index';
 import type { MazeObservation } from './observation';
 import type { MazeBeliefState, MazeState } from '../state/types';
@@ -324,7 +325,8 @@ export function chooseMazeAction(
   observation: MazeObservation,
   belief: MazeBeliefState,
 ): MazeDecision {
-  const evasion = chooseEvasion(state, observation, belief);
+  if(observation.adventure){const adventure=chooseAdventureAction(observation,belief,state.config.width,{mode:state.ai.mode,targetCell:state.ai.targetCell});if(adventure)return adventure;}
+  const evasion = observation.adventure?null:chooseEvasion(state, observation, belief);
   if (evasion) return evasion;
 
   const visibleKey = observation.keys

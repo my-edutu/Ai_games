@@ -1,3 +1,4 @@
+import{stepAdventureGuardians}from './guardian';
 import type { MazeEvent, MazeState } from '../state/types';
 import { passageNeighbors } from '../generation/solver';
 import { doorBetween } from '../generation/content';
@@ -6,6 +7,7 @@ export function stepMazeThreats(
   state: MazeState,
   options: { lanternCounter?: boolean } = {},
 ): { state: MazeState; events: Omit<MazeEvent, 'seq'>[]; captured: boolean; encounters: number } {
+  if(state.adventure)return stepAdventureGuardians(state,options);
   const next = structuredClone(state);
   const events: Omit<MazeEvent, 'seq'>[] = [];
   const before = next.world.threats.filter(threat => threat.active).map(threat => threat.cell);
