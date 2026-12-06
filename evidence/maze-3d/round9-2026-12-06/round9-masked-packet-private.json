@@ -1,0 +1,97 @@
+{
+  "newLabel": "K",
+  "oldLabel": "M",
+  "mapping": [
+    {
+      "file": "K-resonance-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/gameplay-canvas-av.webm",
+      "identity": "new round9 4b70af4",
+      "bytes": 6848156,
+      "sha256": "feae02f8792cebc0acdb98ad6198ec0b869eed92fe3925146f8c99ada5522894"
+    },
+    {
+      "file": "K-resonance-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/gameplay.webm",
+      "identity": "new round9 4b70af4",
+      "bytes": 24432615,
+      "sha256": "4213177e823cf6dafc8912a2d5a64e20d78a3183d37a26e94055414fd2e952d7"
+    },
+    {
+      "file": "K-ballast-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay-canvas-av.webm",
+      "identity": "new round9 4b70af4",
+      "bytes": 13782062,
+      "sha256": "89bda5ecff9f83f3596094eedc48a50d24ae74d363de8185a910f7a8a217ccd6"
+    },
+    {
+      "file": "K-ballast-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay.webm",
+      "identity": "new round9 4b70af4",
+      "bytes": 44700960,
+      "sha256": "cd77de5231a20115c26b8c58beff5b9f1a36d1b956cec013f11001a9aec03b7d"
+    },
+    {
+      "file": "M-resonance-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay-canvas-av.webm",
+      "identity": "prior integrated 72dffc1 resonance / ae58949 ballast",
+      "bytes": 5796867,
+      "sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf"
+    },
+    {
+      "file": "M-resonance-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay.webm",
+      "identity": "prior integrated 72dffc1 resonance / ae58949 ballast",
+      "bytes": 19359009,
+      "sha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624"
+    },
+    {
+      "file": "M-ballast-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/gameplay-canvas-av.webm",
+      "identity": "prior integrated 72dffc1 resonance / ae58949 ballast",
+      "bytes": 14116478,
+      "sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a"
+    },
+    {
+      "file": "M-ballast-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/gameplay.webm",
+      "identity": "prior integrated 72dffc1 resonance / ae58949 ballast",
+      "bytes": 46969488,
+      "sha256": "0395c58cbfa53bb3c2c5f5a3cecb96e01ad9f8f25ba1b211b9ff462509833cea"
+    },
+    {
+      "file": "R.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-forest-rise-and-run-9-15p5.mp4",
+      "identity": "commercial component reference",
+      "bytes": 2400338,
+      "sha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be"
+    },
+    {
+      "file": "S.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-hide-piano-47p8-52p2.mp4",
+      "identity": "commercial component reference",
+      "bytes": 962180,
+      "sha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62"
+    },
+    {
+      "file": "T.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-vacuum-action-15p6-18p2.mp4",
+      "identity": "commercial component reference",
+      "bytes": 1852704,
+      "sha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713"
+    },
+    {
+      "file": "U.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-corridor-turn-19-21.mp4",
+      "identity": "commercial component reference",
+      "bytes": 1240102,
+      "sha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4"
+    },
+    {
+      "file": "V.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/portal2-beam-to-stairs-75-86p5.mp4",
+      "identity": "commercial component reference",
+      "bytes": 6280590,
+      "sha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957"
+    }
+  ]
+}

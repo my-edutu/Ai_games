@@ -1,0 +1,16 @@
+[
+  {
+    "file": "Maze-Gauntlet-2026-12-06-Round9-resonance-evidence.zip",
+    "bytes": 45548365,
+    "sha256": "32eda6b7e08e81ba1b7fefe91697177d6c44be97cb0ea869193c0a2c73b53658",
+    "files": 24,
+    "chapter": "resonance"
+  },
+  {
+    "file": "Maze-Gauntlet-2026-12-06-Round9-ballast-evidence.zip",
+    "bytes": 86266187,
+    "sha256": "724dee73d123150b6f6b1c8403a936f0d89668c0cb5168b0b7e18ec144cac1fe",
+    "files": 38,
+    "chapter": "ballast"
+  }
+]
