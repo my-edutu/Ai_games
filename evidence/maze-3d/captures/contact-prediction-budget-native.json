@@ -1,0 +1,864 @@
+{
+  "sourceCommit": "98a72e781c2b31b83b028c2b738d198885974654",
+  "remoteSourceReceipt": "/workspace/scratch/8fc9c3a71c3f/camera-r2-remote-source-receipt.json",
+  "recordedAtUtc": "2026-12-06T08:10:14.704135+00:00",
+  "status": "Native capture completed; independent actual-media review required. No visual or commercial approval.",
+  "method": "Unchanged ordinary capture helper, live clocks and audio, 1280x720, sequential exclusive allocation. Summaries below are sparse actual observation records, not all rendered frames or controlled cross-run frame-time measurements.",
+  "environmentCaveat": "The journal controller reported an earlier blank R1 native-browser setup whose cleanup remained unverified. The controlled journal session was closed before this allocation, other decoders paused, and both owned game capture sessions then recorded cleanup with no errors and their ports4316/4317 returned111 (connection refused). The unresolved blank setup limits strict environment-isolation claims; no specific impact is established.",
+  "sourceSha256": {
+    "public/ai-maze-escape/adventure-motion.mjs": "88be78cc2a59bba5eba2a7d1654a23ec4e07db1ff40ef9205859a5eb5f0ac892",
+    "public/ai-maze-escape/adventure-scene.js": "c5210a6946e808ba702e9782e609435c032746418576fe69f11de5ccc6346e33",
+    "public/ai-maze-escape/adventure-world.js": "27b1a613f8cc1d817b703d5d270d9a1325bfdc8a4b7a91262491a0dceb2b204d"
+  },
+  "runs": [
+    {
+      "chapter": "resonance",
+      "directory": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-camera-visibility/artifacts/maze-adventure/visibility-r2-resonance-20261206",
+      "seed": "resonance-first-light",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "requestedSeconds": 105,
+      "captureComplete": true,
+      "nativeVerified": true,
+      "nativeVerificationScope": "Expected codec/packet presence and warning-free parser completion only; not a full decode or proof of recorder finalization.",
+      "nativeDurationSeconds": 107.538,
+      "nativeSha256": "dacb9a1c24058fc2b16df724f366ce8e7154464bd51c6eb3d87bfde994a40e96",
+      "nativeBytes": 4062605,
+      "silentPageSha256": "682512e379e481934434642d0596f53f54b7875ec966af8625536612ae669def",
+      "manifestSha256": "5d757fc6b2a21c46392f5515ffa9baadd0f57d471c1aad60d170c191d2d87af3",
+      "journalSha256": "85f1cca2982b06a1bf5398caa36d85906d986629638a9775d9039729d320e2d0",
+      "nativePackets": {
+        "0": {
+          "packetCount": 206,
+          "firstPtsSeconds": 0,
+          "lastPtsSeconds": 106.612,
+          "lastEndSeconds": 106.675,
+          "maxInterPacketGapSeconds": 0.8700000000000045,
+          "nonMonotonicPackets": 0
+        },
+        "1": {
+          "packetCount": 1778,
+          "firstPtsSeconds": 0.033,
+          "lastPtsSeconds": 107.478,
+          "lastEndSeconds": 107.538,
+          "maxInterPacketGapSeconds": 0.09099999999999397,
+          "nonMonotonicPackets": 0
+        }
+      },
+      "sourceChanged": [],
+      "captureErrors": [],
+      "pageErrors": [],
+      "cleanupErrors": [],
+      "warnings": [
+        "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "observations": 142,
+      "uniqueObservedDrawnFrames": 142,
+      "maxObservedSearchCandidates": 117,
+      "maxObservedPredictionCandidates": 32,
+      "maxObservedRenderCpuMs": 232.5,
+      "maxObservedPitch": 0.84,
+      "observedBodyCropRecords": 0,
+      "currentOcclusionFlagRecords": [],
+      "anticipatedOcclusionFlagRecords": [
+        {
+          "sequence": 48,
+          "captureElapsedSeconds": 26.119,
+          "renderedFrame": 49,
+          "renderedTick": 20,
+          "runToken": "96b779b5",
+          "beat": null,
+          "interactionPhase": null,
+          "ballastPhase": null,
+          "pitch": 0.46,
+          "distance": 12.2,
+          "searchCandidates": 32,
+          "predictionCandidates": 32,
+          "currentRayTests": 1360,
+          "anticipatedRayTests": 297,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "renderCpuMs": 108.5,
+          "explorerPosition": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": 3.2
+          },
+          "cameraPosition": {
+            "x": 8.615388535679328,
+            "y": 6.366166904979341,
+            "z": 11.334856177874652
+          },
+          "cameraTarget": {
+            "x": 7.411416346067837,
+            "y": 0.95,
+            "z": 0.46951738775639074
+          }
+        },
+        {
+          "sequence": 94,
+          "captureElapsedSeconds": 44.233,
+          "renderedFrame": 83,
+          "renderedTick": 35,
+          "runToken": "96b779b5",
+          "beat": null,
+          "interactionPhase": null,
+          "ballastPhase": null,
+          "pitch": 0.46,
+          "distance": 15.456332137984353,
+          "searchCandidates": 56,
+          "predictionCandidates": 32,
+          "currentRayTests": 1477,
+          "anticipatedRayTests": 297,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            4
+          ],
+          "renderCpuMs": 160.90000000037253,
+          "explorerPosition": {
+            "x": -3.2,
+            "y": 0,
+            "z": -12.8
+          },
+          "cameraPosition": {
+            "x": 8.765858692651747,
+            "y": 7.8118093932884785,
+            "z": -0.17633207918090754
+          },
+          "cameraTarget": {
+            "x": -1.5186295070082478,
+            "y": 0.95,
+            "z": -9.452272866018665
+          }
+        }
+      ],
+      "allOriginalPngCount": 7
+    },
+    {
+      "chapter": "ballast",
+      "directory": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-camera-visibility/artifacts/maze-adventure/visibility-r2-ballast-20261206",
+      "seed": "ballast-first-light",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "requestedSeconds": 90,
+      "captureComplete": true,
+      "nativeVerified": true,
+      "nativeVerificationScope": "Expected codec/packet presence and warning-free parser completion only; not a full decode or proof of recorder finalization.",
+      "nativeDurationSeconds": 92.557,
+      "nativeSha256": "7bc8317a8633bdd5286825a46564398626c1d2ffedef3e6dc08e97fa45c48b96",
+      "nativeBytes": 3476392,
+      "silentPageSha256": "e06661798ea926694fa5767f85f12addbce9a44264e34ae6ddd211bb7c19dfd3",
+      "manifestSha256": "5ee3421cccd3d172b515025064bca2f6674f6040783f945e1a9e1001a7c5a57b",
+      "journalSha256": "758fa7c28903330afc94a25da1f752a4a8300b3c664d7a8e908130a1f7b2e154",
+      "nativePackets": {
+        "0": {
+          "packetCount": 167,
+          "firstPtsSeconds": 0,
+          "lastPtsSeconds": 91.614,
+          "lastEndSeconds": 91.61500000000001,
+          "maxInterPacketGapSeconds": 0.9639999999999986,
+          "nonMonotonicPackets": 0
+        },
+        "1": {
+          "packetCount": 1535,
+          "firstPtsSeconds": 0.025,
+          "lastPtsSeconds": 92.497,
+          "lastEndSeconds": 92.557,
+          "maxInterPacketGapSeconds": 0.12000000000000455,
+          "nonMonotonicPackets": 0
+        }
+      },
+      "sourceChanged": [],
+      "captureErrors": [],
+      "pageErrors": [],
+      "cleanupErrors": [],
+      "warnings": [
+        "[.WebGL-0xfc00deff00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0xfc00deff00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0xfc00deff00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0xfc00deff00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "observations": 123,
+      "uniqueObservedDrawnFrames": 123,
+      "maxObservedSearchCandidates": 112,
+      "maxObservedPredictionCandidates": 32,
+      "maxObservedRenderCpuMs": 316.19999999925494,
+      "maxObservedPitch": 0.6647110927921167,
+      "observedBodyCropRecords": 0,
+      "currentOcclusionFlagRecords": [],
+      "anticipatedOcclusionFlagRecords": [
+        {
+          "sequence": 114,
+          "captureElapsedSeconds": 48.899,
+          "renderedFrame": 93,
+          "renderedTick": 39,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0,
+          "ballastPhase": 0,
+          "pitch": 0.6647110927921167,
+          "distance": 12.509476767497485,
+          "searchCandidates": 112,
+          "predictionCandidates": 3,
+          "currentRayTests": 877,
+          "anticipatedRayTests": 156,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            8
+          ],
+          "renderCpuMs": 135.59999999962747,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": -3.2
+          },
+          "cameraPosition": {
+            "x": 11.40349413661345,
+            "y": 8.666242584282871,
+            "z": 4.067020811100762
+          },
+          "cameraTarget": {
+            "x": 2.268439401641081,
+            "y": 0.95,
+            "z": 0.39314215685565645
+          }
+        },
+        {
+          "sequence": 207,
+          "captureElapsedSeconds": 77.942,
+          "renderedFrame": 145,
+          "renderedTick": 49,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0,
+          "ballastPhase": 0,
+          "pitch": 0.46,
+          "distance": 12.578263706742701,
+          "searchCandidates": 75,
+          "predictionCandidates": 32,
+          "currentRayTests": 2082,
+          "anticipatedRayTests": 1287,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "renderCpuMs": 221.69999999925494,
+          "explorerPosition": {
+            "x": 6.4,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 7.480122237425577,
+            "y": 6.534096361521525,
+            "z": 8.5048019265445
+          },
+          "cameraTarget": {
+            "x": 1.8710495531468352,
+            "y": 0.95,
+            "z": -1.271132265341242
+          }
+        },
+        {
+          "sequence": 211,
+          "captureElapsedSeconds": 79.517,
+          "renderedFrame": 147,
+          "renderedTick": 49,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.2870370370370365,
+          "ballastPhase": 0.2870370370370365,
+          "pitch": 0.46,
+          "distance": 13.571674852323138,
+          "searchCandidates": 68,
+          "predictionCandidates": 32,
+          "currentRayTests": 2124,
+          "anticipatedRayTests": 3960,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "renderCpuMs": 316.19999999925494,
+          "explorerPosition": {
+            "x": 4.85,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 8.355021122679267,
+            "y": 6.9751193590404075,
+            "z": 8.637547206613522
+          },
+          "cameraTarget": {
+            "x": 2.3028978938724167,
+            "y": 0.95,
+            "z": -1.9104430962751429
+          }
+        }
+      ],
+      "allOriginalPngCount": 5,
+      "actualTick39And40Observations": [
+        {
+          "sequence": 114,
+          "captureElapsedSeconds": 48.899,
+          "renderedFrame": 93,
+          "renderedTick": 39,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0,
+          "ballastPhase": 0,
+          "pitch": 0.6647110927921167,
+          "distance": 12.509476767497485,
+          "searchCandidates": 112,
+          "predictionCandidates": 3,
+          "currentRayTests": 877,
+          "anticipatedRayTests": 156,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            8
+          ],
+          "renderCpuMs": 135.59999999962747,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": -3.2
+          },
+          "cameraPosition": {
+            "x": 11.40349413661345,
+            "y": 8.666242584282871,
+            "z": 4.067020811100762
+          },
+          "cameraTarget": {
+            "x": 2.268439401641081,
+            "y": 0.95,
+            "z": 0.39314215685565645
+          }
+        },
+        {
+          "sequence": 121,
+          "captureElapsedSeconds": 53.947,
+          "renderedFrame": 102,
+          "renderedTick": 39,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.944407407407405,
+          "ballastPhase": 0.944407407407405,
+          "pitch": 0.6113403542503233,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 0,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 6.199999999254942,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 1.5500000000000003
+          },
+          "cameraPosition": {
+            "x": 12.664294021305635,
+            "y": 7.86214086168308,
+            "z": 4.744041715247365
+          },
+          "cameraTarget": {
+            "x": 4.132180818860469,
+            "y": 0.95,
+            "z": -0.20104643053895466
+          }
+        },
+        {
+          "sequence": 123,
+          "captureElapsedSeconds": 54.428,
+          "renderedFrame": 103,
+          "renderedTick": 39,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 1,
+          "ballastPhase": 1,
+          "pitch": 0.6113403542503233,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 0,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 6.099999999627471,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 1.5500000000000003
+          },
+          "cameraPosition": {
+            "x": 12.664294021305635,
+            "y": 7.86214086168308,
+            "z": 4.744041715247365
+          },
+          "cameraTarget": {
+            "x": 4.132180818860469,
+            "y": 0.95,
+            "z": -0.20104643053895466
+          }
+        },
+        {
+          "sequence": 125,
+          "captureElapsedSeconds": 55.238,
+          "renderedFrame": 104,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0,
+          "ballastPhase": 0,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 22,
+          "predictionCandidates": 5,
+          "currentRayTests": 319,
+          "anticipatedRayTests": 273,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 88.19999999925494,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 1.5500000000000003
+          },
+          "cameraPosition": {
+            "x": 11.524216413583233,
+            "y": 6.296369266231676,
+            "z": 3.02269792040173
+          },
+          "cameraTarget": {
+            "x": 1.1834923242152935,
+            "y": 0.95,
+            "z": -0.06182874301736763
+          }
+        },
+        {
+          "sequence": 127,
+          "captureElapsedSeconds": 55.744,
+          "renderedFrame": 105,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.1481296296296298,
+          "ballastPhase": 0.1481296296296298,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 117,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 17.59999999962747,
+          "explorerPosition": {
+            "x": 2.0381783194243055,
+            "y": 0,
+            "z": 0.3881783194243056
+          },
+          "cameraPosition": {
+            "x": 10.988236767614305,
+            "y": 6.296369266231676,
+            "z": 3.050086122243218
+          },
+          "cameraTarget": {
+            "x": 0.6475126782463665,
+            "y": 0.95,
+            "z": -0.03444054117587936
+          }
+        },
+        {
+          "sequence": 129,
+          "captureElapsedSeconds": 56.279,
+          "renderedFrame": 106,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.24379629629629587,
+          "ballastPhase": 0.24379629629629587,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 18,
+          "predictionCandidates": 5,
+          "currentRayTests": 266,
+          "anticipatedRayTests": 720,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 54.09999999962747,
+          "explorerPosition": {
+            "x": 1.65,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 131,
+          "captureElapsedSeconds": 56.776,
+          "renderedFrame": 107,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.3425740740740737,
+          "ballastPhase": 0.3425740740740737,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 360,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 18.200000001117587,
+          "explorerPosition": {
+            "x": 1.65,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 133,
+          "captureElapsedSeconds": 57.279,
+          "renderedFrame": 108,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.4351481481481472,
+          "ballastPhase": 0.4351481481481472,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 360,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 16.90000000037253,
+          "explorerPosition": {
+            "x": 1.5968070060086659,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 135,
+          "captureElapsedSeconds": 57.761,
+          "renderedFrame": 109,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.5277407407407397,
+          "ballastPhase": 0.5277407407407397,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 288,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 15,
+          "explorerPosition": {
+            "x": 1.0467435758439803,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 137,
+          "captureElapsedSeconds": 58.273,
+          "renderedFrame": 110,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.6172407407407398,
+          "ballastPhase": 0.6172407407407398,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 216,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 12.5,
+          "explorerPosition": {
+            "x": 0.18300351795278935,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 139,
+          "captureElapsedSeconds": 58.821,
+          "renderedFrame": 111,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.7098333333333323,
+          "ballastPhase": 0.7098333333333323,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 120,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 8.900000000372529,
+          "explorerPosition": {
+            "x": -0.749588614314971,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 141,
+          "captureElapsedSeconds": 59.341,
+          "renderedFrame": 112,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.8147777777777763,
+          "ballastPhase": 0.8147777777777763,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 48,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 6.5,
+          "explorerPosition": {
+            "x": -1.463299752022122,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 143,
+          "captureElapsedSeconds": 59.85,
+          "renderedFrame": 113,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 0.9104444444444436,
+          "ballastPhase": 0.9104444444444436,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 0,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 5.299999998882413,
+          "explorerPosition": {
+            "x": -1.5500000000000003,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        },
+        {
+          "sequence": 145,
+          "captureElapsedSeconds": 60.363,
+          "renderedFrame": 114,
+          "renderedTick": 40,
+          "runToken": "824beb67",
+          "beat": "push",
+          "interactionPhase": 1,
+          "ballastPhase": 1,
+          "pitch": 0.46,
+          "distance": 12.042779735621023,
+          "searchCandidates": 1,
+          "predictionCandidates": 1,
+          "currentRayTests": 63,
+          "anticipatedRayTests": 0,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "renderCpuMs": 5.900000000372529,
+          "explorerPosition": {
+            "x": -1.5500000000000003,
+            "y": 0,
+            "z": 0
+          },
+          "cameraPosition": {
+            "x": 0.10780472698352067,
+            "y": 6.296369266231676,
+            "z": 11.296306526164845
+          },
+          "cameraTarget": {
+            "x": -0.3335280715124793,
+            "y": 0.95,
+            "z": 0.5143723401873842
+          }
+        }
+      ]
+    }
+  ],
+  "packet": {
+    "publicDirectory": "/workspace/scratch/8fc9c3a71c3f/maze-camera-packet-20261206d",
+    "privateKeyOutsidePacket": "/workspace/scratch/8fc9c3a71c3f/maze-camera-packet-20261206d-private.json",
+    "filesManifestSha256": "0a995b046494238ef8658c7ad3ce61f83fccb7f48538539ed8161c0ebf636eb3",
+    "originalMediaFiles": 67,
+    "payloadHashEntries": 69,
+    "preparation": "Byte copies only, all hashes verified, no decoding or encoding."
+  },
+  "distanceMemoryTradeoff": "Memory now holds the requested minDistance before the full physical-subject fit. Extra distance demanded by the fit is safe but does not itself become the historical pullback-memory target as wanted.distance did previously. Physical fitting changes can therefore withdraw extra distance with less historical smoothing. Camera eye/target easing remains, except the already-checked chosen shot may be used when the eased position is actually blocked. Naturalness is not proved at the software capture cadence."
+}
