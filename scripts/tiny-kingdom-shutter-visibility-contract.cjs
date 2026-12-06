@@ -48,7 +48,9 @@ function createShutterOracle(text = source) {
   });
   const names = ['highlandRidgeRelief', 'rawTerrain', 'packedAxisQuad', 'box',
     'marketShutterOpeningAt', 'marketShutterOcclusionKey', 'marketOperatingShutterLeafPlan',
-    'physicalMarketShutterVolumes', 'marketOperatingAudit', 'renderMarketOperatingShutters'];
+    'physicalMarketShutterVolumes', 'marketOperatingAudit', 'renderMarketOperatingShutters',
+    'marketStallPostPlacement','marketShutterMountPlan','renderMarketShutterMounts',
+    'physicalMarketShutterMountVolumes'];
   vm.runInContext(declaration(text, 'MARKET_STALLS') + '\n' +
     names.map(n => functionSource(text, n, true)).join('\n') +
     '\nfunction terrain(x,z){return rawTerrain(x,z)}' +
@@ -59,6 +61,12 @@ function createShutterOracle(text = source) {
     emit(time, tagged = true) {
       context.state.t = time; context.data = [];
       context.renderMarketOperatingShutters(null, tagged);
+      return Array.from(context.data);
+    },
+    emitMounts(){
+      if(typeof context.renderMarketShutterMounts!=='function')return [];
+      context.data=[];
+      vm.runInContext('for(const stall of MARKET_STALLS)renderMarketShutterMounts(stall);',context);
       return Array.from(context.data);
     }
   };
@@ -141,6 +149,45 @@ if (require.main === module) {
       assert.ok(leaf.bottom-oracle.context.terrain(leaf.x,leaf.z)>2.10,'Open wood clears a standing adult');
       assert.ok(leaf.rz<.10,'No swing into the freight aisle');
     }
+  });
+  test('fixed lift guides meet each original leaf and existing outboard post without a crossing lintel',()=>{
+    const oracle=createShutterOracle(),ctx=oracle.context;
+    const stalls=vm.runInContext('MARKET_STALLS',ctx);
+    const verts=oracle.emitMounts(),rows=ctx.physicalMarketShutterMountVolumes();
+    assert.equal(rows.length,16);assert.equal(verts.length/30,192);
+    const overlaps=(a,b)=>a.x-a.w/2<=b.x+b.w/2&&a.x+a.w/2>=b.x-b.w/2&&
+      a.z-a.d/2<=b.z+b.d/2&&a.z+a.d/2>=b.z-b.d/2&&a.y<=b.y+b.h&&a.y+a.h>=b.y;
+    for(const [i,stall] of stalls.entries()){
+      const base=ctx.terrain(stall.x,stall.z),parts=ctx.marketShutterMountPlan(stall);
+      for(let sideIndex=0;sideIndex<2;sideIndex++){
+        const side=sideIndex?1:-1,guide=parts[sideIndex*2],bracket=parts[sideIndex*2+1];
+        const post=ctx.marketStallPostPlacement(stall,side,stall.face);
+        assert.ok(guide.y>=base+.98,'No new ground post');
+        assert.ok(bracket.y>=base+2.85,'Bracket above adult head');
+        assert.ok(Math.abs(bracket.x-stall.x)-bracket.w/2>=1.18,'No cross-aisle lintel');
+        assert.ok(overlaps(guide,bracket),'Guide is supported by its actual bracket');
+        assert.ok(overlaps(bracket,{x:post.x,z:post.z,y:base,w:.145,d:.145,h:3.14}),
+         'Bracket physically joins existing outboard post');
+        for(const opening of [0,.25,.5,.75,1]){
+          const leaf=ctx.marketOperatingShutterLeafPlan(stall,side,opening);
+          const plank={...leaf.parts[0],y:leaf.parts[0].y+leaf.lift};
+          assert.ok(overlaps(plank,guide),'Original leaf remains inside the guide at '+opening);
+        }
+      }
+      for(let part=0;part<4;part++){
+        const r=rows[i*4+part];
+        for(let v=(i*4+part)*360;v<(i*4+part+1)*360;v+=10)
+          assert.ok(Math.abs(verts[v]-r.x)<=r.rx&&Math.abs(verts[v+2]-r.z)<=r.rz&&
+            verts[v+1]>=r.bottom&&verts[v+1]<=r.top,'Every real mount vertex fits its static volume');
+      }
+    }
+    for(const sample of captured)
+      assert.equal(shutterTriangleHits(verts,sample.eye,sample.target).length,0,
+        sample.label+' fixed mounts cannot reintroduce the previously cleared ray');
+    assert.match(source,/roofs\.push\(\.\.\.physicalMarketShutterMountVolumes\(\)\)/);
+    assert.match(source,/marketQuarterStats\.shutterMountTriangles\+=renderMarketShutterMounts\(s\)/);
+    assert.equal((source.match(/'market-shutter','market-shutter-mount'/g)||[]).length,2,
+      'Both physical eye and foreground systems see real fixed timber');
   });
   test('recorded obstructed freight rays are clear of the lifted timber',()=>{
     const oracle=observerFixture(),ctx=oracle.context;

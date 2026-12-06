@@ -156,7 +156,10 @@ function createVisibilityOracle(source){
    const anchors={...targets,crown:head([0,1.735,0],true),
     leftAnkle:world(rig.legs[0].ankle),rightAnkle:world(rig.legs[1].ankle),
     leftShoulder:world(rig.arms[0].shoulder),rightShoulder:world(rig.arms[1].shoulder)};
-   const vertices=emittedVertices(row);
+   const vertices=emittedVertices(row),mounts=Float32Array.from(shutter.emitMounts());
+   assert.equal(mounts.length/30,row.mountTriangles,'Source-emitted fixed hardware matches the actual civic mesh audit');
+   assert.equal(mounts.length/360,row.mountVolumes,'Every fixed box has its real camera volume');
+   assert.ok(mounts.every(Number.isFinite));
    assert.equal(vertices.length,8*84*30,'All eight actual shutter leaves retain every triangle');
    assert.ok(vertices.every(Number.isFinite));
    assert.equal(row.shutters.openFraction,context.marketOperatingAudit().openFraction,
@@ -183,6 +186,19 @@ function createVisibilityOracle(source){
     return [name,{target,hits:hits.map(hit=>({...hit,
      point:eye.map((v,i)=>v+(target[i]-v)*hit.t)}))}];
    }));
+   const mountRays=Object.fromEntries(Object.entries({...targets,observedAim:row.frame.target}).map(([name,target])=>
+    [name,shutterTriangleHits(mounts,eye,target).map(hit=>({mount:Math.floor(hit.triangle/12),triangle:hit.triangle,t:hit.t}))]));
+   const mountInterpenetration=[];
+   // Mounts are actual emitted axis-aligned boxes: derive exact bounds from
+   // the independent mesh, not from the camera's declared envelopes.
+   for(let start=0;start<mounts.length;start+=360){
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+    for(let v=start;v<start+360;v+=10)for(let a=0;a<3;a++){
+     lo[a]=Math.min(lo[a],mounts[v+a]);hi[a]=Math.max(hi[a],mounts[v+a]);
+    }
+    for(const [name,point] of Object.entries(targets))if(point.every((p,a)=>p>lo[a]+1e-6&&p<hi[a]-1e-6))
+     mountInterpenetration.push({target:name,point,mount:start/360});
+   }
    // A target inside a real plank cannot become visible through observer
    // movement. Test each emitted convex component using its actual triangle
    // planes, rather than confusing a rotated box's broad AABB with contact.
@@ -215,6 +231,7 @@ function createVisibilityOracle(source){
     scope:'Eight original market shutter leaves, with variant-specific physical motion; not a whole-scene visibility or raster-pixel claim',
     triangles:vertices.length/30,meshSha256:hash(Buffer.from(vertices.buffer)),
     opening:row.shutters.openFraction,eye:eye.slice(),targets,projected,rays,interpenetration,
+    fixedMounts:{triangles:mounts.length/30,rays:mountRays,interpenetration:mountInterpenetration},
     blockedTargets:Object.entries(rays).filter(([,ray])=>ray.hits.length).map(([name])=>name),
     projectedBody:{left,top,right:rightEdge,bottom,width:rightEdge-left,height:bottom-top,
      heightFraction:(bottom-top)/row.frame.height,
@@ -246,6 +263,10 @@ function visibilityViolations(row,scene,variant){
  if(scene.actor==='Isolde'&&variant==='after'){
   for(const hit of row.visibility.interpenetration)
    violations.push({rule:'no-anatomy-inside-shutter',...hit});
+  for(const hit of row.visibility.fixedMounts.interpenetration)
+   violations.push({rule:'no-anatomy-inside-shutter-mount',...hit});
+  for(const [target,hits] of Object.entries(row.visibility.fixedMounts.rays))if(hits.length)
+   violations.push({rule:'zero-actual-shutter-mount-ray-hits',target,hitCount:hits.length,firstHit:hits[0]});
   for(const target of blockedTargets){
    const ray=row.visibility.rays[target];
    violations.push({rule:'zero-actual-shutter-ray-hits',target,
@@ -295,6 +316,7 @@ async function main(){
   const oracle=createVisibilityOracle(fs.readFileSync(path.join(ROOT,SOURCE),'utf8'));
   const mesh=oracle.shutter.emit(fixtures.scenes.freight.snapshot.payload.state.t,true);
   assert.equal(mesh.length,8*84*30);assert.ok(mesh.every(Number.isFinite));
+  const mounts=oracle.shutter.emitMounts();assert.equal(mounts.length/30,192);assert.ok(mounts.every(Number.isFinite));
   console.log('PASS immutable original worlds, fixture provenance, source/API syntax and actual shutter emitter');return;
  }
  const out=path.join(ROOT,'artifacts/tiny-kingdom-shutter-visibility');fs.mkdirSync(out,{recursive:true});
@@ -329,6 +351,8 @@ async function main(){
   // Compare its actual output, not a source-text hash that forbids refactoring.
   // Intentional physical redesign: preserve closed timber and all components,
   // while proving no new aisle sweep. Old and new exact source oracles remain distinct.
+  assert.equal(oracle.before.shutter.emitMounts().length,0,'Historical baseline has no lift mount geometry');
+  assert.equal(oracle.after.shutter.emitMounts().length/30,192,'All four original pitches have fixed lift mounts');
   const closedBefore=oracle.before.shutter.emit(5.75,true),closedAfter=oracle.after.shutter.emit(5.75,true);
   assert.equal(closedBefore.length,closedAfter.length);
   for(let k=0;k<closedBefore.length;k++)assert.ok(Math.abs(closedBefore[k]-closedAfter[k])<1e-8,'Closed component parity '+k);
@@ -404,6 +428,8 @@ async function main(){
         compactSkin:g.getWorkingSkinAudit(),palette:g.getWorkSkinPaletteAudit(),
         courierSkin:g.getOriginalLiveCourierSkinAudit(),workday:g.getWorkdayCompositionAudit(),
         shutters:g.getMarketOperatingAudit(),shutterResidency:g.getMarketShutterResidencyAudit(),
+        mountTriangles:g.getMarketQuarterStats?.()?.shutterMountTriangles??0,
+        mountVolumes:g.getCameraOcclusionModel?.()?.shutterMounts??0,
         stallGrounds:stalls.map(s=>g.getTerrainHeight(s.x,s.z)),projection:g.getPhysicalProjectionAudit(),
         triangles:g.renderStats().lastFrameTriangles,fullSceneTriangles:g.renderStats().lastFrameFullSceneTriangles,
         glError:gl?gl.getError():null,pageWidth:document.documentElement.scrollWidth,viewportWidth:innerWidth,

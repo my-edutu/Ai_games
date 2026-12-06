@@ -17945,6 +17945,7 @@ function marketStall(s,index){
    const support=marketStallPostPlacement(s,sx,sz);
    box(support.x,y,support.z,.145,profile.postHeight,.145,timber);
   }
+  marketQuarterStats.shutterMountTriangles+=renderMarketShutterMounts(s);
   // W411: physical shallow trade trestle replaces the broad opaque chest.
   // All real stock, ledger authority and the original merchant stay in place.
   box(x,y+.87,z+face*.25,w-.18,.095,.82,rgb(0x986f4d));
@@ -18172,7 +18173,7 @@ function marketShopfrontThresholds(){
   throw Error('W389 authentic market shopfront geometry budget breached');
 }
 function marketQuarter(){
- marketQuarterStats={artisanShells:0,artisanShellTriangles:0,
+ marketQuarterStats={shutterMountTriangles:0,artisanShells:0,artisanShellTriangles:0,
   artisanShellWallPanels:0,artisanShellJoinery:0,
   tradehouseShells:0,tradehouseTriangles:0,tradehouseWindows:0,
   originalMarketCasementCount:0,
@@ -18323,6 +18324,50 @@ function marketOperatingShutterLeafPlan(stall,side,opening){
   w:.095,h:.12,d:.055,paint:'hinge'});
  const lift=opening*1.30;
  return {pivotX,pivotZ,lift,parts};
+}
+// Fixed oak guide channels attach the original rising panels to the original
+// outboard load-bearing posts. No beam crosses the working opening. Both
+// the rendered hardware and static spectator solids consume this one plan.
+function marketShutterMountPlan(stall){
+ const parts=[];
+ for(const side of [-1,1]){
+  const leaf=marketOperatingShutterLeafPlan(stall,side,0),
+   raised=marketOperatingShutterLeafPlan(stall,side,1),
+   post=marketStallPostPlacement(stall,side,stall.face);
+  const guideX=leaf.pivotX+side*.035,guideZ=leaf.pivotZ,
+   bottom=leaf.parts[0].y,
+   top=Math.max(...raised.parts.map(p=>p.y+p.h+raised.lift))+.05;
+  // The narrow guide overlaps only the outer timber edge by 10mm;
+  // it begins at counter height, never as a new ground-level post.
+  parts.push({x:guideX,y:bottom,z:guideZ,w:.11,h:top-bottom,d:.10,
+   side,role:'guide'});
+  // A short cantilever reaches the existing outboard post, above heads.
+  // Its inner end meets the guide; no cross-market lintel is introduced.
+  parts.push({x:(guideX+post.x)/2,y:top-.10,z:(guideZ+post.z)/2,
+   w:Math.abs(post.x-guideX)+.12,h:.10,d:Math.abs(post.z-guideZ)+.10,
+   side,role:'bracket'});
+ }
+ return parts;
+}
+function renderMarketShutterMounts(stall){
+ const first=data.length;
+ materialScope(MATERIAL.WOOD,()=>{
+  for(const p of marketShutterMountPlan(stall))
+   box(p.x,p.y,p.z,p.w,p.h,p.d,
+    rgb(p.role==='guide'?0x78583b:0x6d5037));
+ });
+ return (data.length-first)/30;
+}
+function physicalMarketShutterMountVolumes(){
+ const volumes=[];
+ for(const [stallIndex,stall] of MARKET_STALLS.entries())
+  for(const p of marketShutterMountPlan(stall)){
+   const margin=.00001;
+   volumes.push({x:p.x,z:p.z,rx:p.w/2+margin,rz:p.d/2+margin,
+    bottom:p.y-margin,visualBottom:p.y-margin,top:p.y+p.h+margin,
+    kind:'market-shutter-mount',stallIndex,side:p.side,role:p.role});
+  }
+ return volumes;
 }
 let marketShutterVolumeOpening=null,marketShutterVolumeRows=null;
 function physicalMarketShutterVolumes(time=state.t){
@@ -29472,6 +29517,7 @@ function followCameraRoofs(){
  // The lower chest, screen, upper walls and sign are visible at eye level,
  // not transparent simply because the old collision survey saw only roofs.
  roofs.push(...physicalStreetLevelStallVolumes());
+ roofs.push(...physicalMarketShutterMountVolumes());
  // True market stall and roadside marker timber uprights exist in the
  // current original VBO but were absent from the workday ray/eye model.
  // Film them as real solids; this adds NO meshes, draw calls, navigation
@@ -29530,7 +29576,7 @@ function cameraOcclusionModel(){
  return {roofTotal:roofs.length,hall:count('hall'),belfries:count('belfry'),
   sanctuaryNaves:count('sanctuary-nave'),sanctuaryBellTowers:count('sanctuary-belltower'),
   tallHomes:roofs.filter(r=>r.kind==='home'&&r.tall).length,
-  stalls:count('market-stall'),
+  stalls:count('market-stall'),shutterMounts:count('market-shutter-mount'),
   trueStreetLevelStallVolumes:roofs.filter(r=>r.kind.startsWith('market-stall-')).length,
   streetShops:count('street-shop'),
   arcades:count('arcade')+count('market-gateway-arm')/2,
@@ -29669,7 +29715,7 @@ const PHYSICAL_FOLLOW_EYE_KINDS=new Set([
  'village-market-post','village-market-counter','market-stall-post','market-gateway-post',
  'market-gateway-arm','market-gateway-guildmark','market-gateway-brace',
  'market-stall-counter','market-stall-screen','market-stall-upper-wall',
- 'market-shutter',
+ 'market-shutter','market-shutter-mount',
  'market-stall-rear-gable','market-stall-artisan-vent','market-stall-sign',
  'courier-cart', // LIVE authoritative loaded freight blocks the camera eye
  'market-cart','receiving-dock','receiving-hall-roof','market-arcade-roof',
@@ -29842,7 +29888,7 @@ const WORKDAY_OPAQUE_SCENE_KINDS=new Set([
  'market-stall','village-market','village-market-roof',
  'village-market-post','village-market-counter','arcade','street-shop',
  'market-stall-counter','market-stall-screen',
- 'market-shutter',
+ 'market-shutter','market-shutter-mount',
  'market-stall-upper-wall','market-stall-sign',
  'market-stall-post','market-gateway-post',
  'market-gateway-arm','market-gateway-guildmark','market-gateway-brace',
