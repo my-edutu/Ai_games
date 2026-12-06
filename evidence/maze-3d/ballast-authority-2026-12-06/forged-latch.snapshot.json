@@ -1,0 +1,800 @@
+{
+  "version": 1,
+  "config": {
+    "schemaVersion": 1,
+    "width": 17,
+    "height": 11,
+    "profile": "chambers",
+    "level": 4,
+    "intermissionTicks": 12,
+    "maxTicks": 1800,
+    "visibilityRadius": 3,
+    "loopChancePermille": 220,
+    "keyCount": 0,
+    "trapCount": 0,
+    "threatCount": 1,
+    "memoryTtl": 2000,
+    "noProgressTicks": 300,
+    "repairAttempts": 3,
+    "layoutId": "tideglass-ballast-v1"
+  },
+  "seed": "ballast-authority-adversary-0",
+  "policy": "partial-observation",
+  "state": {
+    "schemaVersion": 1,
+    "runId": "maze-run-76fccb06",
+    "seed": "ballast-authority-adversary-0",
+    "tick": 0,
+    "lifecycle": "running",
+    "config": {
+      "schemaVersion": 1,
+      "width": 17,
+      "height": 11,
+      "profile": "chambers",
+      "level": 4,
+      "intermissionTicks": 12,
+      "maxTicks": 1800,
+      "visibilityRadius": 3,
+      "loopChancePermille": 220,
+      "keyCount": 0,
+      "trapCount": 0,
+      "threatCount": 1,
+      "memoryTtl": 2000,
+      "noProgressTicks": 300,
+      "repairAttempts": 3,
+      "layoutId": "tideglass-ballast-v1"
+    },
+    "world": {
+      "schemaVersion": 1,
+      "layoutId": "tideglass-ballast-v1",
+      "width": 17,
+      "height": 11,
+      "profile": "chambers",
+      "passages": [
+        2,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        12,
+        2,
+        10,
+        10,
+        10,
+        14,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        13,
+        2,
+        10,
+        10,
+        14,
+        9,
+        6,
+        14,
+        14,
+        14,
+        14,
+        14,
+        12,
+        2,
+        10,
+        10,
+        10,
+        13,
+        4,
+        2,
+        10,
+        9,
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        2,
+        10,
+        10,
+        10,
+        13,
+        5,
+        6,
+        14,
+        14,
+        9,
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        6,
+        14,
+        14,
+        12,
+        5,
+        5,
+        7,
+        15,
+        15,
+        10,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        5,
+        5,
+        3,
+        11,
+        9,
+        4,
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        3,
+        11,
+        11,
+        13,
+        5,
+        3,
+        10,
+        10,
+        10,
+        13,
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        2,
+        10,
+        10,
+        15,
+        13,
+        2,
+        10,
+        10,
+        10,
+        13,
+        3,
+        11,
+        11,
+        11,
+        11,
+        11,
+        9,
+        2,
+        10,
+        10,
+        13,
+        5,
+        2,
+        10,
+        10,
+        10,
+        11,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        13,
+        5,
+        2,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        9,
+        1
+      ],
+      "start": 86,
+      "exit": 117,
+      "keys": [],
+      "traps": [],
+      "clues": [],
+      "blockedCells": [],
+      "checkpoints": [
+        86,
+        124
+      ],
+      "doors": [
+        {
+          "id": "ballast-bridge",
+          "a": 96,
+          "b": 97,
+          "requiredKeyId": null,
+          "requiredMechanismId": "weighted-ballast",
+          "open": true,
+          "critical": true,
+          "temporaryUntilTick": null
+        }
+      ],
+      "threats": [
+        {
+          "id": "threat-1",
+          "cell": 44,
+          "route": [
+            44,
+            45,
+            62,
+            61
+          ],
+          "routeIndex": 0,
+          "direction": 1,
+          "lastSeenTick": null,
+          "active": true,
+          "brain": {
+            "mode": "patrol",
+            "lastKnownCell": null,
+            "evidenceTick": -1,
+            "searchUntilTick": 0,
+            "suspicion": 0,
+            "facing": 1,
+            "homeCell": 44,
+            "patrolCursor": 0
+          }
+        }
+      ],
+      "ballast": {
+        "version": 1,
+        "variant": 8,
+        "grammar": "dogleg",
+        "solved": true,
+        "trolleys": [
+          {
+            "id": "amber-trolley",
+            "cell": 93,
+            "mass": 1,
+            "lastMovedTick": -1
+          },
+          {
+            "id": "jade-trolley",
+            "cell": 92,
+            "mass": 2,
+            "lastMovedTick": -1
+          }
+        ],
+        "plates": [
+          {
+            "id": "harbor-load",
+            "cell": 112,
+            "requiredMass": 1
+          },
+          {
+            "id": "tower-load",
+            "cell": 59,
+            "requiredMass": 2
+          }
+        ],
+        "railCells": [
+          59,
+          76,
+          91,
+          92,
+          93,
+          94,
+          95,
+          109,
+          110,
+          111,
+          112,
+          127
+        ],
+        "winch": {
+          "id": "return-winch",
+          "cell": 88
+        },
+        "pushHistory": [],
+        "bridgeId": "ballast-bridge",
+        "landmarks": [
+          {
+            "id": "rope-landing",
+            "title": "The Rope Landing",
+            "style": "landing",
+            "cells": [
+              69,
+              70,
+              71,
+              86,
+              87,
+              88,
+              103,
+              104,
+              105
+            ]
+          },
+          {
+            "id": "ballast-hall",
+            "title": "The Ballast Hall",
+            "style": "ballast",
+            "cells": [
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              107,
+              108,
+              109,
+              110,
+              111,
+              112,
+              113,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147
+            ]
+          },
+          {
+            "id": "return-house",
+            "title": "The Return Winch",
+            "style": "winch",
+            "cells": [
+              88
+            ]
+          },
+          {
+            "id": "quiet-harbor",
+            "title": "The Quiet Harbor",
+            "style": "conservatory",
+            "cells": [
+              80,
+              81,
+              82,
+              83,
+              97,
+              98,
+              99,
+              100,
+              114,
+              115,
+              116,
+              117
+            ]
+          }
+        ],
+        "coverCells": [
+          56,
+          124,
+          146,
+          44
+        ]
+      }
+    },
+    "features": {
+      "profile": "chambers",
+      "cells": 187,
+      "edges": 233,
+      "loops": 47,
+      "deadEnds": 14,
+      "branchCells": 72,
+      "shortestSolutionLength": 35,
+      "chambers": 3,
+      "dependencyDepth": 1,
+      "trapCount": 0,
+      "threatCount": 1
+    },
+    "explorer": {
+      "cell": 86,
+      "health": 1,
+      "inventory": [],
+      "steps": 0,
+      "route": [
+        86
+      ]
+    },
+    "visibleCells": [
+      69,
+      70,
+      71,
+      86,
+      87,
+      88,
+      89,
+      103,
+      104,
+      105
+    ],
+    "discoveredCells": [
+      69,
+      70,
+      71,
+      86,
+      87,
+      88,
+      89,
+      103,
+      104,
+      105
+    ],
+    "meaningfulEventTick": 0,
+    "belief": {
+      "schemaVersion": 1,
+      "cells": {
+        "69": {
+          "cell": 69,
+          "neighbors": [
+            70,
+            86
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "70": {
+          "cell": 70,
+          "neighbors": [
+            69,
+            71,
+            87
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "71": {
+          "cell": 71,
+          "neighbors": [
+            70,
+            72,
+            88
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "86": {
+          "cell": 86,
+          "neighbors": [
+            69,
+            87,
+            103
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 1,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": true,
+          "clue": false,
+          "exit": false
+        },
+        "87": {
+          "cell": 87,
+          "neighbors": [
+            70,
+            86,
+            88,
+            104
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "88": {
+          "cell": 88,
+          "neighbors": [
+            71,
+            87,
+            89,
+            105
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "89": {
+          "cell": 89,
+          "neighbors": [
+            88,
+            90
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "103": {
+          "cell": 103,
+          "neighbors": [
+            86,
+            104
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "104": {
+          "cell": 104,
+          "neighbors": [
+            87,
+            103,
+            105
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        },
+        "105": {
+          "cell": 105,
+          "neighbors": [
+            88,
+            104
+          ],
+          "lastSeenTick": 0,
+          "confidencePermille": 1000,
+          "visits": 0,
+          "trap": false,
+          "blocked": false,
+          "checkpoint": false,
+          "clue": false,
+          "exit": false
+        }
+      },
+      "doors": {},
+      "keys": {},
+      "threats": {},
+      "frontiers": [
+        72,
+        90
+      ],
+      "revision": 1,
+      "lastUpdatedTick": 0
+    },
+    "ai": {
+      "mode": "exploring",
+      "confidence": 0,
+      "explanation": "Exploring from permitted initial observations.",
+      "decisions": 0,
+      "fallbackCount": 0,
+      "replans": 0,
+      "nodeExpansions": 0,
+      "recentCells": [
+        86
+      ],
+      "plannedPath": [],
+      "targetCell": null
+    },
+    "stats": {
+      "newCells": 10,
+      "backtracks": 0,
+      "threatEncounters": 0,
+      "keysCollected": 0,
+      "doorsOpened": 0,
+      "planRevisions": 0,
+      "fallbackActions": 0,
+      "audienceEffectsApplied": 0
+    },
+    "influence": {
+      "schemaVersion": 1,
+      "queued": [],
+      "applied": {},
+      "seenIds": [],
+      "recordCategory": "baseline",
+      "fogUntilTick": 0,
+      "hintUntilTick": 0,
+      "threatPauseUntilTick": 0,
+      "hintPath": [],
+      "nextProfile": null,
+      "chatVsAi": {
+        "enabled": true,
+        "pressure": 0,
+        "pressureCap": 100,
+        "roundsCompleted": 0,
+        "cooldownUntilTick": 0,
+        "currentWindow": null,
+        "recentChoiceSets": []
+      },
+      "maxQueued": 32,
+      "maxApplied": 512
+    },
+    "intermissionRemaining": 0,
+    "adventure": {
+      "version": 1,
+      "readIds": [],
+      "dials": {},
+      "inscriptions": {},
+      "landmarks": {
+        "rope-landing": {
+          "id": "rope-landing",
+          "title": "The Rope Landing",
+          "style": "landing",
+          "cells": [
+            69,
+            70,
+            71,
+            86,
+            87,
+            88,
+            103,
+            104,
+            105
+          ]
+        },
+        "return-house": {
+          "id": "return-house",
+          "title": "The Return Winch",
+          "style": "winch",
+          "cells": [
+            88
+          ]
+        }
+      },
+      "coverCells": [],
+      "bridge": null,
+      "checkpointCell": 86,
+      "recoveries": 0,
+      "failedCoverCells": [],
+      "hidden": false,
+      "lastNoise": null,
+      "lastAction": {
+        "kind": "travel",
+        "cell": 86,
+        "tick": 0,
+        "label": "Explore the forgotten shoreline"
+      },
+      "dangerMemory": {},
+      "experiments": 0,
+      "ballast": {
+        "version": 1,
+        "lastCounterTick": null,
+        "trolleys": {},
+        "plates": {},
+        "railCells": [],
+        "winch": {
+          "id": "return-winch",
+          "cell": 88,
+          "instructionsRead": false
+        },
+        "returnTrail": []
+      }
+    }
+  },
+  "rng": {
+    "seed": "ballast-authority-adversary-0",
+    "streams": {
+      "ballast-v1:orientation": 1982742096,
+      "ballast-v1:grammar": 1149355523,
+      "ballast-v1:loads": 1578159902
+    }
+  },
+  "nextEventSeq": 1,
+  "events": [
+    {
+      "seq": 0,
+      "tick": 0,
+      "type": "initialized",
+      "data": {
+        "seed": "ballast-authority-adversary-0",
+        "profile": "chambers",
+        "policy": "partial-observation"
+      }
+    }
+  ],
+  "checksum": "69442005"
+}

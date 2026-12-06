@@ -1,3 +1,4 @@
+import{applyBallastInteraction}from './ballast-interactions';
 import type {MazeAction} from '../../../../packages/game-contracts/src/index';
 import type {MazeState,MazeEvent} from '../state/types';
 import type {MazeStepResult} from '../rules/step';
@@ -5,6 +6,7 @@ import {passageNeighbors} from '../generation/solver';
 import {refreshAdventureKnowledge} from './knowledge';
 
 export function applyAdventureInteraction(state:MazeState,action:MazeAction):MazeStepResult {
+  if(state.world.ballast)return applyBallastInteraction(state,action);
   const neighbors=passageNeighbors(state.world,state.explorer.cell),cell=action.targetCell??state.explorer.cell;
   const fail=(reason:string):MazeStepResult=>({state:structuredClone(state),events:[],accepted:false,reason,openNeighbors:neighbors});
   if(!state.world.adventure||!state.adventure||cell!==state.explorer.cell)return fail('interaction-out-of-reach');
@@ -41,14 +43,14 @@ export function applyAdventureInteraction(state:MazeState,action:MazeAction):Maz
 
 export function adventureMovement(state:MazeState,cell:number):void {
   const k=state.adventure;if(!k)return;
-  k.hidden=!!state.world.adventure?.coverCells.includes(cell);k.lastAction={kind:'travel',cell,tick:state.tick,label:'Follow a discovered passage'};
+  k.hidden=!!(state.world.adventure??state.world.ballast)?.coverCells.includes(cell);k.lastAction={kind:'travel',cell,tick:state.tick,label:'Follow a discovered passage'};
   k.lastNoise=k.hidden?null:{cell,tick:state.tick,strength:1};
   if(state.world.checkpoints.includes(cell))k.checkpointCell=cell;
   state.explorer.route=state.explorer.route.slice(-512);
 }
 
 export function adventureWait(state:MazeState):Omit<MazeEvent,'seq'>[] {
-  const k=state.adventure,puzzle=state.world.adventure;if(!k||!puzzle)return [];
+  const k=state.adventure,puzzle=state.world.adventure??state.world.ballast;if(!k||!puzzle)return [];
   k.lastNoise=null;k.hidden=puzzle.coverCells.includes(state.explorer.cell);
   if(!k.hidden)return [];
   k.lastAction={kind:'hide',cell:state.explorer.cell,tick:state.tick,label:'Stay quiet behind the reeds'};
@@ -57,8 +59,13 @@ export function adventureWait(state:MazeState):Omit<MazeEvent,'seq'>[] {
 
 export function recoverAdventure(state:MazeState):{state:MazeState;events:Omit<MazeEvent,'seq'>[]} {
   const next=structuredClone(state),k=next.adventure!;
-  const from=next.explorer.cell,fromCover=k.hidden;next.tick++;k.recoveries++;next.explorer.cell=k.checkpointCell;
-  if(next.world.adventure!.coverCells.includes(from)&&!k.failedCoverCells.includes(from))k.failedCoverCells.push(from);
+  const from=next.explorer.cell,fromCover=k.hidden;next.tick++;k.recoveries++;
+  if(next.world.ballast&&(next.world.ballast.trolleys.some(t=>t.cell===k.checkpointCell)||next.world.blockedCells.includes(k.checkpointCell))){
+    const safe=next.world.checkpoints.filter(cell=>next.discoveredCells.includes(cell)&&!next.world.blockedCells.includes(cell)&&!next.world.ballast!.trolleys.some(t=>t.cell===cell)).sort((a,b)=>a-b)[0];
+    if(safe===undefined)throw new Error('ballast recovery has no unoccupied learned checkpoint');k.checkpointCell=safe;
+  }
+  next.explorer.cell=k.checkpointCell;
+  if((next.world.adventure??next.world.ballast)!.coverCells.includes(from)&&!k.failedCoverCells.includes(from))k.failedCoverCells.push(from);
   next.explorer.health=1;next.explorer.route.push(k.checkpointCell);next.explorer.route=next.explorer.route.slice(-512);
   next.ai.recentCells=[k.checkpointCell];next.ai.plannedPath=[];next.ai.targetCell=null;
   next.ai.mode='revising-map';next.ai.explanation=fromCover
@@ -69,6 +76,7 @@ export function recoverAdventure(state:MazeState):{state:MazeState;events:Omit<M
   for(const guardian of next.world.threats)if(guardian.brain){
     guardian.brain.mode='stunned';guardian.brain.lastKnownCell=from;guardian.brain.evidenceTick=next.tick;
     guardian.brain.searchUntilTick=next.tick+7;guardian.pausedUntilTick=next.tick+4;
+    if(k.ballast&&guardian.cell===from)k.dangerMemory[guardian.id]={cell:from,tick:next.tick,mode:'stunned'};
   }
   return {state:next,events:[{tick:next.tick,type:'checkpoint-recovery',data:{from,cell:k.checkpointCell,recoveries:k.recoveries,fromCover}}]};
 }

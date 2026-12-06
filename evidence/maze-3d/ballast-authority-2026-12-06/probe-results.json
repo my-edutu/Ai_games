@@ -1,0 +1,293 @@
+{
+  "role": "independent-authority-audit",
+  "status": "provisional; rendered gate unverified",
+  "baselineCommit": "94f7cb3c28a7fd2de18b083cd4759cad1b8a3cf1",
+  "nodeVersion": "v24.22.3",
+  "typescriptVersion": "5.8.3",
+  "frozenSourceSha256": "9485444618db78f227de5162d83d4c6f5bbd5bf334d762c1b23d0722ef72a495",
+  "seed": "ballast-authority-adversary-0",
+  "config": {
+    "width": 17,
+    "height": 11,
+    "layoutId": "tideglass-ballast-v1",
+    "profile": "chambers",
+    "level": 4,
+    "visibilityRadius": 3,
+    "memoryTtl": 2000,
+    "maxTicks": 1800,
+    "noProgressTicks": 300,
+    "intermissionTicks": 12
+  },
+  "findings": [
+    {
+      "id": "BA-01",
+      "name": "initial snapshot invents earned bridge latch",
+      "accepted": true,
+      "tick": 0,
+      "experiments": 0,
+      "retainedPushes": 0,
+      "doorsOpenedStat": 0,
+      "actualMatchingSockets": 0,
+      "checksum": "69442005",
+      "continuation": {
+        "result": {
+          "kind": "game",
+          "reason": "escape",
+          "tick": 49,
+          "steps": 33,
+          "discoveryPermille": 411,
+          "routeLength": 33,
+          "finalChecksum": "b6c8adc6"
+        },
+        "pushes": 1,
+        "bridgeOpenedEvents": 0,
+        "finalStateChecksum": "378dacee"
+      }
+    },
+    {
+      "id": "BA-02a",
+      "name": "initial belief cell marks start as the exit",
+      "accepted": true,
+      "actualExit": 117,
+      "falseExit": 86,
+      "checksum": "56c99744"
+    },
+    {
+      "id": "BA-02b",
+      "name": "initial save invents previously undiscovered rail geometry and objects",
+      "accepted": true,
+      "tick": 0,
+      "actualInitialVisibleCells": [
+        69,
+        70,
+        71,
+        86,
+        87,
+        88,
+        89,
+        103,
+        104,
+        105
+      ],
+      "inventedTrolleyCells": [
+        93,
+        92
+      ],
+      "checksum": "c9a4f65c"
+    },
+    {
+      "id": "BA-04",
+      "name": "initial save blocks a required pressure socket permanently",
+      "accepted": true,
+      "blockedCells": [
+        112
+      ],
+      "requiredSocket": {
+        "id": "harbor-load",
+        "cell": 112,
+        "requiredMass": 1
+      },
+      "restoredPuzzleSolvable": false,
+      "contentValidation": {
+        "valid": false,
+        "reasons": [
+          "content-unsolved",
+          "key-order"
+        ],
+        "solutionExists": false,
+        "keyOrderValid": false,
+        "safeSpawn": true,
+        "solutionLength": 0
+      },
+      "checksum": "27256899"
+    },
+    {
+      "id": "BA-03",
+      "name": "legal trolley push noise cannot reach guardian hearing query",
+      "tick": 9,
+      "actorCell": 93,
+      "push": {
+        "id": "amber-trolley",
+        "from": 93,
+        "to": 110,
+        "actorFrom": 76,
+        "actorTo": 93,
+        "mass": 1
+      },
+      "guardianBefore": {
+        "id": "threat-1",
+        "cell": 41,
+        "route": [
+          44,
+          45,
+          62,
+          61
+        ],
+        "routeIndex": 0,
+        "direction": 1,
+        "lastSeenTick": null,
+        "active": true,
+        "brain": {
+          "mode": "patrol",
+          "lastKnownCell": null,
+          "evidenceTick": -1,
+          "searchUntilTick": 0,
+          "suspicion": 0,
+          "facing": 1,
+          "homeCell": 44,
+          "patrolCursor": 0
+        },
+        "pausedUntilTick": 0,
+        "lanternParried": false
+      },
+      "noise": {
+        "cell": 110,
+        "tick": 9,
+        "strength": 5
+      },
+      "acousticRouteIgnoringMovableSoundSource": [
+        41,
+        42,
+        59,
+        76,
+        93,
+        110
+      ],
+      "movementPathToNoise": null,
+      "guardianSeesActor": false,
+      "guardianAfter": {
+        "id": "threat-1",
+        "cell": 42,
+        "route": [
+          44,
+          45,
+          62,
+          61
+        ],
+        "routeIndex": 0,
+        "direction": 1,
+        "lastSeenTick": null,
+        "active": true,
+        "brain": {
+          "mode": "patrol",
+          "lastKnownCell": null,
+          "evidenceTick": -1,
+          "searchUntilTick": 0,
+          "suspicion": 0,
+          "facing": 1,
+          "homeCell": 44,
+          "patrolCursor": 0
+        },
+        "pausedUntilTick": 0,
+        "lanternParried": false
+      },
+      "events": [
+        {
+          "tick": 9,
+          "type": "threat-move",
+          "data": {
+            "id": "threat-1",
+            "cell": 42
+          }
+        }
+      ],
+      "controlWithNoiseAtActor": {
+        "noise": {
+          "cell": 93,
+          "tick": 9,
+          "strength": 5
+        },
+        "guardianAfter": {
+          "id": "threat-1",
+          "cell": 42,
+          "route": [
+            44,
+            45,
+            62,
+            61
+          ],
+          "routeIndex": 0,
+          "direction": 1,
+          "lastSeenTick": null,
+          "active": true,
+          "brain": {
+            "mode": "investigate",
+            "lastKnownCell": 93,
+            "evidenceTick": 9,
+            "searchUntilTick": 0,
+            "suspicion": 65,
+            "facing": 1,
+            "homeCell": 44,
+            "patrolCursor": 0
+          },
+          "pausedUntilTick": 0,
+          "lanternParried": false
+        },
+        "events": [
+          {
+            "tick": 9,
+            "type": "threat-move",
+            "data": {
+              "id": "threat-1",
+              "cell": 42
+            }
+          },
+          {
+            "tick": 9,
+            "type": "guardian-state-changed",
+            "data": {
+              "id": "threat-1",
+              "mode": "investigate",
+              "cell": 42
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sourceHashes": {
+    "games/ai-maze-escape/src/adventure/ballast-interactions.ts": "c33fc6c6eb5e5cfa35130f023be588bf585d64626f17b72868911a7d31bf4da2",
+    "games/ai-maze-escape/src/adventure/ballast-knowledge.ts": "46b5629519e503ec5c072b597c52c32fb6ced115f15f2674500a7b60b1234694",
+    "games/ai-maze-escape/src/adventure/ballast-search.ts": "1f519a933de295fc3a4bac99491ef87aa7ad535fb64d97ad77bf79dd609619fa",
+    "games/ai-maze-escape/src/adventure/ballast-solver.ts": "00956e0c668b5a1133e2505cc4b0db3eecc43194b4e8a2e3e378ba3391e06587",
+    "games/ai-maze-escape/src/adventure/ballast-types.ts": "93277716433e4e298c2426790d9a15fc4e6e4d43a742b89080f6274c20ddb208",
+    "games/ai-maze-escape/src/adventure/interactions.ts": "7414ca4d7e38e904cf210a1762d91e03ad33c0608e1d767804ddd1443b11ea25",
+    "games/ai-maze-escape/src/adventure/knowledge.ts": "e58808e361abb7da1458bcb5b42dc455b52e259e59121c4bc52f8d241c012068",
+    "games/ai-maze-escape/src/adventure/solver.ts": "1073c7ff89fb872a9f9f8b707880ba290733d9fbed88b43584ac77b212ed2bac",
+    "games/ai-maze-escape/src/ai/adventure-policy.ts": "f482c8007647c8028006f9b37a1d85fd1c4ad79807f4af9c3dadd2f59e332958",
+    "games/ai-maze-escape/src/ai/ballast-policy.ts": "70589bb03e3f368ab60782b94aa7d6ab12486980bf99de19bd29e0b972d11a28",
+    "games/ai-maze-escape/src/ai/belief.ts": "fe6b3988e57d49b46ad649ede672275cd6e83572880c2b3895ed991a33a2fa5b",
+    "games/ai-maze-escape/src/ai/observation.ts": "1e9bcf0e65bcdfa49215f0b351099fca2b403aa37e9d23dd8497acaab2627c05",
+    "games/ai-maze-escape/src/ai/pathing.ts": "dda63587bd54f6dfcec7143b8678f7a883298a7ae7d905920959968c8783117d",
+    "games/ai-maze-escape/src/ai/policy.ts": "3846c1a1831aa2fe6dff68f1739b64176e52c25550415cae5675a45a5165321f",
+    "games/ai-maze-escape/src/ai/stuck.ts": "83df522937f7be29fd638fc6c864c670407e737d83e9de14330783ce57124861",
+    "games/ai-maze-escape/src/config/schema.ts": "81ece2a6fe7818506db57f8f29d9cc019bf06c67ce3600b3232055aeb6480781",
+    "games/ai-maze-escape/src/generation/ballast-chapter.ts": "caf5f829249e7e3c4f9fdb5231ab72dc52aea9bb9c82bfbe02c50054d6a7c7b9",
+    "games/ai-maze-escape/src/generation/content.ts": "10404dacb8da7e9ebadc52ac061ef9a43813cedef0b00cb44258c8e68b700381",
+    "games/ai-maze-escape/src/generation/guardian-court.ts": "e5641e69338bf5cc94447a2dc8902a7a568d364b0dd7820fadaa3d0c9c1ff322",
+    "games/ai-maze-escape/src/generation/resonance-chapter.ts": "ed8bd3a9c1d4c0b24a2c019084fe60d4e55dde5bbb95960f092e34a32ff0a064",
+    "games/ai-maze-escape/src/generation/solver.ts": "8f0d7ce47cb548a46260f18c36eabb409a1f7b559090a8f1df240028b5cc2c19",
+    "games/ai-maze-escape/src/generation/topology.ts": "d47a636d36b755c22eebc5d5313788b7d35097886d187607d15334bdaa9986c7",
+    "games/ai-maze-escape/src/generation/validator.ts": "4a18fa14c83c8d4dfa9505a34af43fef63039095fd1b2f619972f5e25bda789c",
+    "games/ai-maze-escape/src/index.ts": "a9a3682b78005bbc9649eceb4819f11485a2f7370cc2ae69e03e805fa09da108",
+    "games/ai-maze-escape/src/influence/apply.ts": "856634e7c194227479933acac0fb29a9ed784a53e42f1f90a531f155204bf35c",
+    "games/ai-maze-escape/src/influence/candidates.ts": "d2895a3907f2bdb8e7c18fe51437d96e77cdcd9e7858cb4970673685a870a8d7",
+    "games/ai-maze-escape/src/influence/catalogue.ts": "f233102e458e523625f1c63778211dca616b862bb5453cce65cc4360b37a4647",
+    "games/ai-maze-escape/src/influence/director.ts": "26277687ec836f26c3fb4085f26afeef7acf83d9d240fb9141af23a1bfcf0241",
+    "games/ai-maze-escape/src/influence/index.ts": "acb8d318d379f25a117f30c38e0307356ed2b46e7c80d6b2a0c314a16c3015b6",
+    "games/ai-maze-escape/src/influence/types.ts": "5ac8aade753d1b9f60efdac3b9a5ef303f444a66a492010945a588ec76733edd",
+    "games/ai-maze-escape/src/persistence/adventure-validation.ts": "af980e01256ea5e43eaea0b66f9efbe63c8339057d1e8de1e54c5805f90729b6",
+    "games/ai-maze-escape/src/persistence/ballast-validation.ts": "0ebef61a52743a470a8bde5b003e97c1604a32c6e5aa2f3b7349b19516284e56",
+    "games/ai-maze-escape/src/persistence/snapshot.ts": "cb0ce3d5b11819b458969ba98caa74c7147bd80ca455f051996e6aaedfe4a0a0",
+    "games/ai-maze-escape/src/rules/step.ts": "913d78d3c7b68416da47a80069f442184348454c689d83da3f3dfcc48cc889de",
+    "games/ai-maze-escape/src/runtime/run.ts": "ee76d0f9fffb9128c084728500738879598e3c1947ad5b4646e0daf84fca0ca1",
+    "games/ai-maze-escape/src/threats/guardian.ts": "e4c1d3bd7bedf1cf52bc8e9ac916e87c25738fad9e9ca15da0954824bd36d6da",
+    "games/ai-maze-escape/src/threats/step.ts": "c42795c50338e095ac5786f7b2ac37641dbb9bcd17badf94e918f766c396c1c2",
+    "packages/interaction-core/src/index.ts": "ab8f176d8ac6c406803e7a735bfcff03b404daf625bdcdf172b6222895e5234e",
+    "packages/interaction-core/src/rounds.ts": "5efa9e15485e7b8fdbfa5343bb6297ef8b7f138e3d075f70de02d1d5a95665ba",
+    "packages/interaction-core/src/votes.ts": "de306e6d27bf6c72ea8045df2877c8ee68fad06aa887ef3ed9db82ca4e7a4b13",
+    "packages/replay/src/index.ts": "fb440c597caecc90686376ced9401be915ab62033fa16bddbfe711d855811dd4",
+    "packages/seeded-rng/src/index.ts": "5c6a04d0562109a09bcc9cba5b31a67520d7f64c3366c8c252b3a544c5835375"
+  },
+  "probeSha256": "1fc3e52ac4f116d6e6464bd0d26e005e403b08967e1ebc0348dffa1f68ade0f2"
+}

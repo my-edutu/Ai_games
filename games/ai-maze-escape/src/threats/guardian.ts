@@ -5,7 +5,18 @@ function closed(world:MazeWorld,a:number,b:number):boolean {
   return world.doors.some(d=>!d.open&&((d.a===a&&d.b===b)||(d.a===b&&d.b===a)));
 }
 function path(world:MazeWorld,a:number,b:number){return solveMaze(world,{start:a,goal:b,
+  blockedCells:[...world.blockedCells,...(world.ballast?.trolleys.map(t=>t.cell)??[])],isEdgeBlocked:(x,y)=>closed(world,x,y)});}
+// A trolley is solid to feet but can itself be the audible source. Acoustic
+// distance follows passages and closed barriers without deleting that source.
+function acousticPath(world:MazeWorld,a:number,b:number){return solveMaze(world,{start:a,goal:b,
   blockedCells:world.blockedCells,isEdgeBlocked:(x,y)=>closed(world,x,y)});}
+function evidencePath(world:MazeWorld,a:number,b:number){
+  if(!world.ballast?.trolleys.some(t=>t.cell===b))return path(world,a,b);
+  // Stop beside an occupied source instead of trying to walk through it.
+  return passageNeighbors(world,b).filter(n=>!closed(world,b,n))
+    .map(cell=>({cell,route:path(world,a,cell)})).filter(item=>item.route)
+    .sort((x,y)=>x.route!.length-y.route!.length||x.cell-y.cell)[0]?.route??null;
+}
 export function guardianSees(world:MazeWorld,g:MazeThreat,target:number,hidden=false):boolean {
   const dx=target%world.width-g.cell%world.width,dz=Math.floor(target/world.width)-Math.floor(g.cell/world.width);
   const distance=Math.abs(dx)+Math.abs(dz);
@@ -15,7 +26,7 @@ export function guardianSees(world:MazeWorld,g:MazeThreat,target:number,hidden=f
   if(distance>1&&g.brain?.mode==='patrol'&&g.brain.facing===-offset)return false;
   let cell=g.cell;
   for(let i=0;i<distance;i++){
-    const next=cell+offset;if(world.blockedCells.includes(next)
+    const next=cell+offset;if(world.blockedCells.includes(next)||world.ballast?.trolleys.some(t=>t.cell===next)
       ||!passageNeighbors(world,cell).includes(next)||closed(world,cell,next))return false;
     cell=next;
   }
@@ -33,7 +44,7 @@ export function stepAdventureGuardians(state:MazeState,options:{lanternCounter?:
     if(brain.mode==='stunned'){brain.mode='search';brain.searchUntilTick=next.tick+5;g.lanternParried=false;}
     const sees=guardianSees(next.world,g,next.explorer.cell,k.hidden);
     const noise=k.lastNoise?.tick===next.tick?k.lastNoise:null;
-    const heardPath=noise?path(next.world,g.cell,noise.cell):null;
+    const heardPath=noise?acousticPath(next.world,g.cell,noise.cell):null;
     if(sees){brain.mode='pursue';brain.lastKnownCell=next.explorer.cell;brain.evidenceTick=next.tick;brain.suspicion=100;}
     else if(noise&&heardPath&&heardPath.length-1<=noise.strength){
       brain.mode='investigate';brain.lastKnownCell=noise.cell;brain.evidenceTick=next.tick;brain.suspicion=65;
@@ -49,6 +60,7 @@ export function stepAdventureGuardians(state:MazeState,options:{lanternCounter?:
       &&guardianSees(next.world,{...g,brain:{...brain,mode:'pursue'}},next.explorer.cell,false)
       &&next.tick-(g.lastSeenTick??-100)>=9){
       brain.mode='stunned';brain.suspicion=0;g.lanternParried=true;g.pausedUntilTick=next.tick+3;g.lastSeenTick=next.tick;
+      if(k.ballast)k.ballast.lastCounterTick=next.tick;
       events.push({tick:next.tick,type:'guardian-lantern-parry',data:{id:g.id,cell:g.cell}});
     }else{
       const cadence=brain.mode==='pursue'?2:3;
@@ -61,12 +73,15 @@ export function stepAdventureGuardians(state:MazeState,options:{lanternCounter?:
           brain.mode='search';
           // Search expands around the last actual evidence; selecting among
           // legal neighbors uses time only as deterministic sweep ordering.
-          const options=passageNeighbors(next.world,g.cell).filter(n=>!closed(next.world,g.cell,n)).sort((a,b)=>a-b);
+          const options=passageNeighbors(next.world,g.cell).filter(n=>!closed(next.world,g.cell,n)&&!next.world.ballast?.trolleys.some(t=>t.cell===n)).sort((a,b)=>a-b);
           target=options[Math.floor(next.tick/3)%Math.max(1,options.length)]??null;
         }
-        if(target!==null){const route=path(next.world,g.cell,target),destination=route?.[1];
+        if(target!==null){const route=evidencePath(next.world,g.cell,target),destination=route?.[1];
           if(destination!==undefined){const from=g.cell;g.cell=destination;brain.facing=destination-from;
             events.push({tick:next.tick,type:'threat-move',data:{id:g.id,cell:g.cell}});}
+          else if(route?.length===1&&next.world.ballast?.trolleys.some(t=>t.cell===target)&&!noise){
+            brain.mode='search';brain.searchUntilTick=next.tick+5;
+          }
         }
       }
     }

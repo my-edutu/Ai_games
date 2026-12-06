@@ -2,12 +2,14 @@ import type {MazeObservation} from './observation';
 import type {MazeBeliefState} from '../state/types';
 import type {MazeDecision} from './policy';
 import {findKnownPath} from './pathing';
+import {chooseBallastAction} from './ballast-policy';
 
 // Decisions depend on public observation, learned map and the agent's own prior
 // intent only. The private authored world, puzzle solution, patrol route, seed and validator are absent
 // from the function's inputs.
 export function chooseAdventureAction(observation:MazeObservation,belief:MazeBeliefState,width:number,
   priorIntent?:Readonly<{mode:MazeDecision['intent']['mode'];targetCell:number|null}>):MazeDecision|null {
+  if(observation.adventure?.ballast)return chooseBallastAction(observation,belief,width,priorIntent);
   const chapter=observation.adventure;if(!chapter)return null;
   const current=observation.currentCell,threats=observation.threats.filter(t=>t.mode!=='stunned');
   const distance=(a:number,b:number)=>Math.abs(a%width-b%width)+Math.abs(Math.floor(a/width)-Math.floor(b/width));

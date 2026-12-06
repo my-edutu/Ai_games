@@ -3,7 +3,7 @@ import type{GameLifecycle,MazeConfig,MazeIntentMode,MazeRunResult}from '../../..
 export interface MazeDoor{id:string;a:number;b:number;requiredKeyId:string|null;requiredGuardianId?:string;requiredMechanismId?:string;open:boolean;critical:boolean;temporaryUntilTick:number|null}
 export interface MazeKey{id:string;cell:number;collected:boolean}
 export interface MazeThreat{id:string;cell:number;route:number[];routeIndex:number;direction:1|-1;lastSeenTick:number|null;active:boolean;pausedUntilTick?:number;lanternParried?:boolean;brain?:GuardianBrain}
-export interface MazeWorld{schemaVersion:1;width:number;height:number;passages:number[];start:number;exit:number;doors:MazeDoor[];keys:MazeKey[];traps:number[];clues:number[];checkpoints:number[];threats:MazeThreat[];blockedCells:number[];profile:string;layoutId?:MazeConfig['layoutId'];adventure?:ResonanceWorld}
+export interface MazeWorld{schemaVersion:1;width:number;height:number;passages:number[];start:number;exit:number;doors:MazeDoor[];keys:MazeKey[];traps:number[];clues:number[];checkpoints:number[];threats:MazeThreat[];blockedCells:number[];profile:string;layoutId?:MazeConfig['layoutId'];adventure?:ResonanceWorld;ballast?:import('../adventure/ballast-types').BallastWorld}
 export interface MazeFeatures{profile:string;cells:number;edges:number;loops:number;deadEnds:number;branchCells:number;shortestSolutionLength:number;chambers:number;dependencyDepth:number;trapCount:number;threatCount:number}
 export interface MazeGenerationDiagnostics{attempts:number;fallbackUsed:boolean;failedReasons:string[]}
 export interface GeneratedMaze{world:MazeWorld;features:MazeFeatures;diagnostics:MazeGenerationDiagnostics}

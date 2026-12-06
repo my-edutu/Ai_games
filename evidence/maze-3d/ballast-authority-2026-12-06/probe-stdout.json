@@ -1,0 +1,231 @@
+{
+  "seed": "ballast-authority-adversary-0",
+  "findings": [
+    {
+      "id": "BA-01",
+      "name": "initial snapshot invents earned bridge latch",
+      "accepted": true,
+      "tick": 0,
+      "experiments": 0,
+      "retainedPushes": 0,
+      "doorsOpenedStat": 0,
+      "actualMatchingSockets": 0,
+      "checksum": "69442005",
+      "continuation": {
+        "result": {
+          "kind": "game",
+          "reason": "escape",
+          "tick": 49,
+          "steps": 33,
+          "discoveryPermille": 411,
+          "routeLength": 33,
+          "finalChecksum": "b6c8adc6"
+        },
+        "pushes": 1,
+        "bridgeOpenedEvents": 0,
+        "finalStateChecksum": "378dacee"
+      }
+    },
+    {
+      "id": "BA-02a",
+      "name": "initial belief cell marks start as the exit",
+      "accepted": true,
+      "actualExit": 117,
+      "falseExit": 86,
+      "checksum": "56c99744"
+    },
+    {
+      "id": "BA-02b",
+      "name": "initial save invents previously undiscovered rail geometry and objects",
+      "accepted": true,
+      "tick": 0,
+      "actualInitialVisibleCells": [
+        69,
+        70,
+        71,
+        86,
+        87,
+        88,
+        89,
+        103,
+        104,
+        105
+      ],
+      "inventedTrolleyCells": [
+        93,
+        92
+      ],
+      "checksum": "c9a4f65c"
+    },
+    {
+      "id": "BA-04",
+      "name": "initial save blocks a required pressure socket permanently",
+      "accepted": true,
+      "blockedCells": [
+        112
+      ],
+      "requiredSocket": {
+        "id": "harbor-load",
+        "cell": 112,
+        "requiredMass": 1
+      },
+      "restoredPuzzleSolvable": false,
+      "contentValidation": {
+        "valid": false,
+        "reasons": [
+          "content-unsolved",
+          "key-order"
+        ],
+        "solutionExists": false,
+        "keyOrderValid": false,
+        "safeSpawn": true,
+        "solutionLength": 0
+      },
+      "checksum": "27256899"
+    },
+    {
+      "id": "BA-03",
+      "name": "legal trolley push noise cannot reach guardian hearing query",
+      "tick": 9,
+      "actorCell": 93,
+      "push": {
+        "id": "amber-trolley",
+        "from": 93,
+        "to": 110,
+        "actorFrom": 76,
+        "actorTo": 93,
+        "mass": 1
+      },
+      "guardianBefore": {
+        "id": "threat-1",
+        "cell": 41,
+        "route": [
+          44,
+          45,
+          62,
+          61
+        ],
+        "routeIndex": 0,
+        "direction": 1,
+        "lastSeenTick": null,
+        "active": true,
+        "brain": {
+          "mode": "patrol",
+          "lastKnownCell": null,
+          "evidenceTick": -1,
+          "searchUntilTick": 0,
+          "suspicion": 0,
+          "facing": 1,
+          "homeCell": 44,
+          "patrolCursor": 0
+        },
+        "pausedUntilTick": 0,
+        "lanternParried": false
+      },
+      "noise": {
+        "cell": 110,
+        "tick": 9,
+        "strength": 5
+      },
+      "acousticRouteIgnoringMovableSoundSource": [
+        41,
+        42,
+        59,
+        76,
+        93,
+        110
+      ],
+      "movementPathToNoise": null,
+      "guardianSeesActor": false,
+      "guardianAfter": {
+        "id": "threat-1",
+        "cell": 42,
+        "route": [
+          44,
+          45,
+          62,
+          61
+        ],
+        "routeIndex": 0,
+        "direction": 1,
+        "lastSeenTick": null,
+        "active": true,
+        "brain": {
+          "mode": "patrol",
+          "lastKnownCell": null,
+          "evidenceTick": -1,
+          "searchUntilTick": 0,
+          "suspicion": 0,
+          "facing": 1,
+          "homeCell": 44,
+          "patrolCursor": 0
+        },
+        "pausedUntilTick": 0,
+        "lanternParried": false
+      },
+      "events": [
+        {
+          "tick": 9,
+          "type": "threat-move",
+          "data": {
+            "id": "threat-1",
+            "cell": 42
+          }
+        }
+      ],
+      "controlWithNoiseAtActor": {
+        "noise": {
+          "cell": 93,
+          "tick": 9,
+          "strength": 5
+        },
+        "guardianAfter": {
+          "id": "threat-1",
+          "cell": 42,
+          "route": [
+            44,
+            45,
+            62,
+            61
+          ],
+          "routeIndex": 0,
+          "direction": 1,
+          "lastSeenTick": null,
+          "active": true,
+          "brain": {
+            "mode": "investigate",
+            "lastKnownCell": 93,
+            "evidenceTick": 9,
+            "searchUntilTick": 0,
+            "suspicion": 65,
+            "facing": 1,
+            "homeCell": 44,
+            "patrolCursor": 0
+          },
+          "pausedUntilTick": 0,
+          "lanternParried": false
+        },
+        "events": [
+          {
+            "tick": 9,
+            "type": "threat-move",
+            "data": {
+              "id": "threat-1",
+              "cell": 42
+            }
+          },
+          {
+            "tick": 9,
+            "type": "guardian-state-changed",
+            "data": {
+              "id": "threat-1",
+              "mode": "investigate",
+              "cell": 42
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sourceHashCount": 42
+}
