@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import {createExplorer,createWarden} from './characters.js';
 import {createAdventureWorld,cellPosition,groundHeight,CELL_SIZE} from './adventure-world.js';
-import {witnessedMotionPath,sampleWitnessedPath,visibleGuardianMode} from './adventure-motion.mjs';
+import {witnessedMotionPath,sampleWitnessedPath,visibleGuardianMode,fitObservedCamera} from './adventure-motion.mjs';
 import {batchArticulatedRig,visibleRigPart} from './adventure-rig.js';
 import {adventureExplorerPose} from './adventure-pose.js';
 
@@ -63,17 +63,17 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
   let lastNow=0,time=0,motionStart=0,motionDuration=.9,points=[],heading=0,frames=0,cameraMode='follow';
   let size={width:1,height:1},first=true,actionAge=99,lastActionTick=-1,lastActionKind='travel',runToken='';
   let relocated=false,cameraDistance=1,stanceX=0,stanceZ=0,continuingTune=false;
-  const target=new THREE.Vector3(),desiredTarget=new THREE.Vector3(),desiredCamera=new THREE.Vector3();
+  const target=new THREE.Vector3(),desiredTarget=new THREE.Vector3();
   const pose=new THREE.Vector3(),lastPose=new THREE.Vector3(),look=new THREE.Vector3(),lampPosition=new THREE.Vector3();
   const handTarget=new THREE.Vector3(),objectFocus=new THREE.Vector3();
-  const sightline=new THREE.Vector3(),cameraCandidate=new THREE.Vector3();
+  const sightline=new THREE.Vector3();
   const cameraHorizontal=Math.hypot(7,12.2),cameraRadius=Math.hypot(cameraHorizontal,8.2),basePitch=Math.atan2(8.2,cameraHorizontal),maxPitch=1.13;
-  let cameraPitch=basePitch,clearanceLimited=false;
-  const bounds=new THREE.Box3(),pieceBounds=new THREE.Box3(),projected=new THREE.Vector3();
+  let cameraPitch=basePitch,clearanceLimited=false,framingDistance=cameraRadius;
+  const pieceBounds=new THREE.Box3(),projected=new THREE.Vector3();
   const frameTimes=[];let percentiles={},renderCpuMs=0,drawCpuMs=0;
   function point(cell,snapshot){const p=cellPosition(cell,snapshot.width,snapshot.height);return {x:p.x,y:groundHeight(cell,snapshot),z:p.z};}
   function newWarden(threat,snapshot){
-    const model=batchArticulatedRig(createWarden({balanced}));model.group.scale.setScalar(1.02);scene.add(model.group);
+    const model=batchArticulatedRig(createWarden({balanced,adventure:true}));model.group.scale.setScalar(1.02);scene.add(model.group);
     const p=point(threat.cell,snapshot);model.group.position.set(p.x,p.y,p.z);
     const shadow=new THREE.Mesh(contactGeometry,contactMaterial);shadow.rotation.x=-Math.PI/2;shadow.scale.set(2.8,2.6,1);scene.add(shadow);
     return {model,shadow,cell:threat.cell,from:{...p},to:{...p},start:time,heading:0,threat,active:true};
@@ -99,7 +99,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     const reset=runToken!==s.runToken;
     if(reset){
       runToken=s.runToken;previous=null;first=true;lastActionTick=-1;frameTimes.length=0;percentiles={};
-      stanceX=0;stanceZ=0;cameraPitch=basePitch;
+      stanceX=0;stanceZ=0;cameraPitch=basePitch;framingDistance=cameraRadius;
       for(const entry of wardens.values())removeWarden(entry);wardens.clear();
     }
     if(!previous||previous.tick!==s.tick||reset){
@@ -156,7 +156,8 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,balanced?1:1.65));
     renderer.setSize(size.width,size.height,false);camera.aspect=size.width/size.height;camera.updateProjectionMatrix();
   }
-  function physicalFrame(root){
+  function measureBody(root){
+    const bounds=new THREE.Box3();
     if(root.userData.physicalRigParts){
       root.updateMatrixWorld(true);bounds.makeEmpty();
       for(const part of root.userData.physicalRigParts){
@@ -165,25 +166,24 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
         pieceBounds.copy(part.geometry.boundingBox).applyMatrix4(part.matrixWorld);bounds.union(pieceBounds);
       }
     }else bounds.setFromObject(root);
+    return bounds;
+  }
+  function projectBody(bounds){
     let left=1,right=-1,top=-1,bottom=1;
     for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
       projected.set(x,y,z).project(camera);left=Math.min(left,projected.x);right=Math.max(right,projected.x);top=Math.max(top,projected.y);bottom=Math.min(bottom,projected.y);
     }
-    return {left,right,top,bottom,inFrame:left>=-.96&&right<=.96&&top<=.93&&bottom>=-.80};
+    return {left,right,top,bottom,inFrame:left>=-.94&&right<=.94&&top<=.88&&bottom>=-.76};
   }
-  function bodyOccluded(eye,body){
-    // Three torso samples make a doorway post a real obstruction, while the
-    // cover plants still conceal Pip naturally. This reads public geometry.
+  function bodyOccluded(eye,body,box){
+    // The torso height follows the actual stance. A crouched explorer cannot
+    // be declared readable from a ray passing over the top of their head.
+    const torso=box?box.min.y+(box.max.y-box.min.y)*.62:body.y+.95;
     for(const side of [-.24,0,.24]){
-      sightline.set(body.x+side*12.2/cameraHorizontal,body.y+.95,body.z-side*7/cameraHorizontal);
+      sightline.set(body.x+side*12.2/cameraHorizontal,torso,body.z-side*7/cameraHorizontal);
       if(world.viewBlocked(eye,sightline))return true;
     }
     return false;
-  }
-  function cameraAtPitch(out,pitch,distance,recoveryLift=0){
-    const horizontal=Math.cos(pitch)*cameraRadius*distance;
-    return out.set(target.x+7/cameraHorizontal*horizontal,target.y+Math.sin(pitch)*cameraRadius*distance+recoveryLift,
-      target.z+12.2/cameraHorizontal*horizontal);
   }
   function render(now){
     if(disposed||lost)return;
@@ -273,11 +273,13 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     desiredTarget.copy(pose);desiredTarget.y+=portrait?.22:.55;
     // Anticipation uses only already observed movement, never the hidden exit.
     if(moving&&!interaction){desiredTarget.x+=Math.sin(heading)*.75;desiredTarget.z+=Math.cos(heading)*.75;}
-    const encounter=!recovering&&guardian&&wardens.get(guardian.id)?.active&&threatPosition
-      &&Math.hypot(threatPosition.x-pose.x,threatPosition.z-pose.z)<CELL_SIZE*(danger>.3?3:2);
+    const activeWardens=[...wardens.values()].filter(entry=>entry.active);
+    // Publicly visible patrols also belong to the composition. A threshold
+    // must not crop a guardian that the scene has already chosen to show.
+    const encounter=!recovering&&guardian&&wardens.get(guardian.id)?.active&&threatPosition;
     if(encounter){
-      desiredTarget.x=THREE.MathUtils.lerp(desiredTarget.x,threatPosition.x,portrait?.4:.3);
-      desiredTarget.z=THREE.MathUtils.lerp(desiredTarget.z,threatPosition.z,portrait?.4:.3);
+      desiredTarget.x=THREE.MathUtils.lerp(desiredTarget.x,threatPosition.x,portrait?.45:.35);
+      desiredTarget.z=THREE.MathUtils.lerp(desiredTarget.z,threatPosition.z,portrait?.45:.35);
     }
     const prop=interaction&&activeObject?world.interactionObject(s.currentCell):null;
     if(prop){prop.getWorldPosition(objectFocus);objectFocus.y+=.9;desiredTarget.lerp(objectFocus,.32);}
@@ -288,47 +290,41 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     cameraDistance=damp(cameraDistance,distance,1.3,presentationDelta);
     if(first){target.copy(desiredTarget);cameraDistance=distance;}
     else target.lerp(desiredTarget,1-Math.exp(-(settings.reducedMotion?10:2.5)*presentationDelta));
-    // Rise over disclosed construction without orbiting or shrinking the
-    // protagonist. The upcoming point belongs to the route already witnessed
-    // in this public frame, so this cannot anticipate an undiscovered exit.
+    // Measure each articulated body once after its pose update. All later
+    // projection and clearance work uses these same actual physical bounds.
+    const heroBox=measureBody(explorer.group),wardenBoxes=new Map(activeWardens.map(entry=>[entry,measureBody(entry.model.group)])),
+      propBox=prop?measureBody(prop):null;
+    const subjects=[heroBox,...wardenBoxes.values(),...(propBox?[propBox]:[])];
+    // The upcoming point belongs to witnessed travel in this public frame;
+    // it cannot reveal an undiscovered route or future guardian movement.
     const upcoming=approaching?sampleWitnessedPath(points,Math.min(1,progress+.75/motionDuration)):null;
-    const recoveryLift=recovering?4*(1-.5*beatPhase):0;
-    let requiredPitch=basePitch;
-    for(let step=0;step<=10;step++){
-      requiredPitch=basePitch+(maxPitch-basePitch)*step/10;
-      cameraAtPitch(cameraCandidate,requiredPitch,cameraDistance,recoveryLift);
-      if(!bodyOccluded(cameraCandidate,pose)&&(!upcoming||!bodyOccluded(cameraCandidate,upcoming))
-        &&(!encounter||!bodyOccluded(cameraCandidate,threatPosition)))break;
-    }
-    cameraPitch=first||settings.reducedMotion?requiredPitch:damp(cameraPitch,requiredPitch,requiredPitch>cameraPitch?5:.9,presentationDelta);
-    cameraAtPitch(desiredCamera,cameraPitch,cameraDistance,recoveryLift);
-    if(first||settings.reducedMotion)camera.position.copy(desiredCamera);
-    else camera.position.lerp(desiredCamera,1-Math.exp(-3*presentationDelta));
-    camera.lookAt(target);camera.updateMatrixWorld(true);
-    // Fixed bearing is preserved during emergency fit; no orbit or unexplained cut.
-    let heroBounds=physicalFrame(explorer.group),encounterBounds=encounter?physicalFrame(wardens.get(guardian.id).model.group):null,
-      propBounds=prop?physicalFrame(prop):null;
-    for(let fit=0;fit<12&&(!heroBounds.inFrame||(encounterBounds&&!encounterBounds.inFrame)||(propBounds&&!propBounds.inFrame));fit++){
-      camera.position.sub(target).multiplyScalar(1.08).add(target);camera.lookAt(target);camera.updateMatrixWorld(true);
-      heroBounds=physicalFrame(explorer.group);encounterBounds=encounter?physicalFrame(wardens.get(guardian.id).model.group):null;propBounds=prop?physicalFrame(prop):null;
-    }
-    // A slow renderer must not spend several presented images catching up to
-    // a blocked sightline. Clear the current body before drawing, keeping the
-    // bearing and fitted camera radius; anticipation normally avoids this step.
-    clearanceLimited=false;
-    if(bodyOccluded(camera.position,pose)){
-      const fittedDistance=camera.position.distanceTo(target)/cameraRadius;
-      let clear=false;
+    const futureBox=upcoming?heroBox.clone().translate(new THREE.Vector3(upcoming.x-pose.x,upcoming.y-pose.y,upcoming.z-pose.z)):null;
+    const baseDistance=cameraRadius*cameraDistance;
+    const distanceFloor=first||settings.reducedMotion?baseDistance:Math.max(baseDistance,damp(framingDistance,baseDistance,1.4,presentationDelta));
+    const fitAt=pitch=>fitObservedCamera({target,bounds:subjects,aspect,pitch,minDistance:distanceFloor});
+    const obstruction=(fit,anticipate)=>Number(bodyOccluded(fit.position,pose,heroBox))*1000
+      +activeWardens.reduce((count,entry)=>count+Number(bodyOccluded(fit.position,entry.model.group.position,wardenBoxes.get(entry)))*100,0)
+      +Number(!!(anticipate&&upcoming&&bodyOccluded(fit.position,upcoming,futureBox)))*10;
+    const findClear=(from,anticipate)=>{
+      let best=null;
       for(let step=0;step<=10;step++){
-        const pitch=basePitch+(maxPitch-basePitch)*step/10;
-        cameraAtPitch(cameraCandidate,pitch,fittedDistance,recoveryLift);
-        if(bodyOccluded(cameraCandidate,pose))continue;
-        camera.position.copy(cameraCandidate);cameraPitch=Math.max(cameraPitch,pitch);clear=true;break;
+        const pitch=from+(maxPitch-from)*step/10,fit=fitAt(pitch),blocked=obstruction(fit,anticipate);
+        if(!best||blocked<best.blocked)best={...fit,pitch,blocked};
+        if(blocked===0)break;
       }
-      clearanceLimited=!clear;
-      camera.lookAt(target);camera.updateMatrixWorld(true);
-      heroBounds=physicalFrame(explorer.group);encounterBounds=encounter?physicalFrame(wardens.get(guardian.id).model.group):null;
-    }
+      return best;
+    };
+    const wanted=findClear(basePitch,true);
+    const easedPitch=first||settings.reducedMotion?wanted.pitch:damp(cameraPitch,wanted.pitch,wanted.pitch>cameraPitch?5:.9,presentationDelta);
+    let fitted={...fitAt(easedPitch),pitch:easedPitch};
+    // Clear a current obstruction before drawing, then fit at that very angle.
+    // There is no later pitch change capable of invalidating the bounds fit.
+    if(obstruction(fitted,false)>0)fitted=findClear(easedPitch,false);
+    cameraPitch=fitted.pitch;framingDistance=fitted.distance;
+    camera.position.set(fitted.position.x,fitted.position.y,fitted.position.z);
+    camera.lookAt(target);camera.updateMatrixWorld(true);
+    clearanceLimited=obstruction(fitted,false)>0;
+    const heroBounds=projectBody(heroBox),guardianBounds=new Map(activeWardens.map(entry=>[entry,projectBody(wardenBoxes.get(entry))]));
     moon.position.set(pose.x-17,26,pose.z-13);moon.target.position.set(pose.x,0,pose.z);
     if(!settings.reducedMotion)motes.position.y=Math.sin(time*.2)*.12;
     canvas.style.opacity=relocated||recovering?String(.48+.52*beatPhase):'1';
@@ -346,7 +342,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       cameraRight:{x:camera.matrixWorld.elements[0],z:camera.matrixWorld.elements[2]},
       guardians:[...wardens.entries()].filter(([,entry])=>entry.active).map(([id,entry])=>({id,cell:entry.cell,visible:true,
         position:{x:entry.model.group.position.x,y:entry.model.group.position.y,z:entry.model.group.position.z},
-        inFrame:physicalFrame(entry.model.group).inFrame,mode:entry.threat.mode,
+        inFrame:guardianBounds.get(entry).inFrame,mode:entry.threat.mode,
         lanternParried:entry.threat.lanternParried===true,travelDistance:entry.displayTravelDistance??0}))}};
     if(frames%15===0){
       const sorted=frameTimes.slice().sort((a,b)=>a-b),pct=p=>sorted[Math.min(sorted.length-1,Math.floor(sorted.length*p))]??0;
@@ -362,9 +358,11 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
         frameMs:percentiles,
         explorerPosition:{x:pose.x,y:pose.y,z:pose.z},explorerPhysicalBounds:heroBounds,explorerModelFullyInFrame:heroBounds.inFrame,
         wardensInFrame:[...wardens.values()].filter(entry=>entry.active).length,
-        guardianPhysicalBounds:[...wardens.values()].filter(entry=>entry.active).map(entry=>physicalFrame(entry.model.group)),
+        guardianPhysicalBounds:activeWardens.map(entry=>guardianBounds.get(entry)),
+        cameraPosition:{x:camera.position.x,y:camera.position.y,z:camera.position.z},cameraTarget:{x:target.x,y:target.y,z:target.z},
+        cameraFramingLimited:fitted.limited,cameraFramingDistance:framingDistance,
         world:world.diagnostics(),rigBatches:explorer.batchStats,cameraMode,cameraPitch,clearanceLimited,
-        explorerStructuralSightlineBlocked:bodyOccluded(camera.position,pose),contextLost:false};
+        explorerStructuralSightlineBlocked:bodyOccluded(camera.position,pose,heroBox),contextLost:false};
   }
   function setSettings(value){settings={...settings,...value};renderer.toneMappingExposure=settings.highContrast?1.24:1.10;}
   function setCameraMode(value){cameraMode=['follow','overview','detail'].includes(value)?value:'follow';}

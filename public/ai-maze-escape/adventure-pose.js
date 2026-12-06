@@ -1,6 +1,8 @@
 import * as THREE from './vendor/three.module.js';
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{const t=clamp(x,0,1);return t*t*(3-2*t);};
+const wins=new Set(['escaped','escape','won','win','success']);
 /** Connected joints only. All concealment and interaction inputs are public. */
 export function adventureExplorerPose(model){
   const root=model.group,body=root.getObjectByName('breathing torso'),head=root.getObjectByName('curious head');
@@ -8,37 +10,88 @@ export function adventureExplorerPose(model){
   const shoulder=root.getObjectByName('shoulder -1'),elbow=root.getObjectByName('elbow -1');
   const lanternShoulder=root.getObjectByName('shoulder 1'),lanternElbow=root.getObjectByName('elbow 1');
   const lantern=root.getObjectByName('swinging lantern');
+  const scarf=root.getObjectByName('scarf tail'),eyes=[root.getObjectByName('eye -1'),root.getObjectByName('eye 1')];
   const alertFlare=root.getObjectByName('disclosed threat flare'),lampMaterials=new Set();
   root.getObjectByName('lantern cage').traverse(object=>{if(object.material?.emissiveIntensity>1)lampMaterials.add(object.material);});
   const down=new THREE.Vector3(0,-1,0),forearm=new THREE.Vector3(0,-.15,.025).normalize();
   const target=new THREE.Vector3(),direction=new THREE.Vector3(),pole=new THREE.Vector3(),joint=new THREE.Vector3(),jointDirection=new THREE.Vector3(),lower=new THREE.Vector3(),inverse=new THREE.Quaternion();
   const bendPole=new THREE.Vector3(-1,.3,.8);
   const shoulderRest=new THREE.Quaternion(),elbowRest=new THREE.Quaternion(),shoulderSolved=new THREE.Quaternion(),elbowSolved=new THREE.Quaternion();
-  const update=model.update.bind(model);let crouch=0;
-  model.update=options=>{
+  const rootHeading=new THREE.Quaternion();
+  const update=model.update.bind(model);let crouch=0,lastRecovery=false,lastWin=false,resultAge=0;
+  model.update=(options={})=>{
     update(options);
-    const recovery=options.recovery&&!options.result?1-clamp(options.recovery.phase,0,1):0;
-    const dt=Math.min(1,options.presentationDelta??options.delta??1/60),desired=options.hidden&&!options.result?1:.72*recovery;
-    if(options.recovery?.phase===0)crouch=Math.max(crouch,.72);
-    crouch+= (desired-crouch)*(options.reducedMotion?1:1-Math.exp(-10*dt));
+    const dt=clamp(options.presentationDelta??options.delta??1/60,0,1),reduced=!!options.reducedMotion;
+    const result=typeof options.result==='string'?options.result:options.result?.reason??options.result?.status??options.result?.outcome;
+    const won=wins.has(result),hidden=!!options.hidden&&!result;
+    if(result&&!won){
+      // Keep the original truthful loss expression. A checkpoint recovery
+      // is a different input and cannot replace a terminal outcome.
+      crouch=0;lastRecovery=false;lastWin=false;resultAge=0;alertFlare.visible=false;
+      model.groundContacts?.advance(options);
+      for(let i=0;i<legs.length;i++)legs[i].hip.position.set(i===0?-.16:.16,.51,0);
+      model.groundContacts?.solve();body.position.y-=model.groundContacts?.supportDrop??0;
+      root.updateMatrixWorld(true);lantern.parent.getWorldQuaternion(inverse).invert();root.getWorldQuaternion(rootHeading);
+      lantern.quaternion.copy(inverse.multiply(rootHeading));
+      return;
+    }
+    const recovering=!!options.recovery&&!result,phase=clamp(options.recovery?.phase??1,0,1);
+    // A checkpoint is already authoritative. A brief held reorientation,
+    // followed by one supported rise, acknowledges that relocation without
+    // inventing a blow, fall or journey from the previous room.
+    const recovery=recovering?1-ease((phase-.18)/.72):0;
+    if(recovering)crouch=Math.max(hidden?1:0,.88*recovery);
+    else if(lastRecovery&&!hidden)crouch=0;
+    else crouch+=(Number(hidden)-crouch)*(reduced?1:1-Math.exp(-10*dt));
+    if(result)crouch=0;
+    lastRecovery=recovering;
+    model.groundContacts?.advance(options);
+    const cycle=(model.groundContacts?.phase??0)*Math.PI*2,walk=model.groundContacts?.moving?1:0;
+    const alert=!result?clamp(Number(options.attentionStrength)||0,0,1):0;
+    const breath=reduced||result?0:Math.sin((options.time??0)*2.4)*.006;
+    const weight=Math.sin(cycle)*walk;
+    body.position.set(weight*.022,.78+breath-walk*.035-crouch*.27-alert*.045,.06*crouch-alert*.035);
+    body.rotation.x=walk*.07+crouch*.14+recovery*.12-alert*.06;
+    body.rotation.z=-weight*.035+recovery*.055;
+    head.rotation.x=-.045+crouch*.04+recovery*.27;
+    head.rotation.z=-body.rotation.z*.55-crouch*.045;
+    if(hidden&&Number.isFinite(options.attentionHeading)){
+      const bearing=Math.atan2(Math.sin(options.attentionHeading-root.rotation.y),Math.cos(options.attentionHeading-root.rotation.y));
+      head.rotation.y=clamp(bearing,-.75,.75)*.7;
+    }
+    shoulder.rotation.set(-weight*.31-alert*.35,-.04*alert,-.14-alert*.10);
+    elbow.rotation.set(-.20-alert*.25,0,0);
+    lanternShoulder.rotation.set(-.26+weight*.10-alert*.57,0,.25+alert*.14);
+    lanternElbow.rotation.set(-.43-alert*.26,0,0);
     alertFlare.visible=false;
     for(const material of lampMaterials)material.emissiveIntensity*=1-.8*crouch;
     if(crouch>.001){
-      body.position.y-=.27*crouch;body.position.z+=.06*crouch;body.rotation.x+=.13*crouch;
-      head.rotation.x-=.1*crouch;
-      if(recovery){head.rotation.z+=.16*recovery;body.rotation.x+=.12*recovery;}
-      // Two-link leg solve keeps the existing soles planted while both knees fold.
-      const upper=.225,lowerLength=Math.hypot(.17,.035),height=.395-.15*crouch;
-      const alpha=Math.acos(clamp((height*height+upper*upper-lowerLength*lowerLength)/(2*height*upper),-1,1));
-      const beta=Math.acos(clamp((height*height+lowerLength*lowerLength-upper*upper)/(2*height*lowerLength),-1,1));
-      const restAnkle=Math.atan2(.035,.17);
-      for(const leg of legs){
-        leg.hip.position.y=.51-.15*crouch;
-        leg.hip.rotation.set(-alpha,0,0);leg.knee.rotation.set(alpha+beta+restAnkle,0,0);
-        if(leg.ankle)leg.ankle.rotation.x=-(leg.hip.rotation.x+leg.knee.rotation.x);
-      }
-      lanternShoulder.rotation.x=-.65;lanternShoulder.rotation.z=.18;lanternElbow.rotation.x=-.8;
-    }else for(const leg of legs){leg.hip.position.y=.51;if(leg.ankle)leg.ankle.rotation.x=-.25*(leg.hip.rotation.x+leg.knee.rotation.x);}
+      // The free arm closes toward the chest while the lantern stays tucked
+      // inside the silhouette. The head keeps the supplied public bearing.
+      shoulder.rotation.set(-.52*crouch,0,-.12);elbow.rotation.x=-.20-.86*crouch;
+      lanternShoulder.rotation.set(-.26-.48*crouch,0,.25-.11*crouch);lanternElbow.rotation.x=-.43-.53*crouch;
+      for(const eye of eyes)eye.scale.y=Math.min(eye.scale.y,.86+recovery*.12);
+    }
+    for(let i=0;i<legs.length;i++){
+      legs[i].hip.position.set(i===0?-.16:.16,.51-.15*crouch-walk*.035,0);
+    }
+    model.groundContacts?.solve();
+    if(!options.interaction)body.position.y-=model.groundContacts?.supportDrop??0;
+    scarf.rotation.x=-walk*.18-crouch*.14-recovery*.07;scarf.rotation.z=-weight*.035;
+    if(won){
+      resultAge=reduced?2.5:lastWin?Math.min(2.5,resultAge+dt):0;
+      const release=ease((resultAge-.28)/.78),settle=ease((resultAge-1.08)/1.10);
+      body.position.set(0,.745+.06*release-.025*settle,0);
+      body.rotation.set(.07-.11*release+.025*settle,0,-.025*release);
+      head.rotation.set(.12-.33*release+.10*settle,0,-.055*release);
+      shoulder.rotation.set(-.24-.65*release+.48*settle,0,-.16-.22*release+.10*settle);
+      elbow.rotation.set(-.40-.30*release+.12*settle,0,0);
+      lanternShoulder.rotation.set(-.40-.55*release+.26*settle,0,.20+.15*release-.07*settle);
+      lanternElbow.rotation.set(-.54-.28*release+.20*settle,0,0);
+      for(const eye of eyes)eye.scale.y=.98-.15*settle;
+      scarf.rotation.set(-.05*release,0,0);
+    }else resultAge=0;
+    lastWin=won;
     const interaction=options.interaction;
     if(interaction&&!options.result){
       const strength=options.reducedMotion?1:Math.sin(Math.PI*clamp(interaction.phase,0,1));
@@ -64,8 +117,11 @@ export function adventureExplorerPose(model){
         elbow.quaternion.slerpQuaternions(elbowRest,elbowSolved,contactStrength);
       }
     }
-    // Preserve the lantern's hanging connection after changing its shoulder pose.
-    if(crouch>.001||interaction){lantern.rotation.x=-(lanternShoulder.rotation.x+lanternElbow.rotation.x);lantern.rotation.z=-lanternShoulder.rotation.z;}
+    // Gravity acts in world space even while the torso leans. The actual
+    // handle remains attached to the glove; only a small walking lag remains.
+    root.updateMatrixWorld(true);lantern.parent.getWorldQuaternion(inverse).invert();root.getWorldQuaternion(rootHeading);
+    lantern.quaternion.copy(inverse.multiply(rootHeading));
+    if(walk&&!reduced)lantern.rotateX(Math.sin(cycle+.35)*.065);
   };
   return model;
 }

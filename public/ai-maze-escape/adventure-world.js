@@ -108,14 +108,21 @@ function architecturalSurface(material,kind,density=.36) {
       join*=mix(.67,1.0,smoothstep(.0,.012,end));
       diffuseColor.rgb*=mix(.48,1.0,join);`:
       kind==='floor'?`
-      float wash=.965+.035*sin(vTideWorld.x*.58+sin(vTideWorld.z*.42));
-      diffuseColor.rgb*=wash;`:`
+      // Bonded courses and staggered long stones share the same world
+      // scale across every disclosed floor patch, including newly joined ones.
+      vec2 course=vec2(vTideWorld.x/1.52,vTideWorld.z/.76);
+      course.x+=mod(floor(course.y),2.0)*.5;
+      vec2 edge=min(fract(course),1.0-fract(course))*vec2(1.52,.76);
+      float joint=smoothstep(.003,.022,min(edge.x,edge.y));
+      float stone=.93+.07*fract(sin(dot(floor(course),vec2(17.31,39.73)))*4375.13);
+      float wash=.96+.04*sin(vTideWorld.x*.58+sin(vTideWorld.z*.42));
+      diffuseColor.rgb*=mix(.48,stone,joint)*wash;`:`
       float tideStain=sin((vTideWorld.x+vTideWorld.z)*2.13)*.09+sin((vTideWorld.x-vTideWorld.z)*.63)*.06;
       float dry=smoothstep(-.85,.72+tideStain,vTideWorld.y);
       diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);`;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+surface);
   };
-  material.customProgramCacheKey=()=>`tideglass-architecture-v4:${kind}:${density}`;
+  material.customProgramCacheKey=()=>`tideglass-architecture-v5:${kind}:${density}`;
   return material;
 }
 
@@ -335,8 +342,12 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
   function finishPools(parent) {
     for (const {mesh, parent: owner} of pools.values()) if (owner === parent) {
-      mesh.instanceMatrix.needsUpdate = true;
-      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      // Rebuild writes the complete active prefix. Unused fixed capacity does
+      // not need another upload; zero-length ranges have special WebGL meaning.
+      if(mesh.count===0)continue;
+      for(const attribute of [mesh.instanceMatrix,mesh.instanceColor])if(attribute){
+        attribute.clearUpdateRanges();attribute.addUpdateRange(0,mesh.count*attribute.itemSize);attribute.needsUpdate=true;
+      }
     }
   }
   function mesh(geometry, material, parent, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) {
@@ -345,11 +356,39 @@ export function createAdventureWorld({ balanced = false } = {}) {
     m.castShadow = material !== 'amber' && material !== 'glass'; m.receiveShadow = true; parent.add(m); return m;
   }
 
+  function fixtureBatch(parent,geometry,material,parts,name) {
+    const batch=new THREE.InstancedMesh(geometries[geometry],materials[material],parts.length);
+    batch.name=name;batch.castShadow=true;batch.receiveShadow=true;
+    for(let i=0;i<parts.length;i++){
+      const [x,y,z,sx,sy,sz,rx=0,ry=0,rz=0]=parts[i];
+      scratch.position.set(x,y,z);scratch.scale.set(sx,sy,sz);scratch.rotation.set(rx,ry,rz);scratch.updateMatrix();
+      batch.setMatrixAt(i,scratch.matrix);
+    }
+    batch.instanceMatrix.needsUpdate=true;parent.add(batch);return batch;
+  }
+  const linkDirection=new THREE.Vector3(),linkUp=new THREE.Vector3(0,1,0);
+  function fitLink(part,ax,ay,az,bx,by,bz,width) {
+    linkDirection.set(bx-ax,by-ay,bz-az);const length=linkDirection.length();
+    part.position.set((ax+bx)*.5,(ay+by)*.5,(az+bz)*.5);part.scale.set(width,length,width);
+    part.quaternion.setFromUnitVectors(linkUp,linkDirection.multiplyScalar(1/Math.max(.00001,length)));
+  }
+
   function buildBackdrop(width, height) {
     const signature = `${width}:${height}`; if (backdrop === signature) return;
     backdrop = signature;
     for (const {mesh, parent} of pools.values()) if (parent === scenery) mesh.count = 0;
     const hx = width * CELL_SIZE / 2, hz = height * CELL_SIZE / 2;
+    // The basin's retaining courses sit BELOW every playable floor. Their
+    // rectangle uses only whole-map bounds: no room, route or unseen shore is
+    // inferred. A visible waterline gives the distant water a physical edge.
+    for(const side of [-1,1]){
+      put('horizon-columns',side*(hx+4.2),-3.0,0,1.9,3.1,height*CELL_SIZE+10.3,0,'#7e958d');
+      put('horizon-columns',side*(hx+4.2),-1.39,0,2.12,.20,height*CELL_SIZE+10.5,0,'#a0ad99');
+      put('horizon-columns',0,-3.0,side*(hz+4.2),width*CELL_SIZE+10.3,3.1,1.9,0,'#7d9287');
+      put('horizon-columns',0,-1.39,side*(hz+4.2),width*CELL_SIZE+10.5,.20,2.12,0,'#a0ac96');
+      put('horizon-columns',side*(hx+3.22),-2.45,0,.075,.13,height*CELL_SIZE+8.0,0,'#4f7771');
+      put('horizon-columns',0,-2.45,side*(hz+3.22),width*CELL_SIZE+8.0,.13,.075,0,'#4f7771');
+    }
     // Enclosed buildings have a consistent scale and a legible roof line.
     // They occupy only the region beyond the ENTIRE possible public grid.
     // Their dimensions depend on bounds, never on seed, rooms or hidden cells.
@@ -457,6 +496,17 @@ export function createAdventureWorld({ balanced = false } = {}) {
     place('foundations',0,-1.91,.025,length,3.62,.76,'#a5afa0');
     place('masonry',0,-.21,.045,length,.23,.83,'#acb4a4');
     place('cornices',0,-2.35,.06,length,.10,.81,'#879f90');
+    if(style==='orrery'||style==='conservatory'){
+      // A continuous wet service strip belongs to the wall construction. Its
+      // cast covers are flush, and never imply an open trench across a route.
+      place('recesses',0,.008,-.73,length-.36,.016,.56,'#9eafa0');
+      place('ironwork',0,.021,-.99,length-.36,.026,.036,'#b6b49a');
+      for(let bay=0;bay<edges.length;bay++){
+        const u=-length*.5+(bay+.5)*CELL_SIZE;
+        place('ironwork',u,.022,-.72,1.19,.027,.43,'#9ea998');
+        for(const side of [-1,1])place('cornices',u+side*.49,.039,-.72,.045,.016,.29,'#c0b990');
+      }
+    }
     for(let bay=0;bay<edges.length;bay+=2) {
       const count=Math.min(2,edges.length-bay),u=-length*.5+(bay+count*.5)*CELL_SIZE;
       place('recesses',u,-1.24,.418,1.02,.62,.025,'#96aa9f');
@@ -554,7 +604,15 @@ export function createAdventureWorld({ balanced = false } = {}) {
         fanlight(u,2.89,Math.min(2.85,width-.25),.64,'#a6b6aa');
       } else if(style==='orrery') {
         const width=Math.min(2.8,span-1.2);
-        fanlight(u,1.54,width,1.91,'#9dc3be');
+        if(bay===0)fanlight(u,1.54,width,1.91,'#9dc3be');
+        else{
+          // The pump hall alternates light with solid service masonry. These
+          // bolted inspection covers contain no puzzle signs or false handles.
+          place('recesses',u,2.05,-.35,width*.69,1.35,.06,'#94aaa0');
+          place('ironwork',u,2.05,-.40,width*.62,1.20,.10,'#9cae9d');
+          for(const side of [-1,1])for(const y of [1.55,2.55])
+            place('cornices',u+side*width*.26,y,-.47,.06,.06,.04,'#c4bea0');
+        }
         // Service pipes have flange joints, saddles and a clear vertical feed.
         // They remain on the solid wall strip; the actual wheels stay separate.
         const pipeX=x+dx*(-.50),pipeZ=z+dz*(-.50);
@@ -572,7 +630,11 @@ export function createAdventureWorld({ balanced = false } = {}) {
         // A rooted vine grows at a structural pier, never as floor confetti.
         if(variant%2===0)place('broad-leaves',u-span*.5+.38,.72,-.43,.57,.78,.36,'#a1b486');
       } else {
-        fanlight(u,1.26,Math.min(2.55,span-1.12),1.65,'#bcc5b1');
+        if(bay===0||count===1)fanlight(u,1.26,Math.min(2.55,span-1.12),1.65,'#bcc5b1');
+        else{
+          place('woodwork',u,1.67,-.40,span-.92,.68,.12,'#a8a085');
+          for(const side of [-1,1])place('ironwork',u+side*(span*.23),1.67,-.50,.10,.82,.10,'#adb69f');
+        }
         // Landing walls retain a timber rubbing rail from their working quay.
         place('woodwork',u,.99,-.43,span-.64,.20,.16,'#a9a58b');
         for(const side of [-1,1])place('ironwork',u+side*(span*.5-.53),.98,-.55,.12,.32,.065,'#9cac9c');
@@ -622,15 +684,18 @@ export function createAdventureWorld({ balanced = false } = {}) {
     // break their outlines; reeds are the edge detail, not the concealment.
     // Vegetation is passable, so no new solid obstruction crosses a graph edge.
     put('bedrock',p.x-.04,.014,p.z+.02,2.75,.028,2.60,n*TAU,'#b7a57d');
-    put('cover-masses',p.x-.67,.81,p.z-.44,1.52,1.78,1.55,.2,'#9eae85');
-    put('cover-masses',p.x+.62,.84,p.z-.55,1.42,1.87,1.34,1.2,'#aeb590');
-    put('cover-masses',p.x-.55,.73,p.z+.68,1.32,1.56,1.20,2.0,'#a5b48b');
-    put('cover-masses',p.x+.94,.65,p.z+.25,.88,1.35,1.12,0,'#9bad82');
-    for(const [dx,dz,scale,turn] of [[-.68,-.42,1.0,.4],[.60,-.58,.98,2.5],[-.52,.61,.93,4.3],[.83,.18,.8,1.8]])
-      put('broad-leaves',p.x+dx,.12,p.z+dz,scale,1.22,scale,turn,'#c2c99f');
-    put('reeds',p.x-.60,.015,p.z-.53,1.28,1.00,1.20,.21,'#ebdfb7');
-    put('reeds',p.x+.62,.015,p.z-.44,1.16,.94,1.28,2.1,'#d9d5a8');
-    put('reeds',p.x-.22,.015,p.z+.66,1.30,.91,1.02,4.3,'#e3d4a4');
+    // Rooted banks surround a small crouching pocket. Its south lip remains
+    // opaque at a creature's eye level; the higher spectator can see down into
+    // it. No plant fades, follows the camera, or changes guardian perception.
+    put('cover-masses',p.x-.64,.83,p.z-.75,1.28,1.78,1.12,.2,'#a1b18c');
+    put('cover-masses',p.x+.78,.78,p.z-.34,.88,1.68,1.40,1.2,'#acb68d');
+    put('cover-masses',p.x-.86,.69,p.z+.40,.88,1.49,1.12,2.0,'#a5b48b');
+    put('cover-masses',p.x+.22,.72,p.z+.91,1.40,1.56,.72,0,'#9bad82');
+    for(const [dx,dz,scale,height,turn] of [[-.68,-.72,.80,1.12,.4],[.81,-.38,.69,1.08,2.5],[-.86,.40,.66,.91,4.3],[.22,.97,.72,.55,1.8]])
+      put('broad-leaves',p.x+dx,.10,p.z+dz,scale,height,scale,turn,'#c2c99f');
+    put('reeds',p.x-.68,.015,p.z-.73,1.02,.96,.92,.21,'#ebdfb7');
+    put('reeds',p.x+.87,.015,p.z-.41,.73,.90,.94,2.1,'#d9d5a8');
+    put('reeds',p.x+.20,.015,p.z+1.01,.92,.62,.70,4.3,'#e3d4a4');
     put('ferns',p.x-.87,.015,p.z+.88,.85,.88,.85,n*TAU,'#c8d4ac');
 
     // A screen belongs to a disclosed solid boundary. Full four-way cells use
@@ -682,6 +747,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const landmark of s.adventure?.landmarks||[]) {
       const a=landmarkAnchors.get(landmark.id);if(!a)continue;
       const p=cellPosition(a.cell,s.width,s.height),x=p.x+a.dx*1.60,z=p.z+a.dz*1.60;
+      const nx=a.cell%s.width+a.dx,nz=Math.floor(a.cell/s.width)+a.dz,neighbor=a.cell+a.dx+a.dz*s.width;
+      const tallBacking=nx<0||nx>=s.width||nz<0||nz>=s.height||!known.has(neighbor)||neighbor>a.cell;
       const rot=a.dx?Math.PI/2:0;
       const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>{
         // Every grounded element fits the disclosed boundary strip. Its centre
@@ -690,6 +757,16 @@ export function createAdventureWorld({ balanced = false } = {}) {
         put(key,x+(a.dx?0:u)+a.dx*offset,y,z+(a.dx?-u:0)+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
       };
       if(landmark.style==='orrery') {
+        if(!tallBacking){
+          // A shared boundary is a low quay parapet. Its recorder is a squat
+          // horizontal inspection console, never an unsupported tall screen.
+          place('ironwork',0,.68,-.28,1.84,.18,.52,'#aab7a1');
+          place('recesses',0,.785,-.29,1.52,.025,.41,'#c2c5aa');
+          for(const side of [-1,1])place('cornices',side*.88,.72,-.26,.12,.23,.56,'#c3c7a9');
+          place('landmark-rings',-.43,.82,-.30,.49,.49,.20,'#c6b98f',-Math.PI/2);
+          for(let mark=0;mark<5;mark++)place('ironwork',.10+mark*.14,.81,-.30,.035,.018,.25,'#bfc6a6');
+          continue;
+        }
         // A human-scale tide recorder is built into the pump-hall wall. The
         // enormous free-floating armillary rings no longer mask other rooms.
         place('recesses',0,1.86,-.35,1.97,2.78,.08,'#a4b1a4');
@@ -861,12 +938,26 @@ export function createAdventureWorld({ balanced = false } = {}) {
     });
   }
   function createDial(root, symbol) {
-    mesh('box','stone',root,0,.22,0,.84,.45,.72);
-    mesh('cone','bronze',root,0,.58,0,.44,.4,.44);
-    mesh('ring','bronze',root,0,.008,0,1.72,1.72,.16,-Math.PI/2);
+    // A bolted sluice stand carries the wheel, its shaft and the pump below.
+    // All construction stays at the existing interaction corner of the cell.
+    mesh('box','stone',root,0,.075,-.11,1.19,.15,1.08);
+    const frame=fixtureBatch(root,'box','iron',[
+      [-.40,.78,-.23,.13,1.28,.20],[.40,.78,-.23,.13,1.28,.20],
+      [0,1.42,-.23,.96,.15,.22],[0,.25,-.23,.96,.16,.24],
+      [0,.98,-.25,.32,.33,.27],[-.40,.16,-.17,.25,.12,.55],[.40,.16,-.17,.25,.12,.55],
+    ],'Sluice bearing frame');
+    const pipes=fixtureBatch(root,'cylinder','bronze',[
+      [-.49,.47,-.37,.18,.74,.18],[-.49,.17,-.37,.29,.10,.29],[-.49,.77,-.37,.29,.10,.29],
+      [.54,.15,-.11,.29,.30,.29],[.54,.30,-.11,.35,.07,.35],
+      [0,.98,-.12,.18,.50,.18,Math.PI/2],
+    ],'Sluice pipe flanges and shaft');
     const wheel=new THREE.Group(); wheel.position.set(0,.98,.1); root.add(wheel);
-    mesh('cylinder','bronze',wheel,0,0,0,.83,.16,.83,Math.PI/2);
-    mesh('ring','glass',wheel,0,0,.1,.76,.76,.76);
+    wheel.name='Sluice hand wheel';
+    mesh('cylinder','bronze',wheel,0,0,.015,.34,.13,.34,Math.PI/2);
+    mesh('ring','bronze',wheel,0,0,.055,.84,.84,.84);
+    const spokes=fixtureBatch(wheel,'box','bronze',Array.from({length:3},(_,i)=>{
+      const a=i*TAU/3;return[Math.cos(a)*.23,Math.sin(a)*.23,.035,.38,.052,.065,0,0,a];
+    }),'Sluice wheel spokes');
     const glyphs=glyphBatch(wheel,'trim');glyphs.position.z=.055;
     drawGlyphs(glyphs,({roman,wave,sun})=>{
       for(let i=0;i<3;i++){const a=i*TAU/3;roman(-Math.sin(a)*.29,Math.cos(a)*.29,i+1,.14,a);}
@@ -876,7 +967,22 @@ export function createAdventureWorld({ balanced = false } = {}) {
     const grip=mesh('cylinder','bronze',wheel,.23,0,.22,.085,.22,.085,Math.PI/2);
     grip.name='sluice wheel grip';
     const anchor=new THREE.Object3D();anchor.position.set(.23,0,.31);anchor.name='sluice wheel hand contact';wheel.add(anchor);
-    return{kind:'dial',wheel,anchor,target:0,turnFrom:0,turnDelta:0,ownedInstances:[glyphs]};
+    const pin=mesh('cylinder','bronze',wheel,.27,0,-.21,.10,.12,.10,Math.PI/2);pin.name='Sluice crank pin';
+    const rod=mesh('cylinder','iron',root,0,0,0,.065,1,.065);rod.name='Sluice connecting rod';
+    const crosshead=new THREE.Group();crosshead.name='Sluice piston crosshead';root.add(crosshead);
+    mesh('box','bronze',crosshead,0,0,0,.18,.13,.19);
+    const stem=mesh('cylinder','bronze',root,.54,.2,-.11,.10,.30,.10);
+    const record={kind:'dial',wheel,anchor,pin,rod,crosshead,stem,target:0,turnFrom:0,turnDelta:0,ownedInstances:[glyphs,frame,pipes,spokes]};
+    poseDialTransmission(record);return record;
+  }
+  function poseDialTransmission(r) {
+    // A fixed-length connecting rod constrains the sliding crosshead. It is
+    // derived from the rendered hand wheel, never a hidden correct setting.
+    const a=r.wheel.rotation.z,x=Math.cos(a)*.27,y=.98+Math.sin(a)*.27;
+    const crossY=y-Math.sqrt(.84*.84-(.54-x)**2);
+    r.crosshead.position.set(.54,crossY,-.11);
+    fitLink(r.rod,.54,crossY,-.11,x,y,-.11,.065);
+    fitLink(r.stem,.54,.035,-.11,.54,crossY,-.11,.10);
   }
   function createInscription(root) {
     mesh('box','stone',root,0,.35,0,.85,.7,.30);
@@ -890,24 +996,78 @@ export function createAdventureWorld({ balanced = false } = {}) {
     return{kind:'inscription',anchor,readMark,glyphs,shutter,target:0,revealFrom:0,factSignature:'',publicFact:null,ownedInstances:[glyphs]};
   }
   function createDoor(root, isBridge) {
+    const cameraStructure=[];
     for(const z of [-1.2,1.2]) {
-      mesh('box','stone',root,0,1.5,z,.65,3,.65);
-      mesh('box','trim',root,0,3.04,z,.91,.22,.91);
+      cameraStructure.push(mesh('box','stone',root,0,1.5,z,.65,3,.65));
+      cameraStructure.push(mesh('box','trim',root,0,3.04,z,.91,.22,.91));
       mesh('sphere','amber',root,.08,2.7,z,.13,.23,.13);
     }
-    mesh('box','stone',root,0,3.23,0,.69,.35,3.1);
+    cameraStructure.push(mesh('box','stone',root,0,3.23,0,.69,.35,3.1));
     if(isBridge) {
       const span=new THREE.Group();span.position.x=-.82;root.add(span);
-      mesh('box','timber',span,.82,-.07,0,1.64,.15,2.15);
-      for(const z of [-.98,.98])mesh('box','bronze',span,.82,.035,z,1.64,.07,.09);
-      for(let i=0;i<6;i++)mesh('box','bronze',span,.15+i*.27,.02,0,.045,.045,2.1);
-      for(const z of [-1.17,1.17])mesh('ring','bronze',root,0,1.2,z,.55,.55,.55,0,Math.PI/2);
-      return{kind:'bridge',moving:span,target:Math.PI*.46};
+      const deck=mesh('box','timber',span,.82,-.07,0,1.64,.15,2.15);deck.name='Bridge deck';
+      const straps=fixtureBatch(span,'box','bronze',[
+        ...[-.98,.98].map(z=>[.82,.014,z,1.64,.026,.09]),
+        ...Array.from({length:6},(_,i)=>[.15+i*.27,.015,0,.045,.026,2.1]),
+      ],'Bridge deck fastenings');
+      mesh('cylinder','bronze',root,-.82,-.055,0,.20,2.32,.20,Math.PI/2);
+      mesh('cylinder','bronze',root,.18,2.82,0,.15,2.72,.15,Math.PI/2);
+      const loads=[];
+      for(const side of [-1,1]){
+        const z=side*.97,attachment=new THREE.Object3D();attachment.position.set(1.55,.025,z);
+        attachment.name=`Bridge deck attachment ${side}`;span.add(attachment);
+        const cable=mesh('cylinder','iron',root,0,0,0,.045,1,.045);cable.name=`Bridge suspension cable ${side}`;
+        const pulley=mesh('ring','bronze',root,.18,2.82,side*1.12,.62,.62,.62);
+        const weight=mesh('box','iron',root,-.30,.85,side*1.34,.29,.56,.31);weight.name=`Bridge counterweight ${side}`;
+        const returnCable=mesh('cylinder','iron',root,0,0,0,.035,1,.035);
+        returnCable.name=`Bridge return cable ${side}`;
+        mesh('box','iron',root,-.30,1.52,side*1.34,.08,2.42,.08);
+        loads.push({side,attachment,cable,pulley,weight,returnCable});
+      }
+      const record={kind:'bridge',moving:span,loads,cameraStructure,target:Math.PI*.46,ownedInstances:[straps]};
+      poseBridgeTransmission(record);return record;
     }
     const gate=new THREE.Group();root.add(gate);
     for(let i=-3;i<=3;i++)mesh('box','bronze',gate,0,1.23,i*.33,.15,2.46,.12);
     for(const y of [.35,1.95])mesh('box','bronze',gate,0,y,0,.18,.12,2.3);
-    return{kind:'gate',moving:gate,target:0};
+    return{kind:'gate',moving:gate,cameraStructure,target:0};
+  }
+
+  function poseBridgeTransmission(r) {
+    const angle=r.moving.rotation.z,cs=Math.cos(angle),sn=Math.sin(angle);
+    const raised=Math.PI*.46,raisedX=-.82+1.55*Math.cos(raised)-.025*Math.sin(raised),
+      raisedY=1.55*Math.sin(raised)+.025*Math.cos(raised);
+    const raisedLength=Math.hypot(.18-raisedX,2.82-raisedY,.15),ropeLength=raisedLength+Math.hypot(.48,2.12,.22);
+    for(const load of r.loads){
+      const {side,attachment,cable,pulley,weight,returnCable}=load,p=attachment.position;
+      const x=-.82+p.x*cs-p.y*sn,y=p.x*sn+p.y*cs;
+      fitLink(cable,x,y,p.z,.18,2.82,side*1.12,.045);
+      // The counterweight consumes exactly the rope released by the moving
+      // span. Its motion is not a second, merely coincident animation curve.
+      const hangingLength=ropeLength-cable.scale.y;
+      weight.position.y=2.82-Math.sqrt(Math.max(0,hangingLength**2-.48**2-.22**2))-.28;
+      fitLink(returnCable,weight.position.x,weight.position.y+.28,weight.position.z,.18,2.82,side*1.12,.035);
+      pulley.rotation.z=(raisedLength-cable.scale.y)/.31;
+    }
+  }
+
+  function createExit(root) {
+    const plaque=new THREE.Group();plaque.name='Tideglass exit landing plaque';root.add(plaque);
+    mesh('slab','stone',plaque,0,-.015,0,1.92,.08,1.76);
+    const inlays=fixtureBatch(plaque,'box','bronze',[
+      [-.84,.032,0,.035,.014,1.50],[.84,.032,0,.035,.014,1.50],
+      [0,.032,-.75,1.70,.014,.035],[0,.032,.75,1.70,.014,.035],
+      ...[-.38,0,.38].map(x=>[x,.032,0,.038,.014,.82]),
+    ],'Harbour landing brass inlays');
+    const beacon=new THREE.Group();beacon.name='Exit harbour beacon';beacon.position.set(-1.11,0,-1.12);root.add(beacon);
+    mesh('box','stone',beacon,0,.09,0,.43,.18,.43);
+    const mast=fixtureBatch(beacon,'cylinder','bronze',[
+      [0,.99,0,.13,1.70,.13],[0,.22,0,.25,.10,.25],[0,1.73,0,.44,.08,.44],
+      ...[-1,1].flatMap(x=>[-1,1].map(z=>[x*.15,1.95,z*.15,.035,.47,.035])),
+    ],'Harbour beacon mast and cage');
+    mesh('sphere','amber',beacon,0,1.95,0,.27,.40,.27);
+    mesh('cone','bronze',beacon,0,2.23,0,.54,.22,.54);
+    return{kind:'exit',ownedInstances:[inlays,mast]};
   }
 
   function syncFixtures(s) {
@@ -920,6 +1080,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const target=-d.setting*TAU/3;
       if(target!==r.target){r.turnFrom=r.wheel.rotation.z;r.turnDelta=((target-r.turnFrom+Math.PI)%TAU+TAU)%TAU-Math.PI;r.target=target;}
       if(!r.initialized){r.wheel.rotation.z=r.target;r.turnFrom=r.target;r.turnDelta=0;r.initialized=true;}
+      poseDialTransmission(r);
     }
     for(const i of s.adventure?.inscriptions||[]) {
       const r=newFixture(`inscription:${i.id}`,createInscription),p=cellPosition(i.cell,s.width,s.height);
@@ -945,20 +1106,17 @@ export function createAdventureWorld({ balanced = false } = {}) {
         if(isBridge)r.moving.rotation.z=r.target;else r.moving.position.y=r.target;
         r.initialized=true;
       }
+      if(isBridge)poseBridgeTransmission(r);
       r.root.updateWorldMatrix(true,true);
-      for(const child of r.root.children){
-        if(!child.isMesh||child.geometry!==geometries.box)continue;
+      for(const child of r.cameraStructure){
         if(!child.geometry.boundingBox)child.geometry.computeBoundingBox();
         doorSolid.copy(child.geometry.boundingBox).applyMatrix4(child.matrixWorld);
         cameraDoorSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
       }
     }
     if(Number.isInteger(s.exitCell)) {
-      const r=newFixture('exit',root=>{
-        mesh('ring','bronze',root,0,.025,0,1.8,1.8,1.8,-Math.PI/2);
-        for(let i=0;i<4;i++)mesh('box','glass',root,Math.cos(i*TAU/4)*.7,.03,Math.sin(i*TAU/4)*.7,.13,.03,.13);
-        return{kind:'exit'};
-      }); const p=cellPosition(s.exitCell,s.width,s.height);r.root.position.set(p.x,0,p.z);r.root.visible=true;
+      const r=newFixture('exit',createExit),p=cellPosition(s.exitCell,s.width,s.height);
+      r.root.position.set(p.x,0,p.z);r.root.visible=true;
     }
   }
 
@@ -980,7 +1138,12 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if(signature!==topology){topology=signature;rebuild(snapshot);}
     syncFixtures(snapshot);
     const here=cellPosition(snapshot.currentCell,snapshot.width,snapshot.height);
-    const nearest=lampPositions.map(p=>({...p,d:(p.x-here.x)**2+(p.z-here.z)**2})).sort((a,b)=>a.d-b.d).slice(0,3);
+    const sources=[...lampPositions];
+    if(Number.isInteger(snapshot.exitCell)){
+      const p=cellPosition(snapshot.exitCell,snapshot.width,snapshot.height);
+      sources.push({x:p.x-1.11,y:1.95,z:p.z-1.12});
+    }
+    const nearest=sources.map(p=>({...p,d:(p.x-here.x)**2+(p.z-here.z)**2})).sort((a,b)=>a.d-b.d).slice(0,3);
     lanternLights.forEach((light,i)=>{
       const p=nearest[i];light.intensity=p?13:0;
       if(p)light.position.set(p.x,p.y,p.z);
@@ -999,10 +1162,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
       if(r.kind==='dial') {
         // The state is already public. Its visual response waits for the
         // actor's actual interaction contact phase; no tune action is invented.
-        if(active&&!reduced){if(phase>=.4)r.wheel.rotation.z=r.turnFrom+r.turnDelta*eased;continue;}
-        let difference=r.target-r.wheel.rotation.z;
-        difference=((difference+Math.PI)%TAU+TAU)%TAU-Math.PI;
-        r.wheel.rotation.z+=difference*blend;
+        if(active&&!reduced){if(phase>=.4)r.wheel.rotation.z=r.turnFrom+r.turnDelta*eased;}
+        else{
+          let difference=r.target-r.wheel.rotation.z;
+          difference=((difference+Math.PI)%TAU+TAU)%TAU-Math.PI;
+          r.wheel.rotation.z+=difference*blend;
+        }
+        poseDialTransmission(r);
       } else if(r.kind==='inscription') {
         if(active&&!reduced){if(phase>=.4)r.shutter.rotation.x=r.revealFrom+(r.target-r.revealFrom)*eased;continue;}
         r.shutter.rotation.x+=(r.target-r.shutter.rotation.x)*blend;
@@ -1010,6 +1176,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
         // A newly observed opening follows the completed wheel contact. The
         // authority may already permit traversal; this only stages its image.
         if(!(settings.holdBridge===true&&r.target===0))r.moving.rotation.z+=(r.target-r.moving.rotation.z)*blend;
+        poseBridgeTransmission(r);
       }
       else if(r.kind==='gate')r.moving.position.y+=(r.target-r.moving.position.y)*blend;
     }
@@ -1023,7 +1190,9 @@ export function createAdventureWorld({ balanced = false } = {}) {
       publicLandmarks:landmarkAnchors.size,shadowlessLanternLights:lanternLights.length,
       renderedCells:[...renderedCells],floorPatches:floorPatches.size,
       disclosedInscriptionFacts:[...fixtureMap.values()].filter(r=>r.kind==='inscription'&&r.root.visible&&r.publicFact).map(r=>({cell:r.cell,...r.publicFact})),
-      glyphInstanceBatches:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.length||0),0),
+      glyphInstanceBatches:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.filter(b=>b.name==='Physical public inscription strokes').length||0),0),
+      fixtureInstanceBatches:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.length||0),0),
+      fixtureInstances:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.reduce((n,b)=>n+b.count,0)||0),0),
       publicOnly:true,runToken,disposed};
   }
   function interactionObject(cell){
