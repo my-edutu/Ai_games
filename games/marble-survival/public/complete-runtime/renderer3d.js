@@ -1,5 +1,5 @@
 import * as THREE from '/vendor/three.module.js';
-import {SCALE,world,supportHeight,makeEnvironment,materials,buildCourse,makeMarble,refreshMarbleAppearance,configureMarbleQuality,disposeGroup} from './coastal-art.js';
+import {SCALE,world,supportHeight,makeEnvironment,materials,buildCourse,makeMarble,refreshMarbleAppearance,configureMarbleQuality,setProjectedMarbleDetail,createWorldLighting,disposeGroup} from './coastal-art.js';
 import {buildCoastalVenue} from './coastal-environment.js';
 
 /** Presentation-only camera memory. Holds an observed encounter through its
@@ -257,7 +257,8 @@ function start(){
   const vp=new THREE.Matrix4(),axis=new THREE.Vector3(),quaternion=new THREE.Quaternion();
   const shadowProbe=new THREE.Vector3();
   const mats=materials();mats.stone.map.name='persistent-stone';
-  const racers=new Map(),particlePool=[];let venue=null,course=null;
+  const racers=new Map(),particlePool=[];let venue=null,course=null,venueLighting=null,courseLighting=null;
+  const viewProbe=new THREE.Vector3();
   let latest=null,previous=null,receivedAt=0,interval=100,arenaId='',lastTick=-1,frameTime=0,quality='';
   let previousPosition=new THREE.Vector3(),previousTarget=new THREE.Vector3(),cameraReady=false,shot='establishing',shotStarted=0;
   const cameraMemory=createCameraMemory();let cameraFocusIds=[];
@@ -281,8 +282,9 @@ function start(){
     previous=latest&&latest.arena.id===next.arena.id&&next.tick>=latest.tick?latest:null;
     latest=next;receivedAt=now;
     if(next.arena.id!==arenaId){
-      if(venue){scene.remove(venue);venue.userData.disposeVenue();}if(course){scene.remove(course.group);disposeGroup(course.group);}
+      if(venue){scene.remove(venue);venueLighting?.dispose();venue.userData.disposeVenue();}if(course){scene.remove(course.group);courseLighting?.dispose();disposeGroup(course.group);}
       arenaId=next.arena.id;venue=buildCoastalVenue(next.arena,mats,{world,supportHeight,SCALE});course=buildCourse(next.arena,mats);scene.add(venue,course.group);
+      venueLighting=createWorldLighting(venue);courseLighting=createWorldLighting(course.group);lastSize='';
       for(const group of racers.values())group.userData.previous=null;
       cameraReady=false;shot='establishing';shotStarted=now;lastEvent=-1;
       scene.fog.color.set(next.arena.course?.mode==='survival'?0xa6c6cf:0xa7c9d6);scene.background.copy(scene.fog.color);
@@ -315,9 +317,13 @@ function start(){
     // Canvas allocation and GL viewport use the same integer extent. Keep
     // Three's internal pixel ratio at1; CSS dimensions still define projection.
     renderer.setSize(bufferWidth,bufferHeight,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();
-    renderer.shadowMap.enabled=quality!=='low';const shadowSize=quality==='ultra'?2048:quality==='high'?1536:software?512:1024;
+    renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=software?THREE.BasicShadowMap:THREE.PCFSoftShadowMap;
+    const shadowSize=quality==='ultra'?2048:quality==='high'?1536:software?512:1024;
     sun.shadow.mapSize.set(shadowSize,shadowSize);
     for(const marble of racers.values())configureMarbleQuality(marble,quality,{software});
+    venueLighting?.apply(quality==='low'?'diffuse':software&&quality==='balanced'?'specular':'pbr');
+    courseLighting?.apply(quality==='low'?'diffuse':'pbr');
+    shell.dataset.worldShading=(venueLighting?.mode||'pbr')+'/'+(courseLighting?.mode||'pbr');
     shell.dataset.quality=quality;
   }
   function interpolated(now){
@@ -399,6 +405,17 @@ function start(){
       mesh.position.copy(p);mesh.userData.previous=p.clone();
     }
     updateMachines(now);directCamera(marbles,now,dt,replay?.highlight);
+    // Use CSS pixel bounds rather than the reduced render-buffer size. A
+    // conservative perspective bound includes off-axis displacement and near
+    // radius; close shots and transmitting bodies retain their full mesh.
+    const focal=viewport.height/(2*Math.tan(camera.fov*Math.PI/360));
+    const detailCounts={micro:0,near:0,full:0};
+    for(const m of marbles){const group=racers.get(m.id);if(!group?.visible)continue;
+      viewProbe.copy(group.position).applyMatrix4(camera.matrixWorldInverse);
+      const r=(m.radius??280)*SCALE,z=-viewProbe.z;
+      const diameter=z>r?2*focal*r/(z-r)*(1+Math.hypot(viewProbe.x,viewProbe.y)/(z-r)):Infinity;
+      const tier=setProjectedMarbleDetail(group,diameter,shot==='champion'&&cameraFocusIds.includes(m.id));detailCounts[tier]++;
+    }
     // V5's software capture spent work shadowing the entire dispersed field.
     // Keep a guard band around both the actual body and its ground projection;
     // off-screen racers cannot add a shadow pass unless that shadow is visible.
@@ -419,7 +436,7 @@ function start(){
     profile?.afterRender('arena-webgl');
     profile?.record('main.render',{durationMs:renderDuration,tick:latest.tick,arena:arenaId,
       drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
-      textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software});
+      textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software,detailCounts,worldShading:shell.dataset.worldShading});
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds,cameraClearance:shell.dataset.cameraClearance,editorialCut:shell.dataset.editorialCut==='true'};
     // Optional evidence tap observes actual render submissions, not simulation changes.
@@ -436,6 +453,7 @@ function start(){
     // lost context. Geometry arrays and canvas-backed texture sources survive.
     // GPU-generated PMREM/shadow targets require regeneration after restoration.
     scene.environment=null;environment?.dispose();environment=null;
+    venueLighting?.dispose();courseLighting?.dispose();
     const geometries=new Set(),materials=new Set(),textures=new Set();
     scene.traverse(object=>{
       if(object.isInstancedMesh)object.dispose();
@@ -458,6 +476,7 @@ function start(){
     const restoredStarted=profile?performance.now():0;
     environment=makeEnvironment(renderer);scene.environment=environment.texture;
     profile?.record('main.environment',{durationMs:performance.now()-restoredStarted,restored:true});
+    venueLighting=venue?createWorldLighting(venue):null;courseLighting=course?createWorldLighting(course.group):null;
     contextLost=false;cameraReady=false;lastSize='';frameTime=0;
   });
   qualitySelect?.addEventListener('change',()=>{lastSize='';adaptive=software?.65:1;});

@@ -6,12 +6,14 @@ export const COLORS = {aurora:'#32ae93',coral:'#ed765f',cyan:'#299fc4',gold:'#d3
 const box = new THREE.BoxGeometry(1,1,1);
 const cylinder = new THREE.CylinderGeometry(1,1,1,24);
 const sphere = new THREE.SphereGeometry(1,32,20);
+const sphereMicro = new THREE.SphereGeometry(1,12,8);
+const sphereNear = new THREE.SphereGeometry(1,16,12);
 const sphereLow = new THREE.SphereGeometry(1,24,16);
 const sphereHigh = new THREE.SphereGeometry(1,48,32);
 const sphereUltra = new THREE.SphereGeometry(1,64,40);
 const crystalCore = new THREE.TorusKnotGeometry(.54,.095,56,6,2,3);
 const rock = new THREE.IcosahedronGeometry(1,1);
-const sharedGeometry = new Set([box,cylinder,sphere,sphereLow,sphereHigh,sphereUltra,crystalCore,rock]);
+const sharedGeometry = new Set([box,cylinder,sphere,sphereMicro,sphereNear,sphereLow,sphereHigh,sphereUltra,crystalCore,rock]);
 const tmp = new THREE.Object3D();
 
 export function world(arena,x,y,elevation=0) {return new THREE.Vector3((x-arena.width/2)*SCALE,elevation*SCALE,(y-arena.height/2)*SCALE);}
@@ -81,15 +83,48 @@ function waterNormal() {
   }
   const t=new THREE.DataTexture(data,size,size);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(130,130);t.needsUpdate=true;return t;
 }
+function railTexture(){
+  const [c,g]=canvas(512,256),rng=random(33421);
+  const face=g.createLinearGradient(0,0,0,256);
+  face.addColorStop(0,'#d6ddd1');face.addColorStop(.10,'#9eafa8');face.addColorStop(.18,'#d3d8cd');
+  face.addColorStop(.67,'#aebdb3');face.addColorStop(1,'#7b918d');
+  g.fillStyle=face;g.fillRect(0,0,512,256);
+  g.fillStyle='#738983';g.fillRect(0,0,2,256);g.fillRect(510,0,2,256);
+  g.strokeStyle='#859b94';g.lineWidth=2;g.strokeRect(13,25,486,206);
+  g.fillStyle='#64817d';g.fillRect(14,192,484,22);
+  g.fillStyle='#d7b66d';g.fillRect(14,187,484,4);
+  for(const x of [27,485])for(const y of [40,222]){
+    g.fillStyle='#637a73';g.beginPath();g.arc(x,y,4,0,Math.PI*2);g.fill();
+    g.fillStyle='#dde2d6';g.fillRect(x-1,y-1,2,2);
+  }
+  for(let i=0;i<1200;i++){g.fillStyle='rgba(33,58,55,.07)';g.fillRect(rng()*512,rng()*256,1+rng()*2,1);}
+  const t=texture(c);t.name='persistent-ceramic-rail';t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
+}
+function bumperCapTexture(launch=false){
+  const [c,g]=canvas(256,256);
+  g.fillStyle=launch?'#c9773c':'#b3a479';g.fillRect(0,0,256,256);
+  const ring=(radius,color,width)=>{g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.arc(128,128,radius,0,Math.PI*2);g.stroke();};
+  ring(111,'#243e42',12);ring(96,'#e5d8ac',3);ring(74,'#667e7d',4);
+  g.fillStyle=launch?'#f3d7a0':'#e0e1d2';
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;g.save();g.translate(128+Math.cos(a)*91,128+Math.sin(a)*91);g.rotate(a);g.fillRect(-8,-2,16,4);g.restore();}
+  if(launch){g.fillStyle='#263f43';for(const y of [105,131]){g.beginPath();g.moveTo(98,y+14);g.lineTo(128,y-12);g.lineTo(158,y+14);g.lineTo(128,y+4);g.closePath();g.fill();}}
+  else {ring(28,'#334b4d',5);ring(10,'#536b68',4);}
+  const t=texture(c);t.name=launch?'persistent-launch-cap':'persistent-deflection-cap';return t;
+}
+
 export function materials() {
   return {
     stone:new THREE.MeshStandardMaterial({color:0x547d88,map:stoneTexture(),roughness:.43,metalness:.24,vertexColors:true}),
-    edge:new THREE.MeshStandardMaterial({color:0x183b43,roughness:.34,metalness:.46,vertexColors:true}),
+    edge:new THREE.MeshStandardMaterial({color:0x779496,map:railTexture(),roughness:.55,metalness:.22,vertexColors:true}),
     bronze:new THREE.MeshStandardMaterial({color:0xb49358,roughness:.29,metalness:.8,vertexColors:true}),
     dark:new THREE.MeshStandardMaterial({color:0x132e35,roughness:.49,metalness:.24}),
     white:new THREE.MeshStandardMaterial({color:0xe0ded1,roughness:.42,metalness:.12}),
     paving:new THREE.MeshStandardMaterial({color:0xc8c6b0,roughness:.64,metalness:.08,vertexColors:true}),
-    rubber:new THREE.MeshStandardMaterial({color:0x348782,roughness:.35,metalness:.24}),
+    rubber:new THREE.MeshStandardMaterial({color:0x4b7976,roughness:.58,metalness:.10}),
+    deflectionCap:new THREE.MeshStandardMaterial({color:0xffffff,map:bumperCapTexture(),roughness:.42,metalness:.30}),
+    launchCap:new THREE.MeshStandardMaterial({color:0xffffff,map:bumperCapTexture(true),roughness:.40,metalness:.25}),
+    sweeper:new THREE.MeshStandardMaterial({color:0xe1ac76,map:machineTexture(false),roughness:.5,metalness:.18}),
+    inlay:new THREE.MeshStandardMaterial({color:0xdac89d,roughness:.7,metalness:.06,vertexColors:true}),
     ramp:new THREE.MeshStandardMaterial({color:0xffffff,map:machineTexture(true),roughness:.38,metalness:.48,vertexColors:true}),
     warning:new THREE.MeshStandardMaterial({color:0xffffff,map:machineTexture(false),roughness:.51,metalness:.08,vertexColors:true}),
     coral:new THREE.MeshStandardMaterial({color:0xd76e42,roughness:.34,metalness:.28}),
@@ -123,7 +158,14 @@ function slab(arena,s,material,thickness=.38) {
   const u=x/2400,v=y/2400,du=w/2400,dv=h/2400;
   geo.setAttribute('uv',new THREE.Float32BufferAttribute([u,v,u+du,v,u+du,v+dv,u,v+dv,u,v,u+du,v,u+du,v+dv,u,v+dv],2));
   const flat=geo.toNonIndexed();geo.dispose();flat.computeVertexNormals();
-  const colors=[];for(let i=0;i<flat.attributes.position.count;i++){const shade=i<6?1:i<12?.48:.72;colors.push(shade,shade,shade);}
+  const uv=flat.attributes.uv;
+  for(let i=12;i<indices.length;i++){
+    const side=Math.floor((i-12)/6),corner=indices[i],point=verts[corner%4];
+    // Side face coordinates repeat horizontally over 2.4m and vertically
+    // over one panel height. Previously both endpoints used identical UVs.
+    uv.setXY(i,(side%2===0?point.x:point.z)/2.4,corner<4?1:1-thickness/.9);
+  }
+  const colors=[];for(let i=0;i<flat.attributes.position.count;i++){const shade=i<6?1:i<12?.57:.88;colors.push(shade,shade,shade);}
   flat.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   const mesh=new THREE.Mesh(flat,material);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.surfaceId=s.id;return mesh;
 }
@@ -182,6 +224,7 @@ export function buildCourse(arena,m) {
     if(arena.course?.mode!=='survival'){
       paintSurfaceRect(group,arena,s,{x:180,y:0,width:430,height:arena.height},m.paving);
       paintSurfaceRect(group,arena,s,{x:arena.width-610,y:0,width:430,height:arena.height},m.paving);
+      for(const x of [660,arena.width-750])paintSurfaceRect(group,arena,s,{x,y:0,width:90,height:arena.height},m.inlay);
       for(const hole of arena.hazards||[])if(hole.kind==='pit'){
         for(const r of [{x:hole.x-130,y:hole.y-130,width:hole.width+260,height:130},
           {x:hole.x-130,y:hole.y+hole.height,width:hole.width+260,height:130},
@@ -214,10 +257,10 @@ export function buildCourse(arena,m) {
   for(const b of arena.bumpers||[]){
     const h=(b.collisionHeight??750)*SCALE,p=world(arena,b.x,b.y,b.baseElevation??supportHeight(arena,b.x,b.y));
     batch.add(cylinder,m.rubber,[p.x,p.y+h/2,p.z],[b.radius*SCALE,h,b.radius*SCALE]);
-    batch.add(cylinder,b.launchSpeed?m.coral:m.bronze,[p.x,p.y+h-.013,p.z],[b.radius*SCALE,.025,b.radius*SCALE]);
+    batch.add(cylinder,b.launchSpeed?m.launchCap:m.deflectionCap,[p.x,p.y+h-.013,p.z],[b.radius*SCALE,.025,b.radius*SCALE]);
   }
   for(const s of arena.sweepers||[]){
-    const h=(s.collisionHeight??800)*SCALE,mesh=new THREE.Mesh(box,m.coral);mesh.scale.set(s.width*SCALE,h,s.height*SCALE);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);dynamic.set(s.id,mesh);
+    const h=(s.collisionHeight??800)*SCALE,mesh=new THREE.Mesh(box,m.sweeper);mesh.scale.set(s.width*SCALE,h,s.height*SCALE);mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);dynamic.set(s.id,mesh);
   }
   for(const r of arena.rotors||[]){
     const assembly=new THREE.Group();const mesh=new THREE.Mesh(cylinder,m.coral);mesh.castShadow=true;mesh.name='capsule-bar';assembly.add(mesh);
@@ -228,12 +271,13 @@ export function buildCourse(arena,m) {
   }
   // The official finish is a floor marking, not a collider or a wall.
   if(arena.course?.mode!=='survival'){
-    const y=arena.finishY,h=supportHeight(arena,arena.width/2,y)+15;
+    const y=arena.finishY;
     const squares=Math.max(10,Math.round(arena.width/700)),size=arena.width/squares;
-    for(let i=0;i<squares;i++)for(let row=0;row<2;row++){
-      const p=world(arena,(i+.5)*size,y+(row-.5)*340,h);batch.add(box,(i+row)%2?m.dark:m.white,p.toArray(),[size*SCALE,.018,.34]);
+    for(const s of tiles)for(let i=0;i<squares;i++)for(let row=0;row<2;row++){
+      // Start each checker at the actual published finish plane. Every painted
+      // cell follows the local banking and stops at open topology.
+      paintSurfaceRect(group,arena,s,{x:i*size,y:y-340+row*340,width:size,height:340},(i+row)%2?m.dark:m.white);
     }
-    const postH=2.8;for(const side of [-1,1]){const x=(side<0?0:arena.width),p=world(arena,x,y,h);batch.add(cylinder,m.bronze,[p.x,p.y+postH/2,p.z],[.07,postH,.07]);}
   }
   batch.finish();mergeStaticCourse(group,dynamic);return{group,dynamic,surfaces};
 }
@@ -354,6 +398,8 @@ export function configureMarbleQuality(group,quality='balanced',options={}){
   const hardware=options.software===false,high=quality==='high'||quality==='ultra',design=group.userData.design;
   const key=`${quality}:${hardware}`;if(group.userData.qualityKey===key)return;
   body.geometry=quality==='low'?sphereLow:high&&hardware?(quality==='ultra'?sphereUltra:sphereHigh):sphere;
+  group.userData.fullGeometry=body.geometry;
+  group.userData.silhouetteTier='full';
   const m=body.material,glass=Boolean(design.crystal&&high&&hardware),finish=MARBLE_FINISHES[design.finish];
   m.clearcoat=glass?1:finish.coat*(quality==='low'?.55:1);m.clearcoatRoughness=glass?.035:finish.coatRough;
   m.anisotropy=hardware&&quality!=='low'&&!glass?finish.anisotropy:0;m.anisotropyRotation=0;
@@ -369,6 +415,22 @@ export function configureMarbleQuality(group,quality='balanced',options={}){
   if(glass&&!core){core=new THREE.Mesh(crystalCore,new THREE.MeshStandardMaterial({color:design.accent,metalness:.26,roughness:.19}));core.material.userData.ownedByMarble=true;core.rotation.set(.6,.3,.4);core.name='subsurface-ribbon';group.add(core);group.userData.core=core;}
   if(core)core.visible=glass;
   group.userData.qualityKey=key;group.userData.quality=quality;group.userData.software=!hardware;group.userData.glassActive=glass;
+}
+
+export function sphereDetailTier(diameter,prior='full',hero=false){
+ if(hero||!Number.isFinite(diameter)||diameter<0)return 'full';
+ if(prior==='micro'&&diameter<=19)return 'micro';
+ if(diameter<15)return 'micro';
+ if(prior==='near'&&diameter<=32)return 'near';
+ if(diameter<26)return 'near';
+ return 'full';
+}
+export function setProjectedMarbleDetail(group,diameter,hero=false){
+ const body=group.userData.body;
+ if(!body||!group.userData.fullGeometry)return 'full';
+ const tier=sphereDetailTier(diameter,group.userData.silhouetteTier,hero||group.userData.glassActive);
+ body.geometry=tier==='micro'?sphereMicro:tier==='near'?sphereNear:group.userData.fullGeometry;
+ group.userData.silhouetteTier=tier;return tier;
 }
 
 export function makeMarble(marble,quality='balanced',options={}) {
@@ -390,8 +452,35 @@ export function refreshMarbleAppearance(group,marble){
   group.userData.properties=maps.properties;group.userData.design=maps.design;group.userData.appearanceKey=key;
   group.userData.qualityKey='';configureMarbleQuality(group,group.userData.quality,{software:group.userData.software});
 }
+/** Tier-specific static-world shading; does not change geometry or authority.
+ * Hardware balanced/high/ultra retain the authored PBR materials. Low uses a
+ * diffuse lit shader; software balanced uses a cheaper specular shader on venue.
+ * Both use the actual lights, vertex colors and authored color textures.
+ */
+export function createWorldLighting(group){
+ const originals=new Map(),variants=new Map();let mode='pbr';
+ group.traverse(mesh=>{if(mesh.isMesh&&mesh.material?.isMeshStandardMaterial&&!Array.isArray(mesh.material))originals.set(mesh,mesh.material);});
+ function apply(next){
+  if(next===mode)return;
+  if(!['pbr','diffuse','specular'].includes(next))throw new RangeError('world shading tier');
+  for(const [mesh,source] of originals){
+   if(next==='pbr'){mesh.material=source;continue;}
+   const key=source.uuid+':'+next;
+   if(!variants.has(key)){
+    const common={color:source.color.clone(),map:source.map,vertexColors:source.vertexColors,side:source.side,fog:source.fog,emissive:source.emissive.clone(),emissiveIntensity:source.emissiveIntensity};
+    const variant=next==='diffuse'?new THREE.MeshLambertMaterial(common):new THREE.MeshPhongMaterial({...common,shininess:Math.max(4,Math.round(64*(1-source.roughness))),specular:new THREE.Color(0xffffff).lerp(source.color,source.metalness).multiplyScalar(.14+.38*source.metalness)});
+    variant.name=source.name+'-'+next;variants.set(key,variant);
+   }
+   mesh.material=variants.get(key);
+  }
+  mode=next;
+ }
+ return {apply,get mode(){return mode;},dispose(){apply('pbr');for(const m of variants.values())m.dispose();variants.clear();originals.clear();}};
+}
+
 export function disposeGroup(group) {
   const geometry=new Set(),material=new Set(),textures=new Set();group.traverse(o=>{
+    if(o.isInstancedMesh)o.dispose();
     if(o.geometry&&!sharedGeometry.has(o.geometry))geometry.add(o.geometry);
     for(const m of Array.isArray(o.material)?o.material:[o.material])if(m)material.add(m);
   });

@@ -127,7 +127,9 @@ for (const [width,height,mode] of [[24000,96000,'race'], [12000,48000,'race'], [
     const arena = deepFreeze(arenaFixture({ width,height,course:{mode},surfaces:[{id:'deck',x:0,y:0,width,height,baseElevation:0,slopeXPermille:0,slopeYPermille:0}] }));
     const before = JSON.stringify(arena), venue = environment.buildCoastalVenue(arena, null, art), stats = graphStats(venue);
     assertFiniteGraph(venue);
-    assert.ok(stats.meshes <= 12); assert.ok(stats.triangles <= 80000);
+    assert.ok(stats.meshes <= 73, 'at most 8 material groups x 9 spatial bins plus sea'); assert.ok(stats.triangles <= 80000);
+    assert.ok(venue.userData.coastalBudget.spatialRegions===9);
+    assert.ok(stats.meshes>9,'venue has independently cullable regions');
     assert.ok(stats.materials.size <= 12); assert.equal(stats.textures.size,1);
     assert.equal(venue.userData.coastalBudget.drawCalls,stats.meshes);
     assert.equal(venue.userData.coastalBudget.triangles,stats.triangles);
