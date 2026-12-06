@@ -46,18 +46,54 @@ for(const viewport of [{width:1024,height:640},{width:390,height:844}]){
   expect(audit.nav.y).toBeLessThanOrEqual(90);
   expect(audit.dock.h).toBeLessThanOrEqual(68);
   expect(audit.dock.y).toBeGreaterThan(viewport.height-90);
-  expect(audit.buttons).toEqual(['pause','speed1','focus','command-toggle']);
-  expect(audit.command.visible).toBe(true);
+  // W428/W429 intentionally keep only Pause in the mobile playback dock.
+  // Prove that the separate accessible disclosure restores the original controls.
+  const compact=viewport.width<=520;
+  const disclosure=page.locator('#mobile-transport-disclosure');
+  if(compact){
+   expect(audit.buttons).toEqual(['pause']);
+   expect(audit.command.visible).toBe(false);
+   await expect(disclosure).toBeVisible();
+   await expect(disclosure).toHaveAttribute('aria-expanded','false');
+   await expect(disclosure).toHaveAttribute('aria-controls','transport-actions');
+   await expect(disclosure).toHaveAccessibleName(/Expand all original world playback/);
+   expect((await disclosure.boundingBox()).height).toBeGreaterThanOrEqual(44);
+   expect((await page.locator('#pause').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  }else{
+   expect(audit.buttons).toEqual(['pause','speed1','focus','command-toggle']);
+   expect(audit.command.visible).toBe(true);
+  }
   expect(audit.ribbon.visible).toBe(false);
   expect(audit.tag.visible).toBe(false);
   expect(audit.overflow).toBeLessThanOrEqual(viewport.width);
   expect(await page.evaluate(()=>JSON.stringify(window.__tinyKingdom.exportSnapshot()))).toBe(actor.before);
   fs.mkdirSync('artifacts/tiny-kingdom-w54',{recursive:true});
   await page.screenshot({path:'artifacts/tiny-kingdom-w54/'+viewport.width+'-real-working-citizen.png'});
+  if(compact){
+   await disclosure.click();
+   await expect(disclosure).toHaveAttribute('aria-expanded','true');
+   await expect(disclosure).toHaveAccessibleName(/Collapse world controls/);
+   for(const id of ['pause','speed1','focus','command-toggle','save','restore','restart','speed4','speed16']){
+    const control=page.locator('#'+id);
+    await expect(control).toBeVisible();
+    const bounds=await control.boundingBox();
+    expect(bounds.width).toBeGreaterThanOrEqual(44);
+    expect(bounds.height).toBeGreaterThanOrEqual(44);
+   }
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+   expect(await page.evaluate(()=>JSON.stringify(window.__tinyKingdom.exportSnapshot()))).toBe(actor.before);
+  }
   await page.locator('#command-toggle').click();
+  await expect(page.locator('body')).toHaveAttribute('data-command','command');
   await expect(page.locator('#save')).toBeVisible();
   await page.locator('#command-toggle').click();
   await expect(page.locator('body')).toHaveAttribute('data-command','world');
+  if(compact){
+   await disclosure.click();
+   await expect(disclosure).toHaveAttribute('aria-expanded','false');
+   await expect(page.locator('#pause')).toBeVisible();
+   await expect(page.locator('#command-toggle')).toBeHidden();
+  }
   expect(await page.evaluate(()=>JSON.stringify(window.__tinyKingdom.exportSnapshot()))).toBe(actor.before);
   expect(errors).toEqual([]);
  });

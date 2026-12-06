@@ -22,7 +22,10 @@ function construct(){
 test('W484 original market and granary are BOTH built in the retained civic scene',()=>{
  assert.match(source,/renderEconomicCourtyardPaving\('market'\)/);
  assert.match(source,/granaryArchitecture\(\);renderEconomicCourtyardPaving\('granary'\)/);
- assert.match(source,/window\.__tinyKingdom=\{getEconomicCourtyardAudit,/);
+ const exportStart=source.indexOf('window.__tinyKingdom={');
+ assert.ok(exportStart>=0,'public inspection API exists');
+ // Inspection functions may be inserted ahead of this existing member.
+ assert.match(source.slice(exportStart),/[,\{]\s*getEconomicCourtyardAudit\s*[,}]/);
  const s=construct(),m=s.renderEconomicCourtyardPaving('market'),
   g=s.renderEconomicCourtyardPaving('granary'),a=s.getEconomicCourtyardAudit();
  assert.ok(m.tiles>100&&g.tiles>25);
