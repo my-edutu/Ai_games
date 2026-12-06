@@ -1,0 +1,47 @@
+{
+  "status": "builder-only direct execution",
+  "assertions": 8069,
+  "scope": "free translational spheres only; no track, spin, gravity, friction or authority adoption",
+  "cascade": [
+    {
+      "time": 0.00020000000000000015,
+      "ids": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "time": 0.0005278688524590168,
+      "ids": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "time": 0.0010021038790269854,
+      "ids": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ],
+  "cascadeVelocities": [
+    1.4860950000000002,
+    1.6534050000000002,
+    1.8604999999999998
+  ],
+  "simultaneousRing": {
+    "iterations": 38,
+    "minimumSeparation": 1.1102230246251565e-16
+  },
+  "nearMissCases": 615,
+  "truePairCases": 615,
+  "maxPairPenetrationMetres": 1.1102230246251565e-16,
+  "maxPairVelocityErrorMps": 7.105427357601002e-15
+}

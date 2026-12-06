@@ -87,7 +87,14 @@
     return sections;
   }
 
-  const api = Object.freeze({ deckLayout, solidLineSegments });
+  function surfaceLayout(arena, surface) {
+    const local = { width:surface.width,height:surface.height,ramps:[],
+      hazards:(arena.hazards||[]).map(h=>({...h,x:h.x-surface.x,y:h.y-surface.y})) };
+    return deckLayout(local).tiles.map(tile=>({...surface,...tile,id:surface.id,
+      x:tile.x+surface.x,y:tile.y+surface.y,
+      baseElevation:surface.baseElevation+Math.round(tile.x*(surface.slopeXPermille||0)/1000)+Math.round(tile.y*(surface.slopeYPermille||0)/1000)}));
+  }
+  const api = Object.freeze({ deckLayout, solidLineSegments, surfaceLayout });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.MarbleArenaGeometry = api;
 })(typeof window !== 'undefined' ? window : undefined);

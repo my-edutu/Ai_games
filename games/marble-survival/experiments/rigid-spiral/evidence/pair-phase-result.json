@@ -1,0 +1,3301 @@
+{
+  "engine": "@dimforge/rapier3d-deterministic-compat@0.21.0",
+  "scriptSha256": "cdda31bc7d53b6d6307fbcfbfe86862dd3cea966afefd8d2df3cc84dfd704ef9",
+  "dt": 0.0020833333333333333,
+  "settings": {
+    "numSolverIterations": 8,
+    "numInternalPgsIterations": 2,
+    "maxCcdSubsteps": 8,
+    "normalizedAllowedLinearError": 0.0001
+  },
+  "cases": 205,
+  "failed": 85,
+  "maxPenetration": 0.1052407598495484,
+  "results": [
+    {
+      "speed": 1,
+      "phase": 0,
+      "gap": 0.001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04839999947547913,
+      "firstImpulseSeparation": {
+        "before": 0.5609999895095825,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 1,
+      "gap": 0.0071,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5629333853721619,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 2,
+      "gap": 0.0132,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5607001781463623,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 3,
+      "gap": 0.0193,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5626335740089417,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 4,
+      "gap": 0.025400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5604003667831421,
+        "after": 0.5600000023841858,
+        "step": 7
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 5,
+      "gap": 0.0315,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 8,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5623337626457214,
+        "after": 0.5600000023841858,
+        "step": 8
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 6,
+      "gap": 0.0376,
+      "minSeparation": 0.5601005554199219,
+      "penetration": 0,
+      "closestStep": 9,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5642671585083008,
+        "after": 0.5601005554199219,
+        "step": 9
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 7,
+      "gap": 0.0437,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 11,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5620339512825012,
+        "after": 0.5600000023841858,
+        "step": 11
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 8,
+      "gap": 0.049800000000000004,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 12,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5639673471450806,
+        "after": 0.5600000023841858,
+        "step": 12
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 9,
+      "gap": 0.055900000000000005,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 14,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.561734139919281,
+        "after": 0.5600000023841858,
+        "step": 14
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 10,
+      "gap": 0.062000000000000006,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 15,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5636675357818604,
+        "after": 0.5600000023841858,
+        "step": 15
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 11,
+      "gap": 0.06810000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 17,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5614343285560608,
+        "after": 0.5600000023841858,
+        "step": 17
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 12,
+      "gap": 0.0742,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 18,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5633677244186401,
+        "after": 0.5600000023841858,
+        "step": 18
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 13,
+      "gap": 0.08030000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 20,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5611345171928406,
+        "after": 0.5600000023841858,
+        "step": 20
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 14,
+      "gap": 0.0864,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 21,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5630679130554199,
+        "after": 0.5600000023841858,
+        "step": 21
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 15,
+      "gap": 0.09250000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 23,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5608347058296204,
+        "after": 0.5600000023841858,
+        "step": 23
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 16,
+      "gap": 0.09860000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 24,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5627681016921997,
+        "after": 0.5600000023841858,
+        "step": 24
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 17,
+      "gap": 0.1047,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 26,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5605348944664001,
+        "after": 0.5600000023841858,
+        "step": 26
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 18,
+      "gap": 0.11080000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 27,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5624682903289795,
+        "after": 0.5600000023841858,
+        "step": 27
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 19,
+      "gap": 0.1169,
+      "minSeparation": 0.5602351427078247,
+      "penetration": 0,
+      "closestStep": 28,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5644017457962036,
+        "after": 0.5602351427078247,
+        "step": 28
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 20,
+      "gap": 0.12300000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 30,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.562168538570404,
+        "after": 0.5600000023841858,
+        "step": 30
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 21,
+      "gap": 0.12910000000000002,
+      "minSeparation": 0.5596758127212524,
+      "penetration": 0.0003241872787476119,
+      "closestStep": 32,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5599353313446045,
+        "after": 0.5596758127212524,
+        "step": 32
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 22,
+      "gap": 0.13520000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 33,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5618687272071838,
+        "after": 0.5600000023841858,
+        "step": 33
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 23,
+      "gap": 0.1413,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 34,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5638021230697632,
+        "after": 0.5600000023841858,
+        "step": 34
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 24,
+      "gap": 0.1474,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 36,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5615689158439636,
+        "after": 0.5600000023841858,
+        "step": 36
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 25,
+      "gap": 0.1535,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 37,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.563502311706543,
+        "after": 0.5600000023841858,
+        "step": 37
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 26,
+      "gap": 0.15960000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 39,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5612691044807434,
+        "after": 0.5600000023841858,
+        "step": 39
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 27,
+      "gap": 0.16570000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 40,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5632025003433228,
+        "after": 0.5600000023841858,
+        "step": 40
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 28,
+      "gap": 0.1718,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 42,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5609692931175232,
+        "after": 0.5600000023841858,
+        "step": 42
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 29,
+      "gap": 0.1779,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 43,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5629026889801025,
+        "after": 0.5600000023841858,
+        "step": 43
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 30,
+      "gap": 0.18400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 45,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.560669481754303,
+        "after": 0.5600000023841858,
+        "step": 45
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 31,
+      "gap": 0.19010000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 46,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5626028776168823,
+        "after": 0.5600000023841858,
+        "step": 46
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 32,
+      "gap": 0.1962,
+      "minSeparation": 0.5603696703910828,
+      "penetration": 0,
+      "closestStep": 47,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5645362734794617,
+        "after": 0.5603696703910828,
+        "step": 47
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 33,
+      "gap": 0.2023,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 49,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5623030662536621,
+        "after": 0.5600000023841858,
+        "step": 49
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 34,
+      "gap": 0.2084,
+      "minSeparation": 0.5600698590278625,
+      "penetration": 0,
+      "closestStep": 50,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5642364621162415,
+        "after": 0.5600698590278625,
+        "step": 50
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 35,
+      "gap": 0.21450000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 52,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5620032548904419,
+        "after": 0.5600000023841858,
+        "step": 52
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 36,
+      "gap": 0.22060000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 53,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5639366507530212,
+        "after": 0.5600000023841858,
+        "step": 53
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 37,
+      "gap": 0.2267,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 55,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5617034435272217,
+        "after": 0.5600000023841858,
+        "step": 55
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 38,
+      "gap": 0.2328,
+      "minSeparation": 0.5592150688171387,
+      "penetration": 0.0007849311828613814,
+      "closestStep": 57,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5594702363014221,
+        "after": 0.5592150688171387,
+        "step": 57
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 39,
+      "gap": 0.23890000000000003,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 58,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5614036321640015,
+        "after": 0.5600000023841858,
+        "step": 58
+      },
+      "pass": true
+    },
+    {
+      "speed": 1,
+      "phase": 40,
+      "gap": 0.24500000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 59,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5633370280265808,
+        "after": 0.5600000023841858,
+        "step": 59
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 0,
+      "gap": 0.001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.5609999895095825,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 1,
+      "gap": 0.0071,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.5670999884605408,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 2,
+      "gap": 0.0132,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.573199987411499,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 3,
+      "gap": 0.0193,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.048400012588501795,
+      "firstImpulseSeparation": {
+        "before": 0.5792999863624573,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 4,
+      "gap": 0.025400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5645664930343628,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 5,
+      "gap": 0.0315,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.570666491985321,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 6,
+      "gap": 0.0376,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5767664909362793,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 7,
+      "gap": 0.0437,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5620329976081848,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 8,
+      "gap": 0.049800000000000004,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5681329965591431,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 9,
+      "gap": 0.055900000000000005,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5742329955101013,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 10,
+      "gap": 0.062000000000000006,
+      "minSeparation": 0.5582030415534973,
+      "penetration": 0.0017969584465027388,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5594995021820068,
+        "after": 0.5582030415534973,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 11,
+      "gap": 0.06810000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5655995011329651,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 12,
+      "gap": 0.0742,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5716995000839233,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 13,
+      "gap": 0.08030000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5777994990348816,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 14,
+      "gap": 0.0864,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5630660057067871,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 15,
+      "gap": 0.09250000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5691660046577454,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 16,
+      "gap": 0.09860000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5752660036087036,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 17,
+      "gap": 0.1047,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5605325102806091,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 18,
+      "gap": 0.11080000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5666325092315674,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 19,
+      "gap": 0.1169,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5727325677871704,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 20,
+      "gap": 0.12300000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5788325667381287,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 21,
+      "gap": 0.12910000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5640990734100342,
+        "after": 0.5600000023841858,
+        "step": 7
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 22,
+      "gap": 0.13520000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5701990723609924,
+        "after": 0.5600000023841858,
+        "step": 7
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 23,
+      "gap": 0.1413,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5762990713119507,
+        "after": 0.5600000023841858,
+        "step": 7
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 24,
+      "gap": 0.1474,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 8,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5615655779838562,
+        "after": 0.5600000023841858,
+        "step": 8
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 25,
+      "gap": 0.1535,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 8,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5676655769348145,
+        "after": 0.5600000023841858,
+        "step": 8
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 26,
+      "gap": 0.15960000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 8,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5737655758857727,
+        "after": 0.5600000023841858,
+        "step": 8
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 27,
+      "gap": 0.16570000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 8,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.579865574836731,
+        "after": 0.5600000023841858,
+        "step": 8
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 28,
+      "gap": 0.1718,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 9,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5651320815086365,
+        "after": 0.5600000023841858,
+        "step": 9
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 29,
+      "gap": 0.1779,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 9,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5712320804595947,
+        "after": 0.5600000023841858,
+        "step": 9
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 30,
+      "gap": 0.18400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 9,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.577332079410553,
+        "after": 0.5600000023841858,
+        "step": 9
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 31,
+      "gap": 0.19010000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 10,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5625985860824585,
+        "after": 0.5600000023841858,
+        "step": 10
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 32,
+      "gap": 0.1962,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 10,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5686985850334167,
+        "after": 0.5600000023841858,
+        "step": 10
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 33,
+      "gap": 0.2023,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 10,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.574798583984375,
+        "after": 0.5600000023841858,
+        "step": 10
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 34,
+      "gap": 0.2084,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 11,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5600650906562805,
+        "after": 0.5600000023841858,
+        "step": 11
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 35,
+      "gap": 0.21450000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 11,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5661650896072388,
+        "after": 0.5600000023841858,
+        "step": 11
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 36,
+      "gap": 0.22060000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 11,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.572265088558197,
+        "after": 0.5600000023841858,
+        "step": 11
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 37,
+      "gap": 0.2267,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 11,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5783650875091553,
+        "after": 0.5600000023841858,
+        "step": 11
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 38,
+      "gap": 0.2328,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 12,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5636315941810608,
+        "after": 0.5600000023841858,
+        "step": 12
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 39,
+      "gap": 0.23890000000000003,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 12,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.569731593132019,
+        "after": 0.5600000023841858,
+        "step": 12
+      },
+      "pass": true
+    },
+    {
+      "speed": 5,
+      "phase": 40,
+      "gap": 0.24500000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 12,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5758315920829773,
+        "after": 0.5600000023841858,
+        "step": 12
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 0,
+      "gap": 0.001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.5609999895095825,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 1,
+      "gap": 0.0071,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.5670999884605408,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 2,
+      "gap": 0.0132,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.573199987411499,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 3,
+      "gap": 0.0193,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04840000209808352,
+      "firstImpulseSeparation": {
+        "before": 0.5792999863624573,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 4,
+      "gap": 0.025400000000000002,
+      "minSeparation": 0.5412881374359131,
+      "penetration": 0.018711862564086967,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5437334775924683,
+        "after": 0.5412881374359131,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 5,
+      "gap": 0.0315,
+      "minSeparation": 0.5473290681838989,
+      "penetration": 0.012670931816101128,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5498334765434265,
+        "after": 0.5473290681838989,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 6,
+      "gap": 0.0376,
+      "minSeparation": 0.5533700585365295,
+      "penetration": 0.006629941463470512,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5559334754943848,
+        "after": 0.5533700585365295,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 7,
+      "gap": 0.0437,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.562033474445343,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 8,
+      "gap": 0.049800000000000004,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5681334733963013,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 9,
+      "gap": 0.055900000000000005,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5742334723472595,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 10,
+      "gap": 0.062000000000000006,
+      "minSeparation": 0.5362706184387207,
+      "penetration": 0.02372938156127935,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5386669635772705,
+        "after": 0.5362706184387207,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 11,
+      "gap": 0.06810000000000001,
+      "minSeparation": 0.5423116087913513,
+      "penetration": 0.017688391208648735,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5447669625282288,
+        "after": 0.5423116087913513,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 12,
+      "gap": 0.0742,
+      "minSeparation": 0.5483525991439819,
+      "penetration": 0.01164740085601812,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.550866961479187,
+        "after": 0.5483525991439819,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 13,
+      "gap": 0.08030000000000001,
+      "minSeparation": 0.5543935894966125,
+      "penetration": 0.0056064105033875045,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5569669604301453,
+        "after": 0.5543935894966125,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 14,
+      "gap": 0.0864,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5630669593811035,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 15,
+      "gap": 0.09250000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5691669583320618,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 16,
+      "gap": 0.09860000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.57526695728302,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 17,
+      "gap": 0.1047,
+      "minSeparation": 0.5372940897941589,
+      "penetration": 0.022705910205841118,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.539700448513031,
+        "after": 0.5372940897941589,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 18,
+      "gap": 0.11080000000000001,
+      "minSeparation": 0.5433350801467896,
+      "penetration": 0.016664919853210503,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5458004474639893,
+        "after": 0.5433350801467896,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 19,
+      "gap": 0.1169,
+      "minSeparation": 0.5493761301040649,
+      "penetration": 0.010623869895935112,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5519005060195923,
+        "after": 0.5493761301040649,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 20,
+      "gap": 0.12300000000000001,
+      "minSeparation": 0.5554171204566956,
+      "penetration": 0.004582879543304497,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5580005049705505,
+        "after": 0.5554171204566956,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 21,
+      "gap": 0.12910000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5641005039215088,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 22,
+      "gap": 0.13520000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.570200502872467,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 23,
+      "gap": 0.1413,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5763005018234253,
+        "after": 0.5600000023841858,
+        "step": 4
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 24,
+      "gap": 0.1474,
+      "minSeparation": 0.5383176207542419,
+      "penetration": 0.02168237924575811,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5407339930534363,
+        "after": 0.5383176207542419,
+        "step": 5
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 25,
+      "gap": 0.1535,
+      "minSeparation": 0.5443586111068726,
+      "penetration": 0.015641388893127495,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5468339920043945,
+        "after": 0.5443586111068726,
+        "step": 5
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 26,
+      "gap": 0.15960000000000002,
+      "minSeparation": 0.5503996014595032,
+      "penetration": 0.00960039854049688,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5529339909553528,
+        "after": 0.5503996014595032,
+        "step": 5
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 27,
+      "gap": 0.16570000000000001,
+      "minSeparation": 0.5564406514167786,
+      "penetration": 0.003559348583221489,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.559033989906311,
+        "after": 0.5564406514167786,
+        "step": 5
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 28,
+      "gap": 0.1718,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5651339888572693,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 29,
+      "gap": 0.1779,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5712339878082275,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 30,
+      "gap": 0.18400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 5,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5773339867591858,
+        "after": 0.5600000023841858,
+        "step": 5
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 31,
+      "gap": 0.19010000000000002,
+      "minSeparation": 0.5393410921096802,
+      "penetration": 0.020658907890319878,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5417674779891968,
+        "after": 0.5393410921096802,
+        "step": 6
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 32,
+      "gap": 0.1962,
+      "minSeparation": 0.5453821420669556,
+      "penetration": 0.014617857933044487,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.547867476940155,
+        "after": 0.5453821420669556,
+        "step": 6
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 33,
+      "gap": 0.2023,
+      "minSeparation": 0.5514230728149414,
+      "penetration": 0.008576927185058647,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5539674758911133,
+        "after": 0.5514230728149414,
+        "step": 6
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 34,
+      "gap": 0.2084,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5600674748420715,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 35,
+      "gap": 0.21450000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5661674737930298,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 36,
+      "gap": 0.22060000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.572267472743988,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 37,
+      "gap": 0.2267,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 6,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5783674716949463,
+        "after": 0.5600000023841858,
+        "step": 6
+      },
+      "pass": true
+    },
+    {
+      "speed": 10,
+      "phase": 38,
+      "gap": 0.2328,
+      "minSeparation": 0.5403646230697632,
+      "penetration": 0.01963537693023687,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5428009629249573,
+        "after": 0.5403646230697632,
+        "step": 7
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 39,
+      "gap": 0.23890000000000003,
+      "minSeparation": 0.5464056134223938,
+      "penetration": 0.013594386577606254,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5489009618759155,
+        "after": 0.5464056134223938,
+        "step": 7
+      },
+      "pass": false
+    },
+    {
+      "speed": 10,
+      "phase": 40,
+      "gap": 0.24500000000000002,
+      "minSeparation": 0.5524465441703796,
+      "penetration": 0.007553455829620415,
+      "closestStep": 7,
+      "crossed": false,
+      "maxEnergyRatio": 1,
+      "firstImpulseSeparation": {
+        "before": 0.5550009608268738,
+        "after": 0.5524465441703796,
+        "step": 7
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 0,
+      "gap": 0.001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.048399997047141784,
+      "firstImpulseSeparation": {
+        "before": 0.5609999895095825,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 1,
+      "gap": 0.0071,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.048399997047141784,
+      "firstImpulseSeparation": {
+        "before": 0.5670999884605408,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 2,
+      "gap": 0.0132,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.048399997047141784,
+      "firstImpulseSeparation": {
+        "before": 0.573199987411499,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 3,
+      "gap": 0.0193,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.048399997047141784,
+      "firstImpulseSeparation": {
+        "before": 0.5792999863624573,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 4,
+      "gap": 0.025400000000000002,
+      "minSeparation": 0.4904029071331024,
+      "penetration": 0.06959709286689764,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.4953998625278473,
+        "after": 0.4904029071331024,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 5,
+      "gap": 0.0315,
+      "minSeparation": 0.49644386768341064,
+      "penetration": 0.06355613231658941,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5014998316764832,
+        "after": 0.49644386768341064,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 6,
+      "gap": 0.0376,
+      "minSeparation": 0.5024848580360413,
+      "penetration": 0.057515141963958794,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5075998306274414,
+        "after": 0.5024848580360413,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 7,
+      "gap": 0.0437,
+      "minSeparation": 0.5085258483886719,
+      "penetration": 0.05147415161132818,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5136998295783997,
+        "after": 0.5085258483886719,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 8,
+      "gap": 0.049800000000000004,
+      "minSeparation": 0.5145668387413025,
+      "penetration": 0.04543316125869756,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5197998285293579,
+        "after": 0.5145668387413025,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 9,
+      "gap": 0.055900000000000005,
+      "minSeparation": 0.5206078290939331,
+      "penetration": 0.03939217090606695,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5258998274803162,
+        "after": 0.5206078290939331,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 10,
+      "gap": 0.062000000000000006,
+      "minSeparation": 0.526648759841919,
+      "penetration": 0.03335124015808111,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5319998264312744,
+        "after": 0.526648759841919,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 11,
+      "gap": 0.06810000000000001,
+      "minSeparation": 0.5326897501945496,
+      "penetration": 0.027310249805450493,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5380998253822327,
+        "after": 0.5326897501945496,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 12,
+      "gap": 0.0742,
+      "minSeparation": 0.538730800151825,
+      "penetration": 0.021269199848175102,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5441998243331909,
+        "after": 0.538730800151825,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 13,
+      "gap": 0.08030000000000001,
+      "minSeparation": 0.5447717905044556,
+      "penetration": 0.015228209495544487,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5502998232841492,
+        "after": 0.5447717905044556,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 14,
+      "gap": 0.0864,
+      "minSeparation": 0.5508127808570862,
+      "penetration": 0.009187219142913872,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5563998222351074,
+        "after": 0.5508127808570862,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 15,
+      "gap": 0.09250000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5624998211860657,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 16,
+      "gap": 0.09860000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5685998201370239,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 17,
+      "gap": 0.1047,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5746998190879822,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 18,
+      "gap": 0.11080000000000001,
+      "minSeparation": 0.48584723472595215,
+      "penetration": 0.0741527652740479,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.4907996952533722,
+        "after": 0.48584723472595215,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 19,
+      "gap": 0.1169,
+      "minSeparation": 0.4918883144855499,
+      "penetration": 0.06811168551445013,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.4968997538089752,
+        "after": 0.4918883144855499,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 20,
+      "gap": 0.12300000000000001,
+      "minSeparation": 0.49792927503585815,
+      "penetration": 0.0620707249641419,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5029997229576111,
+        "after": 0.49792927503585815,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 21,
+      "gap": 0.12910000000000002,
+      "minSeparation": 0.5039702653884888,
+      "penetration": 0.056029734611511284,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5090997219085693,
+        "after": 0.5039702653884888,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 22,
+      "gap": 0.13520000000000001,
+      "minSeparation": 0.5100111961364746,
+      "penetration": 0.049988803863525444,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5151997208595276,
+        "after": 0.5100111961364746,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 23,
+      "gap": 0.1413,
+      "minSeparation": 0.51605224609375,
+      "penetration": 0.04394775390625005,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5212997198104858,
+        "after": 0.51605224609375,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 24,
+      "gap": 0.1474,
+      "minSeparation": 0.5220931768417358,
+      "penetration": 0.03790682315826421,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5273997187614441,
+        "after": 0.5220931768417358,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 25,
+      "gap": 0.1535,
+      "minSeparation": 0.5281342267990112,
+      "penetration": 0.03186577320098882,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5334997177124023,
+        "after": 0.5281342267990112,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 26,
+      "gap": 0.15960000000000002,
+      "minSeparation": 0.5341751575469971,
+      "penetration": 0.025824842453002983,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5395997166633606,
+        "after": 0.5341751575469971,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 27,
+      "gap": 0.16570000000000001,
+      "minSeparation": 0.5402162671089172,
+      "penetration": 0.019783732891082817,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5456997156143188,
+        "after": 0.5402162671089172,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 28,
+      "gap": 0.1718,
+      "minSeparation": 0.5462571382522583,
+      "penetration": 0.013742861747741753,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5517997145652771,
+        "after": 0.5462571382522583,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 29,
+      "gap": 0.1779,
+      "minSeparation": 0.5522980690002441,
+      "penetration": 0.007701930999755913,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5578997135162354,
+        "after": 0.5522980690002441,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 30,
+      "gap": 0.18400000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5639997124671936,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 31,
+      "gap": 0.19010000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5700997114181519,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 32,
+      "gap": 0.1962,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5761997103691101,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    },
+    {
+      "speed": 21.6,
+      "phase": 33,
+      "gap": 0.2023,
+      "minSeparation": 0.48733264207839966,
+      "penetration": 0.0726673579216004,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.4922995865345001,
+        "after": 0.48733264207839966,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 34,
+      "gap": 0.2084,
+      "minSeparation": 0.4933736026287079,
+      "penetration": 0.06662639737129217,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.4983995854854584,
+        "after": 0.4933736026287079,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 35,
+      "gap": 0.21450000000000002,
+      "minSeparation": 0.4994146227836609,
+      "penetration": 0.060585377216339165,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5044995546340942,
+        "after": 0.4994146227836609,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 36,
+      "gap": 0.22060000000000002,
+      "minSeparation": 0.5054555535316467,
+      "penetration": 0.054544446468353325,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5105995535850525,
+        "after": 0.5054555535316467,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 37,
+      "gap": 0.2267,
+      "minSeparation": 0.5114965438842773,
+      "penetration": 0.04850345611572271,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5166995525360107,
+        "after": 0.5114965438842773,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 38,
+      "gap": 0.2328,
+      "minSeparation": 0.5175374746322632,
+      "penetration": 0.04246252536773687,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.522799551486969,
+        "after": 0.5175374746322632,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 39,
+      "gap": 0.23890000000000003,
+      "minSeparation": 0.5235785245895386,
+      "penetration": 0.03642147541046148,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5288995504379272,
+        "after": 0.5235785245895386,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 21.6,
+      "phase": 40,
+      "gap": 0.24500000000000002,
+      "minSeparation": 0.5296195149421692,
+      "penetration": 0.030380485057830864,
+      "closestStep": 4,
+      "crossed": false,
+      "maxEnergyRatio": 1.0000000353212712,
+      "firstImpulseSeparation": {
+        "before": 0.5349995493888855,
+        "after": 0.5296195149421692,
+        "step": 4
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 0,
+      "gap": 0.001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04839999947547913,
+      "firstImpulseSeparation": {
+        "before": 0.5609999895095825,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 1,
+      "gap": 0.0071,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04839999947547913,
+      "firstImpulseSeparation": {
+        "before": 0.5670999884605408,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 2,
+      "gap": 0.0132,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04839999947547913,
+      "firstImpulseSeparation": {
+        "before": 0.573199987411499,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 3,
+      "gap": 0.0193,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 1,
+      "crossed": false,
+      "maxEnergyRatio": 0.04839999947547913,
+      "firstImpulseSeparation": {
+        "before": 0.5792999863624573,
+        "after": 0.5600000023841858,
+        "step": 1
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 4,
+      "gap": 0.025400000000000002,
+      "minSeparation": 0.4588193893432617,
+      "penetration": 0.10118061065673833,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.4654000997543335,
+        "after": 0.4588193893432617,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 5,
+      "gap": 0.0315,
+      "minSeparation": 0.4648604094982147,
+      "penetration": 0.09513959050178533,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.47150009870529175,
+        "after": 0.4648604094982147,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 6,
+      "gap": 0.0376,
+      "minSeparation": 0.47090137004852295,
+      "penetration": 0.0890986299514771,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.47760009765625,
+        "after": 0.47090137004852295,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 7,
+      "gap": 0.0437,
+      "minSeparation": 0.47694236040115356,
+      "penetration": 0.08305763959884649,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.48370009660720825,
+        "after": 0.47694236040115356,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 8,
+      "gap": 0.049800000000000004,
+      "minSeparation": 0.4829833507537842,
+      "penetration": 0.07701664924621587,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.4898000955581665,
+        "after": 0.4829833507537842,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 9,
+      "gap": 0.055900000000000005,
+      "minSeparation": 0.4890243411064148,
+      "penetration": 0.07097565889358526,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.49590009450912476,
+        "after": 0.4890243411064148,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 10,
+      "gap": 0.062000000000000006,
+      "minSeparation": 0.4950653314590454,
+      "penetration": 0.06493466854095464,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.502000093460083,
+        "after": 0.4950653314590454,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 11,
+      "gap": 0.06810000000000001,
+      "minSeparation": 0.501106321811676,
+      "penetration": 0.05889367818832403,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5081000924110413,
+        "after": 0.501106321811676,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 12,
+      "gap": 0.0742,
+      "minSeparation": 0.5071472525596619,
+      "penetration": 0.05285274744033819,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5142000913619995,
+        "after": 0.5071472525596619,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 13,
+      "gap": 0.08030000000000001,
+      "minSeparation": 0.5131883025169373,
+      "penetration": 0.0468116974830628,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5203000903129578,
+        "after": 0.5131883025169373,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 14,
+      "gap": 0.0864,
+      "minSeparation": 0.5192294120788574,
+      "penetration": 0.04077058792114263,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.526400089263916,
+        "after": 0.5192294120788574,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 15,
+      "gap": 0.09250000000000001,
+      "minSeparation": 0.5252702236175537,
+      "penetration": 0.03472977638244634,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5325000882148743,
+        "after": 0.5252702236175537,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 16,
+      "gap": 0.09860000000000001,
+      "minSeparation": 0.5313112735748291,
+      "penetration": 0.02868872642517095,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5386000871658325,
+        "after": 0.5313112735748291,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 17,
+      "gap": 0.1047,
+      "minSeparation": 0.5373522639274597,
+      "penetration": 0.022647736072540336,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5447000861167908,
+        "after": 0.5373522639274597,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 18,
+      "gap": 0.11080000000000001,
+      "minSeparation": 0.5433932542800903,
+      "penetration": 0.01660674571990972,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.550800085067749,
+        "after": 0.5433932542800903,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 19,
+      "gap": 0.1169,
+      "minSeparation": 0.5494343042373657,
+      "penetration": 0.01056569576263433,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.556900143623352,
+        "after": 0.5494343042373657,
+        "step": 2
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 20,
+      "gap": 0.12300000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5630001425743103,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 21,
+      "gap": 0.12910000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5691001415252686,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 22,
+      "gap": 0.13520000000000001,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 2,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5752001404762268,
+        "after": 0.5600000023841858,
+        "step": 2
+      },
+      "pass": true
+    },
+    {
+      "speed": 28.8,
+      "phase": 23,
+      "gap": 0.1413,
+      "minSeparation": 0.45475924015045166,
+      "penetration": 0.1052407598495484,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.461300253868103,
+        "after": 0.45475924015045166,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 24,
+      "gap": 0.1474,
+      "minSeparation": 0.4608002305030823,
+      "penetration": 0.09919976949691778,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.4674002528190613,
+        "after": 0.4608002305030823,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 25,
+      "gap": 0.1535,
+      "minSeparation": 0.4668412208557129,
+      "penetration": 0.09315877914428716,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.47350025177001953,
+        "after": 0.4668412208557129,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 26,
+      "gap": 0.15960000000000002,
+      "minSeparation": 0.4728822112083435,
+      "penetration": 0.08711778879165655,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.4796002507209778,
+        "after": 0.4728822112083435,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 27,
+      "gap": 0.16570000000000001,
+      "minSeparation": 0.4789232015609741,
+      "penetration": 0.08107679843902593,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.48570024967193604,
+        "after": 0.4789232015609741,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 28,
+      "gap": 0.1718,
+      "minSeparation": 0.48496416211128235,
+      "penetration": 0.0750358378887177,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.4918002486228943,
+        "after": 0.48496416211128235,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 29,
+      "gap": 0.1779,
+      "minSeparation": 0.49100515246391296,
+      "penetration": 0.06899484753608709,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.49790024757385254,
+        "after": 0.49100515246391296,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 30,
+      "gap": 0.18400000000000002,
+      "minSeparation": 0.4970461428165436,
+      "penetration": 0.06295385718345647,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5040002465248108,
+        "after": 0.4970461428165436,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 31,
+      "gap": 0.19010000000000002,
+      "minSeparation": 0.5030871033668518,
+      "penetration": 0.05691289663314825,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.510100245475769,
+        "after": 0.5030871033668518,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 32,
+      "gap": 0.1962,
+      "minSeparation": 0.5091281533241272,
+      "penetration": 0.050871846675872856,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5162002444267273,
+        "after": 0.5091281533241272,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 33,
+      "gap": 0.2023,
+      "minSeparation": 0.5151691436767578,
+      "penetration": 0.04483085632324224,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5223002433776855,
+        "after": 0.5151691436767578,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 34,
+      "gap": 0.2084,
+      "minSeparation": 0.5212100148200989,
+      "penetration": 0.038789985179901176,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5284002423286438,
+        "after": 0.5212100148200989,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 35,
+      "gap": 0.21450000000000002,
+      "minSeparation": 0.5272510647773743,
+      "penetration": 0.032748935222625786,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.534500241279602,
+        "after": 0.5272510647773743,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 36,
+      "gap": 0.22060000000000002,
+      "minSeparation": 0.5332919955253601,
+      "penetration": 0.026708004474639946,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5406002402305603,
+        "after": 0.5332919955253601,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 37,
+      "gap": 0.2267,
+      "minSeparation": 0.5393331050872803,
+      "penetration": 0.02066689491271978,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5467002391815186,
+        "after": 0.5393331050872803,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 38,
+      "gap": 0.2328,
+      "minSeparation": 0.5453740358352661,
+      "penetration": 0.01462596416473394,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5528002381324768,
+        "after": 0.5453740358352661,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 39,
+      "gap": 0.23890000000000003,
+      "minSeparation": 0.5514150261878967,
+      "penetration": 0.008584973812103325,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5589002370834351,
+        "after": 0.5514150261878967,
+        "step": 3
+      },
+      "pass": false
+    },
+    {
+      "speed": 28.8,
+      "phase": 40,
+      "gap": 0.24500000000000002,
+      "minSeparation": 0.5600000023841858,
+      "penetration": 0,
+      "closestStep": 3,
+      "crossed": false,
+      "maxEnergyRatio": 0.9999999470180941,
+      "firstImpulseSeparation": {
+        "before": 0.5650002360343933,
+        "after": 0.5600000023841858,
+        "step": 3
+      },
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Isolated synthetic engine probe only",
+    "Every internal step sampled, not continuous substep trajectories",
+    "No production engine replacement approval"
+  ]
+}

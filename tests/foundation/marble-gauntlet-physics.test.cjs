@@ -14,6 +14,8 @@ function isolatedState(seed) {
     roundQuotas: [1, 1, 1, 1, 1],
     roundIntroTicks: 0,
     frictionPermille: 1000,
+    gravityPerTick: 18,
+    worldHeight: 16_000,
   }, seed);
   const state = structuredClone(runtime.state);
   state.arena.obstacles = [];
@@ -22,6 +24,10 @@ function isolatedState(seed) {
   state.arena.windZones = [];
   state.arena.sweepers = [];
   state.arena.ramps = [];
+  // Isolate legacy volumetric contacts from the generated sloped/open course.
+  delete state.arena.course;
+  state.arena.surfaces = [];
+  state.arena.rotors = [];
   for (const marble of state.marbles) {
     marble.velocity = { x: 0, y: 0 };
     marble.verticalVelocity = 0;
@@ -133,7 +139,8 @@ test('procedural later rounds include marked, bounded real vertical jump bumpers
     rosterSize: 8,
     roundQuotas: [4, 2, 1, 1, 1],
   });
-  const arena = generateMarbleArena(config, 2, NamedRng.fromSeed('gauntlet-spring-generation'));
+  // v5 alternates races and survival stages; the later jump race is stage 4.
+  const arena = generateMarbleArena(config, 3, NamedRng.fromSeed('gauntlet-spring-generation'));
   const springs = arena.bumpers.filter(bumper => Number.isInteger(bumper.launchSpeed) && bumper.launchSpeed > 0);
   assert.ok(springs.length > 0, 'later rounds must create at least one jump bumper');
   assert.ok(springs.every(bumper => bumper.launchSpeed <= config.maxVerticalSpeed));

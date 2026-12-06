@@ -1,0 +1,693 @@
+{
+  "recordedAt": "2026-12-04T20:39:49.645674+00:00",
+  "reviewer": "marble_native_contract_critic_v6",
+  "sourceRoot": "/tmp/marble-candidate05-source",
+  "sourceCommitFromCI": "5cfb03387799d554572bdcc0f65c6aa1e944ca0a",
+  "runId": 47415773072,
+  "jobId": 145330958825,
+  "result": {
+    "passed": 6,
+    "failed": 6,
+    "retries": 0
+  },
+  "nativeExecutionByReviewer": false,
+  "executionEvidence": "Actual native CI logs/traces/PNG/video container and recorded timing; no local browser launch",
+  "scope": "Review frozen candidate05 only, independent of current shared v6 renderer/physics edits",
+  "verdict": "REJECT native correctness/performance acceptance; no commercial visual-quality acceptance",
+  "sourceHashes": {
+    "tests/browser/marble-fullscreen-uv.spec.cjs": "89b62bd0b93f5ab9d28f02c2d0c2ea01449ce6f25a68e6e15cb1157941a5a800",
+    "tests/browser/marble-survival-stream.spec.cjs": "9680081917427bcabdd7d70093edf08272e6a70216f1fb6f3e92afba1d8e072b",
+    "tests/browser/marble-compositor-budget.spec.cjs": "c9690a547118ad2ce4f19dce79bb935a4ad659f165911995ad93790710731db4",
+    "tests/browser/marble-racer-studio.spec.cjs": "67ee4b653898565d6f5c5aa05e75b6a2fd31ab9b00ce70859ba6ff088f55becd",
+    "tests/browser/helpers/marble-native.cjs": "9bf46965a464c3d802d402e7a334f244660aaf6bc1071d1d086ffdeabdc33648",
+    "games/marble-survival/playwright.config.cjs": "916ad3083c54ed9171ac1f166a4c7beb9164c97208decee614078a20908d530e",
+    "games/marble-survival/public/complete-runtime/renderer3d.js": "a127999d5e985c24ee9492c8fda154a60d0bce6c773b946be167016b69616e2d",
+    "games/marble-survival/public/complete-runtime/racer-studio.js": "d5f75892b176bc90c775e1d0e2d1aa20e8b21e5eb819018003ee6a13e411ebf0",
+    "games/marble-survival/public/complete-runtime/racer-portrait3d.js": "e2203cd4b33a5c36cc0a1b66cc8a72d1151d85b4ea5aa6822046e5b9ab74d10f",
+    "games/marble-survival/public/complete-runtime/coastal-art.js": "cad560596cf9d933a64b6710587e2d228315fb4e5d4cd7676205a9efa1bc7aa0",
+    "package-lock.json": "744b34c61a81e582a008541395f0eaa5e4ce7edcaadd6e0cd4f91397f5701da6",
+    ".github/workflows/marble-native-contracts.yml": "0579db45ab64451009c13aee0e2447bb2cc01390013c06e75d88a1d69e390cbb"
+  },
+  "frozenSixFilesMatchRevisedManifest": true,
+  "artifactHashes": {
+    "/tmp/marble-candidate05-native-contract-logs.txt": {
+      "sha256": "f5644afd9da4e175d7432189903b357637b8a75bc78cf795fc9bca28495c152c",
+      "bytes": 144147
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-compositor-budget-c-111b1-ng-buffers-at-every-quality/error-context.md": {
+      "sha256": "b21eb55bdc1c584867f8e555d384e9e53451b5b58ec7729cea091aea6c74d238",
+      "bytes": 4823
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-compositor-budget-c-111b1-ng-buffers-at-every-quality/trace.zip": {
+      "sha256": "6740da1b59ec6c746ab3de90f21fa1314f2455322a3790cd4e80891399307cd8",
+      "bytes": 334765
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-181cc-ted-frame-record-and-resize/attachments/projection-contract-c05959cc9e51e897f583a5143ba443facdbfe73b.json": {
+      "sha256": "19fdcbe2c95d6f520e110e1775719b45a7b0f55c1412641f08a8a60ca4a35611",
+      "bytes": 37074
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-181cc-ted-frame-record-and-resize/composited-opening-dpr-2.png": {
+      "sha256": "f532a3c553c6bf30b81d2bdb78455cd909b3a6bd6b5ef5286ccac3554b3824d4",
+      "bytes": 1742285
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-181cc-ted-frame-record-and-resize/held-submitted-frame-portrait-dpr-2.png": {
+      "sha256": "83b548cf53e67b3ca02fb538af1b89d1370fdaa7bdbc8c1d13ea325df02f048c",
+      "bytes": 859733
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-181cc-ted-frame-record-and-resize/projection-contract.json": {
+      "sha256": "19fdcbe2c95d6f520e110e1775719b45a7b0f55c1412641f08a8a60ca4a35611",
+      "bytes": 37074
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-3ed32-ted-frame-record-and-resize/attachments/projection-contract-c2ad9a62bd294df02237366ae4b076ac0f0c433f.json": {
+      "sha256": "26504e288f1a66d1c65d7dbe8cedb75f46904bb7a06a9284385f56d1e2e84227",
+      "bytes": 37126
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-3ed32-ted-frame-record-and-resize/composited-opening-dpr-1.png": {
+      "sha256": "1b0585b171db4f0d1876a2165a23cbd4440d0672955e18c7a6138f723cc401c2",
+      "bytes": 639351
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-3ed32-ted-frame-record-and-resize/held-submitted-frame-portrait-dpr-1.png": {
+      "sha256": "fd0b0d006a21452fe7ee81c976d3649212fe6d8a305eee61e3c15f0ead603bda",
+      "bytes": 303086
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-fullscreen-uv-produ-3ed32-ted-frame-record-and-resize/projection-contract.json": {
+      "sha256": "26504e288f1a66d1c65d7dbe8cedb75f46904bb7a06a9284385f56d1e2e84227",
+      "bytes": 37126
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/attachments/mobile-ui-contract-d6c199055a075defe14a89d71fe5a15381ca3307.json": {
+      "sha256": "8d0d6b645ac7f22901d377015401d3cef0150039b8630a0741e68a2b585017af",
+      "bytes": 1327
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/composited-mobile-racer-studio.png": {
+      "sha256": "d42f3f0701203c49842e39358f13fe3b7482fbd7d10ddc82d582c0c9f31297b0",
+      "bytes": 35404
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/mobile-coastal-ui.png": {
+      "sha256": "df24ca5ec49e6848ace14011faff326f0c201cc996284ded00c205bf34168852",
+      "bytes": 225640
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/mobile-ui-contract.json": {
+      "sha256": "8d0d6b645ac7f22901d377015401d3cef0150039b8630a0741e68a2b585017af",
+      "bytes": 1327
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/video.webm": {
+      "sha256": "e0d96f925cf851808d92c2c066eb3ac8f66b475dbc9bfd15ebda9ca8afa0fac8",
+      "bytes": 608648
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/composited-racer-1.png": {
+      "sha256": "f2ea19cbef97549796a473f973d6c8b8be9db1860f00ce0f78103788b9d4d082",
+      "bytes": 50130
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/composited-racer-13.png": {
+      "sha256": "fe457e2468887c286ef420b5b9db9f8be913f0cf97580c9963ed2244aec4e306",
+      "bytes": 47478
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/error-context.md": {
+      "sha256": "83343c933034aa8299888be33c75b75bab45933713bd65157ede3608ef8c4add",
+      "bytes": 12953
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/trace.zip": {
+      "sha256": "f13f07d9b37a2da7f9d883b9a342ac6750d37196c0207f121615fad1a529de1d",
+      "bytes": 4805041
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/video.webm": {
+      "sha256": "8ade9d4a5c1b0a35ba4ed43fa80388c601798e06255fd4a06417bdea2d51b100",
+      "bytes": 2672177
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-ba58a-te-without-authority-writes/composited-racer-1.png": {
+      "sha256": "e9a5a49a887f9cbb1f5f715a4c7063156e653fd788abf836ba479944fc373a37",
+      "bytes": 49975
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-ba58a-te-without-authority-writes/error-context.md": {
+      "sha256": "9c9b2f83dc708567d86757f9660299048ff1ffb735e36a8e71c2ed48f47a150e",
+      "bytes": 19349
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-ba58a-te-without-authority-writes/trace.zip": {
+      "sha256": "865f25c12881ceed7b4c15e006e69e7ebc24014d17f02782a96b28177ff88db2",
+      "bytes": 3444070
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-ba58a-te-without-authority-writes/video.webm": {
+      "sha256": "ec42b8ff0b43436ecaae20c84fb2a6d8d5e46fc65cb77a422613aabf627ef034",
+      "bytes": 2202454
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-studio-c2a5f-it-graphics-are-unavailable/error-context.md": {
+      "sha256": "57bb29bd60376ccababf9834601f61432562e5171e724fc0fbe9a1f88bb08b00",
+      "bytes": 12965
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-studio-c2a5f-it-graphics-are-unavailable/trace.zip": {
+      "sha256": "98fe864c7e96a74e45c6ddbf63b694205e0d17b71f736912194b386521281954",
+      "bytes": 1962101
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-studio-c2a5f-it-graphics-are-unavailable/video.webm": {
+      "sha256": "6ab654bfc140aad6c197256155c79287d60a814d3a5a2e60af4e726e2c1696ee",
+      "bytes": 1304265
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-cle-e9c2e--without-changing-authority/native-clean-feed.png": {
+      "sha256": "68609da181e68003aefb8c47a6c740c03c09d47894de55a08333ba129cc8ec70",
+      "bytes": 626418
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-liv-1eec0-egacy-diagnostic-thresholds/attachments/performance-evidence-d870bb42d7415a47c239c6bfce22c2b091813768.json": {
+      "sha256": "6401499af977a0024022fdda66a245e3d2ed016650ed9176943d0530f3a16954",
+      "bytes": 8430
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-liv-1eec0-egacy-diagnostic-thresholds/error-context.md": {
+      "sha256": "40b1bd3468a6f15882ab505e5cfab2b1465d31c6745d33a66c745fc7c146e90c",
+      "bytes": 4807
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-liv-1eec0-egacy-diagnostic-thresholds/performance-evidence.json": {
+      "sha256": "6401499af977a0024022fdda66a245e3d2ed016650ed9176943d0530f3a16954",
+      "bytes": 8430
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-mai-61c13-s-output-after-context-loss/composited-context-loss-fallback.png": {
+      "sha256": "bb6ee734617a04ed54f0d28422351eb272bb4b0ef0fe457bdd44a91ba77560cb",
+      "bytes": 222704
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-mai-61c13-s-output-after-context-loss/error-context.md": {
+      "sha256": "e6481c4884548c7d7562d7212eb85d7daf746e43273cb419acfa3dd0caba84df",
+      "bytes": 4819
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-pro-d5550-ead-only-spectator-controls/attachments/native-broadcast-contract-02b8796457896a1adeef35a53b90953c0e945368.json": {
+      "sha256": "36345a85c66411d308629549d88a8df6a94f78b397da04de216e1e6e114beaf8",
+      "bytes": 17891
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-pro-d5550-ead-only-spectator-controls/composited-coastal-opening.png": {
+      "sha256": "bf7357544f9a18ef9b082545aff365e322b6c1a6d2d4010cb8f8c07f94ca7ac5",
+      "bytes": 638986
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-pro-d5550-ead-only-spectator-controls/native-broadcast-contract.json": {
+      "sha256": "36345a85c66411d308629549d88a8df6a94f78b397da04de216e1e6e114beaf8",
+      "bytes": 17891
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-una-218cf-lback-and-public-HUD-active/attachments/graphics-unavailable-9d471799b7558319c80443ffd8595696dcca6d21.json": {
+      "sha256": "345980aeb723fea167cde7c033771964ecbf22682a85e413be7edcc8482e3e5a",
+      "bytes": 1246
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-una-218cf-lback-and-public-HUD-active/composited-2d-fallback.png": {
+      "sha256": "bb6ee734617a04ed54f0d28422351eb272bb4b0ef0fe457bdd44a91ba77560cb",
+      "bytes": 222704
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-una-218cf-lback-and-public-HUD-active/graphics-unavailable.json": {
+      "sha256": "345980aeb723fea167cde7c033771964ecbf22682a85e413be7edcc8482e3e5a",
+      "bytes": 1246
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/capture-report.json": {
+      "sha256": "417690410b604b86f94aa9972b25e814f8505d2dfa6902b0ad2aca12fa34cdef",
+      "bytes": 751418
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/verified-artifact-manifest.json": {
+      "sha256": "83912b42265382e4616c195e817078554995e3ffb31fafc7f1bcf083f0706f5e",
+      "bytes": 9038
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/video/c900755f5adc652da2081586bff7a934.webm": {
+      "sha256": "f5dcbde055f28ed16ed9e362d43c94f5c16cba850fd27fc4d253b1b738c6689c",
+      "bytes": 42627579
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/opening-grid.png": {
+      "sha256": "63a342773dd3226467d5d5932bf79bc27c1835ea46315cae823a7db3acf6e025",
+      "bytes": 625876
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/rendered-frame-010.png": {
+      "sha256": "5ae5f37c0fd72b90a16e3fba19d4d6c5aeeb01768e7fc51907d62817e85fbd64",
+      "bytes": 601919
+    },
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/rendered-frame-030.png": {
+      "sha256": "c5ca72e2d542510c7b73d197b566ce191d28fa50029e150b288b027d1d7479ac",
+      "bytes": 532101
+    },
+    "/tmp/marble-candidate04-paired-review/B/review-dense/native-027.00.png": {
+      "sha256": "396b41dbc540da1d814607619ed0f0306a975513065882e5ff4b52369f83dc19",
+      "bytes": 709031
+    },
+    "/tmp/marble-candidate04-paired-review/B/review-dense/native-043.40.png": {
+      "sha256": "c34e43ae207f74be02c3bb6f95073b381d5e92e56901125681bf5da7bfa268cd",
+      "bytes": 1054386
+    }
+  },
+  "inspectedActualImages": [
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/opening-grid.png",
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/rendered-frame-010.png",
+    "/workspace/scratch/f08f296796af/marble-candidate05-native/rendered-frame-030.png",
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/composited-racer-13.png",
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-mobile-f0bf2--showing-actual-roster-data/composited-mobile-racer-studio.png",
+    "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-survival-stream-mai-61c13-s-output-after-context-loss/composited-context-loss-fallback.png",
+    "/tmp/marble-candidate04-paired-review/B/review-dense/native-027.00.png",
+    "/tmp/marble-candidate04-paired-review/B/review-dense/native-043.40.png"
+  ],
+  "inspectedTraceScreencastFrames": [
+    "/tmp/marble-candidate05-critic-marble-compositor-budget-c-111b1-ng-buffers-at-every-quality.jpeg",
+    "/tmp/marble-candidate05-critic-marble-racer-studio-public-3b934-te-without-authority-writes.jpeg",
+    "/tmp/marble-candidate05-critic-marble-racer-studio-public-ba58a-te-without-authority-writes.jpeg",
+    "/tmp/marble-candidate05-critic-marble-racer-studio-studio-c2a5f-it-graphics-are-unavailable.jpeg"
+  ],
+  "visualScope": "Representative actual frames inspected; not an end-to-end viewing or matched blind comparison. Reference is edited, branded and unmatched in event/population. No claim of commercial parity or superiority.",
+  "performanceIndependentRecomputation": {
+    "sampleCount": 90,
+    "sumMs": 66280.79999999999,
+    "p50Ms": 716.5,
+    "p95Ms": 1849.8999999999942,
+    "p99Ms": 3883.2000000000044,
+    "meanObservedSubmissionFps": 1.35785928956802,
+    "intervalsAtLeast140Ms": 58,
+    "software": true,
+    "gpuDisplayCompletionMeasured": false,
+    "intendedDeviceVerified": false,
+    "physicsTimingMeasured": false
+  },
+  "roundingProbe": {
+    "cssSize": [
+      1280,
+      720
+    ],
+    "effectiveScale": 0.42250000000000004,
+    "fractionalBackingSize": [
+      540.8000000000001,
+      304.2
+    ],
+    "threeFloorCanvas": [
+      540,
+      304
+    ],
+    "threeRoundedViewport": [
+      541,
+      304
+    ],
+    "scope": "Arithmetic and installed locked Three0.186.0 source; no GPU execution"
+  },
+  "traceEvidence": [
+    {
+      "path": "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-compositor-budget-c-111b1-ng-buffers-at-every-quality/trace.zip",
+      "sha256": "6740da1b59ec6c746ab3de90f21fa1314f2455322a3790cd4e80891399307cd8",
+      "console": [],
+      "failedCalls": [],
+      "lastDomSnapshot": {
+        "timestamp": 18765.081,
+        "name": "after@call@28",
+        "targetedExcerpts": {}
+      }
+    },
+    {
+      "path": "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-3b934-te-without-authority-writes/trace.zip",
+      "sha256": "f13f07d9b37a2da7f9d883b9a342ac6750d37196c0207f121615fad1a529de1d",
+      "console": [
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "[.WebGL-0x254403e99c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:33127/",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "time": 161139.461,
+          "pageId": "page@e435d238667cb23f09990694afd227c6"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "[.WebGL-0x254403e99c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:33127/",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "time": 192823.823,
+          "pageId": "page@e435d238667cb23f09990694afd227c6"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "[.WebGL-0x254403e99c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:33127/",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "time": 225533.739,
+          "pageId": "page@e435d238667cb23f09990694afd227c6"
+        }
+      ],
+      "failedCalls": [
+        {
+          "type": "after",
+          "callId": "call@100",
+          "endTime": 222593.835,
+          "error": {
+            "name": "Expect",
+            "message": "Expect failed"
+          },
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toHaveAttribute\" with timeout 10000ms",
+              "  - waiting for locator('#studio-canvas')",
+              "    10 \u00d7 locator resolved to <canvas width=\"553\" height=\"330\" id=\"studio-canvas\" data-character-id=\"12\" data-renderer=\"three-pbr\" data-engine=\"three.js r186\" aria-label=\"Rotatable three-dimensional marble character preview\"></canvas>",
+              "       - unexpected value \"12\""
+            ],
+            "received": {
+              "s": "12"
+            },
+            "timedOut": true
+          },
+          "afterSnapshot": "after@call@100"
+        }
+      ],
+      "lastDomSnapshot": {
+        "timestamp": 225539.499,
+        "name": "after@call@100",
+        "targetedExcerpts": {
+          "studio-name": "umber\"}, \"25\"], [\"DIV\", {}, [[19, 0]], [\"H3\", {\"__playwright_target__\": \"call@78\", \"id\": \"studio-name\"}, \"Frost\"]]], [[89, 378]], [\"CANVAS\", {\"__playwright_bounding_rect__\": \"{\\\"left\\\":196,\\\"top\\\":295.796875,\\\"right\\\":749.65625,\\\"bottom\\\":625.796875}\", \"__playwright_target__\": \"call@100\", ",
+          "data-character-id": "marble character preview\", \"data-engine\": \"three.js r186\", \"data-renderer\": \"three-pbr\", \"data-character-id\": \"24\"}], [[89, 380]], [\"P\", {\"id\": \"studio-fallback\", \"role\": \"status\", \"hidden\": \"\"}, \"Loading 3D portrait\\u2026\"], [[89, 383]], [[53, 1]], [[89, 391]], [\"SPAN\", {\"__playwright_tar",
+          "studio-fallback": "6\", \"data-renderer\": \"three-pbr\", \"data-character-id\": \"24\"}], [[89, 380]], [\"P\", {\"id\": \"studio-fallback\", \"role\": \"status\", \"hidden\": \"\"}, \"Loading 3D portrait\\u2026\"], [[89, 383]], [[53, 1]], [[89, 391]], [\"SPAN\", {\"__playwright_target__\": \"call@84\", \"id\": \"studio-material\", \"class\": \"s"
+        }
+      }
+    },
+    {
+      "path": "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-public-ba58a-te-without-authority-writes/trace.zip",
+      "sha256": "865f25c12881ceed7b4c15e006e69e7ebc24014d17f02782a96b28177ff88db2",
+      "console": [
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "[.WebGL-0x6140575f100]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:46431/",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "time": 274360.138,
+          "pageId": "page@0922524dae8c0b30ac0527571f653a35"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "[.WebGL-0x6140575f100]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:46431/",
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "time": 308694.899,
+          "pageId": "page@0922524dae8c0b30ac0527571f653a35"
+        }
+      ],
+      "failedCalls": [
+        {
+          "type": "after",
+          "callId": "call@80",
+          "endTime": 304862.967,
+          "error": {
+            "name": "Expect",
+            "message": "Expect failed"
+          },
+          "result": {
+            "matches": false,
+            "log": [
+              "  - Expect \"toHaveAttribute\" with timeout 10000ms",
+              "  - waiting for locator('#studio-canvas')",
+              "    5 \u00d7 locator resolved to <canvas width=\"553\" height=\"330\" id=\"studio-canvas\" data-character-id=\"0\" data-renderer=\"three-pbr\" data-engine=\"three.js r186\" aria-label=\"Rotatable three-dimensional marble character preview\"></canvas>",
+              "      - unexpected value \"0\""
+            ],
+            "received": {
+              "s": "0"
+            },
+            "timedOut": true
+          },
+          "afterSnapshot": "after@call@80"
+        }
+      ],
+      "lastDomSnapshot": {
+        "timestamp": 308694.288,
+        "name": "after@call@80",
+        "targetedExcerpts": {
+          "studio-name": "umber\"}, \"13\"], [\"DIV\", {}, [[19, 0]], [\"H3\", {\"__playwright_target__\": \"call@58\", \"id\": \"studio-name\"}, \"Tide\"]]], [[70, 378]], [\"CANVAS\", {\"__playwright_bounding_rect__\": \"{\\\"left\\\":196,\\\"top\\\":295.796875,\\\"right\\\":749.65625,\\\"bottom\\\":625.796875}\", \"__playwright_target__\": \"call@80\", \"i",
+          "data-character-id": "marble character preview\", \"data-engine\": \"three.js r186\", \"data-renderer\": \"three-pbr\", \"data-character-id\": \"12\"}], [[70, 380]], [\"P\", {\"id\": \"studio-fallback\", \"role\": \"status\", \"hidden\": \"\"}, \"Loading 3D portrait\\u2026\"], [[70, 383]], [[30, 1]], [[70, 391]], [\"SPAN\", {\"__playwright_tar",
+          "studio-fallback": "6\", \"data-renderer\": \"three-pbr\", \"data-character-id\": \"12\"}], [[70, 380]], [\"P\", {\"id\": \"studio-fallback\", \"role\": \"status\", \"hidden\": \"\"}, \"Loading 3D portrait\\u2026\"], [[70, 383]], [[30, 1]], [[70, 391]], [\"SPAN\", {\"__playwright_target__\": \"call@64\", \"id\": \"studio-material\", \"class\": \"s"
+        }
+      }
+    },
+    {
+      "path": "/workspace/scratch/f08f296796af/marble-candidate05-contracts/test-results/marble-racer-studio-studio-c2a5f-it-graphics-are-unavailable/trace.zip",
+      "sha256": "98fe864c7e96a74e45c6ddbf63b694205e0d17b71f736912194b386521281954",
+      "console": [
+        {
+          "type": "console",
+          "messageType": "log",
+          "text": "THREE.WebGLRenderer: Context Lost.",
+          "args": [
+            {
+              "preview": "THREE.WebGLRenderer: Context Lost.",
+              "value": "THREE.WebGLRenderer: Context Lost."
+            }
+          ],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.core.js",
+            "lineNumber": 1956,
+            "columnNumber": 10
+          },
+          "time": 373382.148,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 11416,
+            "columnNumber": 0
+          },
+          "time": 376234.84,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 11416,
+            "columnNumber": 0
+          },
+          "time": 376239.784,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 1675,
+            "columnNumber": 0
+          },
+          "time": 376239.852,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 7173,
+            "columnNumber": 0
+          },
+          "time": 376239.894,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 233,
+            "columnNumber": 0
+          },
+          "time": 376239.927,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 233,
+            "columnNumber": 0
+          },
+          "time": 376239.958,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 233,
+            "columnNumber": 0
+          },
+          "time": 376239.991,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 233,
+            "columnNumber": 0
+          },
+          "time": 376240.185,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 1675,
+            "columnNumber": 0
+          },
+          "time": 376240.236,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 7173,
+            "columnNumber": 0
+          },
+          "time": 376240.264,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 11464,
+            "columnNumber": 0
+          },
+          "time": 376240.287,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: delete: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 11493,
+            "columnNumber": 0
+          },
+          "time": 376240.31,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        },
+        {
+          "type": "console",
+          "messageType": "warning",
+          "text": "WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context",
+          "args": [],
+          "location": {
+            "url": "http://127.0.0.1:34137/vendor/three.module.js",
+            "lineNumber": 1675,
+            "columnNumber": 0
+          },
+          "time": 376240.332,
+          "pageId": "page@15822aabdc9ac2338bd888bbdde1dd82"
+        }
+      ],
+      "failedCalls": [],
+      "lastDomSnapshot": {
+        "timestamp": 381173.963,
+        "name": "after@call@133",
+        "targetedExcerpts": {
+          "studio-fallback": ", [[31, 378]], [[4, 74]], [[31, 380]], [\"P\", {\"__playwright_target__\": \"call@123\", \"id\": \"studio-fallback\", \"role\": \"status\", \"hidden\": \"\"}, \"Loading 3D portrait\\u2026\"], [[31, 383]], [[31, 390]], [[31, 391]], [[20, 86]], [[31, 394]]], [[31, 396]], [[4, 80]], [[31, 437]]], [[31, 439]]], [["
+        }
+      }
+    }
+  ],
+  "failureClassifications": [
+    {
+      "case": "compositor",
+      "classification": "Deterministic renderer/test contract mismatch in fractional dimensions",
+      "evidence": "Expected540x304, actual viewport541x304; Three setSize floors while setViewport rounds",
+      "direction": "Make backing size and viewport use one integer render extent; preserve projection invariants and exact zero-origin/buffer checks. Do not excuse arbitrary out-of-buffer viewports."
+    },
+    {
+      "case": "portrait32",
+      "classification": "Harness-confounded responsiveness failure; permanent wrong-selection not established",
+      "evidence": "Expected id 24, observed id 12 until the 10s timeout. Last DOM snapshot at 225539.499ms contains id 24 / Frost after failure at 222593.835ms. Retained screencast remains old id 12. ReadPixels stall warning at 225533.739ms.",
+      "direction": "Profile selection draw/resource construction and GPU queue; use uninstrumented latency evidence plus separate explicit native-pixel capture. Preserve failure and deadline; no timeout-only cure."
+    },
+    {
+      "case": "portrait64",
+      "classification": "Harness-confounded responsiveness failure; permanent wrong-selection not established",
+      "evidence": "Expected id 12, observed id 0 until the 10s timeout. Last DOM snapshot at 308694.288ms contains id 12 / Tide after failure at 304862.967ms. Retained screencast remains old id 0. ReadPixels stall warning at 308694.899ms.",
+      "direction": "Same as portrait32; preserve independent roster64 coverage and complete all assertions currently unreached."
+    },
+    {
+      "case": "portrait restoration",
+      "classification": "Product resource lifecycle defect",
+      "evidence": "GL1282 plus 13 stale-context delete/deleteVertexArray warnings. Application restoration listener disposes original renderer before Three internal restoration listener and removes it. Native readback not armed before failure.",
+      "direction": "Dispose/detach while the old context is lost or let Three restore before teardown, then rebuild per-context resources once. Re-run error0 and actual pixel gate; do not clear or whitelist1282."
+    },
+    {
+      "case": "main restoration",
+      "classification": "Product recovery failure, exact generating operation unproved",
+      "evidence": "New submitted frame and identity resume but graphicsState returns1282 before readback. Stream spec has trace/video off; postrestore screenshot/readback unreached.",
+      "direction": "Capture first failing GL operation in dedicated correctness CI. Regenerate GPU-generated environment/PMREM targets and audit retained material/texture/shadow resources after context restoration. Main original environment was created once from a disposed HDR source; precise1282 cause not proven."
+    },
+    {
+      "case": "software cadence",
+      "classification": "Real software diagnostic performance failure",
+      "evidence": {
+        "sampleCount": 90,
+        "sumMs": 66280.79999999999,
+        "p50Ms": 716.5,
+        "p95Ms": 1849.8999999999942,
+        "p99Ms": 3883.2000000000044,
+        "meanObservedSubmissionFps": 1.35785928956802,
+        "intervalsAtLeast140Ms": 58,
+        "software": true,
+        "gpuDisplayCompletionMeasured": false,
+        "intendedDeviceVerified": false,
+        "physicsTimingMeasured": false
+      },
+      "direction": "Profile actual rendering CPU cost, GPU resource cost and pixel cost. Preserve140ms software and100ms hardware diagnostic gates, separate60fps/p95<=20ms/p99<=33.3ms/physics p99<=4ms intended-device acceptance. Timing case has no readback/RAF probe/trace/video."
+    }
+  ],
+  "limits": [
+    "No shared source/test/dist edits or staging",
+    "No browser/socket policy bypass",
+    "Passing6cases do not make later assertions in failedcases executed",
+    "No frame submission timestamp claimed as GPU display completion",
+    "No targethardware performance or physics acceptance",
+    "No revised currentv6 changes evaluated"
+  ]
+}

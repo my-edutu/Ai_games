@@ -26,7 +26,7 @@ test('untrusted malformed public data is bounded and unknown roles fall back exp
   assert.equal(typeof model.roster,'function');
   assert.deepEqual(model.roster(null),[]);
   const entries=model.roster({marbles:[null,{...sample(),id:NaN},sample(),sample(),...Array.from({length:70},(_,i)=>sample(i+1))]});
-  assert.equal(entries.length,32);assert.equal(new Set(entries.map(x=>x.id)).size,32);
+  assert.equal(entries.length,64);assert.equal(new Set(entries.map(x=>x.id)).size,64);
   const bad=model.appearance({...sample(),archetype:'constructor',palette:'__proto__',progressPermille:Infinity,name:'x'.repeat(300)});
   assert.equal(bad.role,'navigator');assert.ok(bad.name.length<=48);assert.ok(Number.isFinite(bad.progress));
   assert.deepEqual(bad.color,[.13,.86,1]);

@@ -1,0 +1,16 @@
+Listing tests:
+  marble-compositor-budget.spec.cjs:10:1 › current coastal cascade stays unblurred and bounds real drawing buffers at every quality
+  marble-fullscreen-uv.spec.cjs:9:3 › production viewport / identity at DPR 1 › native canvas and identity stay aligned through a held submitted-frame record and resize
+  marble-fullscreen-uv.spec.cjs:9:3 › production viewport / identity at DPR 2 › native canvas and identity stay aligned through a held submitted-frame record and resize
+  marble-racer-latency.spec.cjs:10:3 › uninstrumented portrait selection 32 › real portrait submission commits within the existing 10s deadline
+  marble-racer-latency.spec.cjs:10:3 › uninstrumented portrait selection 64 › real portrait submission commits within the existing 10s deadline
+  marble-racer-studio.spec.cjs:18:3 › public roster 32 › studio exposes the full roster, current designs, keyboard and local favourite without authority writes
+  marble-racer-studio.spec.cjs:18:3 › public roster 64 › studio exposes the full roster, current designs, keyboard and local favourite without authority writes
+  marble-racer-studio.spec.cjs:89:1 › mobile controls retain viewport bounds and reduced motion while showing actual roster data
+  marble-racer-studio.spec.cjs:119:1 › studio recovers from actual WebGL context loss and preserves data when portrait graphics are unavailable
+  marble-survival-stream.spec.cjs:14:1 › production Three broadcast shows public course state and read-only spectator controls
+  marble-survival-stream.spec.cjs:80:1 › main renderer restores submission and native canvas output after context loss
+  marble-survival-stream.spec.cjs:115:1 › unavailable main WebGL leaves the real 2D fallback and public HUD active
+  marble-survival-stream.spec.cjs:139:1 › live render-submission cadence retains the legacy diagnostic thresholds
+  marble-survival-stream.spec.cjs:179:1 › clean-feed URL keeps a submitted production frame without changing authority
+Total: 14 tests in 5 files

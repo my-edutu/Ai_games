@@ -1,0 +1,9 @@
+# Coupled actual-contact-time sphere experiment
+
+This separate diagnostic is not imported by the existing game. It reconstructs the rejected rigid-spiral transfer problem without a predictive contact margin. SI units; free translations only. The earliest pair time of impact invalidates all future pair times. At that instant all actual touching pairs within an explicit 0.1 nm numerical equality band form projected nonnegative impulse constraints, solved together. Piecewise continuous closest approach is checked over every attempted free-motion segment, not just endpoints. Contact iteration and event exhaustion return ok:false with elapsed and remaining time; failed results must never be committed by a caller. No velocity normalization, depenetration or silent time loss.
+
+Direct builder-side controls (not independent reviewer approval): 8069 assertions, including the preserved three-sphere case, symmetric and ring contacts, 615 phase-varied positive clearances, 615 actual head-on impacts with analytic unequal-mass velocities, passive resting and grazing, explicit failures and same-build serialized continuation. See recorded-results.json. The Node test repeats these controls against the committed module.
+
+Limitations: no track collisions, constraints with gravity, friction, angular motion, continuous moving machinery or simultaneous contact with static geometry. No performance or production determinism approval. Numerical equality is not symbolic exact arithmetic. The experimental iteration strategy may fail in pathological inelastic collapse or dense multi-contact cases; failure is exposed, never accepted. The earlier rejected Rapier recordings and requirements remain unchanged. Independent geometric and momentum/work review is required before any integration.
+
+Run: node --test tests/foundation/marble-coupled-spheres.test.cjs

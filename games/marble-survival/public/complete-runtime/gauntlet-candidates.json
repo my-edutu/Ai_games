@@ -1,0 +1,9 @@
+[
+  {
+    "title": "Renderer candidate 02 \u2014 regression reduced; quality still fails",
+    "video": "/media/candidate-02.webm",
+    "poster": "/media/candidate-02-opening.png",
+    "report": "/media/candidate-02-capture.json",
+    "description": "Commit57d0f23 \u00b7 run47375986483 \u00b7 originalv4 authority. Software-render median250ms, p95 366.7ms, actual buffer832\u00d7468. Both rendered conclusions observed. Legacy layout conflicts removed, but this remains an unmatched visual diagnostic; commercial motion, courseart and integratedv5 quality have not passed."
+  }
+]

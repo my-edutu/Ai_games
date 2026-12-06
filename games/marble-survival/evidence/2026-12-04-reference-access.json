@@ -1,0 +1,16 @@
+{
+  "source": "https://www.youtube.com/watch?v=Es0cXxUkY0Q",
+  "title": "Marble it up! Ultra Multiplayer Gameplay",
+  "creator": "Dark Silence Reviews",
+  "uploadDate": "2023-08-13",
+  "metadataDurationSeconds": 1084,
+  "requestedIntervalSeconds": [
+    60,
+    120
+  ],
+  "metadataRetrieved": true,
+  "videoRetrieved": false,
+  "videoInspected": false,
+  "result": "Public metadata available; normal public media request returned HTTP403 Forbidden. No credentials, proxy, alternate identity or access-control workaround used.",
+  "comparisonStatus": "UNVERIFIED; no continuous gameplay, normal-speed review, audio review or blind preference result"
+}
