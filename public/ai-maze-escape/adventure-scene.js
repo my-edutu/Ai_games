@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.js';
 import {createExplorer,createWarden} from './characters.js';
 import {createAdventureWorld,cellPosition,groundHeight,CELL_SIZE} from './adventure-world.js';
 import {witnessedMotionPath,sampleWitnessedPath,ballastPushPose,visibleGuardianMode,fitObservedCamera,createCheckpointTransition,isCheckpointRecovery,
-  observedBodySightlines,observedHeadSightlines,observedCompositionTarget,createObservedCameraMemory,observedBridgeStage,chooseComposedObservedCamera} from './adventure-motion.mjs';
+  observedBodySightlines,observedHeadSightlines,observedActionSightlines,observedCompositionTarget,createObservedCameraMemory,observedBridgeStage,chooseComposedObservedCamera} from './adventure-motion.mjs';
 import {batchArticulatedRig,visibleRigPart} from './adventure-rig.js';
 import {adventureExplorerPose} from './adventure-pose.js';
 
@@ -79,6 +79,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
   const sightline=new THREE.Vector3();
   const cameraRadius=12.2,basePitch=.46,maxPitch=1.24,cameraMemory=createObservedCameraMemory();
   const explorerHead=explorer.group.getObjectByName('curious head');
+  const explorerCueParts=collectCameraCues(explorer.group,false);
   let lastShot=null,lastShotKey='',cameraBearing=Math.atan2(7,12.2),lastBridgeStage=null;
   let cameraPitch=basePitch,clearanceLimited=false,framingDistance=cameraRadius;
   const pieceBounds=new THREE.Box3(),projected=new THREE.Vector3();
@@ -88,7 +89,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     const model=batchArticulatedRig(createWarden({balanced,adventure:true}));model.group.scale.setScalar(1.02);scene.add(model.group);
     const p=point(threat.cell,snapshot);model.group.position.set(p.x,p.y,p.z);
     const shadow=new THREE.Mesh(contactGeometry,contactMaterial);shadow.rotation.x=-Math.PI/2;shadow.scale.set(2.8,2.6,1);scene.add(shadow);
-    return {model,shadow,cell:threat.cell,from:{...p},to:{...p},start:time,heading:0,threat,active:true};
+    return {model,shadow,cueParts:collectCameraCues(model.group,true),cell:threat.cell,from:{...p},to:{...p},start:time,heading:0,threat,active:true};
   }
   function removeWarden(entry){entry.model.dispose();scene.remove(entry.shadow);}
   function update(value){
@@ -184,6 +185,32 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,balanced?1:1.65));
     renderer.setSize(size.width,size.height,false);camera.aspect=size.width/size.height;camera.updateProjectionMatrix();
   }
+  function collectCameraCues(root,guardian){
+    // Resolve original connected joints once. The body fit continues to use
+    // every physical part; these named cues protect gaze, armor and the action
+    // plane that the nine root-centred R9 rays missed in actual captures.
+    const names=guardian?['warden mask','armored body',...[-1,1].flatMap(side=>[
+      `rooted guardian readable pupil ${side}`,`flared elytron ${side}`,`articulated guardian facial shell ${side}`,
+      `articulated guardian shoulder guard ${side}`,`foreleg pincer ${side}`,`articulated tidal sail ${side}`])]:
+      ['curious head','eye -1','eye 1','breathing torso','ankle -1','ankle 1','shoulder -1','shoulder 1'];
+    const entries=names.map(name=>root.getObjectByName(name)).filter(Boolean);
+    if(!guardian)root.traverse(object=>{if(object.name==='glove')entries.push(object);});
+    return entries;
+  }
+  function cameraCues(parts,concealed=false){
+    const cues=[];
+    for(const part of parts){
+      if(concealed&&!['curious head','eye -1','eye 1'].includes(part.name))continue;
+      let visible=true;for(let node=part;node;node=node.parent)if(!node.visible&&!node.userData.batchOriginallyVisible){visible=false;break;}
+      // Named pupil meshes are hidden only because their original triangles
+      // are drawn in the rigid batch; visibleRigPart knows that contract.
+      if(!visible&&part.isMesh){let root=part;while(root.parent&&!root.userData.physicalRigParts)root=root.parent;
+        visible=!!root.userData.physicalRigParts&&visibleRigPart(part,root);}
+      if(!visible)continue;
+      const p=part.getWorldPosition(new THREE.Vector3());cues.push({x:p.x,y:p.y,z:p.z,name:part.name});
+    }
+    return cues;
+  }
   function measureBody(root,subtree=null){
     const bounds=new THREE.Box3();
     if(root.userData.physicalRigParts){
@@ -204,17 +231,6 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     }
     return {left,right,top,bottom,inFrame:left>=-.94&&right<=.94&&top<=.88&&bottom>=-.76};
   }
-  function bodyOcclusionCount(eye,body,box,concealed=false,headBox=null){
-    // The masked camera critic found visible lower-body loss even when all
-    // torso rays passed. Check ground contact and head as well as the body.
-    let count=0;
-    for(const sample of concealed&&headBox?observedHeadSightlines(headBox):observedBodySightlines(body,box,concealed)){
-      sightline.set(sample.x,sample.y,sample.z);
-      if(world.viewBlocked(eye,sightline))count++;
-    }
-    return count;
-  }
-  const bodyOccluded=(eye,body,box,concealed=false,headBox=null)=>bodyOcclusionCount(eye,body,box,concealed,headBox)>0;
   function render(now){
     if(disposed||lost)return;
     const cpuStart=performance.now();
@@ -394,10 +410,33 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       lead:moving&&!interaction&&!bridgeStage&&subjects.length<=2?{x:Math.sin(heading)*.5,z:Math.cos(heading)*.5}:null});
     const focus=cameraMemory.focus({key:focusKey,target:requestedFocus,hold:interaction||arriving||!!bridgeStage,
       delta:presentationDelta,reset:first});target.set(focus.x,focus.y,focus.z);
-    const heroSamples=concealed?observedHeadSightlines(headBox):observedBodySightlines(pose,heroBox);
-    const guardianSamples=activeWardens.flatMap(entry=>observedBodySightlines(entry.model.group.position,wardenBoxes.get(entry)));
+    const heroCues=cameraCues(explorerCueParts,concealed),actionCues=[];
+    if(activeBallast)for(const side of [-1,1]){
+      const p=new THREE.Vector3();if(world.ballastAnchor(world.ballastAction().kind,p,side))actionCues.push({x:p.x,y:p.y,z:p.z});
+    }else if(interactionPose?.target)actionCues.push({x:handTarget.x,y:handTarget.y,z:handTarget.z});
+    const heroSamples=concealed?observedHeadSightlines(headBox,undefined,heroCues):observedBodySightlines(pose,heroBox,false,heroCues.concat(actionCues));
+    const guardianSamples=activeWardens.flatMap(entry=>observedBodySightlines(entry.model.group.position,wardenBoxes.get(entry),false,cameraCues(entry.cueParts)));
     const supportSamples=bridgeStage?.support??[];
     const anticipatedSamples=upcoming?observedBodySightlines(upcoming,futureBox):[];
+    if(activeBallast){
+      const staged=world.ballastAction();
+      if(staged.kind==='push'&&staged.position){
+        const from=ballastPushPose({...ballastStage,phase:.3,progress:0,cellSize:CELL_SIZE}),
+          to=ballastPushPose({...ballastStage,phase:1,progress:1,cellSize:CELL_SIZE});
+        // Frame the whole already accepted push before the first load movement.
+        // A real post must stay outside the connected hand/body corridor; the
+        // camera cannot discover it only as the working hand passes behind it.
+        const bodyPlane=heroCues.filter(p=>['curious head','eye -1','eye 1','glove','breathing torso'].includes(p.name));
+        const sweep=[...observedActionSightlines(bodyPlane,{from,to,current:pose}),
+          ...observedActionSightlines(actionCues,{from:ballastStage.from,to:ballastStage.to,current:staged.position})];
+        for(const sample of sweep){
+          const t=sample.sweepFraction;sample.trolleyOffset={object:prop,
+            x:ballastStage.from.x+(ballastStage.to.x-ballastStage.from.x)*t-staged.position.x,y:0,
+            z:ballastStage.from.z+(ballastStage.to.z-ballastStage.from.z)*t-staged.position.z};
+        }
+        anticipatedSamples.push(...sweep);
+      }
+    }
     const coverageGroups=[heroSamples,guardianSamples,supportSamples,anticipatedSamples];
     const wallSamples=coverageGroups.flat();
     // A prop can be behind a facade too. Its centre may be inside its own solid
@@ -406,7 +445,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       y:(box.min.y+box.max.y)/2,z:(box.min.z+box.max.z)/2});
     const wallHitsAt=eye=>world.cameraWallHits?.(eye,wallSamples)??[];
     const obstruction=(eye,cutawayKeys)=>coverageGroups.map(samples=>samples.reduce((count,sample)=>{
-      sightline.set(sample.x,sample.y,sample.z);return count+Number(world.viewBlocked(eye,sightline,{cutawayKeys}));
+      sightline.set(sample.x,sample.y,sample.z);return count+Number(world.viewBlocked(eye,sightline,{cutawayKeys,trolleyOffset:sample.trolleyOffset}));
     },0));
     const preferredPitch=cameraMode==='overview'?.68:concealed?.54:basePitch;
     const minDistance=cameraRadius*(cameraMode==='overview'?1.55:cameraMode==='detail'?.82:1)*(interaction?.96:arriving?.94:1);
@@ -484,10 +523,11 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
         guardianPhysicalBounds:activeWardens.map(entry=>guardianBounds.get(entry)),
         cameraPosition:{x:camera.position.x,y:camera.position.y,z:camera.position.z},cameraTarget:{...fitted.target},
         cameraFramingLimited:fitted.limited,cameraFramingDistance:framingDistance,cameraFocusOffset:{...fitted.focusOffset},cameraOcclusionSamples,
-        cameraShot:shotKey,cameraCutaways,cameraBearing,cameraAnticipatedEvaluated:anticipatedSamples.length>0,cameraSupportEvaluated:supportSamples.length>0,
+        cameraShot:shotKey,cameraCutaways,cameraBearing,cameraSolverCandidates:wanted.searchEvaluations+(fitted.searchEvaluations??0),cameraAnticipatedEvaluated:anticipatedSamples.length>0,cameraSupportEvaluated:supportSamples.length>0,
         world:world.diagnostics(),rigBatches:explorer.batchStats,cameraMode,cameraPitch,clearanceLimited,
-        cameraSightlineMethod:concealed?'physical-hidden-head-v3':'head-body-ground-v3',
-        explorerStructuralSightlineBlocked:bodyOccluded(camera.position,pose,heroBox,concealed,headBox),contextLost:false};
+        cameraSightlineMethod:concealed?'connected-hidden-face-v4':'connected-body-action-v4',
+        cameraCueCounts:coverageGroups.map(samples=>samples.length),
+        explorerStructuralSightlineBlocked:cameraOcclusionSamples[0]>0,contextLost:false};
   }
   function setSettings(value){settings={...settings,...value};renderer.toneMappingExposure=settings.highContrast?1.24:1.10;}
   function setCameraMode(value){cameraMode=['follow','overview','detail'].includes(value)?value:'follow';}

@@ -149,13 +149,24 @@ export function chooseClearObservedCamera({fromPitch,toPitch,occlusionAt,focusOf
  * proof. Hiding deliberately protects the lower body; traversal must also
  * preserve the foot/ground relationship identified by the independent critic.
  */
-export function observedBodySightlines(body,bounds,concealed=false) {
+export function observedBodySightlines(body,bounds,concealed=false,criticalPoints=[]) {
   const height=bounds.max.y-bounds.min.y,horizontal=Math.hypot(7,12.2);
   if(!(height>0&&Number.isFinite(height+body.x+body.y+body.z+bounds.min.y)))
     throw new Error('Invalid observed sightline geometry');
   const samples=[];
   for(const fraction of concealed?[.55,.87]:[.10,.55,.87])for(const side of [-.24,0,.24])
     samples.push({x:body.x+side*12.2/horizontal,y:bounds.min.y+height*fraction,z:body.z-side*7/horizontal});
+  return appendObservedCues(samples,criticalPoints);
+}
+
+// Critical points come from currently posed, connected parts. They extend the
+// retained head/body/support rays rather than substituting for those checks.
+function appendObservedCues(samples,points) {
+  if(!Array.isArray(points)||points.length>48)throw new Error('Invalid observed cue budget');
+  for(const p of points){
+    if(!p||!Number.isFinite(p.x+p.y+p.z))throw new Error('Invalid physical camera cue');
+    samples.push({x:p.x,y:p.y,z:p.z});
+  }
   return samples;
 }
 
@@ -250,13 +261,32 @@ export function observedBridgeStage({bridge,position,direction,moving,previous=n
 /** Hiding intentionally conceals the torso. Sample the real posed head
  * bounds supplied by the rig; never invent a raised cue or expose the actor.
  */
-export function observedHeadSightlines(bounds,bearing={x:7,z:12.2}) {
+export function observedHeadSightlines(bounds,bearing={x:7,z:12.2},criticalPoints=[]) {
   const width=bounds.max.x-bounds.min.x,depth=bounds.max.z-bounds.min.z,height=bounds.max.y-bounds.min.y,
     length=Math.hypot(bearing.x,bearing.z),radius=Math.min(width,depth)*.23;
   if(!(width>0&&depth>0&&height>0&&length>0&&Number.isFinite(width+depth+height+length)))throw new Error('Invalid observed head bounds');
   const x=(bounds.min.x+bounds.max.x)/2,z=(bounds.min.z+bounds.max.z)/2,samples=[];
   for(const fraction of [.52,.84])for(const side of [-1,0,1])samples.push({x:x+side*radius*bearing.z/length,
     y:bounds.min.y+height*fraction,z:z-side*radius*bearing.x/length});
+  return appendObservedCues(samples,criticalPoints);
+}
+
+/** Protect a connected action plane along an already witnessed translation.
+ * Sampling at <= .24 m resolves a real .27 m gantry post between pose centres;
+ * endpoint pairs and the retained body-width rays cover its finite width.
+ * Public pushes are one adjacent 3.2 m edge. No planned route is accepted.
+ */
+export function observedActionSightlines(points,{from,to,current}) {
+  if(!Array.isArray(points)||points.length>8||![from,to,current].every(p=>p&&Number.isFinite(p.x+p.y+p.z)))
+    throw new Error('Invalid observed action sweep');
+  const distance=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z);
+  if(distance>3.201)throw new Error('Action sweep exceeds the witnessed adjacent edge');
+  const steps=Math.max(1,Math.ceil(distance/.24)),samples=[];
+  for(let i=0;i<=steps;i++)for(const p of points){
+    if(!p||!Number.isFinite(p.x+p.y+p.z))throw new Error('Invalid connected action cue');
+    const t=i/steps;samples.push({x:p.x+from.x+(to.x-from.x)*t-current.x,
+      y:p.y+from.y+(to.y-from.y)*t-current.y,z:p.z+from.z+(to.z-from.z)*t-current.z,sweepFraction:t});
+  }
   return samples;
 }
 
@@ -272,13 +302,15 @@ export function chooseComposedObservedCamera({preferredPitch=.46,maxPitch=1.24,p
   const baseAngle=Math.atan2(7,12.2),bearingAt=angle=>({x:Math.sin(angle),z:Math.cos(angle)});
   const pitches=[preferredPitch,.54,.62,.68,.84,1.02,maxPitch].filter((p,i,a)=>p>=preferredPitch&&p<=maxPitch&&a.indexOf(p)===i);
   const bearings=[bearingAt(baseAngle),bearingAt(baseAngle+.28),bearingAt(baseAngle-.28),
-    bearingAt(baseAngle+.48),bearingAt(baseAngle-.48)];
+    bearingAt(baseAngle+.48),bearingAt(baseAngle-.48),bearingAt(baseAngle+.76),bearingAt(baseAngle+.94)];
   const right={x:Math.cos(baseAngle),z:-Math.sin(baseAngle)},offsets=[{x:0,z:0},
     {x:right.x*1.1,z:right.z*1.1},{x:-right.x*1.1,z:-right.z*1.1},
     {x:Math.sin(baseAngle)*.8,z:Math.cos(baseAngle)*.8}];
-  let best=null;
+  let best=null,evaluations=0;
+  const finish=shot=>({...shot,searchEvaluations:evaluations});
   const less=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]<b[i];}return false;};
   const evaluate=(pitch,bearing,offset)=>{
+    evaluations++;
     const target={x:projection.target.x+offset.x,y:projection.target.y,z:projection.target.z+offset.z};
     const fitted=fitObservedCamera({...projection,target,pitch,bearing});
     const cutawayKeys=[...new Set(wallHitsAt(fitted.position))].slice(0,32),occlusion=occlusionAt(fitted.position,cutawayKeys);
@@ -292,11 +324,11 @@ export function chooseComposedObservedCamera({preferredPitch=.46,maxPitch=1.24,p
   // angles are never made permanent merely because they were once necessary.
   if(previous&&previous.pitch<=.70&&previous.pitch>=preferredPitch){
     const held=evaluate(previous.pitch,previous.bearing,previous.focusOffset);
-    if(held.occlusion.every(n=>n===0))return held;
+    if(held.occlusion.every(n=>n===0))return finish(held);
   }
   for(const pitch of pitches)for(const bearing of bearings)for(const offset of offsets){
     const result=evaluate(pitch,bearing,offset);
-    if(result.occlusion.every(n=>n===0))return result;
+    if(result.occlusion.every(n=>n===0))return finish(result);
   }
-  return best;
+  return finish(best);
 }

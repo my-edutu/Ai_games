@@ -1,0 +1,33 @@
+{
+  "baseCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+  "status": "Candidate; no visual or commercial approval",
+  "sourceSha256": {
+    "public/ai-maze-escape/adventure-motion.mjs": "43e22347b40e16d40fef4a855aef96848d493f1f2afc213428d5c3f261017518",
+    "public/ai-maze-escape/adventure-scene.js": "3fe8ed60d6995a2073569633170b15d61818b3043268f0b39ab85d423d47970b",
+    "public/ai-maze-escape/adventure-world.js": "27b1a613f8cc1d817b703d5d270d9a1325bfdc8a4b7a91262491a0dceb2b204d",
+    "tests/phase3/maze-adventure-recorded-visibility.test.cjs": "8b34b5277a019f9e30a43c0cf9116afc4b16ad2b73a040fa68a7f9ee678d18ff",
+    "tests/tooling/maze-recorded-camera-fixture.cjs": "fbdceb97bda5524834b7f7eee45aedfe3a6e2d296e4644befa0f0559e3c0be38",
+    "tests/fixtures/maze-round9-visibility-observations.json": "f033a78e2c7dfbfcd787f68fecf756c03c465ab7e1fac672cad4089300285a0c"
+  },
+  "verification": {
+    "recordedActualGeometry": "4/4 green; original source 3/3 red with false-zero diagnostics",
+    "affectedFocusedChecks": "34/34 green before a nonfunctional old-helper cleanup; final recorded geometry rerun 4/4",
+    "syntax": "three production modules and git diff --check pass"
+  },
+  "intermediateSceneGeometry": {
+    "file": "recorded-visibility-intermediate-scene-geometry.json",
+    "scope": "No-draw real scene at synthetic 160 ms; intermediate source hashes retained inside. Not the final 0.24 m action sweep or native evidence.",
+    "resonance": {
+      "frames": 756,
+      "bodyCropFrames": 0,
+      "strongerCurrentOcclusionFrames": 8,
+      "anticipatedOcclusionFrames": 0
+    },
+    "ballast": {
+      "frames": 333,
+      "bodyCropFrames": 0,
+      "strongerCurrentOcclusionFrames": 7,
+      "anticipatedOcclusionFrames": 1
+    }
+  }
+}

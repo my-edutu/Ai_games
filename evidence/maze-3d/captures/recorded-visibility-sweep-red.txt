@@ -1,0 +1,38 @@
+✔ actual geometry protects archive approach at native 25.064 s (418.88994ms)
+✔ actual geometry protects guardian doorway at native 36.505–38.191 s (243.815783ms)
+✔ actual geometry protects gantry during the recorded 44.485–46.087 s push (205.380429ms)
+✖ a single low shot keeps the actual glove/handle clear through the recorded full gantry push (1210.277487ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2183.633107
+
+✖ failing tests:
+
+test at tests/phase3/maze-adventure-recorded-visibility.test.cjs:64:1
+✖ a single low shot keeps the actual glove/handle clear through the recorded full gantry push (1210.277487ms)
+  AssertionError [ERR_ASSERTION]: the camera must prepare the complete accepted push before it starts
+  + actual - expected
+  
+    [
+      0,
+      0,
+      0,
+  +   27
+  -   0
+    ]
+  
+      at TestContext.<anonymous> (/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-camera-visibility/tests/phase3/maze-adventure-recorded-visibility.test.cjs:82:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 0, 0, 27 ],
+    expected: [ 0, 0, 0, 0 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

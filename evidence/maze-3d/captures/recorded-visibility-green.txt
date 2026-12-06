@@ -1,0 +1,16 @@
+{"scenario":"archive approach at native 25.064 s","shot":{"pitch":0.46,"bearing":{"x":0.7179896443548452,"z":0.6960537842718785},"position":{"x":3.924626550953424,"y":6.515524937983842,"z":-5.4111488938763825},"cuts":["wall:0:-1:60:60"]},"blocked":[]}
+{"scenario":"guardian doorway at native 36.505–38.191 s","shot":{"pitch":0.54,"bearing":{"x":0.49766945737007967,"z":0.8673667685592816},"position":{"x":4.948441518018384,"y":7.330831385517461,"z":-1.3093382793405954},"cuts":["wall:0:-1:60:60"]},"blocked":[]}
+{"scenario":"gantry during the recorded 44.485–46.087 s push","shot":{"pitch":0.46,"bearing":{"x":0.23858623261852563,"z":0.9711213155959963},"position":{"x":1.5756669706028097,"y":6.676924030263057,"z":12.224512498716106},"cuts":[]},"blocked":[]}
+{"scenario":"held full recorded push","shot":{"pitch":0.46,"bearing":{"x":0.9939685463528535,"z":0.10966553178275877},"position":{"x":11.261282923857108,"y":6.676924030263057,"z":1.719453558577954},"distance":12.89998524694205,"cuts":[],"evaluations":25},"sweepPoints":120}
+✔ actual geometry protects archive approach at native 25.064 s (420.940989ms)
+✔ actual geometry protects guardian doorway at native 36.505–38.191 s (217.10101ms)
+✔ actual geometry protects gantry during the recorded 44.485–46.087 s push (227.035962ms)
+✔ a single low shot keeps the actual glove/handle clear through the recorded full gantry push (2069.886563ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3048.786968

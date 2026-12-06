@@ -1,0 +1,3360 @@
+{
+  "method": "No rasterization: exact scene with real Three/rig/world geometry and a no-draw WebGLRenderer test double.",
+  "limitations": "Synthetic fixed 160 ms presentation cadence. No native image, audio, performance or aesthetic judgment. Snapshot advance includes host public boundaries.",
+  "sourceSha256": {
+    "public/ai-maze-escape/adventure-scene.js": "da8b15af241a05c010b5906d135c786502c4eb0542ba055a92ae0d294712e953",
+    "public/ai-maze-escape/characters.js": "6f3696e7a9554e8167aade50b7016081f2f6a008846e1f4fe2a5f9ec237691ea",
+    "public/ai-maze-escape/adventure-world.js": "5adf0cbab9499e560ed3c3e26b9d99f19ae45b7cf408d6e6d7740b633314df4c",
+    "public/ai-maze-escape/adventure-motion.mjs": "9e51845b6fcad4d62a967e46b2dd0ed9363fe35e168dff8e4c41d37c2a08a896",
+    "public/ai-maze-escape/adventure-rig.js": "b07c5eafe7890b4049761dd79ed8e4f8cba6f1eaba5816daca4b8617bb6c4e55",
+    "public/ai-maze-escape/adventure-pose.js": "8923ebd75babc861d9f5f47037aaeb9b80317c59f376cf3f018f3eb5b18a0074"
+  },
+  "cases": [
+    {
+      "name": "resonance",
+      "seed": "resonance-first-light",
+      "framingFailures": 0,
+      "currentOcclusionFrames": 8,
+      "anticipatedOcclusionFrames": 0,
+      "frames": 756,
+      "records": [
+        {
+          "tick": 0,
+          "requested": 0,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 19.200000000000003,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 19.113058896454763,
+            "y": 0.95,
+            "z": -9.289297598800928
+          }
+        },
+        {
+          "tick": 1,
+          "requested": 1,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 22.400000000000002,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 22.162293360300644,
+            "y": 0.95,
+            "z": -9.59205343095493
+          }
+        },
+        {
+          "tick": 2,
+          "requested": 2,
+          "shot": "read:49",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.089781280770616,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 22.768819835974597,
+            "y": 0,
+            "z": -9.840843361759608
+          },
+          "target": {
+            "x": 21.67865668501036,
+            "y": 0.95,
+            "z": -9.841230817753644
+          }
+        },
+        {
+          "tick": 3,
+          "requested": 3,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 19.200000000000003,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 18.891664668986348,
+            "y": 0.95,
+            "z": -9.262039346690466
+          }
+        },
+        {
+          "tick": 4,
+          "requested": 4,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 16.029755038872498,
+            "y": 0.95,
+            "z": -9.519332694601072
+          }
+        },
+        {
+          "tick": 5,
+          "requested": 5,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.2409097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 16.076410107043817,
+            "y": 0.95,
+            "z": -6.6328467755639995
+          }
+        },
+        {
+          "tick": 6,
+          "requested": 6,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.2409097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 16.110826816437132,
+            "y": 0.95,
+            "z": -3.232716022445514
+          }
+        },
+        {
+          "tick": 7,
+          "requested": 7,
+          "shot": "tune:81",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 12.089781280770616,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16.519998776660895,
+            "y": 0,
+            "z": -3.3899995530107123
+          },
+          "target": {
+            "x": 16.58894614357756,
+            "y": 0.95,
+            "z": -3.6866781722758155
+          }
+        },
+        {
+          "tick": 8,
+          "requested": 8,
+          "shot": "tune:81",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 12.089781280770616,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16.519999999997122,
+            "y": 0,
+            "z": -3.3899999999989485
+          },
+          "target": {
+            "x": 16.58894614357756,
+            "y": 0.95,
+            "z": -3.6866781722758155
+          }
+        },
+        {
+          "tick": 9,
+          "requested": 9,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.4430593367213216,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:98:98"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 12.8,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 13.149870522448165,
+            "y": 0.95,
+            "z": -3.156072758364548
+          }
+        },
+        {
+          "tick": 10,
+          "requested": 10,
+          "shot": "travel:79",
+          "pitch": 0.46,
+          "bearing": 0.47985983145171784,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:98:98",
+            "wall:0:-1:114:114"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 9.355460795464918,
+            "y": 0.95,
+            "z": -3.1568875948968738
+          }
+        },
+        {
+          "tick": 11,
+          "requested": 11,
+          "shot": "travel:78",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 18.337461166315695,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 2.1118463407028267,
+            "y": 0.95,
+            "z": -0.8159449095488038
+          }
+        },
+        {
+          "tick": 12,
+          "requested": 12,
+          "shot": "travel:79",
+          "pitch": 0.46,
+          "bearing": 1.2809097808482157,
+          "distance": 15.338733939692625,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 4.834985194071012,
+            "y": 0.95,
+            "z": -3.1099104461214084
+          }
+        },
+        {
+          "tick": 13,
+          "requested": 13,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.7322181291926433,
+          "distance": 14.6298256715887,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 12.8,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 13.280823663355376,
+            "y": 0.95,
+            "z": -3.4101618399429343
+          }
+        },
+        {
+          "tick": 14,
+          "requested": 14,
+          "shot": "travel:echo-landing",
+          "pitch": 0.46,
+          "bearing": 0.7322181291926433,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 16.372526547189654,
+            "y": 0.95,
+            "z": -3.5207062333743235
+          }
+        },
+        {
+          "tick": 15,
+          "requested": 15,
+          "shot": "travel:98",
+          "pitch": 0.46,
+          "bearing": 0.6323310720672818,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 16.082451781352837,
+            "y": 0.95,
+            "z": 0.23366554500266384
+          }
+        },
+        {
+          "tick": 16,
+          "requested": 16,
+          "shot": "travel:115",
+          "pitch": 0.46,
+          "bearing": 0.5796613835851235,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 16.102891127710553,
+            "y": 0.95,
+            "z": 3.446549993245244
+          }
+        },
+        {
+          "tick": 17,
+          "requested": 17,
+          "shot": "travel:114",
+          "pitch": 0.46,
+          "bearing": 0.551889055871774,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 12.8,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 12.565915429489415,
+            "y": 0.95,
+            "z": 3.3121299879233796
+          }
+        },
+        {
+          "tick": 18,
+          "requested": 18,
+          "shot": "travel:113",
+          "pitch": 0.46,
+          "bearing": 0.537244917870484,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 9.353244671499947,
+            "y": 0.95,
+            "z": 3.2926322587071355
+          }
+        },
+        {
+          "tick": 19,
+          "requested": 19,
+          "shot": "travel:112",
+          "pitch": 0.46,
+          "bearing": 0.529523174845763,
+          "distance": 12.513429606338304,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 6.1525833854415914,
+            "y": 0.95,
+            "z": 3.266182322692248
+          }
+        },
+        {
+          "tick": 20,
+          "requested": 20,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.7672248888607185,
+          "bearing": 0.35940745777875216,
+          "distance": 14.519305514157146,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:78:79"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 4.8655913220909355,
+            "y": 0.95,
+            "z": -0.4770700702499035
+          }
+        },
+        {
+          "tick": 21,
+          "requested": 21,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 0.2409097808482158,
+          "distance": 13.03299119551483,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 0.038525821344952665,
+            "y": 0.95,
+            "z": 3.2914117594568872
+          }
+        },
+        {
+          "tick": 22,
+          "requested": 22,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 0.2409097808482158,
+          "distance": 12.586457952816305,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -0.014672234106861347,
+            "y": 0.95,
+            "z": 0.23553356248706636
+          }
+        },
+        {
+          "tick": 23,
+          "requested": 23,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 1.000909780848216,
+          "distance": 14.837478711442811,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 6.171715010569446,
+            "y": 0.95,
+            "z": -3.9272035586287783
+          }
+        },
+        {
+          "tick": 24,
+          "requested": 24,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 1.000909780848216,
+          "distance": 14.24178296232398,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 4.553594806002447,
+            "y": 0.95,
+            "z": -5.091698070828139
+          }
+        },
+        {
+          "tick": 25,
+          "requested": 25,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 0.654367685065749,
+          "distance": 12.540215318291816,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60",
+            "wall:0:-1:78:79"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -0.1146226599387527,
+            "y": 0.95,
+            "z": -10.058724791834994
+          }
+        },
+        {
+          "tick": 26,
+          "requested": 26,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 0.654367685065749,
+          "distance": 12.540215318291816,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": 0.25361896244159166,
+            "y": 0.95,
+            "z": -12.921804080717173
+          }
+        },
+        {
+          "tick": 27,
+          "requested": 27,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 0.8009097808482158,
+          "distance": 12.540215318291816,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": -3.532367349904574,
+            "y": 0.95,
+            "z": -12.572465680033211
+          }
+        },
+        {
+          "tick": 28,
+          "requested": 28,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 1.2809097808482157,
+          "distance": 12.540215318291816,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -6.4,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": -6.370616540635314,
+            "y": 0.95,
+            "z": -12.7319082673432
+          }
+        },
+        {
+          "tick": 29,
+          "requested": 29,
+          "shot": "read:23",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.353156237086324,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -6.031180164025406,
+            "y": 0,
+            "z": -13.040843361759608
+          },
+          "target": {
+            "x": -8.127614342974468,
+            "y": 0.95,
+            "z": -12.4943782105275
+          }
+        },
+        {
+          "tick": 30,
+          "requested": 30,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 1.2809097808482157,
+          "distance": 12.353156237086324,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": -3.3654884556106417,
+            "y": 0.95,
+            "z": -12.827350681065083
+          }
+        },
+        {
+          "tick": 31,
+          "requested": 31,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 1.054010144388879,
+          "distance": 23.403390663077552,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": 0.14789723448316489,
+            "y": 0.95,
+            "z": -7.578699917617845
+          }
+        },
+        {
+          "tick": 32,
+          "requested": 32,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 0.8020095637978025,
+          "distance": 13.318755011623097,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -12.8
+          },
+          "target": {
+            "x": -3.529787526417386,
+            "y": 0.95,
+            "z": -12.607770109172412
+          }
+        },
+        {
+          "tick": 33,
+          "requested": 33,
+          "shot": "cover:star-archive",
+          "pitch": 0.9591290076724295,
+          "bearing": 0.6316225747920383,
+          "distance": 24.84628269323952,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -0.6026755913432302,
+            "y": 0.95,
+            "z": -7.9370397605451695
+          }
+        },
+        {
+          "tick": 34,
+          "requested": 34,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 13.656086138837185,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2876954409476693,
+            "y": 0.95,
+            "z": -7.426607246232126
+          }
+        },
+        {
+          "tick": 35,
+          "requested": 35,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.733960185001353,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2876954409476693,
+            "y": 0.95,
+            "z": -7.426607246232126
+          }
+        },
+        {
+          "tick": 36,
+          "requested": 36,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.61336098887362,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2409462562457303,
+            "y": 0.95,
+            "z": -9.450785098637967
+          }
+        },
+        {
+          "tick": 37,
+          "requested": 37,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2423277516635747,
+            "y": 0.95,
+            "z": -9.625758273086003
+          }
+        },
+        {
+          "tick": 38,
+          "requested": 38,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2423277516635747,
+            "y": 0.95,
+            "z": -9.625758273086003
+          }
+        },
+        {
+          "tick": 39,
+          "requested": 39,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:22:25",
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2306276104061886,
+            "y": 0.95,
+            "z": -11.165689249267674
+          }
+        },
+        {
+          "tick": 40,
+          "requested": 40,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:22:25",
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2324134304655736,
+            "y": 0.95,
+            "z": -11.247967336485562
+          }
+        },
+        {
+          "tick": 41,
+          "requested": 41,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:22:25",
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2324134304655736,
+            "y": 0.95,
+            "z": -11.247967336485562
+          }
+        },
+        {
+          "tick": 42,
+          "requested": 42,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2271396417915976,
+            "y": 0.95,
+            "z": -9.72483794484014
+          }
+        },
+        {
+          "tick": 43,
+          "requested": 43,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2331774734858345,
+            "y": 0.95,
+            "z": -9.38451655065032
+          }
+        },
+        {
+          "tick": 44,
+          "requested": 44,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 12.520000089748534,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2331774734858345,
+            "y": 0.95,
+            "z": -9.38451655065032
+          }
+        },
+        {
+          "tick": 45,
+          "requested": 45,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 13.373786549268754,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2105588238129168,
+            "y": 0.95,
+            "z": -8.099204633721069
+          }
+        },
+        {
+          "tick": 46,
+          "requested": 46,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 13.373786549268754,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2084629219541274,
+            "y": 0.95,
+            "z": -8.028534643138212
+          }
+        },
+        {
+          "tick": 47,
+          "requested": 47,
+          "shot": "cover:star-archive",
+          "pitch": 0.6833068785963093,
+          "bearing": 0.7940092612240262,
+          "distance": 13.373786549268754,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.2084629219541274,
+            "y": 0.95,
+            "z": -8.028534643138212
+          }
+        },
+        {
+          "tick": 48,
+          "requested": 48,
+          "shot": "cover:star-archive",
+          "pitch": 0.6545473569212633,
+          "bearing": 0.8918127043198105,
+          "distance": 16.293302422837137,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.7099704894919474,
+            "y": 0.95,
+            "z": -5.952405994753897
+          }
+        },
+        {
+          "tick": 49,
+          "requested": 49,
+          "shot": "cover:star-archive",
+          "pitch": 0.6315594359891752,
+          "bearing": 0.9433837189095431,
+          "distance": 15.679925533246259,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.5208201256680947,
+            "y": 0.95,
+            "z": -5.828412767210764
+          }
+        },
+        {
+          "tick": 50,
+          "requested": 50,
+          "shot": "cover:star-archive",
+          "pitch": 0.6315594359891752,
+          "bearing": 0.9433837189095431,
+          "distance": 15.092709720911982,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.5208201256680947,
+            "y": 0.95,
+            "z": -5.828412767210764
+          }
+        },
+        {
+          "tick": 51,
+          "requested": 51,
+          "shot": "cover:star-archive",
+          "pitch": 0.6131848428804708,
+          "bearing": 0.8760352090115322,
+          "distance": 14.439367998491276,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -3.0156301044215352,
+            "y": 0.95,
+            "z": -9.876836256577992
+          }
+        },
+        {
+          "tick": 52,
+          "requested": 52,
+          "shot": "travel:star-archive",
+          "pitch": 0.46,
+          "bearing": 0.8009097808482158,
+          "distance": 20.352981581280666,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -1.7154070956496161,
+            "y": 0.95,
+            "z": -6.053923193506632
+          }
+        },
+        {
+          "tick": 53,
+          "requested": 53,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 0.6685516595802694,
+          "distance": 13.014145402765323,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:60:60"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": -1.891692132745025,
+            "y": 0.95,
+            "z": -4.2654681320812005
+          }
+        },
+        {
+          "tick": 54,
+          "requested": 54,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 0.5987602249751101,
+          "distance": 12.577714635330612,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:78:79"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 2.9602155845436533,
+            "y": 0.95,
+            "z": -6.498098572719697
+          }
+        },
+        {
+          "tick": 55,
+          "requested": 55,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.46,
+          "bearing": 1.1332679021161622,
+          "distance": 17.116438488555673,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": -0.005580220703898908,
+            "y": 0.95,
+            "z": -1.180121633386525
+          }
+        },
+        {
+          "tick": 56,
+          "requested": 56,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.7795145461868784,
+          "bearing": 0.9797374911419683,
+          "distance": 17.843943877081053,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 0.5451955025135268,
+            "y": 0.95,
+            "z": -0.23146012665843885
+          }
+        },
+        {
+          "tick": 57,
+          "requested": 57,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.7795145461868784,
+          "bearing": 0.9797374911419683,
+          "distance": 17.843943877081053,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 0.11409070874977864,
+            "y": 0.95,
+            "z": 3.037446325084261
+          }
+        },
+        {
+          "tick": 58,
+          "requested": 58,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.68,
+          "bearing": 1.4609097808482159,
+          "distance": 14.937472903279403,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 6.4
+          },
+          "target": {
+            "x": -0.2532118721014127,
+            "y": 0.95,
+            "z": 4.904317409088891
+          }
+        },
+        {
+          "tick": 59,
+          "requested": 59,
+          "shot": "tune:128",
+          "pitch": 0.6358493295612604,
+          "bearing": 1.0165646594486815,
+          "distance": 15.573570708115806,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.719998776660896,
+            "y": 0,
+            "z": 6.210000446989288
+          },
+          "target": {
+            "x": 0.25022589446645904,
+            "y": 0.95,
+            "z": 4.615712113436411
+          }
+        },
+        {
+          "tick": 60,
+          "requested": 60,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.54,
+          "bearing": 0.2409097808482158,
+          "distance": 15.625501270423415,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 2.189319411807337,
+            "y": 0.95,
+            "z": 2.6658384555533905
+          }
+        },
+        {
+          "tick": 61,
+          "requested": 61,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.5840536828706223,
+          "bearing": 0.14636826565682545,
+          "distance": 12.641864421490856,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 2.371979255932817,
+            "y": 0.95,
+            "z": 2.6848951553403424
+          }
+        },
+        {
+          "tick": 62,
+          "requested": 62,
+          "shot": "cover:tidal-orrery",
+          "pitch": 0.5840536828706223,
+          "bearing": 0.14636826565682545,
+          "distance": 12.54206579319218,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 2.371979255932817,
+            "y": 0.95,
+            "z": 2.6848951553403424
+          }
+        },
+        {
+          "tick": 64,
+          "requested": 63,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.6358493295612604,
+          "bearing": 0.1463682656568255,
+          "distance": 12.54206579319218,
+          "limited": true,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 6.4
+          },
+          "target": {
+            "x": 1.9236424763591708,
+            "y": 0.95,
+            "z": 4.442172876352694
+          }
+        },
+        {
+          "tick": 65,
+          "requested": 64,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.62,
+          "bearing": 1.000909780848216,
+          "distance": 12.54206579319218,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0.8727272727273223,
+            "y": 0,
+            "z": 6.4
+          },
+          "target": {
+            "x": 2.234349275348965,
+            "y": 0.95,
+            "z": 4.501943672650649
+          }
+        },
+        {
+          "tick": 66,
+          "requested": 65,
+          "shot": "bridge:resonance-bridge",
+          "pitch": 0.5878904214990984,
+          "bearing": 0.9063682656568256,
+          "distance": 16.387159028073388,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -2.792727272727213,
+            "y": 0,
+            "z": 6.4
+          },
+          "target": {
+            "x": -1.820303741412188,
+            "y": 0.95,
+            "z": 4.048061412054165
+          }
+        },
+        {
+          "tick": 67,
+          "requested": 66,
+          "shot": "travel:tidal-orrery",
+          "pitch": 0.54170978933859,
+          "bearing": 0.880082197992257,
+          "distance": 18.095394212976558,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 0.20874214242084496,
+            "y": 0.95,
+            "z": 3.1463860405290487
+          }
+        },
+        {
+          "tick": 68,
+          "requested": 67,
+          "shot": "bridge:resonance-bridge",
+          "pitch": 0.46,
+          "bearing": 0.8009097808482158,
+          "distance": 13.912547386008088,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:125:125"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -6.4,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -2.0431179028585364,
+            "y": 0.95,
+            "z": 2.6529568106646364
+          }
+        },
+        {
+          "tick": 69,
+          "requested": 68,
+          "shot": "bridge:resonance-bridge",
+          "pitch": 0.46,
+          "bearing": 0.8009097808482158,
+          "distance": 12.568609287060154,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -6.4,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -2.0636127126234736,
+            "y": 0.95,
+            "z": 2.6525635968929127
+          }
+        },
+        {
+          "tick": 70,
+          "requested": 69,
+          "shot": "bridge:resonance-bridge",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 13.447317194943977,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:125:125"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -9.600000000000001,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -3.0177161580386835,
+            "y": 0.95,
+            "z": 3.2
+          }
+        },
+        {
+          "tick": 71,
+          "requested": 70,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.778680365730283,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:125:125"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -12.8,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -13.405092090800858,
+            "y": 0.95,
+            "z": 3.3728290644516044
+          }
+        },
+        {
+          "tick": 72,
+          "requested": 71,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -12.8,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -13.05416037937411,
+            "y": 0.95,
+            "z": 0.32008535165525576
+          }
+        },
+        {
+          "tick": 73,
+          "requested": 72,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -16,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -16.436473519014886,
+            "y": 0.95,
+            "z": 0.3717122580800416
+          }
+        },
+        {
+          "tick": 74,
+          "requested": 73,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -19.200000000000003,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -19.307746054538605,
+            "y": 0.95,
+            "z": 0.19198862176437834
+          }
+        },
+        {
+          "tick": 75,
+          "requested": 74,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": -22.5083665718545,
+            "y": 0.95,
+            "z": 0.17718269541043438
+          }
+        },
+        {
+          "tick": 76,
+          "requested": 75,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -22.21575458333641,
+            "y": 0.95,
+            "z": 3.4846131306925203
+          }
+        },
+        {
+          "tick": 77,
+          "requested": 76,
+          "shot": "travel:glass-conservatory",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 6.4
+          },
+          "target": {
+            "x": -22.50020045320625,
+            "y": 0.95,
+            "z": 6.450024844088994
+          }
+        },
+        {
+          "tick": 78,
+          "requested": 77,
+          "shot": "travel:137",
+          "pitch": 0.46,
+          "bearing": 1.000909780848216,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 9.600000000000001
+          },
+          "target": {
+            "x": -22.326475706499657,
+            "y": 0.95,
+            "z": 9.84600722021445
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 78,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 12.546800705691075,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.644173729163807,
+            "y": 0.95,
+            "z": 13.173464577973508
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 79,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 11.968498822152,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.66527634631634,
+            "y": 0.95,
+            "z": 13.399707763233536
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 80,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 11.85545714355895,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.66527634631634,
+            "y": 0.95,
+            "z": 13.399707763233536
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 81,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 11.85545714355895,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.66527634631634,
+            "y": 0.95,
+            "z": 13.399707763233536
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 82,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 11.85545714355895,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.66527634631634,
+            "y": 0.95,
+            "z": 13.399707763233536
+          }
+        },
+        {
+          "tick": 79,
+          "requested": 83,
+          "shot": "arrival",
+          "pitch": 0.46,
+          "bearing": 0.37326790211616223,
+          "distance": 11.85545714355895,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": -22.400000000000002,
+            "y": 0,
+            "z": 12.8
+          },
+          "target": {
+            "x": -22.66527634631634,
+            "y": 0.95,
+            "z": 13.399707763233536
+          }
+        }
+      ]
+    },
+    {
+      "name": "ballast",
+      "seed": "ballast-first-light",
+      "framingFailures": 0,
+      "currentOcclusionFrames": 7,
+      "anticipatedOcclusionFrames": 1,
+      "frames": 333,
+      "records": [
+        {
+          "tick": 0,
+          "requested": 0,
+          "shot": "travel:rope-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 22.400000000000002,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 22.068695260091125,
+            "y": 0.95,
+            "z": -0.038388507891835996
+          }
+        },
+        {
+          "tick": 1,
+          "requested": 1,
+          "shot": "travel:rope-landing",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 19.200000000000003,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 19.433452828512618,
+            "y": 0.95,
+            "z": 0.008995728076822166
+          }
+        },
+        {
+          "tick": 2,
+          "requested": 2,
+          "shot": "travel:rope-landing",
+          "pitch": 0.46,
+          "bearing": 0.2409097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 15.077833304824711,
+            "y": 0.95,
+            "z": 0.5916871065657517
+          }
+        },
+        {
+          "tick": 3,
+          "requested": 3,
+          "shot": "read:98",
+          "pitch": 1.109803822961143,
+          "bearing": 0.5209097808482158,
+          "distance": 12.089781280770616,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 16.519908018810835,
+            "y": 0,
+            "z": -0.18996639148857392
+          },
+          "target": {
+            "x": 16.516321948871227,
+            "y": 0.95,
+            "z": -0.4047442853565185
+          }
+        },
+        {
+          "tick": 4,
+          "requested": 4,
+          "shot": "travel:97",
+          "pitch": 0.6720178579010277,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:115:115"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 12.8,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 12.588531572919328,
+            "y": 0.95,
+            "z": 0.04488523949407795
+          }
+        },
+        {
+          "tick": 5,
+          "requested": 5,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.629469082576865,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [
+            "wall:-1:0:115:115"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 9.158011259722716,
+            "y": 0.95,
+            "z": 0.01683758192577785
+          }
+        },
+        {
+          "tick": 6,
+          "requested": 6,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.629469082576865,
+          "bearing": 0.5209097808482158,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 9.580703066709063,
+            "y": 0.95,
+            "z": -2.965482265884817
+          }
+        },
+        {
+          "tick": 7,
+          "requested": 7,
+          "shot": "cover:ballast-hall",
+          "pitch": 0.8804956681673479,
+          "bearing": 0.6636417980050981,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": true,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 9.55790822918534,
+            "y": 0.95,
+            "z": -6.340083308365122
+          }
+        },
+        {
+          "tick": 8,
+          "requested": 8,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.4609097808482159,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [
+            "wall:0:-1:63:63"
+          ],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 9.600000000000001,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 10.548678951249773,
+            "y": 0.95,
+            "z": -10.115647940887849
+          }
+        },
+        {
+          "tick": 9,
+          "requested": 9,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.4609097808482159,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 7.082575059346661,
+            "y": 0.95,
+            "z": -9.729788399303722
+          }
+        },
+        {
+          "tick": 10,
+          "requested": 10,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.4609097808482159,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": 4.1851462244521125,
+            "y": 0.95,
+            "z": -10.091683336237514
+          }
+        },
+        {
+          "tick": 11,
+          "requested": 11,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.148922780716628,
+          "distance": 12.2,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "target": {
+            "x": -3.132521970712605,
+            "y": 0.95,
+            "z": -7.880934043183163
+          }
+        },
+        {
+          "tick": 12,
+          "requested": 12,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.148922780716628,
+          "distance": 13.618310156253402,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": -1.779853158219946,
+            "y": 0.95,
+            "z": -6.472366343160581
+          }
+        },
+        {
+          "tick": 13,
+          "requested": 13,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.148922780716628,
+          "distance": 12.594343127050042,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": -1.5554750862021047,
+            "y": 0.95,
+            "z": -6.183792676539781
+          }
+        },
+        {
+          "tick": 14,
+          "requested": 14,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.148922780716628,
+          "distance": 12.594343127050042,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 0.6558810368650344,
+            "y": 0.95,
+            "z": -6.683485970443015
+          }
+        },
+        {
+          "tick": 15,
+          "requested": 15,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 1.000909780848216,
+          "distance": 15.398250271290356,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": -6.4
+          },
+          "target": {
+            "x": 1.7701565693377184,
+            "y": 0.95,
+            "z": -6.3968766963191355
+          }
+        },
+        {
+          "tick": 16,
+          "requested": 16,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.5209097808482158,
+          "distance": 13.089232871603265,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": -3.2
+          },
+          "target": {
+            "x": 5.135471596524535,
+            "y": 0.95,
+            "z": -2.437538556261893
+          }
+        },
+        {
+          "tick": 17,
+          "requested": 17,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 12.519372824445284,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 5.475063642636112,
+            "y": 0.95,
+            "z": 0.5170963991281383
+          }
+        },
+        {
+          "tick": 18,
+          "requested": 18,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 12.519372824445284,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 5.451809149386681,
+            "y": 0.95,
+            "z": 3.715664474258539
+          }
+        },
+        {
+          "tick": 19,
+          "requested": 19,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 12.519372824445284,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 1.942646974339716,
+            "y": 0.95,
+            "z": 3.542338036138676
+          }
+        },
+        {
+          "tick": 20,
+          "requested": 20,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 15.263662111783391,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 0,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": -0.5862386855432744,
+            "y": 0.95,
+            "z": -1.3519868089680103
+          }
+        },
+        {
+          "tick": 21,
+          "requested": 21,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 15.565128236044943,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 1.5168944701305023,
+            "y": 0.95,
+            "z": -0.5507453864488727
+          }
+        },
+        {
+          "tick": 22,
+          "requested": 22,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 13.59043213666655,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 1.8924705731145504,
+            "y": 0.95,
+            "z": -0.6205272714089879
+          }
+        },
+        {
+          "tick": 23,
+          "requested": 23,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.04090978084821584,
+          "distance": 13.500085794869644,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 1.8924705731145504,
+            "y": 0.95,
+            "z": -0.6205272714089879
+          }
+        },
+        {
+          "tick": 24,
+          "requested": 24,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 13.206450976839221,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.212630875245041,
+            "y": 0.95,
+            "z": 2.5729753995765154
+          }
+        },
+        {
+          "tick": 25,
+          "requested": 25,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 26,
+          "requested": 26,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 27,
+          "requested": 27,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 28,
+          "requested": 28,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 29,
+          "requested": 29,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 30,
+          "requested": 30,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 31,
+          "requested": 31,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 32,
+          "requested": 32,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 33,
+          "requested": 33,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 34,
+          "requested": 34,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 3.219297888050873,
+            "y": 0.95,
+            "z": 2.5858253630087207
+          }
+        },
+        {
+          "tick": 35,
+          "requested": 35,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": 3.2
+          },
+          "target": {
+            "x": 6.656135597970672,
+            "y": 0.95,
+            "z": 2.940690608100449
+          }
+        },
+        {
+          "tick": 36,
+          "requested": 36,
+          "shot": "travel:ballast-hall",
+          "pitch": 0.46,
+          "bearing": 0.26780941730755253,
+          "distance": 12.5614723447631,
+          "limited": false,
+          "cuts": [],
+          "covered": false,
+          "occlusion": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hero": {
+            "x": 6.4,
+            "y": 0,
+            "z": 0
+          },
+          "target": {
+            "x": 6.3383847592012295,
+            "y": 0.95,
+            "z": -0.40500721393087835
+          }
+        }
+      ]
+    }
+  ]
+}

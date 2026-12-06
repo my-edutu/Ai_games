@@ -1,0 +1,42 @@
+✔ camera fits the whole visible guardian as well as Pip after an occlusion rise (62.550933ms)
+✔ camera fit preserves disclosed input and includes an interaction prop without hidden-state input (1.351574ms)
+✔ a bounded camera fit reports a real framing limit rather than claiming success (0.31767ms)
+✔ clearance protects head, body and grounded feet through the recorded bridge relationship (679.145066ms)
+✔ the recorded stationary search relationship fits both actors without the distant Pip-centred pivot (79.154356ms)
+✔ stationary interaction composition does not creep with breathing or repeated identical public actions (4.714118ms)
+✔ wall and distance release use elapsed hysteresis and remain bounded across reset (0.545034ms)
+✔ the open disclosed bridge is staged before entry without an exit or private route (0.646578ms)
+✔ hidden Pip sightlines use an actual supplied head box, while travel keeps body and ground coverage (0.533527ms)
+✔ a disclosed foreground cutaway is considered before an otherwise avoidable camera climb (5.706218ms)
+✔ the witnessed bridge departure clears the retained real post without an overhead shot (743.239165ms)
+✔ lost public packets follow witnessed turns instead of cutting diagonally through masonry (4.805795ms)
+✔ closed doors, missing observations and checkpoint recovery cannot animate invented travel (0.709953ms)
+✔ memory of a hidden guardian cannot drive a present-tense threat cue (0.652236ms)
+✔ rig batching preserves hidden parent joints and physical visibility without a false held prop (71.337197ms)
+✔ the new hiding pose folds real knees while keeping ankle height and model scale (89.664877ms)
+✔ the interaction solver can place the connected glove on the disclosed wheel hub (38.557511ms)
+✔ the connected glove reaches the real moving wheel grip and inscription latch (479.171343ms)
+✔ disclosed facade cuts clear the recorded conservatory obstruction at normal pitch and retain an open doorway (289.285131ms)
+✔ actual geometry protects archive approach at native 25.064 s (495.477909ms)
+✔ actual geometry protects guardian doorway at native 36.505–38.191 s (307.577139ms)
+✔ actual geometry protects gantry during the recorded 44.485–46.087 s push (239.403631ms)
+✔ a single low shot keeps the actual glove/handle clear through the recorded full gantry push (1805.086116ms)
+✔ cover roots share a broken soil bed, with staggered stands and an empty body pocket instead of the rejected even ring (292.009645ms)
+✔ room-scale installations have real supported masses, distinct silhouettes and no low obstacles across reciprocal walking lanes (391.927647ms)
+✔ partial rooms cannot acquire an overhead span across an unknown or nonreciprocal cell (94.165844ms)
+✔ the harbour refuge is an in-cell interior with an admitting entry, a real side wall and a clear central roof (292.530192ms)
+✔ the waterfront backdrop is dimension-only, water-grounded and never upper ground in unknown playable space (83.639167ms)
+✔ selective wall cutaway keeps a real low boundary and restores the exact active pool matrices (77.369687ms)
+✔ a push approaches from the actually displayed root and follows the real load only after contact (4.933839ms)
+✔ lost or nonadjacent trolley descriptions cannot create a diagonal invented push (1.340696ms)
+✔ the host retains the actual accepted push before its same-step checkpoint recovery (955.941955ms)
+✔ the packaged Worker publishes the same push and recovery with an extra presentation interval (2676.373662ms)
+✔ rejecting the recovered frame rolls back the accepted push and its extra delay together (407.056166ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4229.900356

@@ -347,7 +347,6 @@ export function createAdventureWorld({ balanced = false } = {}) {
   const coverPlants=[],coverCenters=new Map(),coverPoseMemory=new Map();
   const coverBeds=[],roomInstallations=[],roomAnchors=new Map();
   group.userData.coverBeds=coverBeds;group.userData.roomInstallations=roomInstallations;
-  const coverRay=new THREE.Raycaster(),coverRayDirection=new THREE.Vector3(),coverHits=[];
   const coverOrient=new THREE.Quaternion(),coverBend=new THREE.Quaternion(),coverEuler=new THREE.Euler();
   let occupiedCover=null;
   // Disclosed solid construction and the occupied real cover participate in
@@ -954,7 +953,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
 
   function addCover(c,s) {
-    const p=cellPosition(c.cell,s.width,s.height),n=noise(c.cell+22),bed={cell:c.cell,retaining:[]};coverBeds.push(bed);
+    const p=cellPosition(c.cell,s.width,s.height),n=noise(c.cell+22),bed={cell:c.cell,retaining:[],cameraPlants:[],cameraDirty:true,cameraBox:{}};coverBeds.push(bed);
     coverCenters.set(c.cell,{x:p.x,z:p.z});
     const retain=(key,...args)=>{const index=pools.get(key).mesh.count;put(key,...args);bed.retaining.push({pool:key,index});};
     // The bed was once a planted drain at the quay. Its broken retaining
@@ -982,8 +981,9 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const index=pools.get('cover-masses').mesh.count;
       put('cover-masses',x,.035,z,sx,sy,1,angle,clump%3?'#c5cfaa':'#aebd92');
       const prior=coverPoseMemory.get(`${c.cell}:${clump}`),plant={cell:c.cell,clump,index,x,z,angle,sx,sy,sz:1,baseY:.035,
-        bendX:prior?.bendX??0,bendZ:prior?.bendZ??0,compression:prior?.compression??1};
-      coverPlants.push(plant);if(prior)writeCoverPose(plant);
+        bendX:prior?.bendX??0,bendZ:prior?.bendZ??0,compression:prior?.compression??1,
+        cameraBed:bed,cameraBox:{},cameraPart:{pool:'cover-masses',index,matrix:new THREE.Matrix4()}};
+      coverPlants.push(plant);bed.cameraPlants.push(plant);writeCoverPose(plant);
     }
     for(const [x,z,angle,scale]of [[-.98,-.62,-.6,.45],[.83,-.96,.8,.40],[-.90,.84,2.4,.47],[.80,.90,1.1,.39]])
       put('broad-leaves',p.x+x,.025,p.z+z,scale,scale*.82,scale,angle,'#a2b68a');
@@ -998,7 +998,15 @@ export function createAdventureWorld({ balanced = false } = {}) {
       coverBend.setFromEuler(coverEuler.set(plant.bendX,0,plant.bendZ));coverOrient.setFromEuler(coverEuler.set(0,plant.angle,0));
       scratch.quaternion.copy(coverBend).multiply(coverOrient);
     }
-    scratch.updateMatrix();pools.get('cover-masses').mesh.setMatrixAt(plant.index,scratch.matrix);
+    scratch.updateMatrix();const rushes=pools.get('cover-masses').mesh;rushes.setMatrixAt(plant.index,scratch.matrix);
+    // Reuse the exact bent instance transform for visibility. The broad phase
+    // is refreshed only when real foliage moves; a camera candidate never
+    // walks every leaf triangle or substitutes a hollow enclosing box.
+    if(!rushes.geometry.boundingBox)rushes.geometry.computeBoundingBox();
+    doorSolid.copy(rushes.geometry.boundingBox).applyMatrix4(scratch.matrix);
+    Object.assign(plant.cameraBox,{minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,
+      minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
+    plant.cameraPart.matrix.copy(scratch.matrix);plant.cameraBed.cameraDirty=true;
   }
 
   function anchorLandmarks(s,known) {
@@ -1631,7 +1639,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const parts=r.kind==='ballastTrolley'?['Ballast cargo blocks','Ballast riveted load frame']:['Ballast capstan bed and bearings'];
       r.root.updateWorldMatrix(true,true);
       for(const name of parts){const part=r.root.getObjectByName(name);if(!part)continue;
-        const box=new THREE.Box3().setFromObject(part);ballast.cameraSolids.push({minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z});}
+        const box=new THREE.Box3().setFromObject(part);ballast.cameraSolids.push({minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z,owner:r.root});}
     }
     const gantry=fixtureMap.get('ballast:gantry');
     if(gantry?.root.visible){gantry.root.updateWorldMatrix(true,true);for(const part of gantry.structure){
@@ -2199,10 +2207,10 @@ export function createAdventureWorld({ balanced = false } = {}) {
       return r.target===0&&Math.abs(r.moving.rotation.z)>.035;
     return false;
   }
-  function segmentHitsBox(eye,subject,box){
+  function segmentHitsBox(eye,subject,box,offset=null){
       let near=0,far=1;
       for(const axis of ['X','Y','Z']){
-        const key=axis.toLowerCase(),start=subject[key],delta=eye[key]-start;
+        const key=axis.toLowerCase(),start=subject[key]-(offset?.[key]??0),delta=eye[key]-subject[key];
         if(Math.abs(delta)<1e-8){if(start<box['min'+axis]||start>box['max'+axis])return false;continue;}
         let a=(box['min'+axis]-start)/delta,b=(box['max'+axis]-start)/delta;
         if(a>b){const swap=a;a=b;b=swap;}
@@ -2246,10 +2254,21 @@ export function createAdventureWorld({ balanced = false } = {}) {
       object.boundingBox=null;object.boundingSphere=null;
     }
   }
-  function viewBlocked(eye,subject,{cutawayKeys}={}){
+  function viewBlocked(eye,subject,{cutawayKeys,trolleyOffset=null}={}){
     // The public camera may score a prospective cut without mutating the
     // rendered matrices. Every other solid, mechanism and real cover remains.
     const cuts=cutawayKeys===undefined?cameraCutaways:new Set(cutawayKeys);
+    if(trolleyOffset){
+      const action=ballast?.action,trolley=action?fixtureMap.get(`ballast:trolley:${action.id}`):null;
+      if(action?.kind!=='push'||!trolley?.root.visible||trolley.root!==trolleyOffset.object||
+        !Number.isFinite(trolleyOffset.x+trolleyOffset.y+trolleyOffset.z)||Math.abs(trolleyOffset.y)>.00001)
+        throw new Error('Camera prediction requires the actual witnessed push trolley');
+      const a=cellPosition(action.fromCell,latest.width,latest.height),b=cellPosition(action.toCell,latest.width,latest.height),
+        x=trolley.root.position.x+trolleyOffset.x,z=trolley.root.position.z+trolleyOffset.z,
+        dx=b.x-a.x,dz=b.z-a.z,t=((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz);
+      if(Math.abs(Math.hypot(dx,dz)-CELL_SIZE)>.00001||t<-.00001||t>1.00001||Math.hypot(x-a.x-dx*t,z-a.z-dz*t)>.00001)
+        throw new Error('Camera prediction leaves the already witnessed adjacent push');
+    }
     const actualPartHit=part=>{
       const object=pools.get(part.pool).mesh;
       wallRayDirection.subVectors(subject,eye);const distance=wallRayDirection.length();
@@ -2277,14 +2296,27 @@ export function createAdventureWorld({ balanced = false } = {}) {
     }
     for(const box of cameraDoorSolids)if(intersects(box))return true;
     for(const box of cameraRefugeSolids)if(intersects(box))return true;
-    for(const box of ballast?.cameraSolids||[])if(intersects(box))return true;
-    if(occupiedCover&&Math.hypot(subject.x-occupiedCover.x,subject.z-occupiedCover.z)<.85){
-      // A hidden explorer can be framed through the genuine open crown. Test
-      // the same opaque triangles seen in the image, not a camera-only wall.
-      coverRayDirection.subVectors(eye,subject);const distance=coverRayDirection.length();
-      coverRay.set(subject,coverRayDirection.normalize());coverRay.near=.025;coverRay.far=distance-.025;coverHits.length=0;
-      const rushes=pools.get('cover-masses').mesh;rushes.updateWorldMatrix(true,false);coverRay.intersectObject(rushes,false,coverHits);
-      if(coverHits.length)return true;
+    for(const box of ballast?.cameraSolids||[]){
+      // This is only a dry-run query at a point of the accepted push. Test the
+      // same opaque trolley pieces translated with their attached hand plane.
+      // Fixed gantry supports and every unrelated load retain actual positions.
+      if(trolleyOffset&&box.owner===trolleyOffset.object){if(segmentHitsBox(eye,subject,box,trolleyOffset))return true;}
+      else if(intersects(box))return true;
+    }
+    // A moving explorer, a guardian and a working hand can all be hidden by
+    // UNoccupied cover. Intentional hiding changes which actor cues the camera
+    // protects; it never switches off opaque geometry for other subjects.
+    for(const bed of coverBeds){
+      if(bed.cameraDirty){
+        const box=bed.cameraBox;Object.assign(box,{minX:Infinity,minY:Infinity,minZ:Infinity,maxX:-Infinity,maxY:-Infinity,maxZ:-Infinity});
+        for(const plant of bed.cameraPlants)for(const axis of ['X','Y','Z']){
+          box['min'+axis]=Math.min(box['min'+axis],plant.cameraBox['min'+axis]);
+          box['max'+axis]=Math.max(box['max'+axis],plant.cameraBox['max'+axis]);
+        }
+        bed.cameraDirty=false;
+      }
+      if(!segmentHitsBox(eye,subject,bed.cameraBox))continue;
+      for(const plant of bed.cameraPlants)if(segmentHitsBox(eye,subject,plant.cameraBox)&&actualPartHit(plant.cameraPart))return true;
     }
     return false;
   }
