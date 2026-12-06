@@ -78,6 +78,18 @@ function bellGeometry() {
     .map(([x,y])=>new THREE.Vector2(x,y)),18);
 }
 
+function batteredFootingGeometry() {
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute([
+    -.5,.5,-.5,.5,.5,-.5,.5,.5,.5,-.5,.5,.5,
+    -.62,-.5,-.62,.62,-.5,-.62,.62,-.5,.62,-.62,-.5,.62,
+  ],3));
+  g.setIndex([0,3,2,0,2,1,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]);
+  const result=g.toNonIndexed();g.dispose();result.computeVertexNormals();
+  const p=result.getAttribute('position'),uv=[];for(let i=0;i<p.count;i++)uv.push(p.getX(i)+.5,p.getY(i)+.5);
+  result.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return result;
+}
+
 function architecturalSurface(material,kind,density=.36) {
   // Texture density belongs to metres, not to a cell or instance. A wall run
   // can grow on disclosure without stretching the stone grain across it.
@@ -119,7 +131,13 @@ function architecturalSurface(material,kind,density=.36) {
       diffuseColor.rgb*=mix(.48,stone,joint)*wash;`:`
       float tideStain=sin((vTideWorld.x+vTideWorld.z)*2.13)*.09+sin((vTideWorld.x-vTideWorld.z)*.63)*.06;
       float dry=smoothstep(-.85,.72+tideStain,vTideWorld.y);
-      diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);`;
+      diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);
+      ${kind==='foundation'?`
+      float course=vTideWorld.y/.52;
+      vec2 block=vec2((vTideWorld.x+vTideWorld.z)/1.45+mod(floor(course),2.0)*.5,course);
+      vec2 seam=min(fract(block),1.0-fract(block));
+      float mortar=smoothstep(.006,.028,min(seam.x,seam.y));
+      diffuseColor.rgb*=mix(.59,1.0,mortar);`:''}`;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+surface);
   };
   material.customProgramCacheKey=()=>`tideglass-architecture-v5:${kind}:${density}`;
@@ -206,6 +224,24 @@ function reedGeometry() {
   g.computeVertexNormals(); return g;
 }
 
+function shelterRushGeometry() {
+  const vertices=[],colors=[],base=new THREE.Color('#66744d'),tip=new THREE.Color('#abb884'),color=new THREE.Color();
+  const triangle=(a,b,c)=>{for(const p of [a,b,c]){vertices.push(...p);color.copy(base).lerp(tip,clamp(p[1]/2,0,1));colors.push(color.r,color.g,color.b);}};
+  // Overlapping, folded rush blades make a protected bank, with air above its
+  // crown and between its rooted bases. There is no opaque sphere inside it.
+  for(let row=0;row<2;row++)for(let leaf=0;leaf<7;leaf++){
+    const x=(leaf-3)*.155+(row?.055:0),z=(row-.5)*.23,height=1.92+noise(leaf+row*17)*.11;
+    const at=t=>{const width=.14*Math.pow(Math.max(0,1-t*t),.36),cx=x+Math.sin(t*Math.PI)*.025*(leaf%2?1:-1),cz=z+.20*t*t;
+      return[[cx-width,height*t,cz],[cx,height*t,cz+.045],[cx+width,height*t,cz]];};
+    for(let step=0;step<6;step++){
+      const a=at(step/6),b=at((step+1)/6);
+      for(let side=0;side<2;side++){triangle(a[side],a[side+1],b[side+1]);triangle(a[side],b[side+1],b[side]);}
+    }
+  }
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.computeVertexNormals();return g;
+}
+
 function makeTexture(kind) {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = 256;
   const ctx = canvas.getContext('2d');
@@ -250,7 +286,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   const materials = {
     stone: architecturalSurface(new THREE.MeshStandardMaterial({color: '#e7e8dd', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .94, metalness: .01}),'stone',.65),
     trim: new THREE.MeshStandardMaterial({color: '#a6b4a4', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .89}),
-    rock: architecturalSurface(new THREE.MeshStandardMaterial({color: '#8b9c92', map: stoneTexture, roughness: 1, bumpMap: reliefTexture, bumpScale: .045}),'foundation',.60),
+    rock: architecturalSurface(new THREE.MeshStandardMaterial({color: '#acb4a1', map: stoneTexture, roughness: 1, bumpMap: reliefTexture, bumpScale: .045}),'foundation',.60),
     floor: architecturalSurface(new THREE.MeshStandardMaterial({color:'#eee8d8',map:floorTexture,bumpMap:floorTexture,bumpScale:.025,roughness:.93}),'floor',.31),
     plaster: architecturalSurface(new THREE.MeshStandardMaterial({color:'#e6e2cd',map:plasterTexture,bumpMap:reliefTexture,bumpScale:.02,roughness:.97}),'plaster',.31),
     bronze: new THREE.MeshStandardMaterial({color: '#927a4c', roughness: .55, metalness: .62, bumpMap: reliefTexture, bumpScale: .018}),
@@ -265,11 +301,11 @@ export function createAdventureWorld({ balanced = false } = {}) {
     amber: new THREE.MeshStandardMaterial({color: '#ffd494', emissive: '#ffb34d', emissiveIntensity: 2.1, roughness: .36}),
     glass: new THREE.MeshStandardMaterial({color: '#6fa99d', emissive: '#70d5bc', emissiveIntensity: .55, roughness: .32, metalness: .2}),
     ink: new THREE.MeshStandardMaterial({color: '#283d3c', roughness: 1}),
-    water: new THREE.MeshStandardMaterial({color: '#183f47', roughness: .26, metalness: .40, bumpMap: waterTexture, bumpScale: .09}),
+    water: new THREE.MeshStandardMaterial({color: '#122e30', roughness: .72, metalness: .08, bumpMap: waterTexture, bumpScale: .065}),
     mist: new THREE.MeshBasicMaterial({color: '#91bdb2', transparent: true, opacity: .055, depthWrite: false, side: THREE.DoubleSide}),
   };
   const geometries = {
-    box: bevelBox(), cube: new THREE.BoxGeometry(1, 1, 1), arch: archGeometry(),slab:slabGeometry(),broadleaf:broadLeafGeometry(),
+    box: bevelBox(), cube: new THREE.BoxGeometry(1, 1, 1), arch: archGeometry(),slab:slabGeometry(),broadleaf:broadLeafGeometry(),footing:batteredFootingGeometry(),shelter:shelterRushGeometry(),
     window:windowGeometry(),bell:bellGeometry(),dome:new THREE.SphereGeometry(.5,24,10,0,TAU,0,Math.PI/2),
     cylinder: new THREE.CylinderGeometry(.5, .5, 1, balanced ? 10 : 16),
     cone: new THREE.CylinderGeometry(.34, .5, 1, balanced ? 8 : 12),
@@ -282,9 +318,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
     disclosedCoverCells:0,renderedCoverCells:0,structuralBoundaryRuns:0,architecturalBays:0};
   const fixtureMap = new Map();
   const landmarkAnchors = new Map();
+  const coverPlants=[],coverCenters=new Map(),coverPoseMemory=new Map();
+  const coverRay=new THREE.Raycaster(),coverRayDirection=new THREE.Vector3(),coverHits=[];
+  const coverOrient=new THREE.Quaternion(),coverBend=new THREE.Quaternion(),coverEuler=new THREE.Euler();
+  let occupiedCover=null;
   // Only already disclosed solid construction participates in spectator
   // sightlines. Cover plants and undiscovered rooms cannot steer the camera.
-  const cameraSolids=[],cameraDoorSolids=[];
+  const cameraSolids=[],cameraDoorSolids=[],cameraRefugeSolids=[];
   const doorSolid=new THREE.Box3();
   const floorPatches=new Map(),floorAssignments=new Map();
   let renderedCells=[];
@@ -304,7 +344,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
   makePool('flagstones', 'slab', 'floor', MAX_CELLS * 5);
   makePool('floorboards','slab','boards',MAX_CELLS);
-  makePool('foundations', 'box', 'rock', MAX_CELLS * 4);
+  makePool('foundations', 'footing', 'rock', MAX_CELLS * 4);
   makePool('masonry', 'box', 'stone', MAX_CELLS * 30);
   makePool('cornices', 'box', 'trim', MAX_CELLS * 14);
   makePool('plaster','box','plaster',MAX_CELLS*5);
@@ -316,7 +356,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   makePool('bedrock', 'rock', 'rock', MAX_CELLS * 7);
   makePool('ferns', 'fern', 'foliage', MAX_CELLS * 4, architecture, false);
   makePool('reeds', 'reed', 'reed', MAX_CELLS * 3, architecture, false);
-  makePool('cover-masses','sphere','foliage',MAX_CELLS*4,architecture,false);
+  makePool('cover-masses','shelter','reed',MAX_CELLS*8,architecture,false);
   makePool('broad-leaves','broadleaf','foliage',MAX_CELLS*5,architecture,false);
   makePool('metalwork', 'cylinder', 'bronze', MAX_CELLS * 5);
   makePool('woodwork', 'box', 'timber', MAX_CELLS * 8);
@@ -329,6 +369,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   makePool('horizon-arches', 'arch', 'stone', 30, scenery, false);
   makePool('horizon-towers','cylinder','stone',12,scenery,false);
   makePool('horizon-domes','dome','iron',8,scenery,false);
+  makePool('basin-banks','footing','rock',4,scenery,false);
   const water = new THREE.Mesh(geometries.plane, materials.water);
   water.name = 'Inaccessible lower cistern water'; water.rotation.x = -Math.PI / 2;
   water.position.y = -2.65; water.scale.set(260, 260, 1); scenery.add(water);
@@ -348,6 +389,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       for(const attribute of [mesh.instanceMatrix,mesh.instanceColor])if(attribute){
         attribute.clearUpdateRanges();attribute.addUpdateRange(0,mesh.count*attribute.itemSize);attribute.needsUpdate=true;
       }
+      mesh.boundingSphere=null;mesh.boundingBox=null;
     }
   }
   function mesh(geometry, material, parent, x, y, z, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) {
@@ -378,16 +420,11 @@ export function createAdventureWorld({ balanced = false } = {}) {
     backdrop = signature;
     for (const {mesh, parent} of pools.values()) if (parent === scenery) mesh.count = 0;
     const hx = width * CELL_SIZE / 2, hz = height * CELL_SIZE / 2;
-    // The basin's retaining courses sit BELOW every playable floor. Their
-    // rectangle uses only whole-map bounds: no room, route or unseen shore is
-    // inferred. A visible waterline gives the distant water a physical edge.
+    // Substantial sloped retaining masonry encloses the reservoir. It is a
+    // lower civil structure, not a thin line suggesting a hidden upper route.
     for(const side of [-1,1]){
-      put('horizon-columns',side*(hx+4.2),-3.0,0,1.9,3.1,height*CELL_SIZE+10.3,0,'#7e958d');
-      put('horizon-columns',side*(hx+4.2),-1.39,0,2.12,.20,height*CELL_SIZE+10.5,0,'#a0ad99');
-      put('horizon-columns',0,-3.0,side*(hz+4.2),width*CELL_SIZE+10.3,3.1,1.9,0,'#7d9287');
-      put('horizon-columns',0,-1.39,side*(hz+4.2),width*CELL_SIZE+10.5,.20,2.12,0,'#a0ac96');
-      put('horizon-columns',side*(hx+3.22),-2.45,0,.075,.13,height*CELL_SIZE+8.0,0,'#4f7771');
-      put('horizon-columns',0,-2.45,side*(hz+3.22),width*CELL_SIZE+8.0,.13,.075,0,'#4f7771');
+      put('basin-banks',side*(hx+4.3),-2.25,0,3.4,3.0,height*CELL_SIZE+12.0,0,'#8c9c8d');
+      put('basin-banks',0,-2.25,side*(hz+4.3),width*CELL_SIZE+12.0,3.0,3.4,0,'#87998c');
     }
     // Enclosed buildings have a consistent scale and a legible roof line.
     // They occupy only the region beyond the ENTIRE possible public grid.
@@ -509,9 +546,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     }
     for(let bay=0;bay<edges.length;bay+=2) {
       const count=Math.min(2,edges.length-bay),u=-length*.5+(bay+count*.5)*CELL_SIZE;
-      place('recesses',u,-1.24,.418,1.02,.62,.025,'#96aa9f');
-      place('masonry',u,-.87,.44,1.22,.15,.18,'#9da99b');
-      for(let bar=-2;bar<=2;bar++)place('ironwork',u+bar*.17,-1.24,.452,.045,.61,.05,'#8a9990');
+      place('foundations',u,-1.34,.28,1.04,2.38,.98,'#acb4a0');
     }
     if(front) {
       // These are physically low quay/parapet walls, not camera-dependent
@@ -680,22 +715,20 @@ export function createAdventureWorld({ balanced = false } = {}) {
 
   function addCover(c,s) {
     const p=cellPosition(c.cell,s.width,s.height),style=districtFor(c.cell,s.adventure),n=noise(c.cell+22);
-    // Opaque foliage cores provide shelter-sized visual mass. Broad leaves
-    // break their outlines; reeds are the edge detail, not the concealment.
-    // Vegetation is passable, so no new solid obstruction crosses a graph edge.
     put('bedrock',p.x-.04,.014,p.z+.02,2.75,.028,2.60,n*TAU,'#b7a57d');
-    // Rooted banks surround a small crouching pocket. Its south lip remains
-    // opaque at a creature's eye level; the higher spectator can see down into
-    // it. No plant fades, follows the camera, or changes guardian perception.
-    put('cover-masses',p.x-.64,.83,p.z-.75,1.28,1.78,1.12,.2,'#a1b18c');
-    put('cover-masses',p.x+.78,.78,p.z-.34,.88,1.68,1.40,1.2,'#acb68d');
-    put('cover-masses',p.x-.86,.69,p.z+.40,.88,1.49,1.12,2.0,'#a5b48b');
-    put('cover-masses',p.x+.22,.72,p.z+.91,1.40,1.56,.72,0,'#9bad82');
-    for(const [dx,dz,scale,height,turn] of [[-.68,-.72,.80,1.12,.4],[.81,-.38,.69,1.08,2.5],[-.86,.40,.66,.91,4.3],[.22,.97,.72,.55,1.8]])
-      put('broad-leaves',p.x+dx,.10,p.z+dz,scale,height,scale,turn,'#c2c99f');
-    put('reeds',p.x-.68,.015,p.z-.73,1.02,.96,.92,.21,'#ebdfb7');
-    put('reeds',p.x+.87,.015,p.z-.41,.73,.90,.94,2.1,'#d9d5a8');
-    put('reeds',p.x+.20,.015,p.z+1.01,.92,.62,.70,4.3,'#e3d4a4');
+    coverCenters.set(c.cell,{x:p.x,z:p.z});
+    // An open-topped ring of overlapping rush screens encloses a real body-
+    // sized interior. The marked northern tread meets a flexible entry curtain;
+    // it is not a rigid collider or a hole facing the searching creature.
+    put('recesses',p.x,.019,p.z-.91,.58,.016,1.20,0,'#b0a587');
+    for(let clump=0;clump<8;clump++){
+      const angle=clump*TAU/8,x=p.x+Math.sin(angle)*1.03,z=p.z+Math.cos(angle)*1.03;
+      const index=pools.get('cover-masses').mesh.count;
+      put('cover-masses',x,.015,z,1,.96,1,angle,'#d1d5ad');
+      const prior=coverPoseMemory.get(`${c.cell}:${clump}`),plant={cell:c.cell,clump,index,x,z,angle,
+        bendX:prior?.bendX??0,bendZ:prior?.bendZ??0,compression:prior?.compression??1};
+      coverPlants.push(plant);if(prior)writeCoverPose(plant);
+    }
     put('ferns',p.x-.87,.015,p.z+.88,.85,.88,.85,n*TAU,'#c8d4ac');
 
     // A screen belongs to a disclosed solid boundary. Full four-way cells use
@@ -723,6 +756,16 @@ export function createAdventureWorld({ balanced = false } = {}) {
       }
     }
     stats.renderedCoverCells++;
+  }
+
+  function writeCoverPose(plant) {
+    scratch.position.set(plant.x,.015,plant.z);scratch.scale.set(1,.96*plant.compression,1);
+    if(Math.abs(plant.bendX)+Math.abs(plant.bendZ)<1e-8)scratch.rotation.set(0,plant.angle,0);
+    else{
+      coverBend.setFromEuler(coverEuler.set(plant.bendX,0,plant.bendZ));coverOrient.setFromEuler(coverEuler.set(0,plant.angle,0));
+      scratch.quaternion.copy(coverBend).multiply(coverOrient);
+    }
+    scratch.updateMatrix();pools.get('cover-masses').mesh.setMatrixAt(plant.index,scratch.matrix);
   }
 
   function anchorLandmarks(s,known) {
@@ -826,6 +869,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
 
   function rebuild(s) {
     cameraSolids.length=0;
+    coverPoseMemory.clear();for(const plant of coverPlants)coverPoseMemory.set(`${plant.cell}:${plant.clump}`,plant);
+    coverPlants.length=0;coverCenters.clear();occupiedCover=null;
     for (const {mesh, parent} of pools.values()) if (parent === architecture) mesh.count = 0;
     stats.renderedWalls=0;stats.arches=0;stats.capacityDrops=0;stats.structuralBoundaryRuns=0;stats.architecturalBays=0;lampPositions.length=0;
     const known = new Map(s.cells.map(c => [c.cell, c]));
@@ -882,7 +927,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     addWalls(s,known);
     for(const c of coverCells)addCover(c,s);
     addLandmarks(s,known);
-    finishPools(architecture); stats.knownCells=s.cells.length; stats.rebuilds++;
+    finishPools(architecture);coverPoseMemory.clear();stats.knownCells=s.cells.length; stats.rebuilds++;
   }
 
   function newFixture(key, create) {
@@ -1024,7 +1069,12 @@ export function createAdventureWorld({ balanced = false } = {}) {
         mesh('box','iron',root,-.30,1.52,side*1.34,.08,2.42,.08);
         loads.push({side,attachment,cable,pulley,weight,returnCable});
       }
-      const record={kind:'bridge',moving:span,loads,cameraStructure,target:Math.PI*.46,ownedInstances:[straps]};
+      const receiverBase=mesh('box','iron',root,-.72,.075,1.34,.40,.15,.38);
+      receiverBase.name='Bridge pressure receiver foot';
+      const receiverHousing=mesh('cylinder','bronze',root,0,0,0,.27,1.5,.27),receiverRod=mesh('cylinder','iron',root,0,0,0,.095,1,.095);
+      receiverHousing.name='Bridge hydraulic cylinder';receiverRod.name='Bridge hydraulic piston';
+      const receiverLever=mesh('box','bronze',root,0,0,0,.33,.085,.12);
+      const record={kind:'bridge',moving:span,loads,cameraStructure,receiverHousing,receiverRod,receiverLever,target:Math.PI*.46,ownedInstances:[straps]};
       poseBridgeTransmission(record);return record;
     }
     const gate=new THREE.Group();root.add(gate);
@@ -1049,6 +1099,11 @@ export function createAdventureWorld({ balanced = false } = {}) {
       fitLink(returnCable,weight.position.x,weight.position.y+.28,weight.position.z,.18,2.82,side*1.12,.035);
       pulley.rotation.z=(raisedLength-cable.scale.y)/.31;
     }
+    const turn=r.loads[0].pulley.rotation.z,tx=.18-.32*Math.cos(turn),ty=2.82-.32*Math.sin(turn);
+    const length=Math.hypot(tx+.72,ty-.12),ux=(tx+.72)/length,uy=(ty-.12)/length;
+    fitLink(r.receiverHousing,-.72,.12,1.34,-.72+ux*1.50,.12+uy*1.50,1.34,.27);
+    fitLink(r.receiverRod,-.72+ux*1.48,.12+uy*1.48,1.34,tx,ty,1.34,.095);
+    r.receiverLever.position.set((tx+.18)*.5,(ty+2.82)*.5,1.34);r.receiverLever.rotation.z=turn;
   }
 
   function createExit(root) {
@@ -1059,6 +1114,18 @@ export function createAdventureWorld({ balanced = false } = {}) {
       [0,.032,-.75,1.70,.014,.035],[0,.032,.75,1.70,.014,.035],
       ...[-.38,0,.38].map(x=>[x,.032,0,.038,.014,.82]),
     ],'Harbour landing brass inlays');
+    const frame=fixtureBatch(root,'box','timber',[
+      [-1.18,1.13,-1.18,.17,2.26,.17],[1.18,1.13,-1.18,.17,2.26,.17],
+      [0,2.29,-1.18,2.58,.18,.22],[0,2.42,-.98,2.60,.10,.72,.08],
+      [-1.18,.09,-1.18,.34,.18,.34],[1.18,.09,-1.18,.34,.18,.34],
+    ],'Refuge shelter frame');
+    const shutters=[],ownedInstances=[inlays,frame];
+    for(const side of [-1,1]){
+      const pivot=new THREE.Group();pivot.name=`Refuge storm shutter ${side}`;pivot.position.set(side*1.12,0,-1.12);root.add(pivot);
+      const shield=mesh('box','timber',pivot,0,.77,.55,.085,1.36,1.10);shield.name=`Refuge rear shield ${side}`;
+      const straps=fixtureBatch(pivot,'box','iron',[[0,.20,.55,.12,.09,1.10],[0,1.34,.55,.12,.075,1.10]],'Refuge shutter straps');
+      ownedInstances.push(straps);shutters.push({side,pivot,shield});
+    }
     const beacon=new THREE.Group();beacon.name='Exit harbour beacon';beacon.position.set(-1.11,0,-1.12);root.add(beacon);
     mesh('box','stone',beacon,0,.09,0,.43,.18,.43);
     const mast=fixtureBatch(beacon,'cylinder','bronze',[
@@ -1067,7 +1134,76 @@ export function createAdventureWorld({ balanced = false } = {}) {
     ],'Harbour beacon mast and cage');
     mesh('sphere','amber',beacon,0,1.95,0,.27,.40,.27);
     mesh('cone','bronze',beacon,0,2.23,0,.54,.22,.54);
-    return{kind:'exit',ownedInstances:[inlays,mast]};
+    const hood=new THREE.Group();hood.name='Refuge beacon hood';hood.position.set(0,2.18,.19);beacon.add(hood);
+    mesh('box','bronze',hood,0,-.18,0,.36,.36,.035);
+    const beaconLight=new THREE.Object3D();beaconLight.position.set(0,1.95,0);beacon.add(beaconLight);
+    ownedInstances.push(mast);
+    return{kind:'exit',shutters,hood,beaconLight,arrivalProgress:0,ownedInstances};
+  }
+
+  function disclosedPressureRoute(s,dial) {
+    const bridge=s.adventure?.bridge,known=new Map(s.cells.map(c=>[c.cell,c]));
+    if(!bridge||!known.has(dial.cell)||!known.has(bridge.a)||known.get(dial.cell).blocked||known.get(bridge.a).blocked)return null;
+    const doors=new Set((s.doors||[]).map(d=>[d.a,d.b].sort((a,b)=>a-b).join(':'))),cover=new Set(s.adventure.coverCells||[]);
+    const from=new Map([[dial.cell,null]]),cost=new Map([[dial.cell,0]]),queue=[{cell:dial.cell,cost:0}];
+    // Route installed service channels through exposed public floor where
+    // possible. This uses no private map or answer and never plans an AI move.
+    while(queue.length){
+      queue.sort((a,b)=>a.cost-b.cost||a.cell-b.cell);const current=queue.shift();
+      if(current.cost!==cost.get(current.cell))continue;if(current.cell===bridge.a)break;
+      for(const next of known.get(current.cell).neighbors||[]){
+        if(!known.has(next)||known.get(next).blocked||!known.get(next).neighbors?.includes(current.cell)
+          ||doors.has([current.cell,next].sort((a,b)=>a-b).join(':')))continue;
+        const nextCost=current.cost+1+(cover.has(next)?6:0);if(nextCost>=(cost.get(next)??Infinity))continue;
+        cost.set(next,nextCost);from.set(next,current.cell);queue.push({cell:next,cost:nextCost});
+      }
+    }
+    if(!from.has(bridge.a))return null;
+    const route=[];for(let at=bridge.a;at!==null;at=from.get(at))route.push(at);return route.reverse();
+  }
+  function createPressureLine(root,s,dial,route,channel) {
+    const p=cellPosition(dial.cell,s.width,s.height),bridge=fixtureMap.get(`door:${s.adventure.bridge.id}`);
+    bridge.root.updateWorldMatrix(true,false);
+    const inlet=new THREE.Vector3(-.72,.026,1.34+channel).applyMatrix4(bridge.root.matrixWorld),points=[];
+    const add=(x,z)=>{const last=points.at(-1);if(!last||Math.hypot(x-last.x,z-last.z)>.01)points.push({x,y:.026,z});};
+    add(p.x+.39,p.z-1.17);add(p.x+channel,p.z-1.17);
+    for(const cell of route){const at=cellPosition(cell,s.width,s.height);add(at.x+channel,at.z+channel);}
+    add(inlet.x,points.at(-1).z);add(inlet.x,inlet.z);
+    const segments=[],covers=[],lengths=[0];let total=0;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i],length=Math.hypot(b.x-a.x,b.z-a.z),angle=-Math.atan2(b.z-a.z,b.x-a.x);
+      segments.push({a,b,length});total+=length;lengths.push(total);
+      covers.push([(a.x+b.x)*.5,.012,(a.z+b.z)*.5,length,.018,.30,0,angle]);
+    }
+    const channelCover=fixtureBatch(root,'box','iron',covers,'Sluice pressure inspection channel');
+    const pipes=new THREE.InstancedMesh(geometries.cylinder,materials.bronze,segments.length+points.length);
+    pipes.name='Sluice pressure conduit';pipes.castShadow=false;pipes.receiveShadow=true;
+    segments.forEach(({a,b},i)=>{fitLink(scratch,a.x,a.y,a.z,b.x,b.y,b.z,.065);scratch.updateMatrix();pipes.setMatrixAt(i,scratch.matrix);});
+    points.forEach((p,i)=>{scratch.position.set(p.x,.025,p.z);scratch.rotation.set(0,0,0);scratch.scale.set(.14,.024,.14);scratch.updateMatrix();pipes.setMatrixAt(segments.length+i,scratch.matrix);});
+    pipes.instanceMatrix.needsUpdate=true;root.add(pipes);
+    const marker=mesh('box','glass',root,points[0].x,.050,points[0].z,.22,.023,.15);marker.name='Pressure inspection shuttle';marker.visible=false;
+    return{kind:'pressure',cell:dial.cell,route:[...route],points,segments,lengths,total,marker,lastSetting:dial.setting,pendingPulse:false,ownedInstances:[channelCover,pipes]};
+  }
+  function syncPressureLines(s) {
+    if(!s.adventure?.bridge||!fixtureMap.get(`door:${s.adventure.bridge.id}`)?.root.visible)return;
+    const known=new Map(s.cells.map(c=>[c.cell,c])),doors=new Set((s.doors||[]).map(d=>[d.a,d.b].sort((a,b)=>a-b).join(':')));
+    for(const [index,dial]of(s.adventure?.dials||[]).entries()){
+      const key=`pressure:${dial.id}`;let r=fixtureMap.get(key);
+      if(!r){const route=disclosedPressureRoute(s,dial);if(!route)continue;
+        r=newFixture(key,root=>createPressureLine(root,s,dial,route,(index%2?1:-1)*.13));}
+      r.root.visible=r.route.every((cell,i)=>{
+        const current=known.get(cell),previous=i?known.get(r.route[i-1]):null;
+        return current&&!current.blocked&&(!i||previous?.neighbors.includes(cell)&&current.neighbors.includes(previous.cell)
+          &&!doors.has([cell,previous.cell].sort((a,b)=>a-b).join(':')));
+      });
+      if(dial.setting!==r.lastSetting){r.lastSetting=dial.setting;r.pendingPulse=true;}
+    }
+  }
+  function posePressureShuttle(r,fraction) {
+    const distance=clamp(fraction,0,1)*r.total;let i=0;
+    while(i<r.segments.length-1&&r.lengths[i+1]<distance)i++;
+    const {a,b,length}=r.segments[i],t=clamp((distance-r.lengths[i])/length,0,1);
+    r.marker.position.set(a.x+(b.x-a.x)*t,.050,a.z+(b.z-a.z)*t);r.marker.rotation.y=-Math.atan2(b.z-a.z,b.x-a.x);
   }
 
   function syncFixtures(s) {
@@ -1100,7 +1236,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       const isBridge=d.id===bridge?.id;
       const r=newFixture(`door:${d.id}`,root=>createDoor(root,isBridge));
       const a=cellPosition(d.a,s.width,s.height),b=cellPosition(d.b,s.width,s.height);
-      r.root.position.set((a.x+b.x)/2,0,(a.z+b.z)/2);r.root.rotation.y=Math.abs(b.z-a.z)>.1?Math.PI/2:0;
+      r.root.position.set((a.x+b.x)/2,0,(a.z+b.z)/2);r.root.rotation.y=Math.atan2(-(b.z-a.z),b.x-a.x);
       r.root.visible=true;r.target=isBridge?(d.open?0:Math.PI*.46):(d.open?2.7:0);
       if(!r.initialized){
         if(isBridge)r.moving.rotation.z=r.target;else r.moving.position.y=r.target;
@@ -1117,7 +1253,19 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if(Number.isInteger(s.exitCell)) {
       const r=newFixture('exit',createExit),p=cellPosition(s.exitCell,s.width,s.height);
       r.root.position.set(p.x,0,p.z);r.root.visible=true;
+      if(!r.oriented){
+        const cell=s.cells.find(c=>c.cell===s.exitCell),known=new Set(s.cells.map(c=>c.cell));
+        const visited=[...(s.travelledRoute||[])].reverse().find(id=>cell?.neighbors.includes(id));
+        const candidates=(cell?.neighbors||[]).filter(id=>known.has(id));
+        const here=cellPosition(s.currentCell,s.width,s.height);
+        candidates.sort((a,b)=>{const p=cellPosition(a,s.width,s.height),q=cellPosition(b,s.width,s.height);
+          return Math.hypot(p.x-here.x,p.z-here.z)-Math.hypot(q.x-here.x,q.z-here.z);});
+        const approach=Number.isInteger(visited)?visited:candidates[0];
+        if(Number.isInteger(approach)){const a=cellPosition(approach,s.width,s.height);r.root.rotation.y=Math.atan2(p.x-a.x,p.z-a.z);}
+        r.oriented=true;
+      }
     }
+    syncPressureLines(s);
   }
 
   function update(snapshot) {
@@ -1127,7 +1275,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if(snapshot.runToken!==runToken) {
       runToken=snapshot.runToken;topology='';
       for(const r of fixtureMap.values()){for(const instance of r.ownedInstances||[])instance.dispose();fixtures.remove(r.root);}
-      fixtureMap.clear();landmarkAnchors.clear();floorPatches.clear();floorAssignments.clear();renderedCells=[];stats.dynamicFixtures=0;
+      fixtureMap.clear();landmarkAnchors.clear();floorPatches.clear();floorAssignments.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraRefugeSolids.length=0;renderedCells=[];stats.dynamicFixtures=0;
     }
     latest=snapshot;buildBackdrop(snapshot.width,snapshot.height);
     const a=snapshot.adventure;
@@ -1139,9 +1287,9 @@ export function createAdventureWorld({ balanced = false } = {}) {
     syncFixtures(snapshot);
     const here=cellPosition(snapshot.currentCell,snapshot.width,snapshot.height);
     const sources=[...lampPositions];
-    if(Number.isInteger(snapshot.exitCell)){
-      const p=cellPosition(snapshot.exitCell,snapshot.width,snapshot.height);
-      sources.push({x:p.x-1.11,y:1.95,z:p.z-1.12});
+    const exit=fixtureMap.get('exit');
+    if(exit?.root.visible){
+      const p=exit.beaconLight.getWorldPosition(new THREE.Vector3());sources.push({x:p.x,y:p.y,z:p.z});
     }
     const nearest=sources.map(p=>({...p,d:(p.x-here.x)**2+(p.z-here.z)**2})).sort((a,b)=>a.d-b.d).slice(0,3);
     lanternLights.forEach((light,i)=>{
@@ -1179,8 +1327,65 @@ export function createAdventureWorld({ balanced = false } = {}) {
         poseBridgeTransmission(r);
       }
       else if(r.kind==='gate')r.moving.position.y+=(r.target-r.moving.position.y)*blend;
+      else if(r.kind==='pressure'){
+        r.marker.visible=!!(r.root.visible&&r.pendingPulse&&active&&phase>=.4);
+        if(r.marker.visible){posePressureShuttle(r,eased);if(contact>=1)r.pendingPulse=false;}
+      }
     }
   }
+
+  const refugeInstanceMatrix=new THREE.Matrix4(),refugeWorldMatrix=new THREE.Matrix4();
+  function presentActors(delta,{explorer,guardians=[],arrival,reducedMotion=false}={}) {
+    if(disposed||!latest)return;
+    const finite=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&Number.isFinite(p.z);
+    const occupants=guardians.slice(0,16).filter(a=>finite(a.position)).map(a=>({x:a.position.x,z:a.position.z,radius:clamp(a.radius||1.16,.3,1.65)}));
+    if(explorer?.moving&&finite(explorer.position))occupants.push({x:explorer.position.x,z:explorer.position.z,radius:.38});
+    occupiedCover=null;
+    if(explorer?.hidden&&!explorer.moving&&finite(explorer.position))for(const [cell,p]of coverCenters)
+      if(Math.hypot(p.x-explorer.position.x,p.z-explorer.position.z)<.75){occupiedCover={cell,...p};break;}
+    const blend=reducedMotion?1:1-Math.exp(-Math.max(0,Math.min(1,delta||0))*11),plants=pools.get('cover-masses').mesh;
+    let changed=false;
+    for(const plant of coverPlants){
+      let pushX=0,pushZ=0,strength=0;
+      for(const actor of occupants){
+        const dx=plant.x-actor.x,dz=plant.z-actor.z,distance=Math.hypot(dx,dz),amount=clamp((actor.radius+.70-distance)/.90,0,1);
+        if(amount>strength){const length=Math.max(.001,distance);pushX=dx/length*amount;pushZ=dz/length*amount;strength=amount;}
+      }
+      const bx=plant.bendX+(pushZ*.68-plant.bendX)*blend,bz=plant.bendZ+(-pushX*.68-plant.bendZ)*blend,
+        compression=plant.compression+(1-strength*.22-plant.compression)*blend;
+      if(Math.abs(bx-plant.bendX)+Math.abs(bz-plant.bendZ)+Math.abs(compression-plant.compression)<1e-7)continue;
+      plant.bendX=bx;plant.bendZ=bz;plant.compression=compression;
+      writeCoverPose(plant);changed=true;
+    }
+    if(changed&&plants.count){
+      plants.instanceMatrix.clearUpdateRanges();plants.instanceMatrix.addUpdateRange(0,plants.count*16);plants.instanceMatrix.needsUpdate=true;
+      plants.boundingSphere=null;plants.boundingBox=null;
+    }
+    cameraRefugeSolids.length=0;
+    const exit=fixtureMap.get('exit');
+    if(exit?.root.visible){
+      const p=exit.root.position,arrived=latest.result?.reason==='escape'&&arrival?.result?.reason==='escape'
+        &&finite(explorer?.position)&&!explorer.moving&&Math.hypot(explorer.position.x-p.x,explorer.position.z-p.z)<.25;
+      const t=arrived?(reducedMotion?1:clamp((arrival.elapsedSeconds||0)/1.4,0,1)):0,phase=t*t*(3-2*t);
+      exit.arrivalProgress=phase;
+      for(const shutter of exit.shutters)shutter.pivot.rotation.y=-shutter.side*Math.PI*.5*phase;
+      exit.hood.rotation.x=-1.12*phase;exit.root.updateWorldMatrix(true,true);
+      // Only real opaque refuge components take part in camera clearance.
+      for(const shutter of exit.shutters){
+        const part=shutter.shield;if(!part.geometry.boundingBox)part.geometry.computeBoundingBox();
+        doorSolid.copy(part.geometry.boundingBox).applyMatrix4(part.matrixWorld);
+        cameraRefugeSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
+      }
+      const frame=exit.root.getObjectByName('Refuge shelter frame');
+      if(!frame.geometry.boundingBox)frame.geometry.computeBoundingBox();
+      for(let i=0;i<frame.count;i++){
+        frame.getMatrixAt(i,refugeInstanceMatrix);refugeWorldMatrix.multiplyMatrices(frame.matrixWorld,refugeInstanceMatrix);
+        doorSolid.copy(frame.geometry.boundingBox).applyMatrix4(refugeWorldMatrix);
+        cameraRefugeSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
+      }
+    }
+  }
+  function arrivalObject(){const exit=fixtureMap.get('exit');return exit?.root.visible?exit.root:null;}
   function diagnostics() {
     let instances=0;for(const {mesh} of pools.values())instances+=mesh.count;
     return{...stats,instances,geometryResources:Object.keys(geometries).length,
@@ -1193,6 +1398,9 @@ export function createAdventureWorld({ balanced = false } = {}) {
       glyphInstanceBatches:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.filter(b=>b.name==='Physical public inscription strokes').length||0),0),
       fixtureInstanceBatches:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.length||0),0),
       fixtureInstances:[...fixtureMap.values()].reduce((sum,r)=>sum+(r.ownedInstances?.reduce((n,b)=>n+b.count,0)||0),0),
+      coverRushClumps:coverPlants.length,bentRushClumps:coverPlants.filter(p=>Math.abs(p.bendX)+Math.abs(p.bendZ)>.02).length,
+      pressureLines:[...fixtureMap.values()].filter(r=>r.kind==='pressure'&&r.root.visible).map(r=>({cell:r.cell,route:[...r.route],pulseVisible:r.marker.visible})),
+      refugeArrivalProgress:fixtureMap.get('exit')?.arrivalProgress??null,
       publicOnly:true,runToken,disposed};
   }
   function interactionObject(cell){
@@ -1227,6 +1435,15 @@ export function createAdventureWorld({ balanced = false } = {}) {
     };
     for(const box of cameraSolids)if(intersects(box))return true;
     for(const box of cameraDoorSolids)if(intersects(box))return true;
+    for(const box of cameraRefugeSolids)if(intersects(box))return true;
+    if(occupiedCover&&Math.hypot(subject.x-occupiedCover.x,subject.z-occupiedCover.z)<.85){
+      // A hidden explorer can be framed through the genuine open crown. Test
+      // the same opaque triangles seen in the image, not a camera-only wall.
+      coverRayDirection.subVectors(eye,subject);const distance=coverRayDirection.length();
+      coverRay.set(subject,coverRayDirection.normalize());coverRay.near=.025;coverRay.far=distance-.025;coverHits.length=0;
+      const rushes=pools.get('cover-masses').mesh;rushes.updateWorldMatrix(true,false);coverRay.intersectObject(rushes,false,coverHits);
+      if(coverHits.length)return true;
+    }
     return false;
   }
   function dispose() {
@@ -1236,7 +1453,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const g of Object.values(geometries))g.dispose();
     for(const m of Object.values(materials))m.dispose();
     for(const t of textures)t.dispose();
-    fixtureMap.clear();landmarkAnchors.clear();cameraSolids.length=0;cameraDoorSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;
+    fixtureMap.clear();landmarkAnchors.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;
   }
-  return{group,update,animate,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked};
+  return{group,update,animate,presentActors,arrivalObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked};
 }

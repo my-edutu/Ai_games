@@ -40,6 +40,39 @@ export function visibleGuardianMode(snapshot) {
     .sort((a,b)=>(priorities[b.mode]??0)-(priorities[a.mode]??0))[0]??null;
 }
 
+export function isCheckpointRecovery(previous,current) {
+  return !!previous&&!!current&&previous.runToken===current.runToken
+    &&(current.adventure?.recoveries??0)>(previous.adventure?.recoveries??0);
+}
+
+/** A presentation-only cut between two confirmed places, never invented travel.
+ * Both sides of the relocation require an actual opaque draw. Even a very slow
+ * frame or a resumed tab cannot consume those two observable boundaries.
+ */
+export function createCheckpointTransition({outSeconds=.42,inSeconds=.62}={}) {
+  if(!(outSeconds>0&&Number.isFinite(outSeconds)&&inSeconds>0&&Number.isFinite(inSeconds)))
+    throw new Error('Invalid checkpoint fade duration');
+  let phase='clear',elapsed=0,oldDrawn=false,newDrawn=false;
+  const ease=value=>{const t=Math.max(0,Math.min(1,value));return t*t*(3-2*t);};
+  return {
+    get phase(){return phase;},
+    get opacity(){return phase==='clear'?0:phase==='out'?ease(elapsed/outSeconds):phase==='hold'?1:1-ease(elapsed/inSeconds);},
+    get canSwap(){return phase==='hold'&&oldDrawn;},
+    begin(){if(phase!=='clear')return false;phase='out';elapsed=0;oldDrawn=false;newDrawn=false;return true;},
+    advance(delta){
+      if(!Number.isFinite(delta)||delta<0)throw new Error('Invalid checkpoint delta');
+      if(phase==='out'){elapsed+=delta;if(elapsed>=outSeconds){phase='hold';elapsed=0;}}
+      else if(phase==='in'&&newDrawn){elapsed+=delta;if(elapsed>=inSeconds){phase='clear';elapsed=0;}}
+    },
+    swapped(){
+      if(phase!=='hold'||!oldDrawn)throw new Error('Checkpoint relocation requires an opaque draw');
+      phase='in';elapsed=0;newDrawn=false;
+    },
+    drawn(){if(phase==='hold')oldDrawn=true;else if(phase==='in')newDrawn=true;},
+    reset(){phase='clear';elapsed=0;oldDrawn=false;newDrawn=false;}
+  };
+}
+
 /** Fit complete already-rendered bodies at a fixed bearing and elevation.
  * The solve has no map, agent intent, undisclosed position or rule input.
  * Its result is still subject to the world's separate structural sightlines.
@@ -67,4 +100,44 @@ export function fitObservedCamera({target,bounds,aspect,pitch,minDistance,maxDis
   const distance=Math.min(maxDistance,requiredDistance);
   return{distance,requiredDistance,limited:requiredDistance>maxDistance,
     position:{x:target.x+bx*c*distance,y:target.y+s*distance,z:target.z+bz*c*distance}};
+}
+
+/** Prefer the clearest actual body samples, then the lowest useful elevation.
+ * Occlusion counts are ordered by subject importance, not added into a score
+ * that could sacrifice the explorer for a sufficiently large crowd.
+ */
+export function chooseClearObservedCamera({fromPitch,toPitch,occlusionAt,focusOffsets=[{x:0,z:0}],...projection}) {
+  if(!Number.isFinite(fromPitch)||!Number.isFinite(toPitch)||fromPitch>toPitch||typeof occlusionAt!=='function')
+    throw new Error('Invalid observed clearance search');
+  if(!Array.isArray(focusOffsets)||!focusOffsets.length||focusOffsets.length>7
+    ||focusOffsets.some(offset=>!Number.isFinite(offset.x+offset.z)||Math.hypot(offset.x,offset.z)>1.25))
+    throw new Error('Invalid observed focus offset');
+  let best=null;
+  const less=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]<b[i];}return false;};
+  for(let step=0;step<=12;step++){
+    const pitch=fromPitch+(toPitch-fromPitch)*step/12;
+    for(const offset of focusOffsets){
+      const target={x:projection.target.x+offset.x,y:projection.target.y,z:projection.target.z+offset.z};
+      const fitted=fitObservedCamera({...projection,target,pitch}),occlusion=occlusionAt(fitted.position);
+      if(!Array.isArray(occlusion)||occlusion.length!==3||occlusion.some(n=>!Number.isSafeInteger(n)||n<0))
+        throw new Error('Invalid observed occlusion counts');
+      if(!best||less(occlusion,best.occlusion))best={...fitted,target,pitch,focusOffset:{...offset},occlusion:[...occlusion]};
+      if(occlusion.every(n=>n===0))return best;
+    }
+  }
+  return best;
+}
+
+/** Body-height samples are a bounded visibility proxy, not a pixel-visibility
+ * proof. Hiding deliberately protects the lower body; traversal must also
+ * preserve the foot/ground relationship identified by the independent critic.
+ */
+export function observedBodySightlines(body,bounds,concealed=false) {
+  const height=bounds.max.y-bounds.min.y,horizontal=Math.hypot(7,12.2);
+  if(!(height>0&&Number.isFinite(height+body.x+body.y+body.z+bounds.min.y)))
+    throw new Error('Invalid observed sightline geometry');
+  const samples=[];
+  for(const fraction of concealed?[.55,.87]:[.10,.55,.87])for(const side of [-.24,0,.24])
+    samples.push({x:body.x+side*12.2/horizontal,y:bounds.min.y+height*fraction,z:body.z-side*7/horizontal});
+  return samples;
 }

@@ -1,0 +1,112 @@
+# Round 7 independent character and physical-interaction review — 2026-12-06
+
+## Final disposition after identity release
+
+**Reject the Round 7 candidate as a demonstrated character-animation or physical-interaction improvement. Retain the locked narrow preference for A, the unchanged baseline. Neither version meets the demanding character-quality gate; commercial parity is rejected.**
+
+This is an independent critic's recommendation, not builder self-approval, a deployment decision, or a claim that every candidate change is a regression. The masked result was a small baseline advantage in stance and finishing-pose presentation, with no defensible material winner in continuous animation. That remains the result after disclosure.
+
+| Mask | Released identity | Provenance qualification |
+|---|---|---|
+| A | Unchanged Dec 6 baseline, `abc86e780334b6eead9842386f7417a6d9a73ee4` | Capture manifest records that SHA and a clean working tree. |
+| B | Round 7 candidate, subsequently checkpointed as `94f7cb3c28a7fd2de18b083cd4759cad1b8a3cf1` | Capture manifest correctly records the baseline parent SHA with a dirty working tree; the coordinator reports that the captured runtime bytes are the candidate bytes subsequently checkpointed. Do not mislabel the footage as a clean capture made at the later commit. |
+| C | Official Little Nightmares II Gamescom montage excerpts | The recognizable characters/style had already been disclosed in the locked review as a blinding limitation. |
+| D | Official Luigi's Mansion 3 DLC montage excerpts | The recognizable characters/style had already been disclosed in the locked review as a blinding limitation. |
+
+The locked report was saved before disclosure at `round7-character-critic/locked-masked-verdict.md`, SHA-256 `34b46e544cec8023f5ae4755e4d4d687668c76eb5ba36c33b7bd7a4ec468307e`. The full text below is preserved verbatim. After locking, this reviewer read the private mapping and capture manifests, but did not use implementation claims or builder notes to revise the visual judgment. No runtime source, tests, Git operations, or game edits were performed by this reviewer. This document is the only repository write.
+
+The manifest hashes match the private mapping: A `12da4a31a3c5037ef5de39627b8ba24361fa7fc46ca91b9cef046a45efcb844e`; B `985e0f8250fbf35a215296c5e2b9bdc6b975957b56c8e7c76a394537516e2e80`. Both document the same seed (`resonance-first-light`), 1280×720 viewport, and ordinary live recording. Their source inventory explicitly does not cover the complete dependency graph. The browser diagnostics show the headless SwiftShader environment and ReadPixels warnings. These facts reinforce the viewing/performance qualifications in the locked review; they do not turn this into a target-device benchmark.
+
+## Required builder response
+
+1. **Treat mathematically planted feet as an engineering hypothesis until they survive a visible-motion review.** Retain useful work only if adequately sampled actual rendered cycles demonstrate planted contact, leg loading, and sensible starts/stops/turns. A support-foot calculation or passing test is not proof of a better screen result. The existing native videos cannot settle that question.
+2. **Differentiate the wheel performance.** The next change should visibly establish a braced stance, readable grip, whole-body resistance and effort, release, and a small reaction to the mechanism's true result. Keep a contact hand and the wheel's movement readable through the real gameplay camera. Do not accept another near-upright attendance pose as an effort sequence.
+3. **Layer guardian attention and Pip's response using public game information.** A scanning head, pause, and body turn can be much more readable than the present whole-body patrol rotations. Pip should register the visible threat, reduce his silhouette, track an available route, and release that tension when safe. Attention must be justified by the presented state, not by hidden knowledge of an offscreen actor.
+4. **Perform an ending release.** Use a short progression from arrival through recognition of safety to bodily relaxation and a final held pose or scene transition. A larger arm angle alone is insufficient. There is no requirement to invent unmodeled travel beyond the exit.
+
+### Checkpoint transition: truthful presentation boundary, owned by the coordinator
+
+The coordinator has taken ownership of a fade-out/apply/fade-in boundary. This is a suitable response to the recorded discontinuity **if the destination state is not visibly applied before the image is opaque**. It should distinguish the last displayed state, the transition, and the authoritative recovery state. The performance must not fabricate a guardian strike, a physically traveled route, an unseen location, or a capture explanation absent from public game events. The locked review's suggestion of a readable contact/capture beat is conditional: if no such public event exists, use the truthful transition instead. No unseen animation is being asserted as fact.
+
+That transition would still need independent review of its actual output. No approval of the proposed fix is implied here.
+
+## Specific interface and semantic hazards
+
+- **Recovery HUD can mix phases.** In A/page-original.webm at 81.120–81.600 s, the headline has changed to “Find a way home” while the action line remains “Return to the last safe lantern,” although the character is already visibly at that lantern. B shows the same mixed state at 81.120 s. The transition, headline, action line, toast, and visible actor must agree about the current presentation phase. Avoid retaining an obsolete movement instruction after recovery.
+- **The word “concealed” can overpromise what the body shows.** Before the reset, the HUD claims concealment while A exposes an almost upright back in the leaf gap. Improve the silhouette and state communication; do not solve this by rendering an actor invisible or by claiming different detection rules than the public game state supports. B's better occlusion is not proof of a physically correct crouch either.
+- **Search acting can accidentally reveal hidden position.** A guardian's eyes or head should not precisely track an unseen current Pip location merely to make the guardian look clever. Use a visible target, publicly justified last-known location/noise, or a neutral scan. Pip's own response should likewise follow knowledge available to him.
+- **Wheel animation can imply unsupported mechanics.** Hand motion, wheel angle, progress, sound, and completion should refer to the same authoritative action. A braced pose is presentation; it must not silently introduce a different force, timing, puzzle result, or extra turn of the wheel.
+- **Recorded timebases must remain explicit.** Native canvas time and full-page time have different origins because the page includes a loading lead-in. In addition, B's re-encoded clip timestamps are quantized. Do not label the exact page recovery times below as native times or infer native playback smoothness from the page's nominal 25 fps container.
+
+## Evidence locations
+
+The canonical review packet is `/workspace/scratch/8fc9c3a71c3f/round7-blind-review`. Additional exact-PTS native crop sheets, decoded native frames and timestamp manifests, page recovery windows, and dense page transition crops are in `/workspace/scratch/8fc9c3a71c3f/round7-character-critic`. Most useful diagnostic sheets: `A-wheel-native-crops.jpg`, `B-wheel-native-crops.jpg`, `A-cover-native-crops.jpg`, `B-cover-native-crops.jpg`, `A-recovery-transition.jpg`, `B-recovery-transition.jpg`, `A-page-recovery-hud.jpg`, `B-page-recovery-hud.jpg`, `A-escape-native-crops.jpg`, and `B-escape-native-crops.jpg`.
+
+No additional decoding or test workload was run after the coordinator announced the separate camera-only capture. This review does not cover that later capture or any subsequent fixes.
+
+---
+
+## Preserved locked masked report
+
+# Round 7 — locked masked character and physical-interaction verdict
+
+## Decision, before identities or provenance
+
+**Forced preference: A, narrowly, with low-to-moderate confidence. There is no demonstrated material winner in continuous character animation. Neither A nor B passes a demanding character-animation and physical-interaction quality gate. Commercial character-quality parity is rejected.**
+
+A earns a small preference for its more legible two-foot stance while attending to the wheel and a somewhat broader finishing gesture. These are limited pose-presentation advantages. They do not establish improved locomotion, continuous foot support, contact fidelity, expressive intelligence, or convincing effort. B retains advantages in the visibility of the wheel's mechanical structure and in how much of the character is obscured in the second cover pocket. I would not accept A as a substantial animation upgrade on this evidence.
+
+This decision is locked before A/B identities, repository contents, implementation, tests, builder notes, or private provenance have been read. The reviewer did not run the game, benchmark it, use a browser, or research the references.
+
+## What was actually inspected
+
+I read the packet's method.json and reference-method.md, all twelve A/B chronological clip grids, their supplied cover/mechanism details, all six C/D chronological grids, and all four C/D detail images. I additionally decoded the A/B native originals and inspected exact-timestamp crop sequences for initial traversal/interaction, first cover, second wheel, first guardian encounter, and arrival. Full native/page overview sheets were used to locate events. I inspected the page-recording HUD around the second wheel and 0.08-second-spaced decoded page frames around the checkpoint transition.
+
+**I did not perceive native-rate video playback or listen to audio.** My visual interface supports rendered still images; this is a chronological decoded-frame review. Audio is unassessed, even though the native files have audio streams. No claims about music, timing of sound, or audiovisual impact follow from this review.
+
+There is an additional temporal limitation beyond the grids: A/native-original.webm contains 287 video frames through PTS 132.346 seconds, with a median consecutive-frame interval of approximately 0.466 seconds; B contains 283 through 132.415 seconds, median approximately 0.469 seconds. These are recording facts, not intended-device performance measurements. The page originals are nominally 25 fps, but inspected dense windows contain runs of repeated game poses/images. Neither file type licenses claims about smooth, continuously planted locomotion. B's supplied MP4 traversal timestamps are quantized to approximately 0.444-second intervals while its native timestamps are variable, so exact citations below use original-native or original-page time, not an assumed exact correspondence between the re-encoded clips.
+
+All new crop sheets retain original source pixel scale in each crop. They are diagnostic crops with timestamp labels, not new renders or reconstructed motion. The self-generated four-second overview sheets have nominal resampling labels and were only used for navigation; they are not the precise time evidence for the verdict.
+
+### Recognition
+
+I recognize C as apparently Little Nightmares II (the paper-bag-headed child and the piano-playing long-necked teacher) and D as apparently Luigi's Mansion 3 (Luigi/Gooigi, the vacuum/flashlight, and multiplayer HUD). This is recognition from the images, not externally verified source identity. Those references are therefore not identity-blind to this reviewer. Their short promotional montage excerpts, cameras, hardware, and action durations are unmatched to A/B.
+
+## Findings by required category
+
+| Category | A versus B | What the actual images show, and what remains unverified |
+|---|---|---|
+| Foot support and sliding | Small static-pose advantage to A; no defensible continuous-motion winner | In the initial wheel attendance, A shows two distinct boots and a broader base in native 3.300–6.240 s. B's base is narrower/overlapping in native 3.552–6.959 s. A's stance looks more settled. Neither sequence establishes a planted foot staying fixed in world space throughout stance, heel-to-toe roll, or the absence of skating. Sparse recording, moving cameras, and changing viewpoint prevent that stronger conclusion. |
+| Weight transfer | Both weak | The torso and backpack remain largely upright while the legs change pose or the character changes direction. There is little readable pelvis settling, shoulder counterbalance, load shift onto the support leg, or preparation for a stop. A native 0.000–2.438 s and 14.206–16.710 s; B native 0.000–2.551 s and 14.097–16.422 s. Intermediate micro-motion is unverified, but a strong readable weight-transfer performance is absent from the captured pose progression. |
+| Gait and turns | No demonstrated substantial difference | Both have stepping poses and change facing direction; neither is a motionless model throughout. Major reversals often resolve between adjacent recorded poses, for example A 15.007→15.427 s and B 14.097→14.515 s. I cannot assert an instantaneous in-engine snap from those sparse samples, nor can I certify a pivot-foot turn or a head/torso/hip lead. Both read as a simple articulated toy moving through a route more than a character carrying momentum. |
+| Crouch and concealment | Mixed; B has better occlusion in the second pocket | The first cover is readable as hiding in both. A's foliage is fuller and often hides more of the body in native 35.738–39.556 s; B often exposes helmet, face, and some upper torso in 34.635–37.570 s. However, both characters keep their eyes/head conspicuously exposed near the guardian, and the foliage conceals the knees, so a real squat cannot be verified there. In the second pocket, A native 66.716–67.255 s / page 78.400–78.800 s exposes an almost upright back and much of the body through a vertical gap. B native 64.929 s / page 78.000–78.320 s hides more of the lower body. In A, leaf polygons cut across the helmet/back silhouette; this is visual occlusion, not evidence of an effective physical crouch. |
+| Attention and acting | Both weak; no persuasive winner | The eye design is readable, but alertness is mainly conveyed by route/facing changes and the HUD. In first cover, A native 35.738–40.054 s and B 35.119–40.214 s show a long, nearly fixed waiting presentation. Neither establishes a clear progression of noticing the guardian, tracking its gaze, suppressing movement, checking the route, and deciding to move. Small head or face changes may exist, but they do not carry the scene at the delivered size. |
+| Wheel hand contact and effort | A's stance is slightly stronger; B's wheel is easier to read; interaction remains weak in both | A native 62.100–65.001 s and B 60.670–63.219 s show the character facing the mechanism with an arm near the rim. The foreground lamp, body, and viewpoint hide important wrist/contact information. I cannot certify two-hand grip, continuous attachment to a point on the rotating rim, correct release/regrip, or a contact-free error. What is plainly missing is a strong body-level effort arc: bracing, pulling, resistance, follow-through, then release. Both mostly hold an upright attendance pose while the mechanism progresses. B's spokes provide clearer rotation cues; A's filled disc and bright surround conceal more of that evidence. A mechanism-detail.png and B mechanism-detail.png support this visibility distinction. |
+| Checkpoint recovery | Shared serious failure of embodied communication | The return is actually present, not merely untested. The HUD changes to “Back at the lantern refuge” and says Pip returns to the last safe lantern. A/page-original.webm: hidden at 78.800 s, standing at the checkpoint by 78.880 s in the decoded sequence; recovery HUD present by 79.200 s. B/page-original.webm: hidden at 78.320 s, standing at the checkpoint by 78.400 s; recovery HUD present by 78.720 s. Corresponding native pose changes are A 67.255→67.761 s and B 64.929→65.569 s. The delivered transition supplies no readable capture impact, recoil, loss of balance, or recovery acting before the standing reset. The guardian is still nearby. A short omitted animation cannot be ruled out at the underlying game-image cadence, but the recorded result does not communicate it. |
+| Guardian movement and threat | Both weak; no material improvement | Both guardians articulate legs, change facing, approach the hiding place, and present an open jaw during approach. They are not static props. Yet the body remains mostly level, the head/eyes largely travel with the body, and the delivered poses provide little independent searching, anticipation, stalking, or threatening compression. A native 34.335–37.234 s and 65.001–68.627 s; B 33.150–36.651 s and 63.219–68.456 s. During the second approach the body is swallowed by foliage without a readable foliage/character reaction. The character's reset happens without a convincing guardian-to-character contact beat. The creature reads more as a patrol obstacle than an attentive adversary. |
+| Escape resolution | Small pose-presentation advantage to A; neither resolves the experience convincingly | A native 83.378→83.679 s changes from arrival to a broader arm-out pose on the circular pad. B arrives at the square pad around 84.070 s and has a smaller outward arm gesture by 85.208 s. Both then hold substantially the same pose for seconds. A native 83.960–89.814 s and B 85.208–89.717 s lack a readable sequence of relief, looking back, relaxing the shoulders, acknowledging safety, or actually departing. The HUD can announce success; the body barely performs it. A's wider gesture is a modest advantage, not a satisfying animated ending. |
+
+## Diagnostic comparison against C and D
+
+**C is substantially stronger at making posture and attention tell the story.** In C/traversal.mp4 approximately 2.50–3.75 s, the child's low pose, forward body inclination, rise, and settled upright state are distinct and readable. A/B's cover relies much more on foliage hiding the body and on text declaring concealment. C's traversal then presents a clear change into movement around 4.75–6.25 s. That does not prove all its feet are perfect from these samples, but the body progression is much more legible.
+
+In C/cover.mp4 approximately 0.75–4.25 s, the seated threat's head/neck action separates from the torso and culminates in a searching turn. The little foreground character and its cover are staged in relation to that attention. A/B's guardian approach has a recognizably different location and facing, but little comparable layered attention. This remains a valid diagnostic acting gap despite C's lower camera and the highly favorable promotional framing. It is not a matched test of complete stealth systems.
+
+**D is substantially stronger at readable whole-body involvement in actions.** In D/interaction.mp4 approximately 0.25–1.25 s, torso lean, bent legs, the held tool, and ghost response form a visibly connected action. At approximately 1.50–2.25 s the flash and changed body states provide a consequence. The effects obscure some detail, and ghost capture is not the same physical task as turning a wheel, so I do not use this to certify D's hand contact against A/B's wheel. It does show a level of physical participation that A/B's upright mechanism attendance lacks.
+
+D/turn.mp4 approximately 1.25–1.75 s shows the character and its held light redirecting into depth with a readily understood facing/route relationship. Its silhouette remains clear during the transition. A/B's high orbiting camera sometimes obscures the very support/turn details under review. Camera choice is a real presentation limitation, but it must not be mislabeled as proof of worse joint mechanics.
+
+None of these observations supports “commercial parity,” a complete-experience win, or target-hardware performance parity. C and D are dramatically stronger diagnostic examples of readable character acting and action staging in the supplied excerpts. The confidence in that gap is much higher than the confidence in a meaningful A/B animation difference.
+
+## Concrete requirements before this critic would accept the character work
+
+1. **A visible failure and recovery beat.** The current concealed-to-standing checkpoint discontinuity needs a comprehensible event: a readable guardian notice/contact or a stylized transition, character response, and recovery pose. The lantern reset should be understandable without reading the HUD.
+2. **A wheel effort sequence readable at the actual gameplay camera.** Approach, establish a visible grip, plant a differentiated stance, turn with torso/shoulder effort, release, and acknowledge the result. At least one contact hand and its rim point must remain unobstructed during the relevant action. A different wheel mesh alone does not satisfy this.
+3. **A true concealment silhouette.** Show the head and shoulders lowering through a readable crouch transition; knees/hips should explain the height change at least once. The second cover must not expose an upright torso through the gap while claiming concealment.
+4. **A support-foot and turn evaluation from sufficiently dense actual render capture.** Use continuous, native-speed footage that exposes several complete cycles, starts, stops, and turns. The present sparse evidence cannot close the sliding question. This is a missing verification condition, not a claim about target-device frame rate.
+5. **Distinct guardian attention and protagonist response.** Separate the searching head/eyes from body travel; add a pause, aim, or investigation beat the player can read. Let the protagonist track, freeze, decide, and move, rather than having those states exist mainly in text.
+6. **An ending performed through a short sequence.** Arrival, safety recognition, bodily release, then departure or another clear final action. Holding a slightly different idle for six seconds is inadequate.
+
+## Lock statement
+
+The masked preference remains **A by a very small margin in pose presentation**, with **no demonstrated substantial animation upgrade**, and **both rejected for the requested high character/interaction standard**. The most consequential failure is shared, not fixed by the small A/B presentation changes: important events are asserted by the HUD while the body performance remains generic or discontinuous.

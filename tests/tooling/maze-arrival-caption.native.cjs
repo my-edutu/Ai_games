@@ -49,15 +49,15 @@ async function main(){
     await page.goto(`http://127.0.0.1:${port}/maze`,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(tick=>window.__MAZE_3D__?.renderedTick===tick&&window.__MAZE_3D__.presentedFrames>=5,before.snapshot.tick,{timeout:45000});
     await shot('before-arrival.png');active=arrival;
-    await page.waitForFunction(()=>window.__ARRIVAL_REVIEW__?.some(s=>s.result&&s.intent==='Approaching the way out'),null,{timeout:30000});
+    await page.waitForFunction(()=>window.__ARRIVAL_REVIEW__?.some(s=>s.result&&s.intent==='Approaching the harbour refuge'),null,{timeout:30000});
     await shot('approaching-arrival.png');
-    await page.waitForFunction(()=>window.__ARRIVAL_REVIEW__?.some(s=>s.goal==='The passage is open'),null,{timeout:30000});
+    await page.waitForFunction(()=>window.__ARRIVAL_REVIEW__?.some(s=>s.goal==='Safe at the harbour'),null,{timeout:30000});
     await shot('after-arrival.png');
     report.samples=await page.evaluate(()=>window.__ARRIVAL_REVIEW__);
     report.device=await page.evaluate(()=>({device:window.__MAZE_3D__.device,softwareRenderer:window.__MAZE_3D__.softwareRenderer}));
-    const pending=report.samples.filter(s=>s.result&&s.intent==='Approaching the way out');
+    const pending=report.samples.filter(s=>s.result&&s.intent==='Approaching the harbour refuge');
     report.checks={pendingDraws:pending.length,earlySuccessCaptions:pending.filter(s=>s.caption?.includes('Escape achieved')),
-      arrivedWithSuccessCaption:report.samples.some(s=>s.result&&s.progress===1&&s.goal==='The passage is open'&&s.caption?.includes('Escape achieved'))};
+      arrivedWithSuccessCaption:report.samples.some(s=>s.result&&s.progress===1&&s.goal==='Safe at the harbour'&&s.caption?.includes('Escape achieved'))};
     report.complete=pending.length>0&&report.checks.earlySuccessCaptions.length===0&&report.checks.arrivedWithSuccessCaption&&report.errors.length===0;
   }catch(error){report.errors.push({kind:'failure',message:error.message,stack:error.stack});}
   finally{

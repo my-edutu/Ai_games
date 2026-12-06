@@ -44,7 +44,10 @@ test('cover remains a real shelter while its shared parapet recorder clears the 
   try{
     world.update(frame);
     const face=new THREE.Vector3(p.x,1.13,p.z);
-    const spectator=solidHits(world,new THREE.Vector3(p.x+4,7,p.z+12),face);
+    // Round 8 supersedes the exposed-face composition. The spectator peeks
+    // into the real open crown at an attainable 0.94-radian camera pitch.
+    const radius=Math.hypot(7,8.2,12.2),bearing=Math.hypot(7,12.2),pitch=.94;
+    const spectator=solidHits(world,new THREE.Vector3(p.x+7/bearing*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,p.z+12.2/bearing*Math.cos(pitch)*radius),face);
     assert.equal(spectator.length,0,`The actual eye ray is masked by ${spectator.map(h=>h.object.name).join(', ')}`);
     const lowEye=solidHits(world,new THREE.Vector3(p.x,1.1,p.z+4),new THREE.Vector3(p.x,1.1,p.z));
     assert.ok(lowEye.some(hit=>['cover-masses','broad-leaves','reeds','woodwork'].includes(hit.object.name)),

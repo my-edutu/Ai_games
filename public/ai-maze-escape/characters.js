@@ -159,6 +159,18 @@ function face(group, heading, delta, reduced) {
   group.rotation.y += distance * (reduced ? 1 : 1-Math.exp(-14*delta));
 }
 
+function smoothSearch(value){const x=Math.max(0,Math.min(1,value));return x*x*(3-2*x);}
+function heldSearchSweep(age){
+  const t=((age%6.8)+6.8)%6.8;
+  if(t<.65)return 0;
+  if(t<1.65)return -.85*smoothSearch((t-.65)/1.0);
+  if(t<2.4)return -.85;
+  if(t<4.0)return -.85+1.65*smoothSearch((t-2.4)/1.6);
+  if(t<4.85)return .8;
+  if(t<5.95)return .8*(1-smoothSearch((t-4.85)/1.1));
+  return 0;
+}
+
 // A bounded presentation contact solver. The host still owns the actor root,
 // floor height and measured travel. A stance holds a world point; only travel
 // advances the cycle. Every solve rotates the existing two connected links.
@@ -174,12 +186,33 @@ function createGroundContacts(root, specifications, {cycleLength,stance=.64,lift
   const feet=specifications.map(spec=>({ ...spec,
     upper:spec.knee.position.clone().normalize(),upperLength:spec.knee.position.length(),
     lower:spec.end.clone().normalize(),lowerLength:spec.end.length(),
-    target:new THREE.Vector3(),support:true,cycle:0
+    target:new THREE.Vector3(),poseFrom:new THREE.Vector3(),poseGoal:new THREE.Vector3(),poseDone:false,support:true,cycle:0
   }));
   let distancePhase=stance/2,initialized=false,lastMoving=false,walkDistance=0;
   let lastResult=false,lastRecovery=false,lastReduced=false;
-  const state={phase:distancePhase,moving:false,supportDrop:0,reset,advance,solve};
-  function reset(){initialized=false;distancePhase=stance/2;lastMoving=false;walkDistance=0;state.phase=distancePhase;state.moving=false;}
+  let stanceTag=null;
+  const state={phase:distancePhase,moving:false,supportDrop:0,reset,advance,solve,poseStance,clearStance:()=>{stanceTag=null;}};
+  function reset(){initialized=false;distancePhase=stance/2;lastMoving=false;walkDistance=0;stanceTag=null;state.phase=distancePhase;state.moving=false;}
+  function poseStance(tag,width,stagger,progress,liftHeight=.055){
+    if(feet.length!==2)return;
+    if(stanceTag!==tag){
+      stanceTag=tag;
+      for(const foot of feet){foot.poseFrom.copy(foot.target);foot.poseDone=false;}
+    }
+    // Establish one foot, then the other. Once each sole lands its world
+    // contact remains fixed through a held task, including consecutive turns.
+    for(let i=0;i<2;i++){
+      const foot=feet[i],t=THREE.MathUtils.clamp((progress-(i===0?0:.55))/.45,0,1);
+      if(!foot.poseDone){
+        local.set(i===0?-width:width,foot.rest.y,foot.rest.z+(i===0?stagger:-stagger));
+        foot.poseGoal.copy(local).applyMatrix4(root.matrixWorld);
+        foot.target.lerpVectors(foot.poseFrom,foot.poseGoal,t*t*(3-2*t));
+        foot.target.y+=Math.sin(Math.PI*t)*liftHeight*Math.abs(scale.y);
+        if(t>=1)foot.poseDone=true;
+      }else foot.target.copy(foot.poseGoal);
+      foot.support=true;
+    }
+  }
   function advance(options){
     root.updateMatrixWorld(true);root.getWorldPosition(rootPoint);root.getWorldScale(scale);root.getWorldQuaternion(rootRotation);
     const unit=Math.max(.001,Math.abs(scale.x));
@@ -914,7 +947,7 @@ export function createWarden(options = {}) {
   // Every part belongs to the existing mask; no AI, collision, new threat,
   // secret map information or render-frame object allocation is involved.
   rounded(head,plates,[0,.17,.29],[.16,.26,.18],.036);
-  const facialShells=[];
+  const facialShells=[],guardianPupils=[];
   for (const side of [-1,1]) {
     const upperRim=rounded(head,dark,[side*.205,.20,.19],[.33,.14,.24],.036);
     upperRim.rotation.z=-side*.12;
@@ -937,6 +970,7 @@ export function createWarden(options = {}) {
     optic.rotation.x=-.28;
     const pupilRoot=pivot(head,`rooted guardian pupil root ${side}`,
       [side*.205,.458,.537]);
+    guardianPupils.push({root:pupilRoot,side});
     const pupil=ball(pupilRoot,dark,[0,0,0],[.092,.067,.065]);
     pupil.name=`rooted guardian readable pupil ${side}`;
     const brow=rounded(head,claw,[side*.195,.435,.255],[.30,.075,.15],.023);
@@ -1022,7 +1056,7 @@ export function createWarden(options = {}) {
     }
     legs.push({hip,knee,side,index:i,pincer});
   }
-  r.finish(); let gait=0, stride=0;
+  r.finish(); let gait=0, stride=0,adventureMode=null,adventureAge=0,adventureNoticeAge=1.2;
   // One reusable, non-rendered probe follows the REAL articulated rear claws.
   // During a witnessed counter, deck contact is solved against this actor's
   // current tile elevation, not faked by simply bending legs in midair.
@@ -1037,6 +1071,7 @@ export function createWarden(options = {}) {
       if (r.isDisposed()) return;
       gait = 0; stride = 0; group.rotation.set(0, 0, 0);
       groundContacts?.reset();
+      adventureMode=null;adventureAge=0;adventureNoticeAge=1.2;
       // A reused, formerly observed guardian must not display a previous
       // run's disclosed threat pose, terminal expression or private bearing.
       // This is strictly a deterministic cosmetic reset of the same rig.
@@ -1046,6 +1081,8 @@ export function createWarden(options = {}) {
     update(options={}) {
     if (r.isDisposed()) return;
     const s=motionState(options), amount=s.reduced?0:1;
+    const hasPublicMode=adventure&&Object.hasOwn(options,'guardianMode');
+    const publicAttentionHeading=hasPublicMode&&options.guardianMode!=='pursue'?undefined:options.attentionHeading;
     // Source-authentic 320/390px guardian frames exposed the armored BACK
     // throughout the disclosed duel: the head alone could swivel only .58rad
     // while the stationary full-body root remained at its old travel heading.
@@ -1060,22 +1097,22 @@ export function createWarden(options = {}) {
     // once the source counter expires normal route heading resumes. No secret
     // cell, extra actor or separate event may set this flag.
     const parryBackstep=!s.win&&!s.lose&&options.lanternParried===true
-      &&Number.isFinite(options.attentionHeading)
+      &&Number.isFinite(publicAttentionHeading)
       &&finite(options.attentionStrength)>.24;
     const witnessedStand = !s.win && !s.lose && !s.moving
       && Number.isFinite(options.encounterBeat)
-      && Number.isFinite(options.attentionHeading)
+      && Number.isFinite(publicAttentionHeading)
       && finite(options.attentionStrength) > .35;
-    face(group,witnessedStand ? options.attentionHeading : options.heading,
+    face(group,witnessedStand ? publicAttentionHeading : options.heading,
       s.delta,s.reduced||s.win||s.lose);
     // Apply the earned backstep facing AFTER the protected normal-walk or
     // witnessed-stand course. Preserve both original source and actual
     // grounded movement; only a genuinely active public counter overrides.
     if(parryBackstep&&!witnessedStand)
-      face(group,options.attentionHeading,s.delta,s.reduced||s.win||s.lose);
-    const reacting=!s.win&&!s.lose&&Number.isFinite(options.attentionHeading);
+      face(group,publicAttentionHeading,s.delta,s.reduced||s.win||s.lose);
+    const reacting=!s.win&&!s.lose&&Number.isFinite(publicAttentionHeading);
     const alert=reacting?Math.max(0,Math.min(1,finite(options.attentionStrength))):0;
-    const relativeLook=reacting?Math.atan2(Math.sin(options.attentionHeading-group.rotation.y),Math.cos(options.attentionHeading-group.rotation.y)):0;
+    const relativeLook=reacting?Math.atan2(Math.sin(publicAttentionHeading-group.rotation.y),Math.cos(publicAttentionHeading-group.rotation.y)):0;
     const lookYaw=Math.max(-.58,Math.min(.58,relativeLook))*alert;
     // A real public encounter should read as a sequence: sight/recognition,
     // grounded brace, then two physical shell halves opening. The optional
@@ -1496,11 +1533,31 @@ export function createWarden(options = {}) {
       const cycle=groundContacts.phase*TAU,walk=groundContacts.moving?1:0;
       const breath=s.reduced||s.win||s.lose?0:Math.sin(s.time*1.7)*.005;
       const turn=Number.isFinite(options.heading)?Math.atan2(Math.sin(options.heading-group.rotation.y),Math.cos(options.heading-group.rotation.y)):0;
-      body.position.set(Math.sin(cycle)*.013*walk,.79+breath-alert*.045+Math.cos(cycle*2)*.009*walk,-.035);
-      body.rotation.set(-.025-alert*.085,lookYaw*.18,-Math.sin(cycle)*.025*walk);
-      head.position.set(0,.27+alert*.035,.73+alert*.045);head.scale.setScalar(1);
-      head.rotation.set(s.win?.10:s.lose?-.13:-.045-alert*.075,lookYaw+THREE.MathUtils.clamp(turn,-.6,.6)*.35,-body.rotation.z*.55);
-      lowerJaw.rotation.x=alert*.26;
+      const mode=s.win||s.lose?'patrol':hasPublicMode?options.guardianMode:(alert>.24?'pursue':'patrol');
+      if(mode!==adventureMode){adventureMode=mode;adventureAge=0;adventureNoticeAge=0;}
+      else{adventureAge=(adventureAge+s.delta)%6.8;adventureNoticeAge=Math.min(1.2,adventureNoticeAge+s.delta);}
+      const searching=mode==='search'||mode==='investigate';
+      const scanScale=mode==='search'?1:.48;
+      const scan=searching&&!s.reduced?heldSearchSweep(adventureAge)*scanScale:0;
+      const eyeLead=searching&&!s.reduced?heldSearchSweep(adventureAge+.40)*scanScale:0;
+      const bodyFollow=searching&&!s.reduced?heldSearchSweep(adventureAge-.45)*scanScale*.17:0;
+      const inspection=searching?.55+.45*(1-Math.min(1,Math.abs(scan))):0;
+      const tense=mode==='pursue'?Math.max(.35,alert):mode==='investigate'?.25:0;
+      const notice=mode==='pursue'&&!s.reduced?1-Math.min(1,adventureNoticeAge/.8):0;
+      const gaze=mode==='pursue'?lookYaw:scan;
+      // Search has no target coordinate: eyes choose a held direction first,
+      // then the mask investigates, and the carapace follows only slightly.
+      // A supplied current-Pip bearing is ignored unless public mode pursues.
+      body.position.set(Math.sin(cycle)*.027*walk,.79+breath-inspection*.045-notice*.075+Math.cos(cycle*2)*.016*walk,-.035+inspection*.025);
+      body.rotation.set(.035+inspection*.11-tense*.05,bodyFollow+lookYaw*.15,-Math.sin(cycle)*.05*walk);
+      head.position.set(0,.27-inspection*.035+tense*.025,.73+inspection*.13+tense*.07);head.scale.setScalar(1);
+      head.rotation.set(s.win?.10:s.lose?-.13:.04+inspection*.18-tense*.09,gaze-body.rotation.y+THREE.MathUtils.clamp(turn,-.6,.6)*.35,-body.rotation.z*.65-scan*.06);
+      for(const pupil of guardianPupils)pupil.root.position.set(pupil.side*.205+THREE.MathUtils.clamp(eyeLead-scan,-.6,.6)*.075,.458,.537);
+      for(const {antenna,side}of antennae){
+        antenna.rotation.set(inspection*.17+tense*.22,eyeLead*.25,side*(.08+tense*.32));
+      }
+      lowerJaw.rotation.x=inspection*.08+tense*.26;
+      openMaw.visible=inspection>.1||alert>.24;
       for(const {vane,side}of tailVanes)vane.rotation.set(-alert*.23,-side*alert*.12,side*alert*.14);
       for(const shellHalf of elytra){
         const side=shellHalf.side;

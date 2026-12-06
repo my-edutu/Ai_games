@@ -10,6 +10,7 @@ const audio=createAdventureAudio();
 let canvas=$('maze'),scene=null,frame=null,latestSource=null,previous=null,stopped=false,raf=0,pollTimer=0,request=null,presentationStatus={},lastPresentationKey='';
 let failed=0,initialising=false,fallback=null,renderState='loading',cameraMode=query.get('camera')??'follow',sourceWorker=null,sourceFault='',sceneGeneration=0;
 let captionUntil=0,lastEvent='',lastAction=-1,lastRun='',revealed=new Set(),revealTimer=0,networkMessage='',captionKind='',captionAction=null,presentedBridgeOpen=false;
+let lastCheckpointPhase='clear';
 const roman=['I','II','III'];
 function soundStatus(status,value=frame){return{...status,rendererGeneration:sceneGeneration,
   sourcePaused:!!sourceFault||failed>0||renderState!=='ready'||value?.scene==='recovery'};}
@@ -38,7 +39,7 @@ function completedActionCaption(activity,adventure){
     if(inscription)return `Pip has studied ${inscription.title.toLowerCase()}.`;
   }
   if(activity.kind==='hide')return 'Pip waits behind the reeds.';
-  if(activity.kind==='recover')return 'Pip returns to the last safe lantern.';
+  if(activity.kind==='recover')return 'Pip has regained his footing at the last safe lantern.';
   return activity.label;
 }
 function showCard(kicker,title,message){text('scene-kicker',kicker);text('scene-title',title);text('scene-message',message);$('scene-card').hidden=false;}
@@ -47,7 +48,7 @@ function refreshCard(){
   if(failed){showCard('CONNECTION INTERRUPTED','Holding the last view','Pip’s last known location is retained while the connection recovers.');return;}
   if(!frame){showCard('AI MAZE ESCAPE','Entering Tideglass','The lantern will guide us.');return;}
   if(frame.snapshot.result&&!presentationStatus.resultPending){const escaped=frame.snapshot.result.reason==='escape';
-    showCard(escaped?'THE WATERWORKS REMEMBER':'ANOTHER WAY THROUGH',escaped?'A way home':'The expedition continues',escaped?'The bridge is restored. A new configuration awaits.':'Pip will return with another chance.');return;}
+    showCard(escaped?'THE WATERWORKS REMEMBER':'ANOTHER WAY THROUGH',escaped?'Safe at the harbour':'The expedition continues',escaped?'The bridge is restored. Pip has reached the shelter beyond the ruins.':'Pip will return with another chance.');return;}
   if(frame.scene==='intermission'){showCard('BEYOND THE NEXT TIDE','A new expedition','The ruins hold another arrangement of clues.');return;}
   $('scene-card').hidden=true;
 }
@@ -83,7 +84,7 @@ function receive(value){
 function update(value,status={}){
   if(!value?.snapshot||!Array.isArray(value.snapshot.cells))throw new Error('Invalid public frame');
   const s=value.snapshot,a=s.adventure,reset=lastRun!==s.runToken;
-  if(reset){lastRun=s.runToken;revealed.clear();lastAction=-1;lastEvent='';previous=null;presentedBridgeOpen=false;}
+  if(reset){lastRun=s.runToken;revealed.clear();lastAction=-1;lastEvent='';previous=null;presentedBridgeOpen=false;lastCheckpointPhase='clear';}
   frame=value;presentationStatus=status;window.__MAZE_PUBLIC_STATE__=s;
   const guardian=visibleGuardianMode(s),mode=guardian?.mode??'clear';$('broadcast').dataset.threat=mode;
   const displayInscriptions=(a?.inscriptions??[]).map(c=>status.readingPending&&c.cell===s.currentCell?{...c,read:false,fact:undefined}:c);
@@ -97,15 +98,17 @@ function update(value,status={}){
   if(clues.length>=2){goal='Restore the tide bridge';detail='Use the inscriptions to align the two ancient sluice wheels.';}
   if(status.bridgePending){goal=status.tuningPending?'Finish aligning the wheel':'Watch the tide bridge';detail=status.tuningPending?'Pip is turning the wheel to its learned setting.':'The aligned wheels are lowering the passage across the water.';}
   if(bridgeOpen){goal='Find a way home';detail='The waterworks have answered. Explore the passage beyond the bridge.';}
-  if(s.exitCell!==null){goal='Reach the way out';detail='Pip has discovered an exit. The last passage lies ahead.';}
+  if(s.exitCell!==null){goal='Reach the harbour refuge';detail='Pip has discovered shelter beyond the bridge. The last passage lies ahead.';}
   if(mode==='pursue'){goal='Break Thornback’s line of sight';detail='The guardian has spotted Pip. Find cover or another route.';}
   else if(mode==='investigate'){goal='Keep clear of the search';detail='Thornback is investigating a disturbance nearby.';}
   if(a?.hidden){goal=status.moving?'Reach cover':'Wait in cover';detail=status.moving?'Pip is moving into a sheltered patch.':mode==='search'?'Pip is concealed. Thornback is searching the last known trail.':mode==='pursue'?'Pip has reached cover. The guardian is still close.':'Pip is waiting in cover for a safer moment to move.';}
-  if(status.recovering){goal='Back at the lantern refuge';detail='Pip kept the clues he discovered. A safer approach is needed.';}
-  if(s.result&&!status.resultPending){goal=s.result.reason==='escape'?'The passage is open':'The attempt has ended';detail=s.result.reason==='escape'?'Pip found his way through the forgotten observatory.':'Another arrangement of the ruins is ahead.';}
+  const checkpointAway=['out','hold'].includes(status.checkpointPhase),checkpointReturning=status.checkpointPhase==='in'||status.recovering;
+  if(checkpointAway){goal='A setback in the ruins';detail='Pip must return to the last safe lantern. His discoveries are remembered.';}
+  else if(checkpointReturning){goal='Regaining footing at the lantern';detail='Pip kept the clues he discovered. A safer approach is needed.';}
+  if(s.result&&!status.resultPending){goal=s.result.reason==='escape'?'Safe at the harbour':'The attempt has ended';detail=s.result.reason==='escape'?'Pip found his way through the forgotten observatory and reached the refuge.':'Another arrangement of the ruins is ahead.';}
   text('goal-title',goal);text('objective',detail);text('goal-label',mode==='pursue'?'THE GUARDIAN IS CLOSE':'PIP’S EXPEDITION');
   const labels={'exploring':'Exploring an unfamiliar passage','following-clue':'Following a discovered clue','evading-threat':'Choosing a safer route','revising-map':'Reconsidering the route','searching-exit':'Heading toward the known exit','unlocking-route':'Opening the way','fallback':'Searching for a route','escaped':'The expedition is complete','solving-mechanism':'Aligning the sluice wheels','reading-inscription':'Reading the inscription','hiding':'Waiting in cover'};
-  text('intent',status.resultPending?'Approaching the way out':status.readingPending?'Opening the inscription to study its marks':a?.hidden?(status.moving?'Moving toward cover':'Concealed among the reeds'):a?.activity?.tick===s.tick&&a.activity.kind!=='travel'?a.activity.label:labels[s.intent.mode]??s.intent.explanation);
+  text('intent',checkpointAway?'Returning to the last safe lantern':checkpointReturning?'Gathering courage for another approach':status.resultPending?'Approaching the harbour refuge':status.readingPending?'Opening the inscription to study its marks':a?.hidden?(status.moving?'Moving toward cover':'Concealed among the reeds'):a?.activity?.tick===s.tick&&!['travel','recover'].includes(a.activity.kind)?a.activity.label:labels[s.intent.mode]??s.intent.explanation);
   text('clue-count',clues.length?`${clues.length} inscription${clues.length===1?'':'s'} understood`:knownClues?'An unread inscription is nearby':'No inscriptions read');
   text('mechanism-state',bridgeOpen?'The tide bridge is open':status.bridgePending?'The tide bridge is lowering':dials.length?dials.map(d=>`${d.symbol==='tide'?'Tide':'Sun'} ${status.tuningPending&&d.cell===s.currentCell?'turning':roman[d.setting]??d.setting}`).join(' · '):'The mechanisms are silent');
   text('tick',s.tick);text('progress',`${Math.floor(s.progressPermille/10)}%`);
@@ -113,13 +116,19 @@ function update(value,status={}){
   // particular, consecutive turns must not retain the previous wheel setting
   // beneath the new physical turn and its current objective.
   if(captionAction!==null&&a?.activity?.tick!==captionAction)clearCaption();
-  if(a?.activity&&a.activity.tick!==lastAction&&!status.readingPending&&!status.tuningPending){
+  if(status.checkpointPhase!==lastCheckpointPhase){
+    if(status.checkpointPhase==='out')announce('A setback. Pip must return to the last safe lantern.',5600,'checkpoint');
+    if(status.checkpointPhase==='in')announce('Back at the safe lantern, Pip gathers himself for another approach.',5600,'checkpoint');
+    lastCheckpointPhase=status.checkpointPhase??'clear';
+  }
+  if(a?.activity&&a.activity.tick!==lastAction&&!status.readingPending&&!status.tuningPending
+    &&!(a.activity.kind==='recover'&&(checkpointAway||checkpointReturning))){
     lastAction=a.activity.tick;
     if(a.activity.kind!=='travel'&&!(a.activity.kind==='hide'&&status.moving))announce(completedActionCaption(a.activity,a),5600,a.activity.kind,a.activity.tick);
   }
   if(captionKind==='hide'&&(!a?.hidden||status.moving))clearCaption();
   if(previous?.adventure?.bridge&&!presentedBridgeOpen&&bridgeOpen)announce('The wheels align. A passage opens across the water.',6500);
-  if(guardian?.mode==='pursue'&&visibleGuardianMode(previous)?.mode!=='pursue')announce('Thornback has seen the lantern.');
+  if(guardian?.mode==='pursue'&&visibleGuardianMode(previous)?.mode!=='pursue'&&!checkpointAway&&!checkpointReturning)announce('Thornback has seen the lantern.');
   const event=value.audio?.captions?.at(-1);
   if(event&&event!==lastEvent&&!status.resultPending){lastEvent=event;if(!a?.activity||a.activity.kind==='travel')announce(event);}
   if(reset)announce(s.tick===0?'A new tide. An unfamiliar arrangement of the ruins.':'Following Pip’s expedition through the waterworks.');
@@ -166,7 +175,7 @@ function startPreview(){
   sourceWorker.postMessage({type:'start',width:innerWidth,height:innerHeight});
 }
 function animate(now){if(stopped)return;try{scene?.render(now);const shown=scene?.presentation?.();if(shown){
-    const key=[shown.frame.snapshot.publicChecksum,shown.frame.scene,shown.status.moving,shown.status.resultPending,shown.status.readingPending,shown.status.tuningPending,shown.status.bridgePending,shown.status.recovering,sceneGeneration,!!sourceFault,failed>0].join(':');
+    const key=[shown.frame.snapshot.publicChecksum,shown.frame.scene,shown.status.moving,shown.status.resultPending,shown.status.readingPending,shown.status.tuningPending,shown.status.bridgePending,shown.status.recovering,shown.status.checkpointPhase,sceneGeneration,!!sourceFault,failed>0].join(':');
     if(key!==lastPresentationKey){lastPresentationKey=key;update(shown.frame,shown.status);}
     audio.observeMotion(soundStatus(shown.status,shown.frame));
     window.__MAZE_AUDIO__=audio.diagnostics();

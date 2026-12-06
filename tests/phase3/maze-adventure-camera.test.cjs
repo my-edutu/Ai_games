@@ -2,6 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
+const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const motion=()=>import(pathToFileURL(path.resolve(__dirname,'../../public/ai-maze-escape/adventure-motion.mjs')).href);
 const three=()=>import(pathToFileURL(path.join(path.dirname(require.resolve('three')),'three.module.js')).href);
@@ -50,4 +51,57 @@ test('a bounded camera fit reports a real framing limit rather than claiming suc
   const result=fitObservedCamera({target,bounds:bodies,aspect:390/844,pitch:.55,minDistance:10,maxDistance:11,safe});
   assert.equal(result.limited,true);assert.equal(result.distance,11);
   assert.ok(result.requiredDistance>result.distance);
+});
+
+test('clearance protects head, body and grounded feet through the recorded bridge relationship',async()=>{
+  const THREE=await three(),{chooseClearObservedCamera,fitObservedCamera,observedBodySightlines}=await motion();
+  assert.equal(typeof chooseClearObservedCamera,'function');
+  const saved=global.document;
+  global.document={createElement:()=>({getContext:()=>({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+    putImageData(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}})})};
+  const threeUrl=pathToFileURL(path.join(path.dirname(require.resolve('three')),'three.module.js')).href;
+  const source=fs.readFileSync(path.resolve(__dirname,'../../public/ai-maze-escape/adventure-world.js'),'utf8')
+    .replace("'./vendor/three.module.js'",JSON.stringify(threeUrl));
+  const {createAdventureWorld}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+  const {createSession,advance,ADVENTURE_CONFIG}=require('../../scripts/serve-maze-stream.cjs');
+  const session=createSession('resonance-first-light',ADVENTURE_CONFIG),world=createAdventureWorld({balanced:true});
+  try{
+    world.update(session.controller.frame().snapshot);
+    for(let i=0;i<70;i++){advance(session);world.update(session.controller.frame().snapshot);world.animate(i,1,{reducedMotion:true});}
+    world.group.updateMatrixWorld(true);
+    // The focus and explorer position are retained from ordinary frame 170.
+    // These controlled body boxes reconstruct the spatial relationship; they
+    // are not asserted to reproduce its exact articulated pose.
+    const focus={x:-5.859823302551101,y:.55,z:3.1770767371913498};
+    const bounds=[{min:{x:-10.04,y:0,z:2.67},max:{x:-9.08,y:1.86,z:3.84}},
+      {min:{x:-1.2,y:0,z:2.1},max:{x:1.2,y:2.1,z:4.3}}];
+    const samples=observedBodySightlines({x:-9.6,y:0,z:3.2},bounds[0]).map(p=>new THREE.Vector3(p.x,p.y,p.z));
+    assert.ok(samples.some(p=>p.y<.3),'the review requires visible foot/ground contact, not only a clear torso');
+    assert.ok(samples.some(p=>p.y>1.5),'the head is also part of the subject');
+    const blocked=eye=>samples.filter(body=>world.viewBlocked(eye,body)).length;
+    const options={target:focus,bounds,aspect:16/9,minDistance:Math.hypot(7,8.2,12.2)};
+    const initial=fitObservedCamera({...options,pitch:Math.atan2(8.2,Math.hypot(7,12.2))});
+    assert.ok(blocked(initial.position)>=3,'the recorded relationship blocks meaningful body samples');
+    const selected=chooseClearObservedCamera({...options,fromPitch:Math.atan2(8.2,Math.hypot(7,12.2)),toPitch:1.24,
+      focusOffsets:[{x:0,z:0},{x:-.6,z:-1.04},{x:.6,z:1.04},{x:-1.04,z:.6},{x:1.04,z:-.6}],
+      occlusionAt:eye=>[blocked(eye),0,0]});
+    const unresolved=samples.filter(body=>world.viewBlocked(selected.position,body)).map(body=>{
+      const eye=new THREE.Vector3(selected.position.x,selected.position.y,selected.position.z),direction=body.clone().sub(eye),length=direction.length();
+      return{sample:body.toArray(),hits:new THREE.Raycaster(eye,direction.normalize(),0,length-.03).intersectObject(world.group,true)
+        .filter(hit=>!hit.object.material?.transparent).slice(0,3).map(hit=>({name:hit.object.name,point:hit.point.toArray()}))};
+    });
+    assert.equal(blocked(selected.position),0,JSON.stringify({pitch:selected.pitch,eye:selected.position,unresolved}));
+    assert.ok(selected.pitch>1&&selected.pitch<=1.24);
+    for(const body of samples){
+      const eye=new THREE.Vector3(selected.position.x,selected.position.y,selected.position.z),direction=body.clone().sub(eye),length=direction.length();
+      const hits=new THREE.Raycaster(eye,direction.normalize(),0,length-.03).intersectObject(world.group,true)
+        .filter(hit=>!hit.object.material?.transparent);
+      assert.equal(hits.length,0,`independent actual-mesh clearance failed: ${hits.map(h=>h.object.name)}`);
+    }
+    const partial=chooseClearObservedCamera({...options,fromPitch:.5,toPitch:.9,
+      occlusionAt:eye=>[eye.y>12?1:3,0,0]});
+    assert.equal(partial.occlusion[0],1,'an uncleared edge must beat a fully hidden torso when no complete solution exists');
+    const concealed=observedBodySightlines({x:0,y:0,z:0},{min:{x:-.4,y:0,z:-.4},max:{x:.4,y:1.2,z:.4}},true);
+    assert.ok(concealed.every(p=>p.y>.5),'intentional hiding need not reveal feet through the protective bank');
+  }finally{world.dispose();global.document=saved;}
 });
