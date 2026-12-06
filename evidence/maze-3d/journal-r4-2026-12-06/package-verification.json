@@ -1,0 +1,13 @@
+{
+  "siteSourceCommit": "12816c08cdddeb01815fbc9e08f76697cd8cba62",
+  "siteSourceTree": "cbb1373ab9c76a3c550120428d7128f5a1ae409a",
+  "reviewedExportDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "matchingReviewedStaticFiles": 250,
+  "packagingMetadata": [
+    ".openai/hosting.json"
+  ],
+  "expandedArchiveFileBytes": 265229519,
+  "archiveBytes": 229545426,
+  "archiveSha256": "2a1ac0c92927f1621033360d98d56c4efce395bdb6232666eb32b75b36e5327b",
+  "siteSourceClean": true
+}

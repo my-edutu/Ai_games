@@ -1,0 +1,41 @@
+{
+  "publication": {
+    "id": "appgdep_6b150554a8b88191a7b15e37cceb1314",
+    "project_id": "appgprj_6b12e5482bd081919c2e7f96f3ea24f8",
+    "title": "AI Maze Escape \u2014 Visual Gauntlet",
+    "version_id": "appgprj_6b12e5482bd081919c2e7f96f3ea24f8~appgver_ba217c0fe1108191b4aa9005dd73f457",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://ai-maze-escape-visual-gauntlet.mvplabx.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b13063084888191a22141f47512282f",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-06T06:49:15.902703+00:00"
+  },
+  "version": {
+    "id": "appgprj_6b12e5482bd081919c2e7f96f3ea24f8~appgver_ba217c0fe1108191b4aa9005dd73f457",
+    "version_number": 3,
+    "source": {
+      "commit_sha": "12816c08cdddeb01815fbc9e08f76697cd8cba62"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_0000000098e881f4bc262990a5926aff",
+      "content_hash": "sha256:d2b5811a0ee0c93f1432bc27b16506933e027de60ee8ce28ce32a5e4d4e805a4",
+      "size_bytes": 265431040,
+      "file_count": 251
+    },
+    "deployment_id": "appgdep_6b150554a8b88191a7b15e37cceb1314"
+  },
+  "access": {
+    "access_mode": "custom",
+    "allowed_user_roles": [
+      "owner"
+    ],
+    "allowed_groups": 0,
+    "external_visitors": 0
+  },
+  "scope": "Publication of the exact independently reviewed R4 journal export. This is not game-quality approval or a merge. The playable game remains the explicitly identified R8 resonance source."
+}

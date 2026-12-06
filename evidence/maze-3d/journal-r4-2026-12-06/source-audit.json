@@ -1,0 +1,544 @@
+{
+  "frozenFileCount": 250,
+  "frozenBytes": 265229413,
+  "expectedDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "allR4FrozenFilesMatch": true,
+  "allR3FrozenFilesUnchanged": true,
+  "changedExistingPaths": [
+    "index.html",
+    "maze/preview-build.json",
+    "maze/progress/index.html",
+    "maze/progress.html",
+    "maze/progress.json"
+  ],
+  "removedPaths": [
+    "maze/evidence/round4-adverse24-manifest.json",
+    "maze/evidence/round4-default-manifest.json",
+    "maze/evidence/round5-av-probe-r1-manifest.json",
+    "maze/evidence/round6-sightlines-manifest.json",
+    "maze/evidence/round7-baseline-manifest.json",
+    "maze/evidence/round7-integrated-manifest.json",
+    "maze/evidence/round8-camera-manifest.json",
+    "maze/evidence/round8-integrated-manifest.json"
+  ],
+  "addedPaths": [
+    "maze/evidence/ballast-integrated-root-measurements.json",
+    "maze/evidence/ballast-native-full-decode.json",
+    "maze/evidence/ballast-native-originals-index.json",
+    "maze/evidence/round4-adverse24-manifest-compact.json",
+    "maze/evidence/round4-default-manifest-compact.json",
+    "maze/evidence/round5-av-probe-r1-manifest-compact.json",
+    "maze/evidence/round6-sightlines-manifest-compact.json",
+    "maze/evidence/round7-baseline-manifest-compact.json",
+    "maze/evidence/round7-integrated-manifest-compact.json",
+    "maze/evidence/round8-camera-manifest-compact.json",
+    "maze/evidence/round8-compact-manifest-viewing-copies.json",
+    "maze/evidence/round8-integrated-manifest-compact.json",
+    "maze/evidence/round8-journal-r3-independent-recheck.md",
+    "maze/evidence/round8-original-manifests-save-receipt.json",
+    "maze/evidence/round8-site-r3-size-rejection.json"
+  ],
+  "mediaCount": 41,
+  "allMediaUnchanged": true,
+  "playerJavaScriptUnchanged": true,
+  "cssUnchanged": true,
+  "workerSha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b",
+  "authorityMappingCount": 39,
+  "authorityMappingUnchanged": true,
+  "previewBuildDelta": {
+    "builtAt": [
+      "2026-12-06T06:10:42.277Z",
+      "2026-12-06T06:39:05.594Z"
+    ]
+  },
+  "fourJournalHashes": {
+    "progress.html": "cc8f6edbfc85ec67c236defcb387af1df6193e8f6bd7694b56436dab15d7f38e",
+    "progress.js": "04b5fcb7f05914315f5abf6f14ba151a4c8f572ef5ca7b54eb2fd3955a3ba93e",
+    "progress.css": "e4758fe2d4f31f66fd9e9c42b3ea58ce680796192275d6ba1b2f3947b301d4d0",
+    "progress.json": "e3f88576275be7723173fa827d53c663ce4919c746fd892794cc70cc2fe7ac65"
+  },
+  "originalManifestArchive": {
+    "bytes": 2611265,
+    "sha256": "96b7121603c155ed56aa087b94373c8a68c6bac78b5284bf0a99b2dc32ef0b32",
+    "sizeMatches": true,
+    "hashMatches": true,
+    "members": [
+      "INDEX.json",
+      "round8-integrated-manifest.json",
+      "round5-av-probe-r1-manifest.json",
+      "round7-baseline-manifest.json",
+      "round4-adverse24-manifest.json",
+      "round7-integrated-manifest.json",
+      "round4-default-manifest.json",
+      "round6-sightlines-manifest.json",
+      "round8-camera-manifest.json"
+    ],
+    "crcFailure": null
+  },
+  "compactManifests": [
+    {
+      "original": "round8-integrated-manifest.json",
+      "compact": "round8-integrated-manifest-compact.json",
+      "originalBytes": 6268415,
+      "compactBytes": 2928615,
+      "originalSha256": "e872653ee216cf8353e3ad3c35302eeca78c1d49e2e3e90be920dfb119b28fa3",
+      "compactSha256": "0bc559ba498b9ece4d40a17b4957b47d049208dba343e23105705b9cb439e2a6",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "e35094ee961daae45e89e9c2b3b079fbd644f03c16f31e113b425f4b844fa5d5",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round5-av-probe-r1-manifest.json",
+      "compact": "round5-av-probe-r1-manifest-compact.json",
+      "originalBytes": 5534034,
+      "compactBytes": 2541195,
+      "originalSha256": "4f688285067e866620d2883ee228ebffaf3ada6ddc9f7d4f2ccf2578bfc6ff6b",
+      "compactSha256": "24543f252303a57f80284e8374abca0c8d88b5b15f15b836f477786d6820e8ed",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "1c69a3f3e5da69f31d11fc01c026ac9d8d54bb04a5d84e7126c278c81b465564",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round7-baseline-manifest.json",
+      "compact": "round7-baseline-manifest-compact.json",
+      "originalBytes": 4892588,
+      "compactBytes": 2264404,
+      "originalSha256": "12da4a31a3c5037ef5de39627b8ba24361fa7fc46ca91b9cef046a45efcb844e",
+      "compactSha256": "d61aad09f422b2ef8d85bf7446153671b84d2a09323f1426377530f98c837e1b",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "48455056037e864dbae76cc8cbf00b71de82cbcbda4a5c7c7014f72c25ba7d2f",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round4-adverse24-manifest.json",
+      "compact": "round4-adverse24-manifest-compact.json",
+      "originalBytes": 4723401,
+      "compactBytes": 2112271,
+      "originalSha256": "5fe29d12972d2c3825d7d15988020de5c9174a8c0bf7f2107e3dda259199ef4d",
+      "compactSha256": "53f228906648684b82f50d05a3db0a18731ddd0149aa652e549820c830bd2538",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "2ba04229837bf6f69f600355dc95dba0cff265ecec8d39f61affd5de9251af5c",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round7-integrated-manifest.json",
+      "compact": "round7-integrated-manifest-compact.json",
+      "originalBytes": 4863248,
+      "compactBytes": 2263681,
+      "originalSha256": "985e0f8250fbf35a215296c5e2b9bdc6b975957b56c8e7c76a394537516e2e80",
+      "compactSha256": "05ad2c2e49da9a0bbd715a41cc6ac2f8fc241e203e8789c432734d2604fcf018",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "f28ad236292cf4861c4524e69640fe46a18895fb62d469e11fc419a9779b20cb",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round4-default-manifest.json",
+      "compact": "round4-default-manifest-compact.json",
+      "originalBytes": 4339546,
+      "compactBytes": 1971368,
+      "originalSha256": "80d55b3c893e18bbc598171a54a1648fc964ab37fda62200228923e907c83d40",
+      "compactSha256": "61dcf0d6d7666dff30ca4d2b285a295b380fe8fda28c204191950ffac59f0d1d",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "5b3a76d0607b9c43f46e97c4cd676bb24c046963c221397c24daae80cded65c4",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round6-sightlines-manifest.json",
+      "compact": "round6-sightlines-manifest-compact.json",
+      "originalBytes": 3843110,
+      "compactBytes": 1790552,
+      "originalSha256": "7fe346e04bf3031cf0d7c939004abac815c93361194be5f05b3efd796267860d",
+      "compactSha256": "4568768b511bc46dfda9913272078e6f8cc30be4984661eab290648aaeec6ea4",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "752b6ccd76500601480a50831865d68d35c141cd9d36f5e1830a0fb8ddd63ca5",
+      "canonicalValueHashMatches": true
+    },
+    {
+      "original": "round8-camera-manifest.json",
+      "compact": "round8-camera-manifest-compact.json",
+      "originalBytes": 3812787,
+      "compactBytes": 1763916,
+      "originalSha256": "040bafedfd0c043e34f929003e43861e64b49192f329a08b7ddc01fc60103951",
+      "compactSha256": "bacd49b591fd544325d641c723e130f128d1d562aa7b7a1d516445c7aee94758",
+      "originalIdentityMatches": true,
+      "compactIdentityMatches": true,
+      "archiveByteIdentical": true,
+      "parsedValuesEqual": true,
+      "canonicalValueSha256": "7afb77dfa8b71babf095051975ecc43f18a435dae1d36039c517ba7a0856edad",
+      "canonicalValueHashMatches": true
+    }
+  ],
+  "manifestByteSavings": 20641127,
+  "jsonUniqueLocalEvidencePaths": 224,
+  "missingJsonLocalEvidencePaths": [],
+  "exportedEvidenceFileCount": 224,
+  "actualAuditLinkCount": 227,
+  "comparisonDataUnchanged": true,
+  "R3ClosureAliasExact": true,
+  "manifestArchiveLibraryReceipt": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Maze-Gauntlet-2026-12-06-Original-manifests.zip",
+    "file_id": "file_0000000066488210bb123fe1d34fcbc0",
+    "library_file_id": "libfile_fde3_f-3fb8c9a9b1a88191a685fbeaa4fff63c_f47f8c95325c819180d21eb4f4924fcb",
+    "file_name": "Maze-Gauntlet-2026-12-06-Original-manifests.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 2611265
+  },
+  "priorPublicationRejection": {
+    "siteSourceCommit": "8bc6698cfa502d58143ea95e67ac9eed0dcf4f6c",
+    "reviewedExportDigest": "8e7c53ddf3ce237f551bec22f7de520198363ef388ed6c17168997232e6e7327",
+    "archiveSha256": "64f9bef7d3b6fc55bae3917a7ed3db14a55c68fcd40ff038b810b9dc766b75fa",
+    "expandedStaticBytes": 285825602,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "SitesConnectorError: Sites archive exceeds the 256 MiB expanded archive limit. Package only the required build output or configured static assets. Remove unused files or reduce large media, then package and upload again."
+        }
+      ],
+      "structuredContent": {
+        "error": "SitesConnectorError: Sites archive exceeds the 256 MiB expanded archive limit. Package only the required build output or configured static assets. Remove unused files or reduce large media, then package and upload again.",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "type": "invalid_archive",
+          "message": "Sites archive exceeds the 256 MiB expanded archive limit. Package only the required build output or configured static assets. Remove unused files or reduce large media, then package and upload again.",
+          "code": 400
+        }
+      },
+      "isError": true
+    }
+  },
+  "staticBytesBelow256MiB": 3206043,
+  "ballastEvidence": {
+    "archiveBytes": 87332237,
+    "archiveSha256": "499cc312ce5ce11014381c376588deff3806a930a0216ec2ec9e84c13f9325d5",
+    "archiveSizeMatches": true,
+    "archiveHashMatches": true,
+    "crcFailure": null,
+    "indexedFiles": [
+      {
+        "path": "ordinary-capture/browser-process-stderr.log",
+        "bytes": 6254,
+        "sha256": "a50face0723aa55f6cdfcd3c63af3cbc306151504d0b958d411d8732d634ef6a",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/capture-evidence.jsonl",
+        "bytes": 7605877,
+        "sha256": "52e363ed30f9c761fd0c2223c9b65a63fcb2862cd7cd4f981e25452f025459dd",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/capture-source.cjs",
+        "bytes": 50992,
+        "sha256": "92e5a281f7d7268eb3b9f6baadf01bc43712ebce2ea334ffe7a51b479e3e88db",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-000-explore.png",
+        "bytes": 902375,
+        "sha256": "0472ad17d0a8a12a95d01de1edf61ff91fa5d00e8d166f2358256a4bf7955529",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-001-search.png",
+        "bytes": 995263,
+        "sha256": "113cd8fd5a7eefd322838c1a8c0e029c1f9bdbd286653db7b933b1a3c7846490",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-002-explore.png",
+        "bytes": 976066,
+        "sha256": "19f146675f334b8372e3dc0e6fa2bfef6a7b53938341925dedd756626d881bc8",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-003-push.png",
+        "bytes": 1039521,
+        "sha256": "ad9641824af8806854ccd92d53b76856d70474a86f2640a9c5b66ae9fe5c4e7a",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-004-push.png",
+        "bytes": 910527,
+        "sha256": "348bb9d83db35d79b953dc0ac02681df7f005adb5b9d6a9d5465de44e0dd65f8",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-005-push.png",
+        "bytes": 969055,
+        "sha256": "ce64a8851bf9b0b1e968c2f09f17c38dc49177094ebed4dc7dbde4c205a574ba",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-006-push.png",
+        "bytes": 1059073,
+        "sha256": "37be7cf7036489c26f1caa23fdb031b90b8e403cd544c619ae366426a1e7376e",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-007-explore.png",
+        "bytes": 972186,
+        "sha256": "b4559a243f5e5d84e5534a5c6f37ade855ac781420012fee3e41f9e1d8d7993f",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-008-explore.png",
+        "bytes": 870702,
+        "sha256": "f82c56be41e4c37a24e24de063b3ab294c87ed5eb64024569d6d8861361007bc",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-009-escape.png",
+        "bytes": 863503,
+        "sha256": "7529b8b79eb275d16305add830e8a6a12da80afeae87d368252473635de4aa64",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-010-read.png",
+        "bytes": 950545,
+        "sha256": "6108640377cc7343c0c7d51c5e1dc47c8b78a8d6dc2eaa4661049c36a5ee5b14",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-011-explore.png",
+        "bytes": 956480,
+        "sha256": "7d1e3f05cb5f7ca1ee07cc5c78b85e84faa6c3904453165b5ee7acd50cbacaa0",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-012-explore.png",
+        "bytes": 1107808,
+        "sha256": "834fbb71a09e2197bed145cffa3053d2e1291bc0481a2a845d050bab2dacb6cb",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-013-push.png",
+        "bytes": 926886,
+        "sha256": "bd8fce3dd1c6dca2f7a1bf0c04be8932277461e10607d0ee4c09fd235ad0fef0",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-014-push.png",
+        "bytes": 989926,
+        "sha256": "c7a23117fdd21510822b0345941d12b51903375a154e87c164823e6312654c24",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-015-explore.png",
+        "bytes": 974496,
+        "sha256": "740aecf02319733574b727e69e82a07a37c91d810d1cc4bc44e87640ca4146db",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-016-push.png",
+        "bytes": 1038651,
+        "sha256": "f5fc47e983c8b187cf25e3ae460bd3b26f30aadaa9f073db5e972a7c59afdbe7",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-017-escape.png",
+        "bytes": 835103,
+        "sha256": "09be8b246c1d26f88cd989ddef169316a1de0c1b9c0865e13c8090e75a026b8e",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-018-explore.png",
+        "bytes": 874667,
+        "sha256": "9bb2618024e509a0cba4951437e65f0245b904cf5ef01c73c350e0477d0e6b47",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-019-search.png",
+        "bytes": 980573,
+        "sha256": "648e2c2944cda5f208d410495f0bae294cae34b9f6e5641a8ed2c5c2aa4cdb37",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-020-pursue.png",
+        "bytes": 842972,
+        "sha256": "26dd47e1cf9979aa24971365ee1d588c189c1c19886a49f00513779115830354",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-021-push.png",
+        "bytes": 1044819,
+        "sha256": "8335b42e6b8c204535da5e4b9b5bdf43fc1c000860622fec532e85a4fb11ab59",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-022-recover.png",
+        "bytes": 951068,
+        "sha256": "3c2803867442ee20e594df2ee1db85b219c037e10d67552620af92c8ff2e45d2",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-023-search.png",
+        "bytes": 1096937,
+        "sha256": "51f62c2a02333dd12e575729301884b0d0fae62f635e1e9105e5871e624bb626",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-024-push.png",
+        "bytes": 81200,
+        "sha256": "214c7359e433ead9ef8ae44f8d449a27425701a7c4079c0318d28c9c4e1469fd",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-025-hide.png",
+        "bytes": 926754,
+        "sha256": "4b46eef493eccb4f2720e3aafb7a11e3b54e2da6361966c0dea9ab6072667506",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/frame-026-explore.png",
+        "bytes": 932914,
+        "sha256": "990928082338c1dcc2bfd72d47d4c5d6a97f6fc8d0a7052aa500f08d3e78bcd7",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/gameplay-canvas-av.webm",
+        "bytes": 14116478,
+        "sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/gameplay.webm",
+        "bytes": 46969488,
+        "sha256": "0395c58cbfa53bb3c2c5f5a3cecb96e01ad9f8f25ba1b211b9ff462509833cea",
+        "matches": true
+      },
+      {
+        "path": "ordinary-capture/manifest.json",
+        "bytes": 10122119,
+        "sha256": "64ebc477678b7cf1fca9ae470a9e50d2e95f403d8f9e1607b39e821c6986fdc8",
+        "matches": true
+      },
+      {
+        "path": "root-measurements.json",
+        "bytes": 11127,
+        "sha256": "0ee4862a60b2d3858253ee628f7369bdb3241e504a719baf771ceb03782b29ad",
+        "matches": true
+      },
+      {
+        "path": "native-full-decode.json",
+        "bytes": 588,
+        "sha256": "b01e8f258f636754ffaf3aa40c301ff633d9353f99a52e356a1981e6f161a4fa",
+        "matches": true
+      }
+    ],
+    "observations": {
+      "count": 433,
+      "retainedManifestCount": 256,
+      "firstIndex": 0,
+      "lastIndex": 432,
+      "firstSeconds": 14.714,
+      "lastSeconds": 374.376,
+      "spanSeconds": 359.662,
+      "firstFrameCounter": 26,
+      "lastFrameCounter": 688,
+      "renderedIncrements": 662,
+      "renderedIncrementsPerSecond": 1.840617023761198
+    },
+    "runs": [
+      {
+        "runToken": "824beb67",
+        "observations": 149,
+        "firstSeconds": 14.714,
+        "lastSeconds": 139.736,
+        "escaped": true,
+        "maxRecoveries": 0,
+        "lastLifecycle": "intermission",
+        "lastTick": 87
+      },
+      {
+        "runToken": "e6b764c8",
+        "observations": 133,
+        "firstSeconds": 140.095,
+        "lastSeconds": 251.28,
+        "escaped": true,
+        "maxRecoveries": 0,
+        "lastLifecycle": "intermission",
+        "lastTick": 70
+      },
+      {
+        "runToken": "c882ab3a",
+        "observations": 151,
+        "firstSeconds": 255.527,
+        "lastSeconds": 374.376,
+        "escaped": false,
+        "maxRecoveries": 2,
+        "lastLifecycle": "running",
+        "lastTick": 85
+      }
+    ],
+    "sourceCommit": "ae58949c549d497ecc7bd3a0d7692e2f20517bc7",
+    "sourceFileCount": 121,
+    "captureComplete": true,
+    "requestedSeconds": 360,
+    "captureErrors": [],
+    "changedSourceFiles": [],
+    "nativeProbeReportedDurationSeconds": 362.728,
+    "pngCount": 27,
+    "audioGlitchLogLines": [
+      "2026-12-06T06:05:01.532Z pw:browser [pid=28][err] [1206/070501.522861:WARNING:services/audio/sync_reader.cc:171] SyncReader::Read timed out, audio glitch count=10",
+      "2026-12-06T06:07:21.123Z pw:browser [pid=28][err] [1206/070721.114872:WARNING:services/audio/sync_reader.cc:171] SyncReader::Read timed out, audio glitch count=20",
+      "2026-12-06T06:10:32.096Z pw:browser [pid=28][err] [1206/071032.096566:WARNING:services/audio/sync_reader.cc:171] SyncReader::Read timed out, audio glitch count=30"
+    ],
+    "rootMeasurementExportExact": true,
+    "fullDecodeRecordExportExact": true,
+    "independentPacketProbe": {
+      "exitCode": 0,
+      "stderr": "",
+      "packets": 6677,
+      "durationFromPacketEndsSeconds": 362.728,
+      "streamPacketCounts": {
+        "0": 667,
+        "1": 6010
+      }
+    },
+    "localCapturedTree": "499eb7d65aaef1f16a7f31775311c31c579eb3a6",
+    "remoteCommitCheck": {
+      "method": "Independent read-only GitHub Git commit request",
+      "url": "https://api.github.com/repos/my-edutu/Ai_games/git/commits/6b9d940456f599c11da1513f9a2f0e1b970fee29",
+      "remoteCommit": "6b9d940456f599c11da1513f9a2f0e1b970fee29",
+      "remoteTree": "499eb7d65aaef1f16a7f31775311c31c579eb3a6",
+      "message": "feat(maze): stage observed ballast interactions and recovery boundaries",
+      "localCapturedCommit": "ae58949c549d497ecc7bd3a0d7692e2f20517bc7",
+      "localCapturedTree": "499eb7d65aaef1f16a7f31775311c31c579eb3a6",
+      "treeMatches": true
+    }
+  }
+}

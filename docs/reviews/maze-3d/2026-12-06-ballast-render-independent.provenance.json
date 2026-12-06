@@ -1,0 +1,226 @@
+{
+  "stage": "post-lock provenance check",
+  "media_byte_checks": [
+    {
+      "masked": "A-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/gameplay-canvas-av.webm",
+      "identity_disclosed": "new ballast ordinary native",
+      "packet_sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+      "source_sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+      "mapping_sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+      "packet_bytes": 14116478,
+      "source_bytes": 14116478,
+      "mapping_bytes": 14116478,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "A-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/gameplay.webm",
+      "identity_disclosed": "new ballast ordinary page",
+      "packet_sha256": "0395c58cbfa53bb3c2c5f5a3cecb96e01ad9f8f25ba1b211b9ff462509833cea",
+      "source_sha256": "0395c58cbfa53bb3c2c5f5a3cecb96e01ad9f8f25ba1b211b9ff462509833cea",
+      "mapping_sha256": "0395c58cbfa53bb3c2c5f5a3cecb96e01ad9f8f25ba1b211b9ff462509833cea",
+      "packet_bytes": 46969488,
+      "source_bytes": 46969488,
+      "mapping_bytes": 46969488,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "B-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay-canvas-av.webm",
+      "identity_disclosed": "previous resonance ordinary native",
+      "packet_sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+      "source_sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+      "mapping_sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+      "packet_bytes": 5796867,
+      "source_bytes": 5796867,
+      "mapping_bytes": 5796867,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "B-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay.webm",
+      "identity_disclosed": "previous resonance ordinary page",
+      "packet_sha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624",
+      "source_sha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624",
+      "mapping_sha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624",
+      "packet_bytes": 19359009,
+      "source_bytes": 19359009,
+      "mapping_bytes": 19359009,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "C.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-forest-rise-and-run-9-15p5.mp4",
+      "identity_disclosed": "Little Nightmares II forest",
+      "packet_sha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be",
+      "source_sha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be",
+      "mapping_sha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be",
+      "packet_bytes": 2400338,
+      "source_bytes": 2400338,
+      "mapping_bytes": 2400338,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "D.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-hide-piano-47p8-52p2.mp4",
+      "identity_disclosed": "Little Nightmares II concealment",
+      "packet_sha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62",
+      "source_sha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62",
+      "mapping_sha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62",
+      "packet_bytes": 962180,
+      "source_bytes": 962180,
+      "mapping_bytes": 962180,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "E.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-vacuum-action-15p6-18p2.mp4",
+      "identity_disclosed": "Luigi interaction",
+      "packet_sha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713",
+      "source_sha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713",
+      "mapping_sha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713",
+      "packet_bytes": 1852704,
+      "source_bytes": 1852704,
+      "mapping_bytes": 1852704,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "F.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-corridor-turn-19-21.mp4",
+      "identity_disclosed": "Luigi corridor",
+      "packet_sha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4",
+      "source_sha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4",
+      "mapping_sha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4",
+      "packet_bytes": 1240102,
+      "source_bytes": 1240102,
+      "mapping_bytes": 1240102,
+      "exact_identity_verified": true
+    },
+    {
+      "masked": "G.mp4",
+      "source": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/portal2-beam-to-stairs-75-86p5.mp4",
+      "identity_disclosed": "Portal 2 causality",
+      "packet_sha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957",
+      "source_sha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957",
+      "mapping_sha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957",
+      "packet_bytes": 6280590,
+      "source_bytes": 6280590,
+      "mapping_bytes": 6280590,
+      "exact_identity_verified": true
+    }
+  ],
+  "locked_verdict_sha256": "632a9fcd9a95ed8e42c6a54be893ee4d19a0299e93b84ca72b3ef837322fe0c1",
+  "native_playback_performed": false,
+  "audio_listening_performed": false,
+  "capture_manifest_checks": [
+    {
+      "label": "A",
+      "manifest": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/manifest.json",
+      "manifest_sha256": "64ebc477678b7cf1fca9ae470a9e50d2e95f403d8f9e1607b39e821c6986fdc8",
+      "collector_metadata": {
+        "recordedAt": "2026-12-06T06:10:50.419Z",
+        "sourceSha": "ae58949c549d497ecc7bd3a0d7692e2f20517bc7",
+        "workingTreeClean": true,
+        "chapter": "ballast",
+        "seed": "ballast-first-light",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "requestedSeconds": 360,
+        "elapsedSeconds": 377.802,
+        "captureMethod": "Ordinary live server with a native sound-button click and read-only post-master output fan-out. Full-page Playwright video remains silent; separate canvas-only MediaRecorder video has actual native Opus audio. No action, simulation-clock, animation-clock or output-timestamp changes.",
+        "requestedDurationOrigin": "Native AV start completed; full-page loading lead-in remains in the separate original video.",
+        "captureSource": {
+          "file": "capture-source.cjs",
+          "sha256": "92e5a281f7d7268eb3b9f6baadf01bc43712ebce2ea334ffe7a51b479e3e88db"
+        },
+        "sourceInventory": {
+          "scope": "Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.",
+          "fileCount": 121,
+          "maximumFiles": 4096,
+          "completeDependencyGraph": false
+        },
+        "changedSourceFiles": [],
+        "sourceVerificationErrors": [],
+        "retainedNativeFile": {
+          "file": "gameplay-canvas-av.webm",
+          "observedHostMs": 1796537450494,
+          "identityScope": "Physical retained file, separate from fully acknowledged fragment counters",
+          "bytes": 14116478,
+          "sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+          "final": true,
+          "error": null
+        },
+        "captureComplete": true
+      },
+      "independent_byte_checks": {
+        "capture_source_actual_sha256": "92e5a281f7d7268eb3b9f6baadf01bc43712ebce2ea334ffe7a51b479e3e88db",
+        "matches_manifest_capture_source_hash": true,
+        "declared_commit_capture_script_sha256": "92e5a281f7d7268eb3b9f6baadf01bc43712ebce2ea334ffe7a51b479e3e88db",
+        "capture_snapshot_matches_declared_commit_script": true
+      },
+      "git_declared_commit_tree": "499eb7d65aaef1f16a7f31775311c31c579eb3a6"
+    },
+    {
+      "label": "B",
+      "manifest": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/manifest.json",
+      "manifest_sha256": "e872653ee216cf8353e3ad3c35302eeca78c1d49e2e3e90be920dfb119b28fa3",
+      "collector_metadata": {
+        "recordedAt": "2026-12-06T05:21:33.827Z",
+        "sourceSha": "72dffc1db0250eb58a975075b7a67c78e9640734",
+        "workingTreeClean": false,
+        "chapter": "adventure",
+        "seed": "resonance-first-light",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "requestedSeconds": 140,
+        "elapsedSeconds": 154.165,
+        "captureMethod": "Ordinary live server with a native sound-button click and read-only post-master output fan-out. Full-page Playwright video remains silent; separate canvas-only MediaRecorder video has actual native Opus audio. No action, simulation-clock, animation-clock or output-timestamp changes.",
+        "requestedDurationOrigin": "Native AV start completed; full-page loading lead-in remains in the separate original video.",
+        "captureSource": {
+          "file": "capture-source.cjs",
+          "sha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008"
+        },
+        "sourceInventory": {
+          "scope": "Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.",
+          "fileCount": 112,
+          "maximumFiles": 4096,
+          "completeDependencyGraph": false
+        },
+        "changedSourceFiles": [],
+        "sourceVerificationErrors": [],
+        "retainedNativeFile": {
+          "file": "gameplay-canvas-av.webm",
+          "observedHostMs": 1796534493920,
+          "identityScope": "Physical retained file, separate from fully acknowledged fragment counters",
+          "bytes": 5796867,
+          "sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+          "final": true,
+          "error": null
+        },
+        "captureComplete": true
+      },
+      "independent_byte_checks": {
+        "capture_source_actual_sha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008",
+        "matches_manifest_capture_source_hash": true,
+        "declared_commit_capture_script_sha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008",
+        "capture_snapshot_matches_declared_commit_script": true
+      },
+      "git_declared_commit_tree": "81e8764ccd13d4ef4768e7b532d1b04ee71243d3"
+    }
+  ],
+  "limitations": [
+    "Historical clean state, normal clocks, unchanged actions and capture completeness are collector assertions, not visual findings.",
+    "B manifest explicitly reports workingTreeClean=false; no claim of a pristine B worktree is made.",
+    "Source inventories explicitly exclude browser/system libraries and are not complete dependency graphs.",
+    "Exact media identities do not establish naturalness, audio quality, achieved performance or long-run autonomy.",
+    "No new decoding, listening, browser work, game edits or broad testing was performed in the provenance check.",
+    "Dark-frame causes remain unknown."
+  ],
+  "locked_verdict_sha256_rechecked": "632a9fcd9a95ed8e42c6a54be893ee4d19a0299e93b84ca72b3ef837322fe0c1",
+  "locked_verdict_unchanged": true
+}

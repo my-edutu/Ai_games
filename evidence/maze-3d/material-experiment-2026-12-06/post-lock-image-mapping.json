@@ -1,0 +1,18 @@
+{
+  "scope": "Identity map kept outside the masked critic packet; withhold until independent verdict",
+  "packet": "/workspace/scratch/8fc9c3a71c3f/ballast-material-review-20261206",
+  "mapping": {
+    "A": {
+      "source": "/workspace/scratch/8fc9c3a71c3f/render-bottleneck-independent/lambert-probe/run-full-resolution-20261206/view-01.png",
+      "variant": "baseline",
+      "sha256": "0879741e49ea9ce4b205d430a94cce3c386912d41148ac3f090aadb6effdebd1",
+      "candidateCommit": "ae58949c549d497ecc7bd3a0d7692e2f20517bc7"
+    },
+    "B": {
+      "source": "/workspace/scratch/8fc9c3a71c3f/render-bottleneck-independent/lambert-probe/run-full-resolution-20261206/view-02.png",
+      "variant": "candidate",
+      "sha256": "a841ee796f238bc04fcbac51690d544f0cbe9fd699c857e760d9ec5e99cff2ba",
+      "candidateCommit": "63a68521e1b7645c449a7929199edc981f0e36ff"
+    }
+  }
+}

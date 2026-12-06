@@ -1,0 +1,2989 @@
+{
+  "started": "2026-12-06T06:42:27.487Z",
+  "requests": [
+    {
+      "path": "/maze/progress.js",
+      "range": "bytes=32-63",
+      "status": 206,
+      "start": 32,
+      "end": 63,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-manifest-compact.json",
+      "range": "bytes=32-63",
+      "status": 206,
+      "start": 32,
+      "end": 63,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-native.webm",
+      "range": "bytes=32-63",
+      "status": 206,
+      "start": 32,
+      "end": 63,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/progress.html",
+      "status": 200,
+      "start": 0,
+      "end": 15719,
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/maze/fonts/tideglass-sans.woff",
+      "status": 200,
+      "start": 0,
+      "end": 48283,
+      "type": "font/woff"
+    },
+    {
+      "path": "/maze/progress.css",
+      "status": 200,
+      "start": 0,
+      "end": 21385,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/maze/fonts/tideglass-serif.woff",
+      "status": 200,
+      "start": 0,
+      "end": 43583,
+      "type": "font/woff"
+    },
+    {
+      "path": "/maze/progress.js",
+      "status": 200,
+      "start": 0,
+      "end": 24685,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/maze/progress.json",
+      "status": 200,
+      "start": 0,
+      "end": 197385,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/reference-ln2.png",
+      "status": 200,
+      "start": 0,
+      "end": 2862569,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-poster.png",
+      "status": 200,
+      "start": 0,
+      "end": 814879,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round7-integrated-poster.png",
+      "status": 200,
+      "start": 0,
+      "end": 924066,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round7-baseline-poster.png",
+      "status": 200,
+      "start": 0,
+      "end": 891723,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round8-camera-poster.png",
+      "status": 200,
+      "start": 0,
+      "end": 888605,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/baseline-view.png",
+      "status": 200,
+      "start": 0,
+      "end": 604753,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round-1.png",
+      "status": 200,
+      "start": 0,
+      "end": 633800,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round-2.png",
+      "status": 200,
+      "start": 0,
+      "end": 942615,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round4-default.png",
+      "status": 200,
+      "start": 0,
+      "end": 869608,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round4-adverse24.png",
+      "status": 200,
+      "start": 0,
+      "end": 891028,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round5-partial.png",
+      "status": 200,
+      "start": 0,
+      "end": 876105,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-passage.png",
+      "status": 200,
+      "start": 0,
+      "end": 998744,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-page.webm",
+      "range": "bytes=0-",
+      "status": 206,
+      "start": 0,
+      "end": 19359008,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round7-integrated-native.webm",
+      "range": "bytes=0-",
+      "status": 206,
+      "start": 0,
+      "end": 5313933,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-native.webm",
+      "range": "bytes=0-",
+      "status": 206,
+      "start": 0,
+      "end": 5796866,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-page.webm",
+      "status": 200,
+      "start": 0,
+      "end": 19359008,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-poster.png",
+      "status": 200,
+      "start": 0,
+      "end": 814879,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 2928614,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-integrated-native.webm",
+      "status": 200,
+      "start": 0,
+      "end": 5313933,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-native.webm",
+      "status": 200,
+      "start": 0,
+      "end": 5796866,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-world-independent.md",
+      "status": 200,
+      "start": 0,
+      "end": 26155,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-world-side-by-side.jpg",
+      "status": 200,
+      "start": 0,
+      "end": 587814,
+      "type": "image/jpeg"
+    },
+    {
+      "path": "/maze/evidence/round8-acting-independent.md",
+      "status": 200,
+      "start": 0,
+      "end": 12595,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-acting-locked.md",
+      "status": 200,
+      "start": 0,
+      "end": 18980,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-acting-provenance.json",
+      "status": 200,
+      "start": 0,
+      "end": 6813,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-camera-independent.md",
+      "status": 200,
+      "start": 0,
+      "end": 27792,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-world-independent.md",
+      "status": 200,
+      "start": 0,
+      "end": 31020,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-character-independent.md",
+      "status": 200,
+      "start": 0,
+      "end": 22551,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-capture-measurements.md",
+      "status": 200,
+      "start": 0,
+      "end": 7621,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-render-profile.md",
+      "status": 200,
+      "start": 0,
+      "end": 7574,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-independent-renderer-review-updated.md",
+      "status": 200,
+      "start": 0,
+      "end": 12348,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round5-no-video-diagnostic.json",
+      "status": 200,
+      "start": 0,
+      "end": 9663,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-integrated-failure.json",
+      "status": 200,
+      "start": 0,
+      "end": 18377,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/restart-crash-metrics-default-summary.json",
+      "status": 200,
+      "start": 0,
+      "end": 8562,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-sightlines-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 1790551,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-integrated-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 15100,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-caption-replay.webm",
+      "status": 200,
+      "start": 0,
+      "end": 2000009,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round6-caption-replay-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 9849,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-cover.png",
+      "status": 200,
+      "start": 0,
+      "end": 841102,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-guardian.png",
+      "status": 200,
+      "start": 0,
+      "end": 931382,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round4-integrated-before-world-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 21421,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-default-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 1971367,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-adverse24-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 2112270,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-originals-save-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 4928,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 20876,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-corpus.json",
+      "status": 200,
+      "start": 0,
+      "end": 761380,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-invariance-restore.json",
+      "status": 200,
+      "start": 0,
+      "end": 805,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-tail-annotations.json",
+      "status": 200,
+      "start": 0,
+      "end": 19664,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-builder-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 19182,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/exhaustive-384-final.json",
+      "status": 200,
+      "start": 0,
+      "end": 393709,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-baseline-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 2264403,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-integrated-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 2263680,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round-1-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 1492790,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/cpu-rig-profile-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 309001,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round-2-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 614627,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/reference-ln2.png",
+      "status": 200,
+      "start": 0,
+      "end": 2862569,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round7-reference-recovery.md",
+      "status": 200,
+      "start": 0,
+      "end": 13391,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/2026-12-04-official-gameplay-study.md",
+      "status": 200,
+      "start": 0,
+      "end": 10099,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/official-media-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 13772,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-blind-verdict-locked.md",
+      "status": 200,
+      "start": 0,
+      "end": 9844,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-anonymous-provenance.json",
+      "status": 200,
+      "start": 0,
+      "end": 2751,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-compact-manifest-viewing-copies.json",
+      "status": 200,
+      "start": 0,
+      "end": 4884,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-original-manifests-save-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 1536,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-site-r3-size-rejection.json",
+      "status": 200,
+      "start": 0,
+      "end": 1247,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r3-independent-recheck.md",
+      "status": 200,
+      "start": 0,
+      "end": 11676,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/ballast-integrated-root-measurements.json",
+      "status": 200,
+      "start": 0,
+      "end": 11126,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ballast-native-originals-index.json",
+      "status": 200,
+      "start": 0,
+      "end": 7360,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ballast-native-full-decode.json",
+      "status": 200,
+      "start": 0,
+      "end": 587,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 2422,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-measurements.json",
+      "status": 200,
+      "start": 0,
+      "end": 2121,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ballast-authority-original-rejection.md",
+      "status": 200,
+      "start": 0,
+      "end": 14286,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/ballast-authority-recheck.md",
+      "status": 200,
+      "start": 0,
+      "end": 10341,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-and-camera-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 7256,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-camera-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 1763915,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-source-checkpoint.md",
+      "status": 200,
+      "start": 0,
+      "end": 1174,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round7-native-analysis.json",
+      "status": 200,
+      "start": 0,
+      "end": 50362,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-reference-excerpts.json",
+      "status": 200,
+      "start": 0,
+      "end": 4799,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-no-video-diagnostic-source.txt",
+      "status": 200,
+      "start": 0,
+      "end": 7044,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round5-no-video-preflight.json",
+      "status": 200,
+      "start": 0,
+      "end": 9160,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-frame-sampling-method.json",
+      "status": 200,
+      "start": 0,
+      "end": 1222,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-integrated-partial-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 19934,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round5-capture-method-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 16951,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-world-diagnostic-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 13761,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-anonymous-first-pass.md",
+      "status": 200,
+      "start": 0,
+      "end": 9277,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-world-smoke-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 327114,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-capture-media-checks.json",
+      "status": 200,
+      "start": 0,
+      "end": 13312,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-capture-independent-evidence.json",
+      "status": 200,
+      "start": 0,
+      "end": 72504,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-capture-independent-cases.json",
+      "status": 200,
+      "start": 0,
+      "end": 2741,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-av-probe-r1-manifest-compact.json",
+      "status": 200,
+      "start": 0,
+      "end": 2541194,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-av-probe-r2-failure.json",
+      "status": 200,
+      "start": 0,
+      "end": 13903,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-av-probe-r2-followup.json",
+      "status": 200,
+      "start": 0,
+      "end": 1729,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-originals-index.json",
+      "status": 200,
+      "start": 0,
+      "end": 5808,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-round5-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 9991,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round2-integrated-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 20624,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round2-masked-visual.md",
+      "status": 200,
+      "start": 0,
+      "end": 10361,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/independent-preview-ui-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 15038,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/preview-worker-logical-audit-current.json",
+      "status": 200,
+      "start": 0,
+      "end": 6815,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/preview-worker-source-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 4730,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/preview-browser-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 289431,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/preview-evidence-file-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 5910,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/independent-gameplay-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 12247,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-indicators.json",
+      "status": 200,
+      "start": 0,
+      "end": 482,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/restore-final-closure.json",
+      "status": 200,
+      "start": 0,
+      "end": 2612,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/live-host-final.json",
+      "status": 200,
+      "start": 0,
+      "end": 4295,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/2026-12-04-world.md",
+      "status": 200,
+      "start": 0,
+      "end": 8946,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/2026-12-04-gameplay.md",
+      "status": 200,
+      "start": 0,
+      "end": 11613,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round-2-view-transcode.json",
+      "status": 200,
+      "start": 0,
+      "end": 2184,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-regression-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 19694,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round3-regression-measurements.json",
+      "status": 200,
+      "start": 0,
+      "end": 2997,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-audio-initial-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 13989,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round3-audio-recheck.md",
+      "status": 200,
+      "start": 0,
+      "end": 5916,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round3-native-audio-recheck.json",
+      "status": 200,
+      "start": 0,
+      "end": 28088,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-audio-palette-comparison.json",
+      "status": 200,
+      "start": 0,
+      "end": 344,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate1-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 14424,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate2-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 9579,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate1-corpus.json",
+      "status": 200,
+      "start": 0,
+      "end": 472781,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate2-corpus.json",
+      "status": 200,
+      "start": 0,
+      "end": 474320,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate2-invariance-restore.json",
+      "status": 200,
+      "start": 0,
+      "end": 589,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-ui-320.json",
+      "status": 200,
+      "start": 0,
+      "end": 11794,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-ui-390.json",
+      "status": 200,
+      "start": 0,
+      "end": 25226,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-ui-844.json",
+      "status": 200,
+      "start": 0,
+      "end": 16108,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-ui-1280-rerun.json",
+      "status": 200,
+      "start": 0,
+      "end": 9705,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-ui-fallback-320.json",
+      "status": 200,
+      "start": 0,
+      "end": 22386,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/native-six-run-lifecycle.json",
+      "status": 200,
+      "start": 0,
+      "end": 36659,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate3-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 17310,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate3-corpus.json",
+      "status": 200,
+      "start": 0,
+      "end": 761417,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate3-invariance-restore.json",
+      "status": 200,
+      "start": 0,
+      "end": 734,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate3-semantic-probes.json",
+      "status": 200,
+      "start": 0,
+      "end": 19779,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate3-failed-cover-probe.json",
+      "status": 200,
+      "start": 0,
+      "end": 1813,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-builder-corpus.json",
+      "status": 200,
+      "start": 0,
+      "end": 655733,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-builder-semantic-closure.json",
+      "status": 200,
+      "start": 0,
+      "end": 10652,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-builder-tests.txt",
+      "status": 200,
+      "start": 0,
+      "end": 6949,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-semantic-closure.json",
+      "status": 200,
+      "start": 0,
+      "end": 321163,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-audio-av-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 13078,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-audio-av-review.json",
+      "status": 200,
+      "start": 0,
+      "end": 2911,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-audio-native-addendum.md",
+      "status": 200,
+      "start": 0,
+      "end": 3912,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round4-audio-native-addendum.json",
+      "status": 200,
+      "start": 0,
+      "end": 1358,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-native-audio-results.json",
+      "status": 200,
+      "start": 0,
+      "end": 26612,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-audio-first-failure.json",
+      "status": 200,
+      "start": 0,
+      "end": 2749,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round4-av-smoke-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 354092,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-frozen-export-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 14299,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round3-frozen-export-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 42693,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-frozen-export-media-followup.json",
+      "status": 200,
+      "start": 0,
+      "end": 8451,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round3-frozen-export-focused-closure.md",
+      "status": 200,
+      "start": 0,
+      "end": 6417,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round3-frozen-export-focused-closure.json",
+      "status": 200,
+      "start": 0,
+      "end": 7982,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/site-v1-publication.json",
+      "status": 200,
+      "start": 0,
+      "end": 532,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ci-workflow-41399dc4.json",
+      "status": 200,
+      "start": 0,
+      "end": 7328,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-c3-comparison.json",
+      "status": 200,
+      "start": 0,
+      "end": 1453,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/pacing-candidate4-independent-tests.txt",
+      "status": 200,
+      "start": 0,
+      "end": 4163,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/journal-freeze-193405-wat.md",
+      "status": 200,
+      "start": 0,
+      "end": 18816,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/ci-workflow-15341366.json",
+      "status": 200,
+      "start": 0,
+      "end": 14423,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-independent-journal-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 11829,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-renderer-investigation.md",
+      "status": 200,
+      "start": 0,
+      "end": 10046,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-independent-renderer-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 11899,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-sightlines-candidate.md",
+      "status": 200,
+      "start": 0,
+      "end": 3597,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round5-originals-save-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 5574,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round5-originals-index.json",
+      "status": 200,
+      "start": 0,
+      "end": 4799,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ci-workflow-7cbfaf67.json",
+      "status": 200,
+      "start": 0,
+      "end": 14505,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-reviewed-190854.json",
+      "status": 200,
+      "start": 0,
+      "end": 79167,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-freeze-200854-wat.md",
+      "status": 200,
+      "start": 0,
+      "end": 20666,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/journal-round6-delta-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 4234,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-capture-helper-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 15443,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-journal-delta-review-192639.md",
+      "status": 200,
+      "start": 0,
+      "end": 9220,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-journal-delta-audit-192639.json",
+      "status": 200,
+      "start": 0,
+      "end": 27183,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-journal-fallback-closure.json",
+      "status": 200,
+      "start": 0,
+      "end": 835,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-reviewed-192639.json",
+      "status": 200,
+      "start": 0,
+      "end": 97826,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-reviewed-192639-html.txt",
+      "status": 200,
+      "start": 0,
+      "end": 13386,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-originals-save-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 3890,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-originals-index.json",
+      "status": 200,
+      "start": 0,
+      "end": 3144,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/ci-workflow-68d53c1a.json",
+      "status": 200,
+      "start": 0,
+      "end": 14561,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-anonymous-method.md",
+      "status": 200,
+      "start": 0,
+      "end": 1521,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-sightlines-evidence.txt",
+      "status": 200,
+      "start": 0,
+      "end": 1797651,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-sightlines-browser-stderr.txt",
+      "status": 200,
+      "start": 0,
+      "end": 6072,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-sightlines-capture-source.txt",
+      "status": 200,
+      "start": 0,
+      "end": 50945,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-sightlines.webm",
+      "status": 200,
+      "start": 0,
+      "end": 18484548,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-canvas-av.webm",
+      "status": 200,
+      "start": 0,
+      "end": 4865271,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-passage.png",
+      "status": 200,
+      "start": 0,
+      "end": 998744,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-exit.png",
+      "status": 200,
+      "start": 0,
+      "end": 729587,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/journal-freeze-202639-wat.md",
+      "status": 200,
+      "start": 0,
+      "end": 16955,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/journal-round6-capture-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 17654,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-actual-capture-review.md",
+      "status": 200,
+      "start": 0,
+      "end": 14180,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-actual-capture-verdict.json",
+      "status": 200,
+      "start": 0,
+      "end": 2378,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-native-media-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 10268,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-capture-read-hash-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 13313,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-post-capture-source-boundary.json",
+      "status": 200,
+      "start": 0,
+      "end": 660,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-native-packet-timing.json",
+      "status": 200,
+      "start": 0,
+      "end": 681,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-decoded-audio-zero-check.json",
+      "status": 200,
+      "start": 0,
+      "end": 490,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-native-packets.json",
+      "status": 200,
+      "start": 0,
+      "end": 648550,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-native-full-decode.txt",
+      "status": 200,
+      "start": 0,
+      "end": 274168,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-independent-probe-source.txt",
+      "status": 200,
+      "start": 0,
+      "end": 9325,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-caption-replay-manifest.json",
+      "status": 200,
+      "start": 0,
+      "end": 41542,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-caption-replay-public-frames.json",
+      "status": 200,
+      "start": 0,
+      "end": 62704,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-caption-replay-source.txt",
+      "status": 200,
+      "start": 0,
+      "end": 8094,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round6-arrival-native-regression.json",
+      "status": 200,
+      "start": 0,
+      "end": 37678,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-arrival-regression-source.txt",
+      "status": 200,
+      "start": 0,
+      "end": 10988,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/tideglass-round6-caption-replay-after.png",
+      "status": 200,
+      "start": 0,
+      "end": 721724,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/final-source-push-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 581,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/caption-and-traces-save-receipt.json",
+      "status": 200,
+      "start": 0,
+      "end": 3040,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/caption-and-traces-originals-index.json",
+      "status": 200,
+      "start": 0,
+      "end": 1950,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-export-rejected-195357.json",
+      "status": 200,
+      "start": 0,
+      "end": 143808,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/journal-export-rejected-205357-wat.md",
+      "status": 200,
+      "start": 0,
+      "end": 10675,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/journal-export-rejected-aliases-195357.json",
+      "status": 200,
+      "start": 0,
+      "end": 14305,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round6-export-jsonl-failure.json",
+      "status": 200,
+      "start": 0,
+      "end": 29886,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-first-independent-rejected.md",
+      "status": 200,
+      "start": 0,
+      "end": 13957,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-first-browser-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 56632,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-first-source-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 22097,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-first-review-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 1209,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-reference-viewing-copies.json",
+      "status": 200,
+      "start": 0,
+      "end": 26543,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/reference-ln2-concealment-view-vp8.webm",
+      "status": 200,
+      "start": 0,
+      "end": 158326,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/reference-portal-causality-view-vp8.webm",
+      "status": 200,
+      "start": 0,
+      "end": 596107,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r2-independent-rejected.md",
+      "status": 200,
+      "start": 0,
+      "end": 11687,
+      "type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r2-browser-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 65481,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r2-source-audit.json",
+      "status": 200,
+      "start": 0,
+      "end": 2303,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r2-missing-copy-failure.png",
+      "status": 200,
+      "start": 0,
+      "end": 276408,
+      "type": "image/png"
+    },
+    {
+      "path": "/maze/evidence/round8-journal-r2-review-aliases.json",
+      "status": 200,
+      "start": 0,
+      "end": 1727,
+      "type": "application/json"
+    },
+    {
+      "path": "/maze/evidence/round7-integrated-native.webm",
+      "range": "bytes=2097152-",
+      "status": 206,
+      "start": 2097152,
+      "end": 5313933,
+      "type": "video/webm"
+    },
+    {
+      "path": "/maze/evidence/round8-integrated-native.webm",
+      "range": "bytes=2097152-",
+      "status": 206,
+      "start": 2097152,
+      "end": 5796866,
+      "type": "video/webm"
+    }
+  ],
+  "checks": [
+    {
+      "test": "root-freeze-files",
+      "expected": 250,
+      "actual": 250,
+      "expectedDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "actualDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "matches": true
+    },
+    {
+      "test": "range-source",
+      "file": "/maze/progress.js",
+      "status": 206,
+      "contentRange": "bytes 32-63/24686",
+      "contentType": "text/javascript; charset=utf-8",
+      "matches": true
+    },
+    {
+      "test": "range-source",
+      "file": "/maze/evidence/round8-integrated-manifest-compact.json",
+      "status": 206,
+      "contentRange": "bytes 32-63/2928615",
+      "contentType": "application/json",
+      "matches": true
+    },
+    {
+      "test": "range-source",
+      "file": "/maze/evidence/round8-integrated-native.webm",
+      "status": 206,
+      "contentRange": "bytes 32-63/5796867",
+      "contentType": "video/webm",
+      "matches": true
+    },
+    {
+      "test": "visible-current-status",
+      "status": "Commercial benchmark unmet",
+      "sourceStatus": "Draft PR #80 remains unmerged. The featured Round 8 recording and playable resonance preview use local source 72dffc1 / remote e8d1da1, exact tree 81e8764. The newer opt-in ballast presentation is checkpointed as local ae58949 / remote 6b9d940, exact tree 499eb7d, and has a separate six-minute ordinary recording with two escapes and two subsequent recoveries. That recording awaits independent visual and listening verdicts at this journal freeze; it does not replace the featured rejected Round 8 recording. New camera and world revisions are separate unapproved candidates.",
+      "publication": "Previous publication receipt: 4 December version 2, published at 21:13:47 WAT. The corrected Round 8 journal passed its narrow independent playback-failure recheck, but its first publication package was rejected by the host's 256 MiB expanded-size limit. This package uses disclosed lossless JSON viewing copies and retains every original manifest in a separate archive; no media bytes or verdicts changed. At this freeze the smaller package awaits its export recheck and a successful publication receipt. The earlier receipt does not identify this candidate; this page does not independently establish which revision is live.",
+      "nextEvidence": "Independent review of the newly captured ballast gameplay, distinctive room and destination composition, believable planted cover, calmer camera framing, physical acting, and smooth sustained operation with listening review on the intended hardware.",
+      "chapter": "03 WHAT EXISTS TODAY\n\nThe observatory.\nA ballast house in build.\n\nPip discovers two inscriptions, combines the facts, and changes two physical rotors to open a bridge. Thornback follows sight and sound; failed escapes can teach Pip which hiding places are unsafe.\n\nThe ordinary agent is a deterministic symbolic policy. The live observatory uses one coupled-rotor puzzle family. A separate weighted-trolley chapter now has independently reviewed rules and recovery; its actual rendered experience is still under construction. Neither establishes general intelligence or hours of variety.\n\n384 / 384\nAll reviewed configurations escaped.\n\nThe original and named pacing candidates read both facts across the finite grammar. This is one puzzle family; it does not certify the newest source or the viewing experience.\n\nOriginal reviewed baseline\n\n115 median completion ticks · 167 at the 95th percentile · 207 maximum\n\nConventional median per-run waiting fractions are baseline 34.165%, candidate one 13.559%, candidate two 20.705%, candidate three 16.784%, and candidate four 16.080%. The earlier 36% baseline used an upper-order statistic. Logical ticks are not seconds or presented animation beats; lower waiting cannot approve entertainment.\n\nRead the method and its limits\nInspect the independent 384-world record\n↗",
+      "playerLabel": "1280 × 720 · original full-page recording\nOpen recording ↗ · Full frame ↗\nWorld comparison rejected\nRound 8 integrated\n\nOne observed escape and natural restart. The world critic prefers the earlier version’s cohesion and framing. The separate acting critic narrowly prefers the newer setback, environmental response and arrival sequence while preferring the earlier visual finish. Neither approves the commercial experience.\n\nThis full-page original is silent. The separate native canvas recording in the paired viewer includes actual game sound; listening remains unverified.\n\nExact local game source 72dffc1, tree81e8764. The ordinary host and normal clocks were recorded without action or pose injection. All112 manifest-listed runtime and dependency files independently match. The worktree flag is false because of an untracked dependency symlink. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.\nRecorded 6 Dec, 06:21 WAT.\n\nRead the capture manifest ↗",
+      "takes": 11,
+      "modes": 9
+    },
+    {
+      "test": "audit-links",
+      "count": 227,
+      "displayCount": "(227 of 227)",
+      "allVisible": true,
+      "links": [
+        {
+          "text": "Original byte-identical manifests archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-3fb8c9a9b1a88191a685fbeaa4fff63c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Lossless JSON viewing copies · exact original and derivative identities ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-compact-manifest-viewing-copies.json",
+          "visible": true
+        },
+        {
+          "text": "Original manifests archive save receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-original-manifests-save-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "Rejected first publication package · expanded-size limit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-site-r3-size-rejection.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 third journal recheck · narrow UI closure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r3-independent-recheck.md",
+          "visible": true
+        },
+        {
+          "text": "New ballast ordinary capture · root measurements ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ballast-integrated-root-measurements.json",
+          "visible": true
+        },
+        {
+          "text": "New ballast original archive index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ballast-native-originals-index.json",
+          "visible": true
+        },
+        {
+          "text": "Ballast complete native decode · no listening verdict ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ballast-native-full-decode.json",
+          "visible": true
+        },
+        {
+          "text": "Round8 independent acting rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-acting-independent.md",
+          "visible": true
+        },
+        {
+          "text": "Round8 immutable masked acting verdict ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-acting-locked.md",
+          "visible": true
+        },
+        {
+          "text": "Round8 acting source verification ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-acting-provenance.json",
+          "visible": true
+        },
+        {
+          "text": "Round8 independent world rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-world-independent.md",
+          "visible": true
+        },
+        {
+          "text": "Round8 actual capture and aliases ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-integrated-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "Round8 source-specific measurements ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-integrated-measurements.json",
+          "visible": true
+        },
+        {
+          "text": "Ballast original independent rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ballast-authority-original-rejection.md",
+          "visible": true
+        },
+        {
+          "text": "Ballast independent repair recheck ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ballast-authority-recheck.md",
+          "visible": true
+        },
+        {
+          "text": "Camera-only independent rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-camera-independent.md",
+          "visible": true
+        },
+        {
+          "text": "Round7 and camera source aliases ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-and-camera-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "round7-baseline-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-baseline-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "round7-integrated-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-integrated-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "round8-camera-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-camera-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "round7-world-independent.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-world-independent.md",
+          "visible": true
+        },
+        {
+          "text": "round7-character-independent.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-character-independent.md",
+          "visible": true
+        },
+        {
+          "text": "round7-capture-measurements.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-capture-measurements.md",
+          "visible": true
+        },
+        {
+          "text": "round7-render-profile.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-render-profile.md",
+          "visible": true
+        },
+        {
+          "text": "round7-reference-recovery.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-reference-recovery.md",
+          "visible": true
+        },
+        {
+          "text": "round7-source-checkpoint.md ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-source-checkpoint.md",
+          "visible": true
+        },
+        {
+          "text": "round7-native-analysis.json ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-native-analysis.json",
+          "visible": true
+        },
+        {
+          "text": "round7-reference-excerpts.json ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-reference-excerpts.json",
+          "visible": true
+        },
+        {
+          "text": "No-video preserved diagnostic source ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-no-video-diagnostic-source.txt",
+          "visible": true
+        },
+        {
+          "text": "No-video diagnostic source inventory ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-no-video-preflight.json",
+          "visible": true
+        },
+        {
+          "text": "Ordinary no-video target crash ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-no-video-diagnostic.json",
+          "visible": true
+        },
+        {
+          "text": "Historical Round 5 frame-sampling method ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-frame-sampling-method.json",
+          "visible": true
+        },
+        {
+          "text": "Historical Round 5 independent partial-video verdict ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-integrated-partial-review.md",
+          "visible": true
+        },
+        {
+          "text": "Original Round 5 integrated failure report ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-integrated-failure.json",
+          "visible": true
+        },
+        {
+          "text": "Independent capture and reliability review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-capture-method-review.md",
+          "visible": true
+        },
+        {
+          "text": "Complete old-world visual rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-integrated-before-world-review.md",
+          "visible": true
+        },
+        {
+          "text": "Bounded new-world still comparison ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-world-diagnostic-review.md",
+          "visible": true
+        },
+        {
+          "text": "Locked anonymous first pass; see correction ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-anonymous-first-pass.md",
+          "visible": true
+        },
+        {
+          "text": "Complete default source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-default-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "Complete adverse source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-adverse24-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier world-smoke source manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-world-smoke-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Independent media and premature-EOF checks ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-capture-media-checks.json",
+          "visible": true
+        },
+        {
+          "text": "Independent capture identities and byte traces ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-capture-independent-evidence.json",
+          "visible": true
+        },
+        {
+          "text": "Independent 17-case helper checks ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-capture-independent-cases.json",
+          "visible": true
+        },
+        {
+          "text": "Verified old-world native AV manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-av-probe-r1-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "Separate r2 observation failure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-av-probe-r2-failure.json",
+          "visible": true
+        },
+        {
+          "text": "R2 failed before native stop ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-av-probe-r2-followup.json",
+          "visible": true
+        },
+        {
+          "text": "Later originals archive receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-originals-save-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "Later originals source index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-originals-index.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier Round 5 aliases and media hashes ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-round5-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "Current record ↗",
+          "href": "http://127.0.0.1:41613/maze/progress.json",
+          "visible": true
+        },
+        {
+          "text": "Round-two rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round2-integrated-review.md",
+          "visible": true
+        },
+        {
+          "text": "Masked-pair limits ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round2-masked-visual.md",
+          "visible": true
+        },
+        {
+          "text": "Preview and UI review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/independent-preview-ui-review.md",
+          "visible": true
+        },
+        {
+          "text": "Official reference study ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/2026-12-04-official-gameplay-study.md",
+          "visible": true
+        },
+        {
+          "text": "Official media provenance ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/official-media-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Worker parity evidence ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/preview-worker-logical-audit-current.json",
+          "visible": true
+        },
+        {
+          "text": "Worker source identity ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/preview-worker-source-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Native preview audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/preview-browser-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Media-file audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/preview-evidence-file-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Gameplay authority review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/independent-gameplay-review.md",
+          "visible": true
+        },
+        {
+          "text": "384-world evidence ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/exhaustive-384-final.json",
+          "visible": true
+        },
+        {
+          "text": "Pacing evidence ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-indicators.json",
+          "visible": true
+        },
+        {
+          "text": "Round-one manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round-1-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Round-two manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round-2-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier CPU diagnostic ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/cpu-rig-profile-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Restore closure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/restore-final-closure.json",
+          "visible": true
+        },
+        {
+          "text": "Host restart evidence ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/live-host-final.json",
+          "visible": true
+        },
+        {
+          "text": "World implementation ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/2026-12-04-world.md",
+          "visible": true
+        },
+        {
+          "text": "Gameplay implementation ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/2026-12-04-gameplay.md",
+          "visible": true
+        },
+        {
+          "text": "Round-two viewing copy ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round-2-view-transcode.json",
+          "visible": true
+        },
+        {
+          "text": "Round-three native replay review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-regression-review.md",
+          "visible": true
+        },
+        {
+          "text": "Native replay measurements ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-regression-measurements.json",
+          "visible": true
+        },
+        {
+          "text": "Initial audio findings ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-audio-initial-review.md",
+          "visible": true
+        },
+        {
+          "text": "Audio recheck ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-audio-recheck.md",
+          "visible": true
+        },
+        {
+          "text": "Native audio results ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-native-audio-recheck.json",
+          "visible": true
+        },
+        {
+          "text": "Audio PCM comparison ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-audio-palette-comparison.json",
+          "visible": true
+        },
+        {
+          "text": "Pacing candidate-one review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate1-review.md",
+          "visible": true
+        },
+        {
+          "text": "Pacing candidate-two rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate2-review.md",
+          "visible": true
+        },
+        {
+          "text": "Pacing candidate-one corpus ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate1-corpus.json",
+          "visible": true
+        },
+        {
+          "text": "Pacing candidate-two corpus ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate2-corpus.json",
+          "visible": true
+        },
+        {
+          "text": "Pacing invariance/restore ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate2-invariance-restore.json",
+          "visible": true
+        },
+        {
+          "text": "Native 320 source record ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-ui-320.json",
+          "visible": true
+        },
+        {
+          "text": "Native 390 source record ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-ui-390.json",
+          "visible": true
+        },
+        {
+          "text": "Native 844 source record ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-ui-844.json",
+          "visible": true
+        },
+        {
+          "text": "Native 1280 rerun record ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-ui-1280-rerun.json",
+          "visible": true
+        },
+        {
+          "text": "Native fallback bounds ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-ui-fallback-320.json",
+          "visible": true
+        },
+        {
+          "text": "Native six-run lifecycle ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/native-six-run-lifecycle.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-three rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate3-review.md",
+          "visible": true
+        },
+        {
+          "text": "Candidate-three independent corpus ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate3-corpus.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-three invariance/restore ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate3-invariance-restore.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-three semantic failures ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate3-semantic-probes.json",
+          "visible": true
+        },
+        {
+          "text": "Failed-cover traversal counterexample ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate3-failed-cover-probe.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four builder report ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-builder-review.md",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four builder corpus ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-builder-corpus.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four builder semantic probes ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-builder-semantic-closure.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four builder 64-test gate ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-builder-tests.txt",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four independent corpus ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-corpus.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four 1,101 boundaries ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-invariance-restore.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four independent semantic probes ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-semantic-closure.json",
+          "visible": true
+        },
+        {
+          "text": "Round-four frozen audiovisual review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-audio-av-review.md",
+          "visible": true
+        },
+        {
+          "text": "Round-four audiovisual audit data ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-audio-av-review.json",
+          "visible": true
+        },
+        {
+          "text": "Round-four 27-check native addendum ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-audio-native-addendum.md",
+          "visible": true
+        },
+        {
+          "text": "Round-four native addendum identity ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-audio-native-addendum.json",
+          "visible": true
+        },
+        {
+          "text": "Round-four native audio results ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-native-audio-results.json",
+          "visible": true
+        },
+        {
+          "text": "Preserved first AV capture failure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-audio-first-failure.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier-policy actual AV smoke manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-av-smoke-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier frozen-export findings ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-frozen-export-review.md",
+          "visible": true
+        },
+        {
+          "text": "Earlier frozen-export route audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-frozen-export-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier decisive playback failure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-frozen-export-media-followup.json",
+          "visible": true
+        },
+        {
+          "text": "Frozen-export targeted closure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-frozen-export-focused-closure.md",
+          "visible": true
+        },
+        {
+          "text": "Frozen-export closure measurements ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round3-frozen-export-focused-closure.json",
+          "visible": true
+        },
+        {
+          "text": "Owner-private version-one receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/site-v1-publication.json",
+          "visible": true
+        },
+        {
+          "text": "Exact 41399dc4 CI receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ci-workflow-41399dc4.json",
+          "visible": true
+        },
+        {
+          "text": "Successful CI on 41399dc4 only ↗",
+          "href": "https://github.com/my-edutu/Ai_games/actions/runs/47394605400",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four independent functional closure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-review.md",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four residual-tail annotations ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-tail-annotations.json",
+          "visible": true
+        },
+        {
+          "text": "Independent candidate-three to four comparison ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-c3-comparison.json",
+          "visible": true
+        },
+        {
+          "text": "Candidate-four independent 38-test output ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/pacing-candidate4-independent-tests.txt",
+          "visible": true
+        },
+        {
+          "text": "Private failed round-four native AV · incomplete ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-73cf7dba18c08191bd833b8ee71b4ce2_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private default manifest ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-e73d15f8b9fc8191bd669f6fb514333b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private adverse manifest ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-5dc25e3dd7888191b0b8490360182845_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private earlier native AV smoke ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-87f977f9a8388191b60b6da356563431_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private earlier AV smoke manifest ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-9caf38f85b948191a0b00fb2c1293582_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private later originals index ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-29dfaf3f58488191b6df43f6d089629a_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Successful CI at earlier 15341366 only ↗",
+          "href": "https://github.com/my-edutu/Ai_games/actions/runs/47401506800",
+          "visible": true
+        },
+        {
+          "text": "Earlier 19:34 WAT journal freeze ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-freeze-193405-wat.md",
+          "visible": true
+        },
+        {
+          "text": "Exact earlier-world 15341366 CI receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ci-workflow-15341366.json",
+          "visible": true
+        },
+        {
+          "text": "Private native AV r1 · verified old-world original ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-c3f6f27e25a08191a2329fe5694a7704_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private native AV r1 · exact manifest ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-7335ade89b8c819198140dc36c0ec13f_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private first architecture smoke · incomplete, silent ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-32b784245d5481919566544334e31759_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private new-world silent partial · capture failed ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private new-world native AV · premature, unverified ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-a50fb3a2fa308191bb0ecdede5e7b9a0_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private original integrated crash report ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-479befce246881919e185948c094a024_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private original no-video crash result ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-339af6119d388191bfe1661ba843a7cb_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private original no-video crash observations ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-f98e3ac1bc6c8191aa09078a1aba735c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Private Round 5 originals and failure index ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-02ae166d607c8191b339c912ea05502b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Historical original-recording index ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-6b6e106f3ac081919ac837283233a815_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Successful CI on d9-equivalent 7cbfaf67 only ↗",
+          "href": "https://github.com/my-edutu/Ai_games/actions/runs/47404824184",
+          "visible": true
+        },
+        {
+          "text": "Independent review of the exact earlier journal ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-independent-journal-review.md",
+          "visible": true
+        },
+        {
+          "text": "Corrected native renderer investigation ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-renderer-investigation.md",
+          "visible": true
+        },
+        {
+          "text": "Independent renderer evidence audit and corrections ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-independent-renderer-review.md",
+          "visible": true
+        },
+        {
+          "text": "Corrected non-reproduction measurements ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/restart-crash-metrics-default-summary.json",
+          "visible": true
+        },
+        {
+          "text": "Round 6 camera/exit builder note · source checks ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-candidate.md",
+          "visible": true
+        },
+        {
+          "text": "Nine successful later-original archive receipts ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-originals-save-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "Later originals and failure source index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-originals-index.json",
+          "visible": true
+        },
+        {
+          "text": "Exact d9-equivalent 7cbfaf67 CI receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ci-workflow-7cbfaf67.json",
+          "visible": true
+        },
+        {
+          "text": "Exact independently reviewed journal JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-reviewed-190854.json",
+          "visible": true
+        },
+        {
+          "text": "Earlier 20:08 WAT journal freeze ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-freeze-200854-wat.md",
+          "visible": true
+        },
+        {
+          "text": "Earlier 19:26:39 UTC delta alias identities ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-round6-delta-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "Updated independent renderer review · context-loss limit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-independent-renderer-review-updated.md",
+          "visible": true
+        },
+        {
+          "text": "round6 blind verdict locked ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-blind-verdict-locked.md",
+          "visible": true
+        },
+        {
+          "text": "round6 integrated review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-integrated-review.md",
+          "visible": true
+        },
+        {
+          "text": "round6 capture helper review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-capture-helper-review.md",
+          "visible": true
+        },
+        {
+          "text": "round6 journal delta review 192639 ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-journal-delta-review-192639.md",
+          "visible": true
+        },
+        {
+          "text": "round6 journal delta audit 192639 ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-journal-delta-audit-192639.json",
+          "visible": true
+        },
+        {
+          "text": "round6 journal fallback closure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-journal-fallback-closure.json",
+          "visible": true
+        },
+        {
+          "text": "journal reviewed 192639 ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-reviewed-192639.json",
+          "visible": true
+        },
+        {
+          "text": "journal reviewed 192639 html ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-reviewed-192639-html.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 originals save receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-originals-save-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "round6 originals index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-originals-index.json",
+          "visible": true
+        },
+        {
+          "text": "ci workflow 68d53c1a ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/ci-workflow-68d53c1a.json",
+          "visible": true
+        },
+        {
+          "text": "round6 anonymous provenance ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-anonymous-provenance.json",
+          "visible": true
+        },
+        {
+          "text": "round6 anonymous method ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-anonymous-method.md",
+          "visible": true
+        },
+        {
+          "text": "round6 sightlines manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-manifest-compact.json",
+          "visible": true
+        },
+        {
+          "text": "Round 6 incremental capture evidence · JSONL text, exact original bytes ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-evidence.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 sightlines browser stderr ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-browser-stderr.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 sightlines capture source ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-capture-source.txt",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 sightlines ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-sightlines.webm",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 canvas av ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-canvas-av.webm",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 passage ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-passage.png",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 guardian ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-guardian.png",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 cover ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-cover.png",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 exit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-exit.png",
+          "visible": true
+        },
+        {
+          "text": "journal freeze 202639 wat ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-freeze-202639-wat.md",
+          "visible": true
+        },
+        {
+          "text": "Round 6 full-page original · silent · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 native canvas and audio original · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-24e5a933cc2c8191a2ed249e9a498516_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 exact capture manifest · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-0b22847c40b48191bb919466fa20172c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 incremental capture evidence · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-53f2b77f090c8191a9c71c9fe427570b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 native browser stderr · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-c055bc9309288191b5e10eaf273c45af_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 original-file index · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-d2b2b95082848191bdc48aca271dd6c3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 6 capture delta · exact alias identities ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-round6-capture-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "round6 actual capture review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-actual-capture-review.md",
+          "visible": true
+        },
+        {
+          "text": "round6 actual capture verdict ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-actual-capture-verdict.json",
+          "visible": true
+        },
+        {
+          "text": "round6 native media audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-native-media-audit.json",
+          "visible": true
+        },
+        {
+          "text": "round6 capture read hash audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-capture-read-hash-audit.json",
+          "visible": true
+        },
+        {
+          "text": "round6 post capture source boundary ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-post-capture-source-boundary.json",
+          "visible": true
+        },
+        {
+          "text": "round6 native packet timing ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-native-packet-timing.json",
+          "visible": true
+        },
+        {
+          "text": "round6 decoded audio zero check ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-decoded-audio-zero-check.json",
+          "visible": true
+        },
+        {
+          "text": "round6 native packets ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-native-packets.json",
+          "visible": true
+        },
+        {
+          "text": "round6 native full decode ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-native-full-decode.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 independent probe source ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-independent-probe-source.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 caption replay review ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-caption-replay-review.md",
+          "visible": true
+        },
+        {
+          "text": "round6 caption replay manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-caption-replay-manifest.json",
+          "visible": true
+        },
+        {
+          "text": "round6 caption replay public frames ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-caption-replay-public-frames.json",
+          "visible": true
+        },
+        {
+          "text": "round6 caption replay source ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-caption-replay-source.txt",
+          "visible": true
+        },
+        {
+          "text": "round6 arrival native regression ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-arrival-native-regression.json",
+          "visible": true
+        },
+        {
+          "text": "round6 arrival regression source ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-arrival-regression-source.txt",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 caption replay ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-caption-replay.webm",
+          "visible": true
+        },
+        {
+          "text": "tideglass round6 caption replay after ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/tideglass-round6-caption-replay-after.png",
+          "visible": true
+        },
+        {
+          "text": "final source push receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/final-source-push-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "caption and traces save receipt ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/caption-and-traces-save-receipt.json",
+          "visible": true
+        },
+        {
+          "text": "caption and traces originals index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/caption-and-traces-originals-index.json",
+          "visible": true
+        },
+        {
+          "text": "Focused caption replay · diagnostic original · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Focused caption replay · exact manifest · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-8ef6e5424e2881918c22366e87cbdcf5_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Focused caption replay · independent narrow review · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-d269f9de617481919fcb1a63252448b8_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Historical pacing traces · lossless original archive · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-4ae464e33cf481919d233465e42a9cf3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Focused replay and historical trace archive index · exact private archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-c710d33027f48191a9aea924e1fc3462_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Current abc86e78 CI · reported in progress, no pass claimed ↗",
+          "href": "https://github.com/my-edutu/Ai_games/actions/runs/47412113869",
+          "visible": true
+        },
+        {
+          "text": "Rejected 19:53:57 UTC journal · exact JSON freeze ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-export-rejected-195357.json",
+          "visible": true
+        },
+        {
+          "text": "Rejected 20:53:57 WAT journal · exact curator record ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-export-rejected-205357-wat.md",
+          "visible": true
+        },
+        {
+          "text": "Rejected export · exact previous alias manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/journal-export-rejected-aliases-195357.json",
+          "visible": true
+        },
+        {
+          "text": "Actual export failure · unsupported JSONL link ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-export-jsonl-failure.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 first frozen journal — independent rejection ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-first-independent-rejected.md",
+          "visible": true
+        },
+        {
+          "text": "Round 8 first journal — native browser audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-first-browser-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 first journal — source audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-first-source-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 first review — exact alias index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-first-review-aliases.json",
+          "visible": true
+        },
+        {
+          "text": "Commercial-reference WebM viewing copies — timestamps and provenance ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-reference-viewing-copies.json",
+          "visible": true
+        },
+        {
+          "text": "Little Nightmares II concealment — VP8 viewing derivative ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/reference-ln2-concealment-view-vp8.webm",
+          "visible": true
+        },
+        {
+          "text": "Portal 2 causality — VP8 viewing derivative ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/reference-portal-causality-view-vp8.webm",
+          "visible": true
+        },
+        {
+          "text": "Round 8 presentation evidence — saved archive ↗",
+          "href": "https://chatgpt.com/library?file_id=libfile_fde3_f-4262dfb0303c819193c3884724806515_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "visible": true
+        },
+        {
+          "text": "Round 8 R2 journal — independent rejection of missing-source handling ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r2-independent-rejected.md",
+          "visible": true
+        },
+        {
+          "text": "Round 8 R2 journal — actual native browser audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r2-browser-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 R2 journal — exact source and timing audit ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r2-source-audit.json",
+          "visible": true
+        },
+        {
+          "text": "Round 8 R2 journal — native missing viewing-copy failure ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r2-missing-copy-failure.png",
+          "visible": true
+        },
+        {
+          "text": "Round 8 R2 rejection — exact evidence alias index ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-journal-r2-review-aliases.json",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "test": "actual-rendered-local-links",
+      "uniqueCount": 200,
+      "failures": [],
+      "compactLabels": [
+        {
+          "text": "Read the capture manifest ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-integrated-manifest-compact.json"
+        },
+        {
+          "text": "Original capture manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-integrated-manifest-compact.json"
+        },
+        {
+          "text": "Completed Round 6 manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-manifest-compact.json"
+        },
+        {
+          "text": "Default source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-default-manifest-compact.json"
+        },
+        {
+          "text": "Adverse-seed source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-adverse24-manifest-compact.json"
+        },
+        {
+          "text": "Round8 integrated",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-integrated-manifest-compact.json"
+        },
+        {
+          "text": "Fresh unchanged baseline",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-baseline-manifest-compact.json"
+        },
+        {
+          "text": "Round 7 integrated",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-integrated-manifest-compact.json"
+        },
+        {
+          "text": "round7-baseline-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-baseline-manifest-compact.json"
+        },
+        {
+          "text": "round7-integrated-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round7-integrated-manifest-compact.json"
+        },
+        {
+          "text": "round8-camera-manifest.json · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round8-camera-manifest-compact.json"
+        },
+        {
+          "text": "Complete default source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-default-manifest-compact.json"
+        },
+        {
+          "text": "Complete adverse source manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round4-adverse24-manifest-compact.json"
+        },
+        {
+          "text": "Verified old-world native AV manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round5-av-probe-r1-manifest-compact.json"
+        },
+        {
+          "text": "round6 sightlines manifest · compact JSON ↗",
+          "href": "http://127.0.0.1:41613/maze/evidence/round6-sightlines-manifest-compact.json"
+        }
+      ]
+    },
+    {
+      "test": "paired-playback-regression",
+      "initial": [
+        {
+          "src": "http://127.0.0.1:41613/maze/evidence/round7-integrated-native.webm",
+          "time": 34,
+          "paused": true,
+          "rate": 1,
+          "ready": 1,
+          "seeking": true,
+          "error": null
+        },
+        {
+          "src": "http://127.0.0.1:41613/maze/evidence/round8-integrated-native.webm",
+          "time": 34,
+          "paused": true,
+          "rate": 1,
+          "ready": 1,
+          "seeking": true,
+          "error": null
+        }
+      ],
+      "playing": [
+        {
+          "src": "http://127.0.0.1:41613/maze/evidence/round7-integrated-native.webm",
+          "time": 35.482715,
+          "paused": false,
+          "rate": 1,
+          "ready": 4,
+          "seeking": false,
+          "error": null
+        },
+        {
+          "src": "http://127.0.0.1:41613/maze/evidence/round8-integrated-native.webm",
+          "time": 35.482723,
+          "paused": false,
+          "rate": 1,
+          "ready": 4,
+          "seeking": false,
+          "error": null
+        }
+      ],
+      "status": "Playing at original speed. These are corresponding situations, not frame-locked performances."
+    },
+    {
+      "test": "layout",
+      "width": 1280,
+      "measurements": {
+        "viewport": 1280,
+        "doc": 1280,
+        "body": 1280,
+        "selector": {
+          "x": 848,
+          "y": 2272.796875,
+          "width": 384,
+          "height": 42.375,
+          "top": 2272.796875,
+          "right": 1232,
+          "bottom": 2315.171875,
+          "left": 848
+        },
+        "publication": {
+          "x": 48,
+          "y": 308.234375,
+          "width": 1184,
+          "height": 132.1875,
+          "top": 308.234375,
+          "right": 1232,
+          "bottom": 440.421875,
+          "left": 48
+        }
+      }
+    },
+    {
+      "test": "layout",
+      "width": 390,
+      "measurements": {
+        "viewport": 390,
+        "doc": 390,
+        "body": 390,
+        "selector": {
+          "x": 18,
+          "y": 3513.421875,
+          "width": 354,
+          "height": 42.375,
+          "top": 3513.421875,
+          "right": 372,
+          "bottom": 3555.796875,
+          "left": 18
+        },
+        "publication": {
+          "x": 18,
+          "y": 262.5,
+          "width": 354,
+          "height": 346.359375,
+          "top": 262.5,
+          "right": 372,
+          "bottom": 608.859375,
+          "left": 18
+        }
+      }
+    },
+    {
+      "test": "layout",
+      "width": 320,
+      "measurements": {
+        "viewport": 320,
+        "doc": 320,
+        "body": 320,
+        "selector": {
+          "x": 18,
+          "y": 3909.046875,
+          "width": 284,
+          "height": 42.375,
+          "top": 3909.046875,
+          "right": 302,
+          "bottom": 3951.421875,
+          "left": 18
+        },
+        "publication": {
+          "x": 18,
+          "y": 215.109375,
+          "width": 284,
+          "height": 441.546875,
+          "top": 215.109375,
+          "right": 302,
+          "bottom": 656.65625,
+          "left": 18
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "origin": "http://127.0.0.1:41613",
+  "browser": "140.0.7339.16",
+  "text": "Skip to the journal\nAI MAZE ESCAPE\nTideglass\nFootage\nVerdicts\nRemaining work\nOpen adventure\n↗\n\nA JOURNAL OF THE WORK / 06 DECEMBER 2026\n\nTideglass,\nunder review.\n\nPip explores an abandoned tidal observatory, learns its mechanisms, and tries to escape Thornback. This is the record of what the game actually does—and the distance still to travel.\n\nCURRENT VERDICT\n\nCommercial benchmark unmet\n\nThe fresh masked world critic modestly prefers Round7; the separate acting critic narrowly prefers Round8 for interaction and spectator coherence while preferring Round7’s visual finish. Both reject the commercial bar. Hollow grass cylinders, wide search framing, repeated empty rooms, weak exertion and a thin harbour reveal remain substantial gaps.\n\nNext evidence needed\n\nIndependent review of the newly captured ballast gameplay, distinctive room and destination composition, believable planted cover, calmer camera framing, physical acting, and smooth sustained operation with listening review on the intended hardware.\n\nRead the independent findings\n↓\n\nCurrent record loaded · checks every 15 seconds\n\nRecord updated 6 Dec, 07:36 WAT\nRefresh ↻\n\nPrevious publication receipt: 4 December version 2, published at 21:13:47 WAT. The corrected Round 8 journal passed its narrow independent playback-failure recheck, but its first publication package was rejected by the host's 256 MiB expanded-size limit. This package uses disclosed lossless JSON viewing copies and retains every original manifest in a separate archive; no media bytes or verdicts changed. At this freeze the smaller package awaits its export recheck and a successful publication receipt. The earlier receipt does not identify this candidate; this page does not independently establish which revision is live.\n\n01 THE VISUAL RECORD\n\nWatch the actual game.\n\nNative browser evidence and original full frames, with a disclosed viewing copy for round two. The stages use different builds and moments.\n\nRound 8 integrated\nRound 8 integrated\nRejected\nRound 7 integrated\nRound 7 integrated\nRejected\nFresh unchanged baseline\nFresh unchanged baseline\nHistorical\nCamera-only candidate\nCamera-only candidate\nRejected\nBaseline\nGuardian court\nRejected\nRound 1\nWaterworks\nRejected\nRound 2\nRevised waterworks\nRejected\nRound 4 · default\nComplete old world\nRejected\nRound 4 · seed 24\nComplete adverse run\nRejected\nRound 5 · failed\nNew world · partial\nCapture failed\nRound 6 · sightlines\nClearer passage\nQuality rejected\n1280 × 720 · original full-page recording\nOpen recording ↗ · Full frame ↗\nWorld comparison rejected\nRound 8 integrated\n\nOne observed escape and natural restart. The world critic prefers the earlier version’s cohesion and framing. The separate acting critic narrowly prefers the newer setback, environmental response and arrival sequence while preferring the earlier visual finish. Neither approves the commercial experience.\n\nThis full-page original is silent. The separate native canvas recording in the paired viewer includes actual game sound; listening remains unverified.\n\nExact local game source 72dffc1, tree81e8764. The ordinary host and normal clocks were recorded without action or pose injection. All112 manifest-listed runtime and dependency files independently match. The worktree flag is false because of an untracked dependency symlink. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.\nRecorded 6 Dec, 06:21 WAT.\n\nRead the capture manifest ↗\n\n↳\nThe featured recording is the rejected Round 8 integrated ordinary run, with one observed escape and natural restart. Its full-page recording is silent; the separate native canvas recording retains actual game audio, with listening unverified. Round 7 remains available as historical footage. The camera-only take uses Round 7 art with changed camera logic and is separate from the combined Round 8 revision. Paired excerpts retain original speed; they are not pose-locked or matched hardware comparisons.\n\nLOOK AT THE DIFFERENCE\n\nTwo views, with their limits.\nSequence\nCover and search · Round7 / Round8\nWheel consequence · Round7 / Round8\nSetback · Round7 / Round8\nArrival · Round7 / Round8\nCover · unchanged / Round 7\nWheel effort · unchanged / Round 7\nCrossing · Round 7 / camera-only candidate\nConcealment · our game / commercial reference\nCausal mechanisms · our game / commercial reference\nRound7 integrated\nOriginal native source 34–52s. Actual sound; initially muted. Open original source ↗\nRound8 integrated\nOriginal native source 34–52s. The world critic prefers Round7 overall. Open original source ↗\nPlay both excerpts\nPause both\n\nBoth players begin muted. Their original playback speeds are retained.\n\nTwo ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released.\n\n02 SEPARATE EYES ON THE WORK\n\nThe findings, without a scorecard.\n\nBuilder changes and independent verdicts have different roles. A passing logic check cannot approve the viewing experience.\n\nRound 8 world · earlier version preferred\nClearer rules did not produce a more convincing place.\n\nThe fresh critic modestly prefers Round7 for cohesion and search framing. Round8 hides the body better and explains the reset, but its hollow grass containers, wide steep shots, repeated empty rooms and small refuge canopy lose immersion.\n\nA/B version labels were withheld until the verdict was written and hashed. Actual decoded chronology, full-resolution images and analogous side-by-side frames were inspected. Native-rate playback and listening remain unverified; commercial clips were recognizable and not fully matched.\n\nRead the locked independent rejection ↗\nActual analogous frames ↗\nOriginal capture manifest · compact JSON ↗\nRound8 acting · narrow local preference, rejected\nThe setback is clearer; the acting still lacks force.\n\nThe separate fresh critic narrowly prefers Round8’s interaction story: a setback before the fade, flattened reeds, and a shelter arrival. Round7 still wins visual finish. Threat attention, physical recoil, wheel effort, bridge support and relief remain weakly legible.\n\nLocked version-masked judgment; all nine supplied original media files and all112 Round8 manifest-listed files independently match. Native-rate playback and listening remain unverified, so there is no general natural-movement winner.\n\nRead the separate acting rejection ↗\nOriginal locked verdict ↗\nMedia and source verification ↗\nCamera-only candidate · local preference, rejected\nClear torso rays still allow a wall to cut across the feet.\n\nThe fresh critic preferred the revised doorway handoff, but found later body obstruction and little broader improvement. Both references had stronger shot purpose. The next integrated camera is separately being revised from this failure.\n\nLocked version-masked A/B judgment; recognizable commercial references and unmatched transitions disclosed. All118 recorded torso flags pass, yet those flags only test one body height. The future slot in the recorded tuple was zero by construction.\n\nRead the locked judgment and source audit ↗\nRound 7 world · rejected\nBetter machinery does not make a convincing world.\n\nThe critic narrowly preferred the new fitted machinery and destination, but preferred baseline foliage. The control-to-bridge relationship, concealment, reservoir purpose, empty rooms and arrival remain weak.\n\nVersion-masked A/B verdict locked before source release. Actual decoded temporal sequences and full frames were inspected; recognizable references and unmatched actions prevent strict commercial blindness.\n\nRead the independent evidence ↗\nRound 7 characters · rejected\nThe newer contact solver did not win the acting comparison.\n\nThe critic narrowly preferred baseline wheel stance and ending pose. New contact constraints did not establish visible exertion or natural motion. The checkpoint jump and stale return instruction remain concrete failures of that recorded version.\n\nSeparate fresh critic; no builder self-approval. Native frame spacing near half a second prevents a continuous-animation or smoothness verdict.\n\nRead the independent evidence ↗\nRound 7 capture · scoped measurement\nA successful episode still contains a blocked crossing.\n\nAll sampled actor bounds fit in the integrated capture, but three consecutive sampled frames flag structural obstruction. The completed recording retains one escape and a natural restart with no capture-integrity failure.\n\nIndependent manifest, journal and file-hash audit. This analysis did not view or decode footage and cannot provide a visual or listening verdict.\n\nRead the independent evidence ↗\nPerformance · target hardware unverified\nNative software graphics dominate this environment.\n\nA separate 60-second no-video profile measured about 2.37 actual fps, a 3.1 ms median callback, and heavy native GPU-process CPU use. It does not identify the exact native graphics subsystem or prove a fix.\n\nActual traces, source hashes and process measurements. The intended livestream machine remains offline. Older renderer crashes remain unresolved.\n\nRead the independent evidence ↗\nReliability · unresolved earlier crashes\nCompleted repetitions do not close the two earlier crashes.\n\nThe recorded Round 5 run and an ordinary no-video run both crashed. A later 191.882-second instrumented repetition completed two escapes and restarts without a crash. Round 6 now adds a completed finite recording with one escape and restart. Neither supplies a demonstrated crash repair or long-run reliability closure.\n\nThe earlier diagnostic establishes only 71 matching overlapping source entries; incomplete earlier inventories prevent full runtime identity. Round 6 has its own later source and 112-file manifest. No production resource fix or crash cause is established; the helper’s improved evidence handling is separately reviewed.\n\nRead the independent investigation review ↗\nOriginal ordinary no-video failure ↗\nOriginal recorded failure ↗\nCorrected bounded non-reproduction ↗\nCompleted Round 6 manifest · compact JSON ↗\nRound 6 · local improvement, overall rejection\nThe passage is clearer; the commercial quality gate still fails.\n\nThe independent critic keeps Pip identifiable through the sampled doorway. Cover still hides Pip and the guardian is cropped; acting, mechanical causality, room specificity, the ending and approximately 1.75 rendered fps remain below the target. The ordinary recording retains an early toast. A later isolated replay fixes that specific early caption, while retaining an approximately 333 ms late transition.\n\nRound 6 received a version-masked comparison, all-eleven-PNG inspection and sampled full-video review. The later 19.520-second replay isolates controller frames 78/79 and is not fresh autonomous solving. Its separate critic accepts only early-caption ordering; the original ordinary recording and commercial rejection are unchanged. Neither review is native-rate playback or listening.\n\nRead the independent Round 6 verdict ↗\nFocused caption replay · diagnostic, silent ↗\nIndependent narrow caption-fix addendum ↗\nOrdinary Round 6 cover-visibility failure ↗\nOrdinary Round 6 cropped guardian ↗\nOld-world candidate four · rejected\nComplete candidate-four episodes still miss the visual target.\n\nThe default and adverse recordings visibly reach escape and restart, but the critic rejects their acting, spatial storytelling, mechanical causality and sustained viewing interest. Inscription reveals are visible; small dial effort, cover rules, setback cause, traversal occlusion and thin endings remain weak.\n\nThe critic inspected all twenty full-page PNGs plus chronological and dense samples from the two original silent videos. This is frame-sequence analysis, not native-rate audiovisual playback. The later architecture and caption/arrival changes are outside this old-world verdict.\n\nRead the complete-episode rejection ↗\nDefault source manifest · compact JSON ↗\nAdverse-seed source manifest · compact JSON ↗\nOriginal media archive receipt ↗\nCandidate four · functional closure only\nCandidate four closes three defects; its pacing is not accepted.\n\nThe critic independently reproduced all 384 pairs: 384 escapes, zero rejected actions and zero null returns. Median completion is 68 logical ticks, p95 109, maximum 140, with 126 recoveries. All 1,101 tested invariance/restore boundaries, seven exact defect probes and 38 focused tests pass. No new correctness blocker was reproduced; spectator quality remains unapproved.\n\nPolicy SHA 2443dfcd… has the three scoped defect closures. Its logical review preceded footage; the subsequent old-world integrated review rejects the visual experience. Seed 24 retains 31 moves in one progress interval and seed 3 a 28-action wait, with changing threats during those intervals. The independent 38-test run remains separate from the builder’s 64-test gate.\n\nRead the independent functional closure ↗\nIndependent 384-pair corpus ↗\n1,101 independent boundaries ↗\nExact adverse-tail annotations ↗\nSeparate builder report and 64-test gate ↗\n\n03 WHAT EXISTS TODAY\n\nThe observatory.\nA ballast house in build.\n\nPip discovers two inscriptions, combines the facts, and changes two physical rotors to open a bridge. Thornback follows sight and sound; failed escapes can teach Pip which hiding places are unsafe.\n\nThe ordinary agent is a deterministic symbolic policy. The live observatory uses one coupled-rotor puzzle family. A separate weighted-trolley chapter now has independently reviewed rules and recovery; its actual rendered experience is still under construction. Neither establishes general intelligence or hours of variety.\n\n384 / 384\nAll reviewed configurations escaped.\n\nThe original and named pacing candidates read both facts across the finite grammar. This is one puzzle family; it does not certify the newest source or the viewing experience.\n\nOriginal reviewed baseline\n\n115 median completion ticks · 167 at the 95th percentile · 207 maximum\n\nConventional median per-run waiting fractions are baseline 34.165%, candidate one 13.559%, candidate two 20.705%, candidate three 16.784%, and candidate four 16.080%. The earlier 36% baseline used an upper-order statistic. Logical ticks are not seconds or presented animation beats; lower waiting cannot approve entertainment.\n\nRead the method and its limits\nInspect the independent 384-world record\n↗\n\n04 MEASURED, WITH CONTEXT\n\nFrame pacing is a visible problem.\n\nThese recordings used Chromium and ANGLE SwiftShader software WebGL at 1280 × 720. They do not measure the intended GPU or a final streaming deployment.\n\nUnacceptable viewing cadence\n\nThe separate six-minute ballast recording measured 1.84 rendered frame increments per second across 359.662 seconds of observations. Fresh unchanged, Round 7 and Round 8 recordings measured about 2.16, 2.13 and 2.23. Different scenes and sessions prevent causal performance claims. These are software-rendered host measurements; intended-machine performance remains unverified.\n\nRecorded frame-interval summaries. Round two resets its sample on restart. Lower is better.\nRecording\tMedian\t95th percentile\t99th percentile\tFrame samples\nRound8 integrated\nLast first-run rolling summary ·6December · original manifest bytes archived\n\t450 ms\t616.7 ms\t683.3 ms\t210\nFresh unchanged baseline\nLast first-run rolling summary · 6 December · original manifest bytes archived\n\t450 ms\t600.1 ms\t733.3 ms\tRun window\nRound 7 integrated\nLast first-run rolling summary · 6 December · original manifest bytes archived\n\t466.6 ms\t616.7 ms\t666.8 ms\tRun window\nRound one\nEarlier rejected source · 183.4 s capture elapsed\n\t783.3 ms\t1483.2 ms\t1616.6 ms\t165\nLater CPU-rig diagnostic\n48.2 s capture elapsed · predates current cover revision\n\t549.9 ms\t966.7 ms\t2299.9 ms\t45\nRound two · first episode\nLast first-episode summary, at escape tick 174\n\t1733.3 ms\t2633.2 ms\t2933.2 ms\t120\nRound two · after restart\nCounter reset · 22-frame partial episode, not whole capture\n\t733.3 ms\t1000 ms\t1483.3 ms\t22\n\nThe new frame-interval rows are last published first-run rolling summaries, refreshed every fifteen frames and reset on restart; they are not whole-recording percentiles. Distinct sessions and scene populations prevent causal attribution. Sparse software-rendered output cannot certify smooth motion, audio perception or intended-GPU performance. Two earlier actual renderer crashes remain unresolved.\n\n05 THE STANDARD BEING PURSUED\n\nA place worth getting lost in.\n\nThe commercial references define the quality bar. No independent comparison has found Tideglass superior.\n\nLittle Nightmares II · official publisher screenshot, shown for criticism and comparison. Publisher source ↗\nPrimary world reference\nScale. Selective light.\nPurposeful concealment.\n\nThe comparison asks whether Pip inhabits a believable place: readable routes, convincing hiding volumes, purposeful architecture, and a camera that protects the action.\n\nThe expanded study includes official gameplay B-roll, prerelease demonstrations, trailers, and cinematics. Inspection used chronological decoded frames, including 2–8 samples per second; it did not establish native-rate audiovisual playback, full-campaign pacing, or matched gameplay parity.\n\nReference imagery is not a game asset. Tideglass’s environment, characters, textures, and mechanisms are original work.\n\nLittle Nightmares II ↗\n\nWorld, scale, concealment, suspense\n\nOfficial stills, the accessible 78.5-second trailer, and short official Steam clips were inspected. The public 15-minute Gamescom video was identified but its footage could not be retrieved and was not studied. Trailer editing and unmatched shots limit comparison. A later version-masked comparison preferred its recognizable 2.5-second promotional excerpt diagnostically; unmatched viewpoint, action, hardware and cadence prevent a fair overall benchmark. On 6 December, the distinct 107.072-second official Gamescom trailer was recovered; its forest and piano-cover excerpts were inspected as chronological frames. This does not recover the previously unavailable long video.\n\nOfficial Steam media ↗\n15-minute video · not studied ↗\nLuigi’s Mansion 3 ↗\n\nExpression and physical contact\n\nThe 72.98-second official DLC montage contains real interaction and navigation clips, with cuts and marketing overlays. Two separate cinematics support acting and room-staging study. Uninterrupted main-campaign gameplay and puzzle pacing remain unverified. On 6 December, the exact 364,709,661-byte official DLC source was recovered and short interaction/turn excerpts were decoded for the fresh critics.\n\nNintendo product page ↗\nOverview-page cinematic ↗\nHotel-arrival cinematic ↗\nPortal 2 ↗\n\nLegible machinery and causal teaching\n\nOfficial E3 prerelease demonstrations cover Excursion Funnels (105.73 s) and Thermal Discouragement Beams (113.78 s), with real chamber interactions plus explanatory/promotional cards. They support causal-mechanism study, not final-release visual parity. The fresh review recovered the beam demo video track and inspected a continuous cube-to-receiver-to-stairs consequence. Its audio track was incomplete and excluded.\n\nOfficial media page ↗\nINSIDE ↗\n\nPursuit, shelter, and restrained framing\n\nOfficial forest gameplay B-roll (68.27 s) and shockwave/hazard B-roll (77.07 s) were inspected as chronological decoded frames. No edit was observed in the sampled sequences. That supports composition and action-phase observations, not native-rate playback or audio evaluation. The earlier inspection remains historical; the new direct forest-media request returned 403, so no new continuous INSIDE footage was studied in this continuation.\n\nThe Witness ↗\n\nArchitecture and spatial clues\n\nAn 82.84-second official trailer includes exploration and puzzle tracing among edits. A 113.28-second island flythrough supports architectural composition only; it contains no puzzle-solving action. The developer architecture article remains a separate source.\n\nOfficial Steam media ↗\nDeveloper architecture article ↗\n6 December reference recovery and limits ↗\nOfficial gameplay study ↗\nExact media URLs, hashes, and limitations ↗\nOriginal LN2 reference still ↗\nLater locked A/B and commercial diagnostic comparison ↗\nExact unsealed A/B/C provenance ↗\n\n06 THE REMAINING DISTANCE\n\nWhat the next review must resolve.\n\nThese remain open until current-source evidence and a separate review support closing them.\n\nRecompose the world instead of adding detail to rejected shapes\n\nThe fresh Round8 world review prefers Round7. Circular grass containers, broad empty floors, repeated windows, wide steep search views and a weak final shelter remain substantial failures. Functional concealment and cleared proxy rays do not make the experience immersive.\n\nA new actual ordinary recording with irregular rooted cover, distinct room functions, calmer threat composition, a readable mechanism chain and a genuine harbour reveal; separate masked world and acting verdicts.\nDemonstrate the distinct ballast puzzle through actual play\n\nThe opt-in weighted-trolley authority now passes an independent nine-group repair recheck. Invented early latch/knowledge, unheard trolley noise and an unrecoverable imported socket obstruction were rejected in the prior candidate and repaired. A normal restored agent uses the return winch to escape a real deadlock. Integrated rendering is still unverified.\n\nActual push contact, rail movement, pressure settlement, one-cell winch returns, guardian adaptation and full autonomous completion, reviewed separately from source correctness.\nExplain the crashes during captured and ordinary play\n\nTwo earlier actual crashes remain unresolved. A later no-video diagnostic and the new Round 6 recording completed finite runs without a crash. The sources, instrumentation and observed boundaries differ, and no production resource fix is established. These non-reproductions neither identify the cause nor close reliability.\n\nNext evidence: bounded failure-safe diagnostics, a supported cause, and repeatable healthy ordinary and recorded restart sequences.\nMake cover, threat and completion fully readable\n\nRound 6 improves the selected doorway, but cover conceals Pip and the guardian is cropped. A later focused replay closes the early-toast defect; an approximately 333 ms late transition remains in that replay. The retained ordinary capture predates the caption gate and still shows its original failure.\n\nNext evidence: ordinary native footage of the later caption source, readable cover and guardian relationships, coherent arrival signals and convincing physical consequences.\nResolve the remaining pacing tails\n\nCandidate four closes three specific policy defects but retains seed 24’s repeated approach/retreat and seed 3’s long cover wait. The complete old-world videos were rejected for sustained viewing interest. A better room cannot by itself establish more purposeful or engaging action.\n\nNext evidence: current-world default and adverse episodes judged for visible purpose, threat changes, suspense and repetition.\nGive the improved rooms and exit stronger physical meaning\n\nThe complete Round 6 evidence adds a readable archive, bell niche, floor change and visible victory pose. Repeated modules, broad lightly articulated floors, symbolic props and empty blue exterior space remain. Puzzle causes and the ending still rely heavily on interface text.\n\nNext evidence: deliberately staged hand/object/mechanism consequences, distinct room functions and an authored environmental and character payoff.\nHear the actual integrated sound\n\nRound 6 actual native canvas/post-master media independently passes byte reconciliation and full video/audio decoding. Its audio sample duration differs from the packet-time span and underruns are logged. These structural results, earlier r1 evidence and the 27-check audio-module result supply no listening judgment.\n\nNext evidence: listening-capable independent review, event-level audiovisual checks and identified target-device/stream playback.\nEstablish continuous cadence and sustained operation\n\nRound 6 shows roughly 1.75 rendered fps over the measured interval despite completing its bounded capture. SwiftShader, readback and recording conditions prevent a fair prediction for consumer hardware. Logged underruns, held frames and the unresolved earlier crashes prevent production-readiness claims.\n\nNext evidence: smooth actual motion with diagnostics on identified hardware, followed by repeatable longer ordinary and recorded restart sequences.\nAdd real puzzle and episode variety\n\nThe 384 starting configurations vary one two-rotor puzzle family and spatial arrangement. They do not establish distinct mechanisms or hours of sustained spectator interest. Neither lower waiting nor revised walls closes that content gap.\n\nNext evidence: distinct playable puzzle families and episode structures judged through complete actual gameplay.\n\nEVIDENCE AND SOURCE\n\nKeep the trail inspectable.\n\nDraft PR #80 remains unmerged. The featured Round 8 recording and playable resonance preview use local source 72dffc1 / remote e8d1da1, exact tree 81e8764. The newer opt-in ballast presentation is checkpointed as local ae58949 / remote 6b9d940, exact tree 499eb7d, and has a separate six-minute ordinary recording with two escapes and two subsequent recoveries. That recording awaits independent visual and listening verdicts at this journal freeze; it does not replace the featured rejected Round 8 recording. New camera and world revisions are separate unapproved candidates.\n\nEach browser expedition is independent. Published releases are identified by explicit receipts, and recordings by their named source hashes. Shared broadcast timing, durable recovery, target-device performance and listening remain unverified.\n\nBaseline\nPR #53 ↗ · e9133bb\nIsolated branch\nfeat/maze-adventure-gauntlet-20261204\nCurrent review\nDraft PR #80 · not merged\n\nEight large capture manifests use explicitly named compact JSON viewing copies. Parsed values are unchanged; original byte-identical files, their hashes and the conversion record remain available in the original manifests archive and the evidence records below. All gameplay recordings and critic verdicts retain their original bytes.\n\nEvidence records (227 of 227)\nPrivate original recordings\nNew ballast ordinary gameplay · original evidence archive ↗\n\n87,332,237 bytes; SHA-256 499cc312ce5ce11014381c376588deff3806a930a0216ec2ec9e84c13f9325d5. Actual 362.728-second native audiovisual recording, separate full-page silent recording, 27 PNGs, all 433 observations and source identity. Two escapes; third attempt includes two recoveries and remains incomplete. Independent visual and listening review pending at this freeze.\n\nRound 8 presentation evidence archive ↗\n\nSaved archive for the captured Round 8 presentation checkpoint: 73,528,699 bytes; SHA-256 064e02997a4c94774e1f640c1dcff314748c9ec2f552080a28bfa4c83f59636f. Predates this corrected journal and the new reference viewing copies. Commercial quality remains rejected.\n\n6 December original recordings and locked reviews ↗\n\n110,375,010-byte archive; SHA-256 3cdf6aa748fa2f90b61c829b8bfde50755a9786176a0b3d2183cd99b7176fda8. Includes fresh baseline, rejected Round7, camera-only candidate, profiling evidence and separately sourced reference excerpts.\n\nBaseline original ↗\n\nOriginal 46.8-second native recording; rejected baseline.\n\nRound-one original ↗\n\nOriginal 184.88-second native recording; rejected candidate.\n\nRound-two original ↗\n\nUnmodified 249.44-second VP8 recording used by the independent critic; the player above uses a lossy H.264 viewing copy.\n\nEarlier round-three smoke original ↗\n\nApproximately 60 seconds and incomplete; predates current grip, reading, cue, and pacing changes. Not current-build or full-run evidence.\n\nComplete candidate-four default · silent ↗\n\nUnmodified old-world recording, 227.64 seconds. Escape and restart are visible; integrated quality rejected. Separate native audio attempt failed.\n\nComplete candidate-four adverse seed 24 · silent ↗\n\nUnmodified old-world recording, 205.28 seconds. Complete episode and restart; integrated quality rejected.\n\nRound 6 full-page original · silent ↗\n\nComplete 152.400-second ordinary full-page recording; silent; visual quality independently rejected.\n\nRound 6 native canvas and audio original ↗\n\nIndependently byte-checked and fully decoded actual native canvas/post-master VP8/Opus recording. Excludes DOM HUD/captions/CSS. Sparse cadence and logged underruns remain; listening unverified.\n\nFocused caption replay · diagnostic original ↗\n\n19.520-second silent diagnostic replay of two existing controller frames, not another autonomous episode. Early caption fixed in this evidence; approximately 333 ms late transition remains.\n\nRound 6 originals index · stored before final reviews ↗\n\nEarlier journal entries remain in the baseline source history. They are not current approvals.\n\nTideglass / AI Maze Escape\n\nRecorded evidence. Open criticism. Work continuing.\n\nBack to the beginning ↑",
+  "finished": "2026-12-06T06:42:33.794Z",
+  "exportBefore": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "exportAfter": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "unchanged": true
+}
