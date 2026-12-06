@@ -4,7 +4,63 @@ import {buildCoastalVenue} from './coastal-environment.js';
 
 /** Presentation-only camera memory. Holds an observed encounter through its
  * outcome instead of choosing a new unrelated rank on every snapshot. */
-export function createCameraMemory(){return {key:'',anchorId:null,anchorUntil:0,narrative:null,lastSeq:-1,lastTick:-1,mode:'',winnerStarted:0};}
+export function createCameraMemory(){return {key:'',anchorId:null,anchorUntil:0,narrative:null,lastSeq:-1,lastTick:-1,mode:'',winnerStarted:0,championRig:-1};}
+
+// Camera clearance is presentation-only; conservative course boxes are not physics colliders.
+function championOccluders(arena){
+ const boxes=[],scale=.001;
+ const add=(x,z,w,d,lo,hi)=>{
+   if(![x,z,w,d,lo,hi].every(Number.isFinite)||w<0||d<0)return;
+   boxes.push({min:[(x-arena.width/2)*scale,lo*scale,(z-arena.height/2)*scale],max:[(x+w-arena.width/2)*scale,hi*scale,(z+d-arena.height/2)*scale]});
+ };
+ for(const o of [...(arena.obstacles||[]),...(arena.sweepers||[])]){
+  const base=o.baseElevation??0,other=base+(o.slopeYPermille||0)*o.height/1000;
+  add(o.x,o.y,o.width,o.height,Math.min(base,other),Math.max(base,other)+(o.collisionHeight??900));
+ }
+ for(const b of arena.bumpers||[]){const base=b.baseElevation??0;add(b.x-b.radius,b.y-b.radius,b.radius*2,b.radius*2,base,base+(b.collisionHeight??750));}
+ for(const r of arena.rotors||[])if([r.ax,r.ay,r.bx,r.by,r.radius,r.centerElevation].every(Number.isFinite)){
+  add(Math.min(r.ax,r.bx)-r.radius,Math.min(r.ay,r.by)-r.radius,Math.abs(r.ax-r.bx)+r.radius*2,Math.abs(r.ay-r.by)+r.radius*2,r.centerElevation-r.radius,r.centerElevation+r.radius);
+ }
+ for(const r of arena.ramps||[])add(r.x,r.y,r.width,r.height,Math.min(r.startElevation,r.endElevation)-12,Math.max(r.startElevation,r.endElevation));
+ return boxes;
+}
+function segmentTouchesBox(start,end,box,padding=0){
+ let lo=0,hi=1;
+ for(let axis=0;axis<3;axis++){
+  const d=end[axis]-start[axis],min=box.min[axis]-padding,max=box.max[axis]+padding;
+  if(Math.abs(d)<1e-12){if(start[axis]<min||start[axis]>max)return false;continue;}
+  let a=(min-start[axis])/d,b=(max-start[axis])/d;if(a>b)[a,b]=[b,a];
+  lo=Math.max(lo,a);hi=Math.min(hi,b);if(lo>hi)return false;
+ }
+ return true;
+}
+export function championViewClear(arena,center,position,aspect=16/9,fov=33){
+ if(![...center,...position,aspect,fov].every(Number.isFinite)||aspect<=0||fov<=0||fov>=180)return false;
+ const tangent=Math.tan(fov*Math.PI/360),near=.08;
+ // A sphere enclosing all four finite near-plane corners is deliberately conservative.
+ const clearance=near*Math.sqrt(1+tangent*tangent*(1+aspect*aspect))+.04;
+ const boxes=championOccluders(arena);
+ for(const b of boxes)if(segmentTouchesBox(center,position,b)||segmentTouchesBox(position,position,b,clearance))return false;
+ const x=position[0]*1000+arena.width/2,z=position[2]*1000+arena.height/2;
+ for(const s of arena.surfaces||[])if(s.active!==false&&x>=s.x-clearance*1000&&x<=s.x+s.width+clearance*1000&&z>=s.y-clearance*1000&&z<=s.y+s.height+clearance*1000){
+  const elevation=s.baseElevation+(x-s.x)*(s.slopeXPermille||0)/1000+(z-s.y)*(s.slopeYPermille||0)/1000;
+  const slopeGuard=Math.hypot(s.slopeXPermille||0,s.slopeYPermille||0)/1000;
+  if(position[1]<elevation*.001+clearance*(1+slopeGuard))return false;
+ }
+ return true;
+}
+export function chooseChampionView(arena,center,aspect,pan=0,preferred=-1){
+ // Fixed editorial orbit families; retain the chosen family unless it is obstructed.
+ const rigs=[[.61,2.55,.74],[-.61,2.55,.74],[2.53,2.55,1.10],[-2.53,2.55,1.10],[0,2.85,2.2],[Math.PI,2.85,2.2],[-Math.PI/2,2.55,2.8],[Math.PI/2,2.55,2.8],[0,.65,5.5]];
+ const order=[...new Set([preferred,...rigs.map((_,i)=>i)])].filter(i=>Number.isInteger(i)&&i>=0&&i<rigs.length);
+ const target=[center[0],center[1]+.065,center[2]];
+ for(const rig of order){
+   const [angle,distance,height]=rigs[rig],a=angle-pan;
+   const position=[center[0]+Math.sin(a)*distance,center[1]+height,center[2]+Math.cos(a)*distance];
+   if(championViewClear(arena,center,position,aspect)&&championViewClear(arena,target,position,aspect))return {position,target,rig,clearance:'course-clear'};
+ }
+ return {position:[center[0],center[1]+5.5,center[2]+.65],target,rig:8,clearance:'unresolved'};
+}
 
 function cameraFeature(arena,id){
   for(const kind of ['obstacles','bumpers','sweepers','rotors']){
@@ -115,11 +171,13 @@ export function planBroadcastCamera(snapshot,marbles,memory,{aspect=16/9,favouri
   const bodyPoints=subjects.map(m=>world(arena,m.x,m.y,m.elevation+(m.radius??280)));
   const center=new THREE.Box3().setFromPoints(bodyPoints).getCenter(new THREE.Vector3()),points=bodyPoints.slice();
   if(mode==='champion'){
-    if(memory.mode!=='champion')memory.winnerStarted=now;
-    const pan=reducedMotion?0:THREE.MathUtils.clamp((now-memory.winnerStarted)/7000,0,1)*.40;
-    memory.mode=mode;
-    const distance=2.55,angle=.61-pan,position=new THREE.Vector3(center.x+Math.sin(angle)*distance,center.y+.74,center.z+Math.cos(angle)*distance);
-    return {mode,position,target:center.clone().add(new THREE.Vector3(0,.065,0)),fov:33,subjects:subjects.map(m=>m.id),phase:'result'};
+    const entering=memory.mode!=='champion';
+    if(entering){memory.winnerStarted=now;memory.championRig=-1;}
+    const pan=reducedMotion?0:THREE.MathUtils.clamp((now-memory.winnerStarted)/7000,0,1)*.25;
+    const view=chooseChampionView(arena,center.toArray(),aspect,pan,memory.championRig);
+    const editorialCut=entering||view.rig!==memory.championRig;
+    memory.championRig=view.rig;memory.mode=mode;
+    return {mode,position:new THREE.Vector3(...view.position),target:new THREE.Vector3(...view.target),fov:33,subjects:subjects.map(m=>m.id),phase:'result',clearance:view.clearance,editorialCut};
   }
   let direction,fov=41,minimum=6.5,padding=1.05;
   if(mode==='opening'){direction=new THREE.Vector3(stage%2?-.34:.35,.40,1);fov=43;minimum=15;padding=1.1;center.z-=1.5;}
@@ -298,7 +356,9 @@ function start(){
     const changed=pose.mode!==shot;
     if(changed){shot=pose.mode;shotStarted=now;window.dispatchEvent(new CustomEvent('marble-camera-shot',{detail:{mode:shot,focusIds:pose.subjects}}));}
     const previousFov=camera.fov;camera.fov=pose.fov;
-    if(!cameraReady){camera.position.copy(pose.position);previousTarget.copy(pose.target);cameraReady=true;}
+    // An explicit result-shot cut avoids sweeping the previous race camera through a rail.
+    // Do not interpolate a champion orbit through unverified intermediate geometry.
+    if(!cameraReady||pose.mode==='champion'){camera.position.copy(pose.position);previousTarget.copy(pose.target);cameraReady=true;}
     else {
       const transition=now-shotStarted<650;
       const positionRate=reduced.matches?5.5:transition?3.5:7.5;
@@ -311,6 +371,8 @@ function start(){
     sun.target.position.lerp(lightFocus,Math.min(1,dt*7));sun.position.copy(sun.target.position).add(new THREE.Vector3(-22,32,15));
     shell.dataset.cameraFraming=shot;shell.dataset.cameraFocusCount=String(pose.subjects.length);
     cameraFocusIds=pose.subjects;
+    shell.dataset.cameraClearance=pose.clearance||'unverified';
+    shell.dataset.editorialCut=String(Boolean(pose.editorialCut));
   }
   function frame(now){
     requestAnimationFrame(frame);if(document.hidden||contextLost||renderer.getContext().isContextLost())return;
@@ -359,7 +421,7 @@ function start(){
       drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
       textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software});
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds};
+    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds,cameraClearance:shell.dataset.cameraClearance,editorialCut:shell.dataset.editorialCut==='true'};
     // Optional evidence tap observes actual render submissions, not simulation changes.
     window.marbleCaptureObserveSubmission?.(window.marbleRenderFrame,performance.now());
     if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));

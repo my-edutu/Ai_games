@@ -22,6 +22,21 @@ function noise(n) {
 }
 
 /** Merge attributes once, during an arena change; never allocate per frame. */
+// Preserve authored triangle order, hard normal seams and all attribute tuples.
+export function exactVertexIndex(attributes){
+ const names=Object.keys(attributes);
+ const src=names.map(name=>({name,size:attributes[name].size,array:new Float32Array(attributes[name].values)}));
+ const count=src[0].array.length/src[0].size;
+ const bits=src.map(s=>new Uint32Array(s.array.buffer)),out=src.map(()=>[]),index=[],seen=new Map();
+ for(let i=0;i<count;i++){
+  const key=src.map((s,j)=>{let k='';for(let n=0;n<s.size;n++)k+=bits[j][i*s.size+n]+',';return k;}).join('|');
+  let id=seen.get(key);
+  if(id===undefined){id=seen.size;seen.set(key,id);for(let j=0;j<src.length;j++){const s=src[j];for(let n=0;n<s.size;n++)out[j].push(s.array[i*s.size+n]);}}
+  index.push(id);
+ }
+ return {index,attributes:Object.fromEntries(src.map((s,j)=>[s.name,{size:s.size,values:new Float32Array(out[j])}])),inputVertices:count,uniqueVertices:seen.size};
+}
+
 class Masonry {
   constructor(group, materials) {
     this.group = group;
@@ -83,9 +98,10 @@ class Masonry {
     let triangles = 0, vertices = 0;
     for (const [name, b] of this.bins) {
       const geometry = new THREE.BufferGeometry();
-      for (const [attribute, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) {
-        geometry.setAttribute(attribute, new THREE.Float32BufferAttribute(b[attribute], size));
-      }
+      const indexed=exactVertexIndex(Object.fromEntries([['position',3],['normal',3],['uv',2],['color',3]].map(([name,size])=>[name,{size,values:b[name]}])));
+      for(const [name,attribute] of Object.entries(indexed.attributes))geometry.setAttribute(name,new THREE.BufferAttribute(attribute.values,attribute.size));
+      geometry.setIndex(indexed.index);
+      geometry.userData.indexEvidence={inputVertices:indexed.inputVertices,uniqueVertices:indexed.uniqueVertices};
       geometry.computeBoundingSphere();
       geometry.computeBoundingBox();
       const mesh = new THREE.Mesh(geometry, this.materials[name]);
@@ -317,8 +333,9 @@ function headland(batch, outline, { top = -2, relief = 3.5, seed = 7, cliff = 0x
   const centerIndex = positions.length / 3 - 1, last = (rings.length - 1) * count;
   const c = new THREE.Color(0x859277); colors.push(c.r, c.g, c.b);
   for (let i = 0; i < count; i++) indices.push(last + i, centerIndex, last + (i + 1) % count);
-  const geometry = meshGeometry(positions, indices, colors).toNonIndexed();
-  // Faceted strata are intentional; their silhouette is authored, not scattered rocks.
+  // Continuous normals preserve the exact authored limestone silhouette while
+  // avoiding oversized triangular facets across the distant coastline.
+  const geometry = meshGeometry(positions, indices, colors);
   geometry.computeVertexNormals();
   batch.add(geometry, 'terrain');
   if (trees) {

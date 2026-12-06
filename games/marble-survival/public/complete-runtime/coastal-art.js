@@ -50,12 +50,11 @@ export function makeEnvironment(renderer) {
 
 function stoneTexture() {
   const[c,g]=canvas(512,512),rng=random(81733);
-  g.fillStyle='#495454';g.fillRect(0,0,512,512);
-  const face=g.createLinearGradient(0,0,512,512);face.addColorStop(0,'#c5cecb');face.addColorStop(.6,'#b7c4c2');face.addColorStop(1,'#a9b6b5');
-  g.fillStyle=face;g.fillRect(7,7,498,498);
-  g.strokeStyle='#e0e4da';g.lineWidth=2;g.strokeRect(12,12,488,488);
-  g.strokeStyle='#83938f';g.lineWidth=3;g.strokeRect(23,23,466,466);
-  g.strokeStyle='rgba(232,236,224,.48)';g.lineWidth=1;g.strokeRect(27,27,458,458);
+  // Fine expansion joints, not heavy black square outlines.
+  g.fillStyle='#8a9692';g.fillRect(0,0,512,512);
+  const face=g.createLinearGradient(0,0,512,512);face.addColorStop(0,'#d9dcd2');face.addColorStop(.54,'#cfd5cd');face.addColorStop(1,'#c2c9c1');
+  g.fillStyle=face;g.fillRect(2,2,508,508);
+  g.strokeStyle='rgba(247,244,222,.44)';g.lineWidth=1;g.strokeRect(3,3,506,506);
   for(let i=0;i<10000;i++){const v=140+rng()*78;g.fillStyle=`rgba(${v},${v},${v},.095)`;g.fillRect(31+rng()*450,31+rng()*450,.5+rng()*1.8,.5+rng()*1.8);}
   for(const x of [18,494])for(const y of [18,494]){g.fillStyle='#697b78';g.beginPath();g.arc(x,y,2.1,0,Math.PI*2);g.fill();}
   const t=texture(c);t.name='persistent-track-enamel';t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;
@@ -110,7 +109,7 @@ class Batches {
   finish(){for(const b of this.batches.values()){
     const mesh=new THREE.InstancedMesh(b.geometry,b.material,b.items.length);
     b.items.forEach((item,i)=>{mesh.setMatrixAt(i,item.matrix);if(item.color)mesh.setColorAt(i,new THREE.Color(item.color));});
-    mesh.castShadow=this.castShadow;mesh.receiveShadow=true;mesh.frustumCulled=false;this.group.add(mesh);
+    mesh.castShadow=this.castShadow;mesh.receiveShadow=true;mesh.computeBoundingSphere();mesh.frustumCulled=true;this.group.add(mesh);
   }}
 }
 function slab(arena,s,material,thickness=.38) {
@@ -171,7 +170,9 @@ export function buildCourse(arena,m) {
   const tiles=published||window.MarbleArenaGeometry.deckLayout(arena).tiles.map((t,i)=>({...t,id:`legacy-${i}`,baseElevation:0,slopeXPermille:0,slopeYPermille:0}));
   const floor=m.stone.clone();floor.userData.ownedByCourse=true;
   const stage=Math.max(0,Math.min(4,arena.roundIndex??Number(String(arena.id).split('-')[1])??0));
-  floor.color.setHex(arena.course?.mode==='survival'?0x3b6472:[0x587d88,0x52756f,0x426b77,0x668997,0x3d606f][stage]||0x587d88);
+  // Readable event-specific substrate on the unchanged authoritative topology.
+  floor.color.setHex(arena.course?.mode==='survival'?0x4e8a91:[0x9caeb1,0x7b8986,0x4e8a91,0xc0beb1,0x576c81][stage]||0x9caeb1);
+  floor.roughness=stage===1?.55:stage===4?.48:.68;floor.metalness=stage===1?.22:.06;
   for(const s of tiles){const surfaceMaterial=s.deactivatesAtRoundTick!==undefined?floor.clone():floor;
     surfaceMaterial.userData.ownedByCourse=true;
     const mesh=published?supportedSlab(arena,s,surfaceMaterial):slab(arena,s,surfaceMaterial);mesh.visible=s.active!==false;mesh.userData.authoritativeSurface=true;group.add(mesh);surfaces.set(s.id,mesh);
