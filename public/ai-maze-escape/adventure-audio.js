@@ -1,5 +1,5 @@
 /**
- * Tideglass original sound design, v1 — generated PCM, no recordings or music.
+ * Tideglass original sound design, v2 — generated PCM, no recordings or music.
  * Copyright (c) 2026 AI Games contributors. This file and its generated audio
  * are offered under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
  * The dedication applies only to this original file and its generated audio.
@@ -8,9 +8,10 @@
  * particular, authority ticks, currentCell changes, danger scores and remembered
  * guardian positions never create footfalls or invisible threat sounds.
  */
-export const ADVENTURE_AUDIO_VERSION='tideglass-original-1';
+export const ADVENTURE_AUDIO_VERSION='tideglass-original-2-ballast';
 const RATE=24000,TAU=Math.PI*2,VOICE_LIMIT=12,SEEN_LIMIT=384,GUARDIAN_LIMIT=8;
 const STEP_DISTANCE=.48; // Two contacts per .96 world-unit presented gait cycle.
+const BALLAST_LEASE=.14,BALLAST_EPSILON=.00001,BALLAST_MAX_DRAW=1.25/3.2;
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
 const BUS_LEVELS={ambience:.27,foley:.74,material:.76,guardian:.47,outcome:.79};
@@ -100,6 +101,26 @@ function roomImpulse(context){
   }
   return buffer;
 }
+function ballastTexture(context,seconds,kind,mass=1){
+  // Newly generated iron contact: broad bearing rumble and quiet abrasive
+  // upper grain. No pitched oscillator, musical interval or reward motif.
+  const length=Math.ceil(seconds*RATE),overlap=Math.round(.28*RATE),raw=new Float32Array(length+overlap);
+  const next=random(kind==='crank'?19031:18491+mass*911);let deep=0,body=0,grain=0;
+  const low=1-Math.exp(-TAU*(mass===2?45:68)/RATE),mid=1-Math.exp(-TAU*330/RATE),high=1-Math.exp(-TAU*1850/RATE);
+  for(let i=0;i<raw.length;i++){
+    const n=next()*2-1,t=i/RATE;deep+=low*(n-deep);body+=mid*(n-body);grain+=high*(n-grain);
+    const rough=.73+.09*Math.sin(TAU*2.19*t)+.07*Math.sin(TAU*5.37*t+.8);
+    raw[i]=kind==='crank'?((body-deep)*.66+(grain-body)*.14)*rough
+      :(deep*(mass===2?.72:.38)+(body-deep)*.82+(grain-body)*.10)*rough;
+  }
+  const buffer=context.createBuffer(1,length,RATE),data=buffer.getChannelData(0);let mean=0,peak=0;
+  for(let i=0;i<length;i++){
+    const u=Math.min(1,i/overlap);data[i]=i<overlap?raw[length+i]*(1-u)+raw[i]*u:raw[i];mean+=data[i];
+  }
+  mean/=length;for(let i=0;i<length;i++){data[i]-=mean;peak=Math.max(peak,Math.abs(data[i]));}
+  const scale=.54/(peak||1);for(let i=0;i<length;i++)data[i]*=scale;
+  return buffer;
+}
 function createBank(context){
   const bank={wind:textureBuffer(context,9.73,'wind',281),water:textureBuffer(context,13.31,'water',12331),
     presence:textureBuffer(context,5.89,'guardian',803,1),room:roomImpulse(context)};
@@ -160,6 +181,23 @@ function createBank(context){
   bank.unfinished=materialBuffer(context,2.9,data=>{
     noiseCloud(data,{seed:7211,low:110,high:1700,level:.2,attack:.12,decay:.42,duration:2.2});
     modes(data,{attack:.08,notes:[[107,.2,.53],[198,.06,.62],[463,.013,.35]]});
+  });
+  // Append the optional chapter palette so every original resonance buffer
+  // retains its waveform, order, bus, and level exactly.
+  bank['wheel-roll-1']=ballastTexture(context,2.17,'wheel',1);
+  bank['wheel-roll-2']=ballastTexture(context,2.53,'wheel',2);
+  bank['winch-bed']=ballastTexture(context,1.79,'crank');
+  for(let variant=0;variant<2;variant++)bank[`winch-tooth-${variant}`]=materialBuffer(context,.23+variant*.04,data=>{
+    noiseCloud(data,{seed:19093+variant*19,low:270,high:2900,level:1,attack:.0015,decay:.011,duration:.11});
+    modes(data,{seed:19141+variant,attack:.0015,notes:[[177+variant*13,.13,.024],[461+variant*29,.052,.032],[1291+variant*71,.015,.018]]});
+    noiseCloud(data,{seed:19213+variant*23,at:.032,duration:.11,low:120,high:1300,level:.32,attack:.003,decay:.023});
+  });
+  for(let mass=1;mass<=2;mass++)bank[`load-settle-${mass}`]=materialBuffer(context,mass===1?.81:1.03,data=>{
+    const base=mass===1?97:68;
+    noiseCloud(data,{seed:19711+mass*101,low:45,high:1100,level:1,attack:.004,decay:.071,duration:.44});
+    modes(data,{seed:19801+mass,attack:.004,notes:[[base,.25,.084],[base*2.31,.10,.11],[base*4.73,.027,.071]]});
+    noiseCloud(data,{seed:19903+mass,at:.11,duration:.31,low:180,high:2600,level:.33,attack:.008,decay:.049});
+    modes(data,{at:.12,seed:20011+mass,notes:[[base*1.17,.06,.047],[base*3.89,.024,.08]]});
   });
   return bank;
 }
@@ -237,6 +275,18 @@ function createMixer(context,bank,offline=false){
     smooth(voice.gain.gain,0,at,seconds);voice.level=0;voice.endAt=Math.min(voice.endAt,at+seconds);
     try{voice.source.stop(voice.endAt+.012);}catch{}
   }
+  function renew(voice,{level,pan=0,rate=1},at=context.currentTime){
+    // A motion source has a short lease, renewed only by a fresh draw with
+    // real displacement. The audio thread ends it even if JS stops drawing.
+    if(!voice||voice.detached||voice.endAt<=at)return false;
+    const value=clamp(level,0,.7),endAt=at+BALLAST_LEASE;
+    smooth(voice.gain.gain,value,at,.018);
+    voice.gain.gain.setValueAtTime(value,endAt-.025);voice.gain.gain.linearRampToValueAtTime(0,endAt);
+    if(voice.pan&&Math.abs(pan-voice.panValue)>.025){smooth(voice.pan.pan,clamp(pan,-.7,.7),at,.06);voice.panValue=pan;}
+    smooth(voice.source.playbackRate,clamp(rate,.75,1.25),at,.045);
+    voice.level=value;voice.lastControl=at;voice.endAt=endAt;
+    voice.source.stop(endAt+.012);return true;
+  }
   function silence(){
     gate.gain.cancelScheduledValues(context.currentTime);gate.gain.setValueAtTime(0,context.currentTime);
     for(const voice of voices)detach(voice,true);
@@ -254,7 +304,7 @@ function createMixer(context,bank,offline=false){
     for(const node of [sum,highpass,compressor,ceiling,gate,output,room,roomGain,...Object.values(buses),...Object.values(sends)])try{node.disconnect();}catch{}
     ceiling.curve=null;
   }
-  return {play,control,stop,silence,activate,duck,dispose,has:voice=>!!voice&&voices.has(voice)&&!voice.detached,
+  return {play,control,stop,renew,silence,activate,duck,dispose,has:voice=>!!voice&&voices.has(voice)&&!voice.detached,
     diagnostics:()=>({voices:voices.size,peakVoices,droppedVoices:dropped,stolenVoices:stolen})};
 }
 
@@ -274,7 +324,12 @@ function playAccent(mixer,kind,at,{pan=0,symbol='tide',escaped=true,levelScale=1
  * status: {runToken, frameId, moving, travelDistance, relocated, covered,
  * resultPending, interactionKind, interactionPhase, explorerPosition,
  * cameraPosition, cameraTarget, guardians:[{id,cell,visible,inFrame,position,
- * travelDistance}]}. Distance is per draw, in world units, never cumulative.
+ * travelDistance}], ballastPending, ballastPhase,
+ * ballastMotion:{kind,id,tick,fromCell,toCell,mass,progress,phase,winchCell,
+ * currentlyVisible,lastSeenTick,position:{x,y,z}}}. The ballast descriptor is
+ * read AFTER actual prop movement; progress is the actual 0..1 displacement.
+ * It survives at least one stopped draw at phase 1. A cancelled action is null.
+ * Distance is per draw, in world units, never cumulative.
  * Frame ids must increase within the run. Omit unverifiable spatial fields:
  * their absence suppresses that sound instead of inventing a position.
  */
@@ -283,9 +338,11 @@ export function createAdventureAudio(){
   let runToken=null,publicKey='',latest=null,previousBridge=null,lastError=null,bufferBytes=0,bufferCount=0;
   let lastDrawWall=0,lastFrameId=null,lastStatus=null,lastGeneration=null,sourcePaused=false,nextFoot=-Infinity,stepCarry=0,stepIndex=0;
   let wind=null,water=null,presence=null,presenceId=null,armourCarry=0,nextArmour=0,nextStone=0,stoneIndex=0;
+  let ballastState=null,ballastRoll=null,ballastCrank=null,ballastRejected=0;
   let hidden=globalThis.document?.hidden===true;
   const seen=new Set(),pending=[],cooldowns=new Map(),publicGuardians=new Map(),parries=new Map();
-  const counts={footstep:0,armour:0,read:0,tune:0,open:0,setback:0,parry:0,result:0,architecture:0};
+  const counts={footstep:0,armour:0,read:0,tune:0,open:0,setback:0,parry:0,result:0,architecture:0,
+    ballastRoll:0,ballastCrank:0,ballastRatchet:0,ballastSettle:0};
   const spatial={pan:0,distance:0,attenuation:1};
   let duplicateDraws=0,rejectedDistance=0,pendingDropped=0,staleDraws=0;
   const wallNow=()=>globalThis.performance?.now?.()??Date.now();
@@ -298,9 +355,13 @@ export function createAdventureAudio(){
   }
   function clearPresence(seconds=0){mixer?.stop(presence,seconds);presence=null;presenceId=null;armourCarry=0;}
   function stopBeds(seconds=0){mixer?.stop(wind,seconds);mixer?.stop(water,seconds);wind=null;water=null;clearPresence(seconds);}
+  function stopBallast(seconds=.018,reset=true){
+    mixer?.stop(ballastRoll,seconds);mixer?.stop(ballastCrank,seconds);ballastRoll=null;ballastCrank=null;
+    if(reset)ballastState=null;
+  }
   function silence(){
     mixer?.silence();wind=null;water=null;presence=null;presenceId=null;armourCarry=0;stepCarry=0;
-    pending.length=0;
+    ballastRoll=null;ballastCrank=null;ballastState=null;pending.length=0;
   }
   function setSourcePaused(value){
     const next=Boolean(value);if(next===sourcePaused)return;
@@ -331,7 +392,7 @@ export function createAdventureAudio(){
     // One bounded lifecycle timer, no sound timers and no scheduling lookahead.
     // An abandoned/stalled canvas cannot leave a guardian or ambience running.
     watchdog=setInterval(()=>{
-      if(ready()&&lastDrawWall&&wallNow()-lastDrawWall>1500){stopBeds(.15);stepCarry=0;lastDrawWall=0;staleDraws++;}
+      if(ready()&&lastDrawWall&&wallNow()-lastDrawWall>1500){stopBeds(.15);stopBallast();stepCarry=0;lastDrawWall=0;staleDraws++;}
     },750);
     watchdog.unref?.();
   }
@@ -408,7 +469,9 @@ export function createAdventureAudio(){
           &&status.interactionPhase>=(event.kind==='tune'?.35:.23);
         options.symbol=event.symbol;
       }else if(event.kind==='open'){
-        canPlay=status.bridgePending!==true&&(latest.activity?.kind==='tune'
+        const ballastAction=latest.ballast&&['push','return'].includes(latest.activity?.kind);
+        const ballastReleased=!ballastAction||(status.ballastPending===false&&finite(status.ballastPhase)&&status.ballastPhase>=1);
+        canPlay=status.bridgePending!==true&&ballastReleased&&(latest.activity?.kind==='tune'
           ?status.interactionKind==='tune'&&finite(status.interactionPhase)&&status.interactionPhase>=.64
           :status.moving===false&&!status.resultPending);
       }else if(event.kind==='setback')canPlay=status.relocated===true||status.moving===false;
@@ -448,6 +511,11 @@ export function createAdventureAudio(){
       latest={tick:snapshot.tick,activity:activity?.tick===snapshot.tick?activity:null,result:snapshot.result??null,
         resting:snapshot.lifecycle==='intermission'||publicFrame.scene==='recovery',sourcePaused:publicFrame.scene==='recovery',hidden:adventure?.hidden===true};
       const visible=new Set(Array.isArray(snapshot.visibleCells)?snapshot.visibleCells:[]);
+      const ballast=adventure?.ballast;
+      if(ballast?.version===1){
+        latest.ballast={width:snapshot.width,height:snapshot.height,currentCell:snapshot.currentCell,visible,
+          winchCell:ballast.winch?.cell,trolleys:Array.isArray(ballast.trolleys)?ballast.trolleys.slice(0,2):[]};
+      }
       publicGuardians.clear();
       const threats=Array.isArray(snapshot.threats)?snapshot.threats:[];
       for(let i=0;i<Math.min(GUARDIAN_LIMIT,threats.length);i++){
@@ -510,16 +578,95 @@ export function createAdventureAudio(){
       }
     }
   }
+  function publicBallastMotion(status){
+    const a=status.ballastMotion,b=latest?.ballast,activity=latest?.activity;
+    if(!a||!b||!activity||!['push','return'].includes(a.kind)||a.kind!==activity.kind||a.tick!==latest.tick
+      ||status.interactionKind!==a.kind||!finite(a.phase)||a.phase<0||a.phase>1||!finite(a.progress)||a.progress<0||a.progress>1
+      ||!finite(status.ballastPhase)||Math.abs(status.ballastPhase-a.phase)>.001
+      ||!finite(status.interactionPhase)||Math.abs(status.interactionPhase-a.phase)>.001)return null;
+    if(!Number.isInteger(b.width)||b.width<=0||!Number.isInteger(b.height)||b.height<=0
+      ||!Number.isInteger(a.fromCell)||!Number.isInteger(a.toCell)||a.fromCell<0||a.toCell<0
+      ||a.fromCell>=b.width*b.height||a.toCell>=b.width*b.height
+      ||Math.abs(a.fromCell%b.width-a.toCell%b.width)+Math.abs(Math.floor(a.fromCell/b.width)-Math.floor(a.toCell/b.width))!==1)return null;
+    const known=b.trolleys.find(trolley=>trolley?.id===a.id);
+    if(typeof a.id!=='string'||a.id.length>128||!known||known.cell!==a.toCell||known.lastMovedTick!==a.tick
+      ||![1,2].includes(a.mass)||known.mass!==a.mass||known.lastSeenTick!==a.lastSeenTick
+      ||!finite(known.lastSeenTick)||known.lastSeenTick>latest.tick)return null;
+    const visible=a.currentlyVisible===true&&known.lastSeenTick===latest.tick&&b.visible.has(known.cell);
+    if(a.kind==='push'&&(activity.cell!==a.fromCell||!visible))return null;
+    if(a.kind==='return'&&(a.winchCell!==b.winchCell||b.currentCell!==b.winchCell||activity.cell!==b.winchCell))return null;
+    return {motion:a,visible,key:`${runToken}:ballast:${a.kind}:${a.id}:${a.tick}:${a.fromCell}:${a.toCell}`};
+  }
+  function sustainBallast(kind,name,options){
+    let voice=kind==='ballastRoll'?ballastRoll:ballastCrank;
+    if(!mixer.renew(voice,options)){
+      voice=mixer.play(name,{...options,bus:'foley',priority:kind==='ballastRoll'?2:3,loop:true,
+        duration:BALLAST_LEASE,attack:.016,release:.025});
+      if(voice)counts[kind]++;
+    }
+    if(kind==='ballastRoll')ballastRoll=voice;else ballastCrank=voice;
+  }
+  function observeBallast(status){
+    if(latest.resting||(latest.result&&!status.resultPending)||status.relocated===true||status.covered===true||status.hidden===true){stopBallast();return;}
+    const publicAction=publicBallastMotion(status);
+    if(!publicAction){stopBallast();return;}
+    const {motion:a,visible,key}=publicAction,now=time();
+    if(!ballastState||ballastState.key!==key){
+      stopBallast();ballastState={key,progress:a.progress,phase:a.phase,at:now,tooth:Math.floor(a.progress*12),moved:false,settled:false,blocked:false};
+      return; // A new action, sound enable or rebuilt renderer establishes a baseline.
+    }
+    const state=ballastState,previous=state.progress,previousPhase=state.phase,delta=a.progress-previous,elapsed=now-state.at;
+    if(state.blocked)return;
+    if(delta<-BALLAST_EPSILON||a.phase<previousPhase-BALLAST_EPSILON){
+      state.blocked=true;ballastRejected++;stopBallast(.018,false);return;
+    }
+    const tooth=Math.floor(a.progress*12),crossedTooth=tooth>state.tooth;
+    state.progress=a.progress;state.phase=a.phase;state.at=now;state.tooth=tooth;
+    if(delta>BALLAST_MAX_DRAW){
+      // The same discontinuity allowance as explorer footsteps: no whole-cell
+      // catch-up sound and no inferred settlement for skipped physical travel.
+      state.moved=false;ballastRejected++;stopBallast(.018,false);return;
+    }
+    const progressed=delta>BALLAST_EPSILON&&a.phase>=.40&&previousPhase<.86;
+    if(progressed)state.moved=true;
+    const rolling=progressed&&a.phase<.86&&a.progress<1-BALLAST_EPSILON;
+    const placed=visible&&a.position&&finite(a.position.x)&&finite(a.position.z)&&positionFor(a.position,status);
+    if(rolling){
+      const speed=clamp(Math.sqrt(delta/Math.max(.008,elapsed)/.5),.25,1.2),rate=clamp(.83+speed*.23,.8,1.12);
+      if(placed)sustainBallast('ballastRoll',`wheel-roll-${a.mass}`,{level:(a.mass===2?.20:.16)*speed*spatial.attenuation,pan:spatial.pan,rate});
+      else{mixer.stop(ballastRoll,.018);ballastRoll=null;}
+      const local=a.kind==='return'&&status.explorerPosition&&finite(status.explorerPosition.x)&&finite(status.explorerPosition.z);
+      if(local){
+        sustainBallast('ballastCrank','winch-bed',{level:.13*speed,pan:0,rate});
+        if(crossedTooth&&now-(cooldowns.get('ballastRatchet')??-Infinity)>=.10){
+          const voice=mixer.play(`winch-tooth-${tooth%2}`,{bus:'material',level:.16,priority:4,pan:0,rate});
+          if(voice){counts.ballastRatchet++;cooldowns.set('ballastRatchet',now);}
+        }
+      }else{mixer.stop(ballastCrank,.018);ballastCrank=null;}
+      nextStone=Math.max(nextStone,now+5);return;
+    }
+    stopBallast(.018,false);
+    if(!state.settled&&state.moved&&previous>=1-BALLAST_EPSILON&&a.progress>=1-BALLAST_EPSILON&&delta<=BALLAST_EPSILON&&a.phase>=.90){
+      // A second stationary draw establishes the actual stop. A hidden return
+      // consumes this edge silently, so later visibility cannot replay it.
+      state.settled=true;
+      if(remember(`${key}:settled`)&&placed&&now-(cooldowns.get('ballastSettle')??-Infinity)>=.42){
+        const voice=mixer.play(`load-settle-${a.mass}`,{bus:'material',level:(a.mass===2?.29:.24)*spatial.attenuation,priority:5,pan:spatial.pan});
+        if(voice){counts.ballastSettle++;cooldowns.set('ballastSettle',now);nextStone=Math.max(nextStone,now+5);}
+      }
+    }
+  }
   function observeMotion(status){
-    if(disposed||!status||!latest||String(status.runToken)!==runToken||status.frameId==null)return;
-    setSourcePaused(status.sourcePaused===true||latest.sourcePaused);
+    if(disposed||!status||!latest||String(status.runToken)!==runToken||!finite(status.frameId)||status.frameId<1)return;
     const generation=status.rendererGeneration??0;
-    if(generation!==lastGeneration){lastGeneration=generation;lastFrameId=null;stepCarry=0;armourCarry=0;}
+    if(finite(generation)&&finite(lastGeneration)&&generation<lastGeneration){duplicateDraws++;return;}
+    if(generation!==lastGeneration){lastGeneration=generation;lastFrameId=null;stepCarry=0;armourCarry=0;stopBallast(0);}
     const frameId=status.frameId;
     if(frameId===lastFrameId||(finite(frameId)&&finite(lastFrameId)&&frameId<lastFrameId)){duplicateDraws++;return;}
+    setSourcePaused(status.sourcePaused===true||latest.sourcePaused);
     lastFrameId=frameId;lastStatus=status;lastDrawWall=wallNow();
     if(!ready()){stepCarry=0;return;}
-    processPending(status);maintainBeds(status);observeGuardian(status);
+    processPending(status);maintainBeds(status);observeGuardian(status);observeBallast(status);
     const distance=status.travelDistance;
     if(status.relocated===true||!finite(distance)||distance<0||distance>1.25){
       stepCarry=0;if(finite(distance)&&distance>0)rejectedDistance++;return;
@@ -542,6 +689,9 @@ export function createAdventureAudio(){
     return {version:ADVENTURE_AUDIO_VERSION,requested,enabled,disposed,hidden,sourcePaused,rendererGeneration:lastGeneration,contextState:context?.state??(disposed?'closed':'uncreated'),
       voiceLimit:VOICE_LIMIT,...(mixer?.diagnostics()??{voices:0,peakVoices:0,droppedVoices:0,stolenVoices:0}),bufferCount,bufferBytes,
       seenCount:seen.size,seenLimit:SEEN_LIMIT,pendingCount:pending.length,guardianAudible:!!presence&&mixer?.has(presence)===true,
+      ballastAudible:{roll:!!ballastRoll&&mixer?.has(ballastRoll)===true&&ballastRoll.endAt>time(),
+        crank:!!ballastCrank&&mixer?.has(ballastCrank)===true&&ballastCrank.endAt>time()},
+      ballastLeaseMs:BALLAST_LEASE*1000,ballastRejected,
       counts:{...counts},duplicateDraws,rejectedDistance,pendingDropped,staleDraws,
       lastDrawAgeMs:lastDrawWall?Math.round(Math.max(0,wallNow()-lastDrawWall)):null,lastError};
   }

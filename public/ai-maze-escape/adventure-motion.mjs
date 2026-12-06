@@ -33,6 +33,23 @@ export function sampleWitnessedPath(points, progress) {
     heading:Math.atan2(b.x-a.x,b.z-a.z),moving:progress<1};
 }
 
+/** A one-cell public push shares the actual trolley's movement fraction.
+ * The first part is a small stance approach within Pip's occupied cell; it
+ * starts at the displayed root, including any previous interaction offset.
+ * Nothing here chooses a path, moves a load, or changes simulation state.
+ */
+export function ballastPushPose({from,to,start,phase,progress,cellSize=3.2}) {
+  const dx=to?.x-from?.x,dz=to?.z-from?.z,length=Math.hypot(dx,dz);
+  if(!from||!to||!start||!Number.isFinite(dx+dz+start.x+start.z+phase+progress)
+    ||Math.abs(length-cellSize)>1e-5||(Math.abs(dx)>1e-5&&Math.abs(dz)>1e-5)
+    ||progress<0||progress>1)throw new Error('Invalid witnessed ballast displacement');
+  const x=dx/length,z=dz/length,t=Math.max(0,Math.min(1,phase/.22)),approach=t*t*(3-2*t);
+  const goalX=from.x-x*1.65,goalZ=from.z-z*1.65;
+  return{x:start.x+(goalX-start.x)*approach+dx*progress,
+    y:from.y??0,z:start.z+(goalZ-start.z)*approach+dz*progress,
+    heading:Math.atan2(x,z),approaching:phase<.22};
+}
+
 export function visibleGuardianMode(snapshot) {
   const visible=new Set(snapshot?.visibleCells??[]);
   const priorities={pursue:4,pursuit:4,investigate:3,search:2,patrol:1};

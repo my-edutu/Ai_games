@@ -69,7 +69,7 @@ async function fatalFixture(t,{crashAfterScreenshot=false,cleanupFailure=false,c
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'maze-capture-evidence-'));t.after(()=>fs.rmSync(directory,{recursive:true,force:true}));
   const output=path.join(directory,'evidence');
   const files=['public/ai-maze-escape/adventure-app.js','public/ai-maze-escape/adventure-scene.js','public/ai-maze-escape/adventure-world.js',
-    'public/ai-maze-escape/adventure-motion.mjs','public/ai-maze-escape/adventure-rig.js','public/ai-maze-escape/adventure-pose.js',
+    'public/ai-maze-escape/adventure-motion.mjs','public/ai-maze-escape/adventure-ballast.mjs','public/ai-maze-escape/adventure-rig.js','public/ai-maze-escape/adventure-pose.js',
     'public/ai-maze-escape/characters.js','public/ai-maze-escape/adventure.css','public/ai-maze-escape/adventure.html','public/ai-maze-escape/audio.js',
     'scripts/serve-maze-stream.cjs','scripts/maze-adventure-config.cjs','dist/games/ai-maze-escape/src/fixture.js',
     'scripts/maze-flagship-chapter.cjs','public/ai-maze-escape/map-view.mjs','public/ai-maze-escape/fonts/tideglass-sans.woff','public/ai-maze-escape/fonts/tideglass-serif.woff',
@@ -220,7 +220,7 @@ test('an event-only crash after native finalization fails the overall capture wi
 
 test('failure source identity covers shared compiled runtime, host helper, map, fonts and served Three bytes',async t=>{
   const {failure:report}=await fatalFixture(t,{crashAfterScreenshot:true});
-  for(const file of ['dist/packages/shared/src/fixture.js','scripts/maze-flagship-chapter.cjs','public/ai-maze-escape/map-view.mjs',
+  for(const file of ['dist/packages/shared/src/fixture.js','scripts/maze-flagship-chapter.cjs','public/ai-maze-escape/map-view.mjs','public/ai-maze-escape/adventure-ballast.mjs',
     'public/ai-maze-escape/fonts/tideglass-sans.woff','public/ai-maze-escape/fonts/tideglass-serif.woff','node_modules/three/build/three.module.js','node_modules/three/build/three.core.js']){
     assert.match(report.sourceSha256[file]??'',/^[a-f0-9]{64}$/,file);
   }

@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import {createExplorer,createWarden} from './characters.js';
 import {createAdventureWorld,cellPosition,groundHeight,CELL_SIZE} from './adventure-world.js';
-import {witnessedMotionPath,sampleWitnessedPath,visibleGuardianMode,fitObservedCamera,chooseClearObservedCamera,createCheckpointTransition,isCheckpointRecovery,observedBodySightlines} from './adventure-motion.mjs';
+import {witnessedMotionPath,sampleWitnessedPath,ballastPushPose,visibleGuardianMode,fitObservedCamera,chooseClearObservedCamera,createCheckpointTransition,isCheckpointRecovery,observedBodySightlines} from './adventure-motion.mjs';
 import {batchArticulatedRig,visibleRigPart} from './adventure-rig.js';
 import {adventureExplorerPose} from './adventure-pose.js';
 
@@ -65,11 +65,12 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
   const pending=[];let lastReceived='',presentedFrames=0,significant=false,droppedFrames=0,renderedProgress=0;
   const important=value=>value?.snapshot?.lifecycle==='result'||value?.snapshot?.tick===0
     ||(value?.snapshot?.adventure?.activity?.tick===value?.snapshot?.tick
-      &&['read','tune','recover'].includes(value.snapshot.adventure.activity.kind));
+      &&['read','tune','push','return','recover'].includes(value.snapshot.adventure.activity.kind));
   let lastNow=0,time=0,motionStart=0,motionDuration=.9,points=[],heading=0,frames=0,cameraMode='follow';
   let size={width:1,height:1},first=true,actionAge=99,lastActionTick=-1,lastActionKind='travel',runToken='';
   let relocated=false,cameraDistance=1,stanceX=0,stanceZ=0,continuingTune=false;
   let checkpointFrame=null,arrivalAge=0,arrivalDraws=0,arriving=false;
+  let ballastStage=null;
   const target=new THREE.Vector3(),desiredTarget=new THREE.Vector3();
   const cameraFocusOffset=new THREE.Vector3();
   const pose=new THREE.Vector3(),lastPose=new THREE.Vector3(),look=new THREE.Vector3(),lampPosition=new THREE.Vector3();
@@ -108,7 +109,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     if(reset){
       runToken=s.runToken;previous=null;first=true;lastActionTick=-1;frameTimes.length=0;percentiles={};
       stanceX=0;stanceZ=0;cameraPitch=basePitch;framingDistance=cameraRadius;cameraFocusOffset.set(0,0,0);
-      checkpoint.reset();checkpointFrame=null;arrivalAge=0;arrivalDraws=0;arriving=false;
+      checkpoint.reset();checkpointFrame=null;arrivalAge=0;arrivalDraws=0;arriving=false;ballastStage=null;
       for(const entry of wardens.values())removeWarden(entry);wardens.clear();
     }
     if(!previous||previous.tick!==s.tick||reset){
@@ -118,7 +119,8 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       points=route.map(cell=>point(cell,s));
       relocated=!!previous&&route.length===1&&previous.currentCell!==s.currentCell;
       motionStart=time;
-      motionDuration=clamp((value.stepDurationMs??1100)/1000,.2,3);
+      const physicalBallast=s.adventure?.activity?.tick===s.tick&&['push','return'].includes(s.adventure.activity.kind);
+      motionDuration=clamp((value.stepDurationMs??1100)/1000,.2,physicalBallast?5.4:3);
       if(route.length>1 && previous) {
         // Starting from the previous visible pose prevents a polling seam.
         const a=points[0];
@@ -132,6 +134,19 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       const activity=s.adventure?.activity;
       if(activity&&activity.tick!==lastActionTick){lastActionTick=activity.tick;lastActionKind=activity.kind;actionAge=0;}
       world.update(s);
+      const staged=world.ballastAction?.();ballastStage=null;
+      if(physicalBallast&&staged?.tick===s.tick&&staged.kind===activity.kind){
+        ballastStage={...staged,start:{x:explorer.group.position.x,y:0,z:explorer.group.position.z},
+          from:point(staged.fromCell,s),to:point(staged.toCell,s),waitingForRoute:false};
+        // If a history gap retained several witnessed cells, draw that real
+        // approach first. The push itself is only the final adjacent edge.
+        const prelude=staged.kind==='push'?points.slice(0,-1):points;
+        if(prelude.length>1){
+          points=prelude;ballastStage.waitingForRoute=true;
+          motionDuration=clamp((points.length-1)*.9,.9,3);
+        }
+        stanceX=0;stanceZ=0;
+      }
       const visible=new Set(s.visibleCells),observed=new Set();
       for(const threat of s.threats){
         if(!visible.has(threat.cell))continue;
@@ -207,7 +222,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     // Start a new beat after advancing this clock, so a preceding slow frame
     // cannot consume the new interaction or recovery before its first image.
     const complete=renderedProgress>=1&&presentedFrames>=(significant||relocated?5:1)
-      &&!presentation?.status?.readingPending&&!presentation?.status?.bridgePending;
+      &&!presentation?.status?.readingPending&&!presentation?.status?.bridgePending&&!presentation?.status?.ballastPending;
     if(checkpoint.canSwap&&checkpointFrame){
       const returned=checkpointFrame;checkpointFrame=null;
       applyFrame(returned);checkpoint.swapped();
@@ -217,24 +232,33 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       else applyFrame(next);
     }
     if(!frame?.snapshot)return;
+    if(ballastStage?.waitingForRoute&&renderedProgress>=1&&presentedFrames>0){
+      ballastStage.waitingForRoute=false;
+      ballastStage.start={x:explorer.group.position.x,y:0,z:explorer.group.position.z};
+      points=[point(frame.snapshot.currentCell,frame.snapshot)];
+      motionStart=time;motionDuration=5.4;presentedFrames=0;renderedProgress=0;
+    }
     frameTimes.push(wall*1000);if(frameTimes.length>1800)frameTimes.shift();
     const s=frame.snapshot,action=s.adventure?.activity;
     const progress=settings.reducedMotion?1:clamp((time-motionStart)/motionDuration,0,1);
     const beatPhase=Math.min(progress,presentedFrames/4);
     const sampled=sampleWitnessedPath(points,progress);
     lastPose.copy(pose);pose.set(sampled.x,sampled.y,sampled.z);
-    const routeDisplacement=points.length>1?Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z):0;
-    const approaching=points.length>1&&progress<1;
+    let routeDisplacement=points.length>1?Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z):0;
+    let approaching=points.length>1&&progress<1;
     if(routeDisplacement>.00005)heading=sampled.heading;
     const guardian=visibleGuardianMode(s),danger=guardian?.mode==='pursue'?1:guardian?.mode==='investigate'?.65:guardian?.mode==='search'?.45:0;
-    const interaction=significant&&['read','tune'].includes(lastActionKind)&&!approaching;
+    const activeBallast=ballastStage&&!ballastStage.waitingForRoute;
+    const interaction=(significant&&['read','tune'].includes(lastActionKind)&&!approaching)||!!activeBallast;
+    const winchRead=interaction&&lastActionKind==='read'&&s.adventure?.ballast?.winch?.cell===s.currentCell;
     const activeObject=interaction?(s.adventure?.dials??[]).find(d=>d.cell===s.currentCell)
-      ??(s.adventure?.inscriptions??[]).find(d=>d.cell===s.currentCell):null;
+      ??(s.adventure?.inscriptions??[]).find(d=>d.cell===s.currentCell)
+      ??(winchRead?s.adventure.ballast.winch:null):null;
     let interactionPose=null,settled=false;const oldStanceX=stanceX,oldStanceZ=stanceZ;
     if(activeObject){
-      const tuning=lastActionKind==='tune',opening=!tuning&&beatPhase<.48;
-      const goalX=tuning?.52:opening?-1.0:.38,goalZ=tuning?-.19:opening?-.35:-.24;
-      heading=tuning||opening?Math.PI:Math.atan2(-.87-goalX,-.72-goalZ);
+      const tuning=lastActionKind==='tune',opening=!tuning&&!winchRead&&beatPhase<.48;
+      const goalX=(tuning||winchRead)? .52 : opening? -1.0 : .38,goalZ=(tuning||winchRead)? -.19 : opening? -.35 : -.24;
+      heading=tuning||opening||winchRead?Math.PI:Math.atan2(-.87-goalX,-.72-goalZ);
       stanceX=damp(stanceX,goalX,tuning?9:6,presentationDelta);stanceZ=damp(stanceZ,goalZ,tuning?9:6,presentationDelta);
       settled=Math.hypot(stanceX-goalX,stanceZ-goalZ)<.07;
       interactionPose={kind:lastActionKind,phase:settled?beatPhase:0,hold:continuingTune,approaching:!settled};
@@ -243,10 +267,26 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     // moving handle. A previous-frame target would leave one frame of sliding.
     world.animate(time,presentationDelta,{...settings,
       holdBridge:interaction&&lastActionKind==='tune'&&(!settled||beatPhase<.86),activeMechanism:interaction&&activeObject
-      ?{cell:s.currentCell,phase:settled?beatPhase:0}:null});
-    if(interactionPose&&(lastActionKind==='tune'||beatPhase<.48)&&world.interactionAnchor(s.currentCell,handTarget))
+      ?{cell:s.currentCell,phase:settled?beatPhase:0}:null,
+      activeBallast:activeBallast?{tick:ballastStage.tick,phase:beatPhase}:null});
+    if(interactionPose&&!winchRead&&(lastActionKind==='tune'||beatPhase<.48)&&world.interactionAnchor(s.currentCell,handTarget))
       interactionPose.target=handTarget;
     pose.x+=stanceX;pose.z+=stanceZ;
+    if(activeBallast){
+      const staged=world.ballastAction();
+      if(staged.kind==='push'){
+        const pushed=ballastPushPose({...ballastStage,phase:beatPhase,progress:staged.progress,cellSize:CELL_SIZE});
+        pose.set(pushed.x,pushed.y,pushed.z);heading=pushed.heading;approaching=pushed.approaching;
+      }else{
+        const station=point(staged.winchCell,s),t=clamp(beatPhase/.22,0,1),ease=t*t*(3-2*t);
+        pose.set(THREE.MathUtils.lerp(ballastStage.start.x,station.x+.52,ease),station.y,
+          THREE.MathUtils.lerp(ballastStage.start.z,station.z-.19,ease));
+        heading=Math.PI;approaching=beatPhase<.22;
+      }
+      routeDisplacement=Math.hypot(pose.x-lastPose.x,pose.z-lastPose.z);settled=!approaching;
+      interactionPose={kind:staged.kind,phase:beatPhase,approaching};
+      if(!approaching&&world.ballastAnchor(staged.kind,handTarget))interactionPose.target=handTarget;
+    }
     const destination=points.at(-1);
     // Authority may finish a step before its visible approach has arrived.
     // All result cues use the same physical arrival, including the intent line.
@@ -308,7 +348,7 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       desiredTarget.x=THREE.MathUtils.lerp(desiredTarget.x,threatPosition.x,portrait?.45:.35);
       desiredTarget.z=THREE.MathUtils.lerp(desiredTarget.z,threatPosition.z,portrait?.45:.35);
     }
-    const prop=interaction&&activeObject?world.interactionObject(s.currentCell):null;
+    const prop=activeBallast?world.ballastObject():interaction&&activeObject?world.interactionObject(s.currentCell):null;
     const refuge=shownResult?.reason==='escape'?world.arrivalObject?.():null;
     if(prop){prop.getWorldPosition(objectFocus);objectFocus.y+=.9;desiredTarget.lerp(objectFocus,.32);}
     else if(refuge){refuge.getWorldPosition(objectFocus);objectFocus.y+=1.05;desiredTarget.lerp(objectFocus,.2);}
@@ -373,6 +413,8 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       interactionKind:interactionPose?.kind??null,interactionPhase:interactionPose?.phase??null,
       readingPending:interaction&&lastActionKind==='read'&&(beatPhase<.90||!settled),
       tuningPending:interaction&&lastActionKind==='tune'&&(beatPhase<.86||!settled),bridgePending:world.bridgePending(),recovering,
+      ballastPending:world.ballastPending?.()===true,ballastPhase:activeBallast?beatPhase:null,
+      ballastMotion:activeBallast?world.ballastAction():null,
       covered:s.adventure?.hidden===true&&!moving,resultPending,relocated,checkpointPhase,checkpointOpacity,arrivalPhase,
       travelDistance:relocated?0:displacement,
       explorerPosition:{x:pose.x,y:pose.y,z:pose.z},
@@ -387,11 +429,11 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
       const sorted=frameTimes.slice().sort((a,b)=>a-b),pct=p=>sorted[Math.min(sorted.length-1,Math.floor(sorted.length*p))]??0;
       percentiles={p50:pct(.5),p95:pct(.95),p99:pct(.99),sampleCount:sorted.length};
     }
-      window.__MAZE_3D__={renderer:'webgl',edition:'tideglass-adventure',frames,softwareRenderer:software,device,
+      window.__MAZE_3D__={renderer:'webgl',edition:s.adventure?.ballast?'tideglass-ballast':'tideglass-adventure',frames,softwareRenderer:software,device,
         renderedTick:s.tick,renderedRunToken:s.runToken,renderCpuMs,drawCpuMs,lightingProfile:'physical',pixelRatio:renderer.getPixelRatio(),
         queuedPresentationFrames:pending.length,droppedPresentationFrames:droppedFrames,significantBeat:significant?lastActionKind:null,
         presentationProgress:progress,interactionPhase:interactionPose?.phase??null,recoveryPhase:recovering?beatPhase:null,
-        checkpointPhase,checkpointOpacity,arrivalPhase,
+        checkpointPhase,checkpointOpacity,arrivalPhase,ballastPhase:activeBallast?beatPhase:null,ballastPending:world.ballastPending?.()===true,
         presentedFrames,explorerHeading:heading,explorerMoving:moving,explorerTravelDistance:displacement,
         width:size.width,height:size.height,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
         geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,

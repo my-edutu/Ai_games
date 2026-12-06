@@ -123,9 +123,33 @@ export function adventureExplorerPose(model){
 
     const interaction=options.interaction&&!result&&!recovering?options.interaction:null;
     const operating=interaction&&!interaction.approaching;
+    const pushing=operating&&interaction.kind==='push';
     let contactStrength=0,gripTarget=null;
-    if(operating){
-      const p=clamp(interaction.phase,0,1),tuning=interaction.kind==='tune';
+    if(pushing){
+      const p=clamp(interaction.phase,0,1),brace=reduced?1:ease(p/.32),unload=ease((p-.86)/.14);
+      const load=brace*(1-unload*.72),support=weight*.050*load;
+      // A wheeled load is pushed with the left glove. The measured root
+      // travel supplies every step; phase alone cannot make the feet walk.
+      // Keep the chest forward through the roll while the pelvis alternates
+      // over the planted legs and the occupied lantern arm balances outside.
+      pelvisX=-.025*load+support;pelvisZ=.018*load;
+      hipHeight=.51-.095*load-walk*.030*load;
+      // Keep the helmet above the real rear handrail; the deeper load comes
+      // from the knees/pelvis rather than folding the face through the bar.
+      body.position.set(pelvisX,.78-.08*load-walk*.010*load,.15*load);
+      body.rotation.set(.43*load,-.10*load+turnLag*.3,-.075*load-weight*.065*load);
+      head.rotation.set(-.12*load-body.rotation.x*.22,-body.rotation.y*.7,-body.rotation.z*.6);
+      shoulder.rotation.set(-1.05*load,0,-.20);elbow.rotation.set(-.35-.24*load,0,0);
+      lanternShoulder.rotation.set(-.28-.25*load+Math.sin(cycle)*.06*walk,0,.32+.29*load);
+      lanternElbow.rotation.set(-.42-.22*load,0,0);
+      const footing=Math.min(clamp(p/.32,0,1),hadMotion?ease(stopAge/.32):1);
+      if(!walk)contacts?.poseStance('push',.235,.115,reduced?1:footing);
+      else contacts?.clearStance();
+      contactStrength=interaction.hold?1:clamp(p/.28,0,1);
+      if(interaction.target&&contactStrength>.01)gripTarget=interaction.target;
+      scarf.rotation.set(-.10*load,0,-weight*.035*load);
+    }else if(operating){
+      const p=clamp(interaction.phase,0,1),tuning=interaction.kind==='tune'||interaction.kind==='return';
       const brace=reduced?1:ease(p/.32),pull=tuning?ease((p-.40)/.46):0,unload=tuning?ease((p-.86)/.14):ease((p-.48)/.28);
       pelvisX=tuning?(-.055*brace+.125*pull)*(1-.6*unload):-.035*brace;
       pelvisZ=tuning?.035*brace-.04*pull:.035*brace;
@@ -138,7 +162,7 @@ export function adventureExplorerPose(model){
       // counterweight, leaving the left contact hand and crank unobstructed.
       lanternShoulder.rotation.set(-.40-.20*brace+.12*unload,0,.30+.40*brace-.10*unload);
       lanternElbow.rotation.set(-.48-.20*brace,0,0);
-      if(!walk)contacts?.poseStance(tuning?'wheel':'inscription',tuning?.265:.225,tuning?.15:.08,reduced?1:clamp(p/.32,0,1));
+      if(!walk)contacts?.poseStance(tuning?(interaction.kind==='return'?'return':'wheel'):'inscription',tuning?.265:.225,tuning?.15:.08,reduced?1:clamp(p/.32,0,1));
       else contacts?.clearStance();
       contactStrength=interaction.hold?1:clamp(p/.28,0,1);
       if(interaction.target&&contactStrength>.01)gripTarget=interaction.target;
@@ -171,7 +195,7 @@ export function adventureExplorerPose(model){
       lastGrip=false;releaseAge=1;
     }else resultAge=0;
     lastWin=won;
-    for(let i=0;i<legs.length;i++)legs[i].hip.position.set((i===0?-.16:.16)+pelvisX,hipHeight+(operating?(i===0?.012:-.012):0),pelvisZ);
+    for(let i=0;i<legs.length;i++)legs[i].hip.position.set((i===0?-.16:.16)+pelvisX,hipHeight+(operating?(i===0?.012:-.012)*(pushing?weight:1):0),pelvisZ);
     if(gripTarget)fitReach(gripTarget);
     contacts?.solve();
     if(!operating&&!won)body.position.y-=contacts?.supportDrop??0;

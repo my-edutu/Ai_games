@@ -27,7 +27,7 @@ function bundleWorker(entry){
 function exportPreview(out){
   out=path.resolve(out);if(out===root||out===path.parse(out).root)throw new Error('Unsafe export directory');
   const maze=path.join(out,'maze');fs.mkdirSync(maze,{recursive:true});
-  const names=['adventure-app.js','adventure-scene.js','adventure-world.js','adventure-motion.mjs','adventure-rig.js','adventure-pose.js',
+  const names=['adventure-app.js','adventure-scene.js','adventure-world.js','adventure-motion.mjs','adventure-ballast.mjs','adventure-rig.js','adventure-pose.js',
     'adventure.css','characters.js','audio.js','adventure-audio.js','map-view.mjs','progress.html','progress.css','progress.js','progress.json'];
   for(const name of names)fs.copyFileSync(path.join(root,'public/ai-maze-escape',name),path.join(maze,name));
   fs.cpSync(path.join(root,'public/ai-maze-escape/fonts'),path.join(maze,'fonts'),{recursive:true});
@@ -48,7 +48,7 @@ function exportPreview(out){
   const mentioned=new Set(evidenceSources.match(/\/maze\/evidence\/[a-z0-9-]+\.(?:png|jpg|webm|mp4|json|md|txt)/g)||[]);
   for(const url of mentioned){const name=path.basename(url),source=path.join(root,'evidence/maze-3d/captures',name);
     if(!fs.existsSync(source))throw new Error(`Missing actual evidence ${name}`);fs.copyFileSync(source,path.join(evidence,name));}
-  const report={builtAt:new Date().toISOString(),edition:'tideglass-resonance-v1',mode:'browser-preview',
+  const report={builtAt:new Date().toISOString(),edition:'tideglass-resonance-v1',optionalChapters:['tideglass-ballast-v1'],mode:'browser-preview',
     limitation:'Each viewer runs an independent real partial-observation expedition. This is not the shared production livestream service.',
     workerSha256:hash(worker.code),authoritySourceSha256:worker.sources};
   fs.writeFileSync(path.join(maze,'preview-build.json'),JSON.stringify(report,null,2)+'\n');

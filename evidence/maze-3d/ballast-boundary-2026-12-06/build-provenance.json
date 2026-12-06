@@ -1,0 +1,270 @@
+{
+  "allMatch": true,
+  "compiledModules": 44,
+  "checks": [
+    {
+      "original": "games/ai-maze-escape/src/runtime/run.ts",
+      "emitted": "dist/games/ai-maze-escape/src/runtime/run.js",
+      "identical": true,
+      "sha256": "dd4fd2bf8d35148cb170fa3a0da7aaf826f7c4501319ae0f695c39fb98f76e7d"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/interactions.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/interactions.js",
+      "identical": true,
+      "sha256": "ae328afb817734bcaa910ffdc34ec6ec7e832b60ba6f7477573ba50408474c61"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/ballast-interactions.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/ballast-interactions.js",
+      "identical": true,
+      "sha256": "08479c96aa76bbbfb8203f68124e47b463466c9872813307cb35a1b797e18b22"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/solver.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/solver.js",
+      "identical": true,
+      "sha256": "db7fdec81fbb9f6ec853d8cc3a1fc66314e340d35a9faf69a36e4a8a501aee3a"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/knowledge.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/knowledge.js",
+      "identical": true,
+      "sha256": "d3a8f8bb9b601018b340fdfea0ccb81f159d7455a004ef1a2cef2581b2729dfb"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/ballast-knowledge.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/ballast-knowledge.js",
+      "identical": true,
+      "sha256": "4d4e4f8a17d595ecaf3abafc4724bc68743904dd528e4c2e65c381547d603989"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/ballast-search.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/ballast-search.js",
+      "identical": true,
+      "sha256": "e00007196a5fa7f1d71fdaca7d2f51a0d2a45ddff6ea5e2f1437452b2bdba63b"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/ballast-types.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/ballast-types.js",
+      "identical": true,
+      "sha256": "676ce2a2b1148db5a34d2a0d5eb2c64ef8e94b85edef8c0e4107e3ee57164627"
+    },
+    {
+      "original": "games/ai-maze-escape/src/presentation/snapshot.ts",
+      "emitted": "dist/games/ai-maze-escape/src/presentation/snapshot.js",
+      "identical": true,
+      "sha256": "9f9c996aea6617c73d222cc3501d51a96f1c7b5d5adada15b61797174fede42b"
+    },
+    {
+      "original": "packages/replay/src/index.ts",
+      "emitted": "dist/packages/replay/src/index.js",
+      "identical": true,
+      "sha256": "a7223f3812cb890e3571919a8140c934df86936523a6ab7a7c96601aa992cb08"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/observation.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/observation.js",
+      "identical": true,
+      "sha256": "02717438518fd194a42b69ecb4f56f30887bd2a42caeb19a5d50bd17d6de07b5"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/content.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/content.js",
+      "identical": true,
+      "sha256": "fd7b08a48f2d706c5a5d4b1c29586cb1175a417b36de75cd86ecc5b0a68457ac"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/ballast-solver.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/ballast-solver.js",
+      "identical": true,
+      "sha256": "ce066ff8e7e8ca306d136ae53cf181e4a67e72f93258168829efcaa5c8729943"
+    },
+    {
+      "original": "games/ai-maze-escape/src/adventure/solver.ts",
+      "emitted": "dist/games/ai-maze-escape/src/adventure/solver.js",
+      "identical": true,
+      "sha256": "1a478ed6510932a6eb9ddacb32818f75e1229f7a380a9109633d3b9517daa732"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/validator.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/validator.js",
+      "identical": true,
+      "sha256": "4484f58af90f0b08198fb40ec02d39e8fbfb30983874a1ddf1ac1750fa06b427"
+    },
+    {
+      "original": "packages/seeded-rng/src/index.ts",
+      "emitted": "dist/packages/seeded-rng/src/index.js",
+      "identical": true,
+      "sha256": "5ff41e09ea31d178d560fc88e24d1f2bc73bfd788ea6bee3ad389c7e0f84b7f0"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/belief.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/belief.js",
+      "identical": true,
+      "sha256": "0eadc16c6b2039a57ed07ffd9df2a6f36d1dfe6051223817a7d307e41c7a3d5e"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/policy.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/policy.js",
+      "identical": true,
+      "sha256": "725e0e4cf9c1e9ef307f3e3e39284d44a7416b2633218177d656f3d7af7b5e61"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/adventure-policy.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/adventure-policy.js",
+      "identical": true,
+      "sha256": "3a435e733e9039f7c906f9167cfa50c622b5970e7cea929a586aa780ca8fb231"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/pathing.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/pathing.js",
+      "identical": true,
+      "sha256": "b198f4ffb59d33700e6eff20586dc57be2ec576838be29d04fd1f65be5e65fec"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/ballast-policy.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/ballast-policy.js",
+      "identical": true,
+      "sha256": "2e27080e7dc9b498a08f5fd63e94f9d324ab6759fb40d84e2c363725f8d2c325"
+    },
+    {
+      "original": "games/ai-maze-escape/src/ai/stuck.ts",
+      "emitted": "dist/games/ai-maze-escape/src/ai/stuck.js",
+      "identical": true,
+      "sha256": "7393b7a981506eeeff0e2d354214a523f9bd8a40d950430de86822d6568b8a6a"
+    },
+    {
+      "original": "games/ai-maze-escape/src/config/schema.ts",
+      "emitted": "dist/games/ai-maze-escape/src/config/schema.js",
+      "identical": true,
+      "sha256": "0e62613639dec32b23a59d261c1581ae7e06e71e8fbfb57c29313528dddc4d5a"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/index.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/index.js",
+      "identical": true,
+      "sha256": "e74a40dafa0edf79980349f43d45458edfe0dc0b502b24d8c47c67f3de2afb56"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/types.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/types.js",
+      "identical": true,
+      "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/catalogue.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/catalogue.js",
+      "identical": true,
+      "sha256": "be8db60aa5e93d6e9562b59b00e2504df1d33b43e8d6d09b85b2af1ab62a882f"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/candidates.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/candidates.js",
+      "identical": true,
+      "sha256": "3eb50d3f20e5c7d63837b5f7c48f746b8b98245b3ea3d416856525d6623e05bb"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/apply.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/apply.js",
+      "identical": true,
+      "sha256": "668770cc18f067f90fedbff5331c909c2a42eb2db25a4823bc16da4b9931e7aa"
+    },
+    {
+      "original": "games/ai-maze-escape/src/influence/director.ts",
+      "emitted": "dist/games/ai-maze-escape/src/influence/director.js",
+      "identical": true,
+      "sha256": "c6bdef87117f7493f8ecc22c860b0a62fa463ec7292f2e1ac2796de6a7ba0c70"
+    },
+    {
+      "original": "packages/interaction-core/src/index.ts",
+      "emitted": "dist/packages/interaction-core/src/index.js",
+      "identical": true,
+      "sha256": "8c5d65670f8e2271dbdc53371b6947189e02a544f7fea1769df8a2db7b2b3fb8"
+    },
+    {
+      "original": "packages/interaction-core/src/votes.ts",
+      "emitted": "dist/packages/interaction-core/src/votes.js",
+      "identical": true,
+      "sha256": "0fe7f2f60c1b75b24b895d75de40d578e6fefcb71a45564c22f5db02db0987c1"
+    },
+    {
+      "original": "packages/interaction-core/src/rounds.ts",
+      "emitted": "dist/packages/interaction-core/src/rounds.js",
+      "identical": true,
+      "sha256": "bbf0fdcc26284bf90a917d2d54a6f0d52a099a7d7348882a34576d64b5b4bfe0"
+    },
+    {
+      "original": "games/ai-maze-escape/src/index.ts",
+      "emitted": "dist/games/ai-maze-escape/src/index.js",
+      "identical": true,
+      "sha256": "9e298ce6e76ddf1872831298555699ebdeb011694140f74030c9740836313e57"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/topology.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/topology.js",
+      "identical": true,
+      "sha256": "41399f5f1f38b442bd2aeaf09c084d63cd03a443e4d80fab2c120bfad68ac474"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/ballast-chapter.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/ballast-chapter.js",
+      "identical": true,
+      "sha256": "e4e14c8e9b70b90369eb0c9e17ff52fa87724119afbd7ffe03461a2ae99bd83b"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/resonance-chapter.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/resonance-chapter.js",
+      "identical": true,
+      "sha256": "1f1336e666af50a02466c0aa0f7dabd0f29132e7988f16f17e8073b8a17a235d"
+    },
+    {
+      "original": "games/ai-maze-escape/src/generation/guardian-court.ts",
+      "emitted": "dist/games/ai-maze-escape/src/generation/guardian-court.js",
+      "identical": true,
+      "sha256": "97bc99e396a3a5ee3426f8515c6f447f570a61d1a1c6bbfb233e640b2aee4ebe"
+    },
+    {
+      "original": "games/ai-maze-escape/src/rules/step.ts",
+      "emitted": "dist/games/ai-maze-escape/src/rules/step.js",
+      "identical": true,
+      "sha256": "ee8e13224c52a35d3fed2a6704684812b614ff7c9aa613c9159440233fed6540"
+    },
+    {
+      "original": "games/ai-maze-escape/src/threats/step.ts",
+      "emitted": "dist/games/ai-maze-escape/src/threats/step.js",
+      "identical": true,
+      "sha256": "60fff5c51999f5d7e2e3c282a96b52b8c826b91ada07b772c73f1528247da6a9"
+    },
+    {
+      "original": "games/ai-maze-escape/src/threats/guardian.ts",
+      "emitted": "dist/games/ai-maze-escape/src/threats/guardian.js",
+      "identical": true,
+      "sha256": "d08b0a919964a9ad5bc8c2b49a5a7b381f31f40d909e19ac29b2cec350805604"
+    },
+    {
+      "original": "games/ai-maze-escape/src/presentation/controller.ts",
+      "emitted": "dist/games/ai-maze-escape/src/presentation/controller.js",
+      "identical": true,
+      "sha256": "49d6bbf1a76849656b463e4aab2182c7ce3d875ec9764609f8d565045dbc524f"
+    },
+    {
+      "original": "games/ai-maze-escape/src/presentation/audio.ts",
+      "emitted": "dist/games/ai-maze-escape/src/presentation/audio.js",
+      "identical": true,
+      "sha256": "d70373c2f9718c135d60c6737e98b20b1b3d042df147024e4c9804ee9632f391"
+    },
+    {
+      "original": "games/ai-maze-escape/src/presentation/camera.ts",
+      "emitted": "dist/games/ai-maze-escape/src/presentation/camera.js",
+      "identical": true,
+      "sha256": "a3aa436ba837d499b525e709ac65e866676ea4ab629007150714f7013e6f4064"
+    },
+    {
+      "original": "games/ai-maze-escape/src/presentation/layout.ts",
+      "emitted": "dist/games/ai-maze-escape/src/presentation/layout.js",
+      "identical": true,
+      "sha256": "6c7784bde1aaff5d17d95e050531acc74ed52fbe6bf12ef5db7bd1f6024356dd"
+    }
+  ]
+}

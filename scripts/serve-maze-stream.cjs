@@ -2,21 +2,33 @@
 const fs=require('node:fs');const http=require('node:http');const path=require('node:path');const{checksum}=require('../dist/packages/replay/src/index.js');const{MazeRuntime}=require('../dist/games/ai-maze-escape/src/runtime/run.js');const{buildMazeRenderSnapshot}=require('../dist/games/ai-maze-escape/src/presentation/snapshot.js');const{MazePresentationController}=require('../dist/games/ai-maze-escape/src/presentation/controller.js');
 const{GUARDIAN_COURT_SEED,GUARDIAN_COURT_CONFIG}=require('./maze-flagship-chapter.cjs');
 const ROOT=path.resolve(__dirname,'..'),PUBLIC_ROOT=path.join(ROOT,'public','ai-maze-escape'),STREAM_CONFIG=Object.freeze({width:17,height:11,profile:'chambers',level:4,intermissionTicks:12,maxTicks:18000,visibilityRadius:3,loopChancePermille:170,keyCount:2,trapCount:5,threatCount:1,memoryTtl:400,noProgressTicks:3000,repairAttempts:3});
-function createSession(seed='maze-stream-reference',config=STREAM_CONFIG,policy='partial-observation'){const runtime=MazeRuntime.create(config,seed,{policy}),controller=new MazePresentationController({replayCapacity:360,maxEntities:2048,muted:false});controller.accept(buildMazeRenderSnapshot(runtime.state),runtime.drainEvents());return{runtime,controller}}
+function createSession(seed='maze-stream-reference',config=STREAM_CONFIG,policy='partial-observation'){const runtime=MazeRuntime.create(config,seed,{policy}),controller=new MazePresentationController({replayCapacity:360,maxEntities:2048,muted:false});controller.accept(buildMazeRenderSnapshot(runtime.state),runtime.drainEvents());return{runtime,controller,presentationExtraDelayMs:0}}
 function advance(session){
   if(session.halted)throw new Error('The expedition source is safely paused');
+  session.presentationExtraDelayMs=0;
   // A failed step can mutate several authority fields before throwing. Keep a
   // validated checkpoint so retry cannot continue a half-applied adventure.
   // The legacy stream retains its existing behavior and checksums.
   const checkpoint=session.runtime.state.adventure?encodeMazeSnapshot(session.runtime):null;
   const replay=checkpoint?session.controller.replayWindow(360):null;
   try{
-    session.runtime.step();const events=session.runtime.drainEvents();
+    session.runtime.step();
+    const intermediate=session.runtime.drainPresentationFrames();
+    let events=session.runtime.drainEvents();
+    for(const frame of intermediate){
+      // Preserve the actual accepted action before a guardian's same-step
+      // recovery. Events stay with their real public phase, in sequence.
+      const phaseEvents=events.filter(event=>event.seq<=frame.throughEventSeq);
+      events=events.filter(event=>event.seq>frame.throughEventSeq);
+      if(!session.controller.accept(frame.snapshot,phaseEvents).accepted)throw new Error('Adventure presentation rejected its intermediate frame');
+      session.presentationExtraDelayMs+=adventurePresentationDelay(frame.snapshot);
+    }
     const accepted=session.controller.accept(buildMazeRenderSnapshot(session.runtime.state),events);
     if(checkpoint&&!accepted.accepted)throw new Error('Adventure presentation rejected its authority frame');
     if(accepted.accepted&&session.controller.diagnostic().failed)session.controller.rebuildFromLatest();
     return accepted;
   }catch(error){
+    session.presentationExtraDelayMs=0;
     if(checkpoint){
       try{
         session.runtime=restoreMazeRuntime(checkpoint);
@@ -36,12 +48,12 @@ function privacySafe(snapshot,seed){const text=JSON.stringify(snapshot);return!(
 function verifyRestart(){const session=createSession('maze-restart-probe',{...STREAM_CONFIG,width:9,height:7,keyCount:0,trapCount:0,threatCount:0,intermissionTicks:1,maxTicks:2000},'oracle-test'),first=buildMazeRenderSnapshot(session.runtime.state);let guard=0;while(session.runtime.state.lifecycle==='running'&&guard++<2000)advance(session);if(session.runtime.state.result?.reason!=='escape')return false;advance(session);advance(session);const next=buildMazeRenderSnapshot(session.runtime.state);return next.runToken!==first.runToken&&next.tick===0&&session.controller.frame().scene==='normal'}
 function selfTest(){const seed='maze-phase3-self-test',first=createSession(seed),second=createSession(seed);let recoveryVerified=false;for(let i=0;i<500;i++){const accepted=advance(first);second.runtime.step();if(!accepted.accepted)throw new Error(`presentation rejection: ${accepted.reason}`);if(i===0){first.controller.failOutput('synthetic renderer fault');if(first.controller.frame().scene!=='recovery')throw new Error('recovery scene missing');recoveryVerified=first.controller.rebuildFromLatest().recovered}if(first.runtime.state.lifecycle!=='running'||second.runtime.state.lifecycle!=='running')break}const snapshot=buildMazeRenderSnapshot(first.runtime.state),browserAssets=assets().every(file=>fs.existsSync(file)&&fs.statSync(file).size>128),source=browserAssets?fs.readFileSync(path.join(PUBLIC_ROOT,'app.js'),'utf8'):'',boundedSource=source.includes('MAX_TRAIL=240')&&!source.includes('innerHTML'),restartObserved=verifyRestart(),authorityStable=checksum(first.runtime.state)===checksum(second.runtime.state),missingRoutes=unservedPublicImports(),report={ok:authorityStable&&browserAssets&&missingRoutes.length===0&&boundedSource&&privacySafe(snapshot,seed)&&recoveryVerified&&restartObserved,authorityStable,browserAssets,missingRoutes,boundedSource,snapshotPrivacySafe:privacySafe(snapshot,seed),recoveryVerified,restartObserved,finalTick:first.runtime.state.tick,finalRunToken:snapshot.runToken,authorityChecksum:snapshot.authorityChecksum,presentation:first.controller.diagnostic()};process.stdout.write(`${JSON.stringify(report)}\n`);process.exitCode=report.ok?0:1}
 const STEP_DURATION_MS = 360;
-const {ADVENTURE_CONFIG,adventurePresentationDelay,boundedMazeViewport}=require('./maze-adventure-config.cjs');
+const {ADVENTURE_CONFIG,BALLAST_CONFIG,adventureChapter,adventurePresentationDelay,boundedMazeViewport}=require('./maze-adventure-config.cjs');
 const {encodeMazeSnapshot,restoreMazeRuntime}=require('../dist/games/ai-maze-escape/src/persistence/snapshot.js');
 // Host presentation cadence only: one deterministic runtime decision per
 // tick, with a longer visible warning and earned counter for this layout.
 function publicPresentationDelay(before,after){
-  if(after?.layoutId==='tideglass-resonance-v1'){
+  if(['tideglass-resonance-v1','tideglass-ballast-v1'].includes(after?.layoutId)){
     return adventurePresentationDelay(after);
   }
   if(after?.layoutId!=='guardian-court-v1'||after.lifecycle!=='running'||after.result
@@ -56,7 +68,7 @@ function publicPresentationDelay(before,after){
   return STEP_DURATION_MS;
 }
 const PUBLIC_ASSETS = ['index.html', 'styles.css', 'ux-v2.css', 'gameplay-hud.css', 'app.js', 'scene.js', 'characters.js', 'world.js', 'gate-moment.mjs', 'pickup-story-camera.mjs', 'guardian-duel-camera.mjs', 'map-view.mjs', 'public-lantern-encounter.mjs', 'public-counter-moment.mjs', 'public-counter-impact.mjs', 'audio.js', 'progress.html', 'progress.css', 'progress.js', 'progress.json'];
-PUBLIC_ASSETS.push('adventure.html','adventure.css','adventure-app.js','adventure-scene.js','adventure-world.js','adventure-motion.mjs','adventure-rig.js','adventure-pose.js','adventure-audio.js','fonts/tideglass-sans.woff','fonts/tideglass-serif.woff','fonts/LICENSE.txt');
+PUBLIC_ASSETS.push('adventure.html','adventure.css','adventure-app.js','adventure-scene.js','adventure-world.js','adventure-motion.mjs','adventure-ballast.mjs','adventure-rig.js','adventure-pose.js','adventure-audio.js','fonts/tideglass-sans.woff','fonts/tideglass-serif.woff','fonts/LICENSE.txt');
 
 // Keep the explicit security allowlist, but require every STATIC first-party
 // module import to be reachable from it. A missing asset previously made the
@@ -110,9 +122,9 @@ function serve() {
   if(!Number.isInteger(port)||port<1||port>65535)throw new RangeError('port');
   const explicitSeed=process.env.MAZE_SEED;
   const chapter=process.argv.find(value=>value.startsWith('--chapter='))?.split('=')[1]??process.env.MAZE_CHAPTER??'adventure';
-  if(!['adventure','legacy','procedural'].includes(chapter))throw new RangeError('chapter');
-  const adventure=chapter==='adventure';
-  const session=adventure?createSession(explicitSeed??'resonance-first-light',ADVENTURE_CONFIG)
+  if(!['adventure','ballast','legacy','procedural'].includes(chapter))throw new RangeError('chapter');
+  const adventure=chapter==='adventure'||chapter==='ballast',selection=adventure?adventureChapter(chapter):null;
+  const session=adventure?createSession(explicitSeed??selection.seed,selection.config)
     :explicitSeed||chapter==='procedural'?createSession(explicitSeed??'maze-stream-reference',STREAM_CONFIG)
     :createSession(GUARDIAN_COURT_SEED,GUARDIAN_COURT_CONFIG);
   let lastStepAt=Date.now(),simulationFault=false;
@@ -130,7 +142,7 @@ function serve() {
         session.controller.failOutput('public-safe simulation view unavailable');
       }
       schedule();
-    },nextDelay);
+    },nextDelay+session.presentationExtraDelayMs);
     interval.unref();
   };
   schedule();
@@ -170,5 +182,5 @@ function serve() {
   const shutdown=()=>{clearTimeout(interval);server.close(()=>process.exit(0))};
   process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
 }
-module.exports={createSession,advance,publicPresentationDelay,ADVENTURE_CONFIG,STREAM_CONFIG,sendFile};
+module.exports={createSession,advance,publicPresentationDelay,ADVENTURE_CONFIG,BALLAST_CONFIG,STREAM_CONFIG,sendFile};
 if(require.main===module){if(process.argv.includes('--self-test'))selfTest();else serve();}

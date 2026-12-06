@@ -1,0 +1,367 @@
+{
+  "status": "pass",
+  "baseline": "5f5dafa5de4a1184e86730bd968472dad8c49860",
+  "sourceSha256": "72250e7a7c0abb1dd46998e5b1a793f659a4b91db36a78bc7617a0f8b3a3c8a0",
+  "baselineRuntimeSha256": "ee76d0f9fffb9128c084728500738879598e3c1947ad5b4646e0daf84fca0ca1",
+  "method": "Independent source loader; actual git checkpoint runtime; same untouched dependencies; no emitted build, no browser, no profile.",
+  "cases": [
+    {
+      "name": "continuous-natural-stream",
+      "seed": "ballast-first-light",
+      "count": 260,
+      "combined": 2,
+      "ordinaryPushes": 17,
+      "recoveries": 2,
+      "restarts": 2,
+      "authoritativeTrace": "a759106ef200ad62b1f4e792f4d57314cb0676c7d0b02f76c83cd60e39cee9b3"
+    },
+    {
+      "name": "direct-third-run",
+      "seed": "ballast-v1:8f593fcb",
+      "count": 120,
+      "combined": 2,
+      "ordinaryPushes": 4,
+      "recoveries": 2,
+      "restarts": 1,
+      "authoritativeTrace": "f88207bde6d7354425f6cff9feb661ad679e085535de16483e1fa7c1a624d9de"
+    },
+    {
+      "name": "additional-ballast-A",
+      "seed": "boundary-independent-A",
+      "count": 160,
+      "combined": 1,
+      "ordinaryPushes": 12,
+      "recoveries": 1,
+      "restarts": 2,
+      "authoritativeTrace": "462dbac316135c35e6be46ae3739b2ba226895dbcd67f12faecb0570faa4282d"
+    },
+    {
+      "name": "additional-ballast-B",
+      "seed": "boundary-independent-B",
+      "count": 160,
+      "combined": 0,
+      "ordinaryPushes": 13,
+      "recoveries": 0,
+      "restarts": 1,
+      "authoritativeTrace": "86cccaa0f41f440d8f26781cdb8340603db35011d435343beef9a9fe90d3cd9d"
+    },
+    {
+      "name": "resonance-control",
+      "seed": "resonance-adverse-24",
+      "count": 160,
+      "combined": 0,
+      "ordinaryPushes": 0,
+      "recoveries": 0,
+      "restarts": 2,
+      "authoritativeTrace": "89d88b9b2890d6c01e7117c6786a60357458e1df1b208fc2aeb749457d9ca6b3"
+    },
+    {
+      "name": "timer-result-intermission",
+      "seed": "ballast-v1:8f593fcb",
+      "count": 55,
+      "combined": 1,
+      "ordinaryPushes": 2,
+      "recoveries": 1,
+      "restarts": 1,
+      "authoritativeTrace": "58955a216bd549019a6bf2054425c062741759833f19061997e8161f799c7a17"
+    }
+  ],
+  "intermediateFrames": [
+    {
+      "name": "continuous-natural-stream",
+      "step": 210,
+      "seed": "ballast-v1:8f593fcb",
+      "beforeTick": 35,
+      "beforeCell": 76,
+      "tick": 36,
+      "cell": 75,
+      "finalTick": 37,
+      "finalCell": 62,
+      "throughEventSeq": 574,
+      "events": [
+        {
+          "seq": 572,
+          "tick": 36,
+          "type": "move"
+        },
+        {
+          "seq": 573,
+          "tick": 36,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 574,
+          "tick": 36,
+          "type": "ballast-plate-changed"
+        },
+        {
+          "seq": 575,
+          "tick": 36,
+          "type": "threat-move"
+        },
+        {
+          "seq": 576,
+          "tick": 36,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 577,
+          "tick": 37,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 578,
+          "tick": 37,
+          "type": "ai-intent"
+        }
+      ]
+    },
+    {
+      "name": "continuous-natural-stream",
+      "step": 233,
+      "seed": "ballast-v1:8f593fcb",
+      "beforeTick": 59,
+      "beforeCell": 76,
+      "tick": 60,
+      "cell": 93,
+      "finalTick": 61,
+      "finalCell": 62,
+      "throughEventSeq": 632,
+      "events": [
+        {
+          "seq": 631,
+          "tick": 60,
+          "type": "move"
+        },
+        {
+          "seq": 632,
+          "tick": 60,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 633,
+          "tick": 60,
+          "type": "threat-move"
+        },
+        {
+          "seq": 634,
+          "tick": 60,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 635,
+          "tick": 61,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 636,
+          "tick": 61,
+          "type": "ai-intent"
+        }
+      ]
+    },
+    {
+      "name": "direct-third-run",
+      "step": 35,
+      "seed": "ballast-v1:8f593fcb",
+      "beforeTick": 35,
+      "beforeCell": 76,
+      "tick": 36,
+      "cell": 75,
+      "finalTick": 37,
+      "finalCell": 62,
+      "throughEventSeq": 117,
+      "events": [
+        {
+          "seq": 115,
+          "tick": 36,
+          "type": "move"
+        },
+        {
+          "seq": 116,
+          "tick": 36,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 117,
+          "tick": 36,
+          "type": "ballast-plate-changed"
+        },
+        {
+          "seq": 118,
+          "tick": 36,
+          "type": "threat-move"
+        },
+        {
+          "seq": 119,
+          "tick": 36,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 120,
+          "tick": 37,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 121,
+          "tick": 37,
+          "type": "ai-intent"
+        }
+      ]
+    },
+    {
+      "name": "direct-third-run",
+      "step": 58,
+      "seed": "ballast-v1:8f593fcb",
+      "beforeTick": 59,
+      "beforeCell": 76,
+      "tick": 60,
+      "cell": 93,
+      "finalTick": 61,
+      "finalCell": 62,
+      "throughEventSeq": 175,
+      "events": [
+        {
+          "seq": 174,
+          "tick": 60,
+          "type": "move"
+        },
+        {
+          "seq": 175,
+          "tick": 60,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 176,
+          "tick": 60,
+          "type": "threat-move"
+        },
+        {
+          "seq": 177,
+          "tick": 60,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 178,
+          "tick": 61,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 179,
+          "tick": 61,
+          "type": "ai-intent"
+        }
+      ]
+    },
+    {
+      "name": "additional-ballast-A",
+      "step": 101,
+      "seed": "ballast-v1:5bf04c33",
+      "beforeTick": 33,
+      "beforeCell": 76,
+      "tick": 34,
+      "cell": 93,
+      "finalTick": 35,
+      "finalCell": 56,
+      "throughEventSeq": 294,
+      "events": [
+        {
+          "seq": 293,
+          "tick": 34,
+          "type": "move"
+        },
+        {
+          "seq": 294,
+          "tick": 34,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 295,
+          "tick": 34,
+          "type": "threat-move"
+        },
+        {
+          "seq": 296,
+          "tick": 34,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 297,
+          "tick": 35,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 298,
+          "tick": 35,
+          "type": "ai-intent"
+        }
+      ]
+    },
+    {
+      "name": "timer-result-intermission",
+      "step": 35,
+      "seed": "ballast-v1:8f593fcb",
+      "beforeTick": 35,
+      "beforeCell": 76,
+      "tick": 36,
+      "cell": 75,
+      "finalTick": 37,
+      "finalCell": 62,
+      "throughEventSeq": 117,
+      "events": [
+        {
+          "seq": 115,
+          "tick": 36,
+          "type": "move"
+        },
+        {
+          "seq": 116,
+          "tick": 36,
+          "type": "ballast-pushed"
+        },
+        {
+          "seq": 117,
+          "tick": 36,
+          "type": "ballast-plate-changed"
+        },
+        {
+          "seq": 118,
+          "tick": 36,
+          "type": "threat-move"
+        },
+        {
+          "seq": 119,
+          "tick": 36,
+          "type": "guardian-state-changed"
+        },
+        {
+          "seq": 120,
+          "tick": 37,
+          "type": "checkpoint-recovery"
+        },
+        {
+          "seq": 121,
+          "tick": 37,
+          "type": "result"
+        },
+        {
+          "seq": 122,
+          "tick": 37,
+          "type": "ai-intent"
+        }
+      ]
+    }
+  ],
+  "privacyChecks": 6,
+  "restoreChecks": 2,
+  "sourceDiagnostics": [],
+  "lifecycleChecks": [
+    "drain twice",
+    "retain consumer frame",
+    "next step expiry",
+    "second capture replaces slot",
+    "explicit restart",
+    "result to intermission",
+    "automatic restart"
+  ]
+}

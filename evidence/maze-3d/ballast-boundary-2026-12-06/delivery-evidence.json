@@ -1,0 +1,120 @@
+{
+  "status": "pass",
+  "sourceSha256": {
+    "scripts/serve-maze-stream.cjs": "f1bfb547f219865344c6da0fd83dd8168b24f5ff5c5fdaea37c64fcf1406df74",
+    "scripts/maze-browser-worker.cjs": "ed08a0aa608ffe85ac3f13e5ed861f2eacc0207aff7752bedc8f07b28b641454",
+    "scripts/maze-adventure-config.cjs": "5c3106a6e912f3a0700e1364c8af2c3a1daf3162fa3c202650e27e2f52ef6a61",
+    "games/ai-maze-escape/src/runtime/run.ts": "72250e7a7c0abb1dd46998e5b1a793f659a4b91db36a78bc7617a0f8b3a3c8a0"
+  },
+  "packagedWorkerSha256": "42b84394d66597bca5375d15f831beb7b00625cebb66a722e834ef30d5f39864",
+  "packagedModules": 46,
+  "boundaryCases": [
+    {
+      "step": 210,
+      "beforeTick": 35,
+      "pushTick": 36,
+      "finalTick": 37,
+      "throughEventSeq": 574,
+      "accepted": [
+        {
+          "tick": 36,
+          "activity": "push",
+          "eventSequences": [
+            572,
+            573,
+            574
+          ]
+        },
+        {
+          "tick": 37,
+          "activity": "recover",
+          "eventSequences": [
+            575,
+            576,
+            577,
+            578
+          ]
+        }
+      ],
+      "httpFinalDurationMs": 1100,
+      "hostNextTimeoutMs": 6500,
+      "workerNextTimeoutMs": 6500,
+      "previousSnapshotTicks": [
+        36
+      ],
+      "workerPhases": [
+        {
+          "tick": 36,
+          "durationMs": 5400
+        },
+        {
+          "tick": 37,
+          "durationMs": 1100
+        }
+      ]
+    },
+    {
+      "step": 233,
+      "beforeTick": 59,
+      "pushTick": 60,
+      "finalTick": 61,
+      "throughEventSeq": 632,
+      "accepted": [
+        {
+          "tick": 60,
+          "activity": "push",
+          "eventSequences": [
+            631,
+            632
+          ]
+        },
+        {
+          "tick": 61,
+          "activity": "recover",
+          "eventSequences": [
+            633,
+            634,
+            635,
+            636
+          ]
+        }
+      ],
+      "httpFinalDurationMs": 1100,
+      "hostNextTimeoutMs": 6500,
+      "workerNextTimeoutMs": 6500,
+      "previousSnapshotTicks": [
+        60
+      ],
+      "workerPhases": [
+        {
+          "tick": 60,
+          "durationMs": 5400
+        },
+        {
+          "tick": 61,
+          "durationMs": 1100
+        }
+      ]
+    }
+  ],
+  "failureCases": [
+    {
+      "kind": "host-throw-after-actual-accept",
+      "failureTick": 36,
+      "rollbackAndRetry": "pass"
+    },
+    {
+      "kind": "host-throw-after-actual-accept",
+      "failureTick": 37,
+      "rollbackAndRetry": "pass"
+    },
+    {
+      "kind": "worker-intermediate-publication-throws",
+      "pausedWithoutNewTimer": "pass",
+      "publicFault": "pass"
+    }
+  ],
+  "steps": 260,
+  "method": "Actual server CommonJS source and real compiled modules under observable HTTP/timer adapters; actual packaged Worker in VM; no browser, no source rewrite, no build.",
+  "eventsVerified": 706
+}

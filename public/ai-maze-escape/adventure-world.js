@@ -11,6 +11,7 @@ export function groundHeight() { return 0; }
 const TAU = Math.PI * 2;
 const MAX_CELLS = 512;
 const MAX_FIXTURES = 32;
+const MAX_BALLAST_CABLE_POINTS = MAX_CELLS + 100;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // Coordinate noise is cosmetic and never participates in game rules.
 const noise = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -19,12 +20,16 @@ const palette = {
   orrery: ['#879f9c', '#9fb1a8', '#7f999a'],
   archive: ['#b1a38a', '#9e9684', '#bcb29a'],
   conservatory: ['#8ca68c', '#a3b69b', '#829985'],
+  ballast: ['#ad8060', '#b49a78', '#786b55'],
+  winch: ['#a98b66', '#ab9c7c', '#89735a'],
 };
 const floorPalette = {
   landing: ['#a5a28e', '#a6a38f', '#a09f8c'],
   orrery: ['#8c9e9b', '#91a29e', '#8b9d99'],
   archive: ['#aa9475', '#ac9879', '#a99478'],
   conservatory: ['#99a48c', '#9da78f', '#97a18a'],
+  ballast: ['#a7a18c', '#a9a08a', '#a59b86'],
+  winch: ['#b5a789', '#b0a386', '#aaa18a'],
 };
 
 function bevelBox() {
@@ -132,7 +137,13 @@ function architecturalSurface(material,kind,density=.36) {
       float tideStain=sin((vTideWorld.x+vTideWorld.z)*2.13)*.09+sin((vTideWorld.x-vTideWorld.z)*.63)*.06;
       float dry=smoothstep(-.85,.72+tideStain,vTideWorld.y);
       diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);
-      ${kind==='foundation'?`
+      ${kind==='brick'?`
+      float brickCourse=vTideWorld.y/.24;
+      vec2 brick=vec2((vTideWorld.x+vTideWorld.z)/.55+mod(floor(brickCourse),2.0)*.5,brickCourse);
+      vec2 seam=min(fract(brick),1.0-fract(brick));
+      float mortar=smoothstep(.010,.035,min(seam.x,seam.y));
+      float fired=.86+.14*fract(sin(dot(floor(brick),vec2(13.17,71.91)))*4171.27);
+      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(1.32,1.26,1.08),diffuseColor.rgb*fired,mortar);`:kind==='foundation'?`
       float course=vTideWorld.y/.52;
       vec2 block=vec2((vTideWorld.x+vTideWorld.z)/1.45+mod(floor(course),2.0)*.5,course);
       vec2 seam=min(fract(block),1.0-fract(block));
@@ -335,6 +346,10 @@ export function createAdventureWorld({ balanced = false } = {}) {
   });
   let topology = '', backdrop = '', runToken = '', latest = null, disposed = false;
   let animationTime = 0;
+  let ballast=null;
+  const ballastPools=['ballast-pavers','ballast-brickwork','ballast-steelwork','ballast-rail-heads',
+    'ballast-rail-beds','ballast-sleepers','ballast-junctions','ballast-wear','ballast-bolts'];
+  const ballastMaterials=['harbourBrick','harbourStone','harbourSteel','harbourRail','harbourLoad','harbourPaint'];
 
   function makePool(key, geo, mat, capacity, parent = architecture, shadow = true) {
     const mesh = new THREE.InstancedMesh(geometries[geo], materials[mat], capacity);
@@ -413,6 +428,146 @@ export function createAdventureWorld({ balanced = false } = {}) {
     linkDirection.set(bx-ax,by-ay,bz-az);const length=linkDirection.length();
     part.position.set((ax+bx)*.5,(ay+by)*.5,(az+bz)*.5);part.scale.set(width,length,width);
     part.quaternion.setFromUnitVectors(linkUp,linkDirection.multiplyScalar(1/Math.max(.00001,length)));
+  }
+
+  function configureBallast(enabled) {
+    if(enabled===Boolean(ballast))return;
+    if(!enabled){
+      for(const key of ballastPools){const p=pools.get(key);if(p){p.mesh.dispose();p.mesh.removeFromParent();pools.delete(key);}}
+      for(const key of ballastMaterials){materials[key]?.dispose();delete materials[key];}
+      for(const [key,r]of fixtureMap)if(key.startsWith('ballast:')){
+        for(const batch of r.ownedInstances||[])batch.dispose();r.root.removeFromParent();fixtureMap.delete(key);
+      }
+      ballast=null;topology='';return;
+    }
+    materials.harbourBrick=architecturalSurface(new THREE.MeshStandardMaterial({color:'#a06e53',map:stoneTexture,bumpMap:reliefTexture,bumpScale:.045,roughness:.96}),'brick',1.1);
+    materials.harbourStone=architecturalSurface(new THREE.MeshStandardMaterial({color:'#c6bca7',map:floorTexture,bumpMap:floorTexture,bumpScale:.035,roughness:.96}),'floor',.31);
+    materials.harbourSteel=new THREE.MeshStandardMaterial({color:'#3d4c4c',roughness:.77,metalness:.52,bumpMap:reliefTexture,bumpScale:.012});
+    materials.harbourRail=new THREE.MeshStandardMaterial({color:'#b0aaa0',roughness:.37,metalness:.76});
+    materials.harbourLoad=new THREE.MeshStandardMaterial({color:'#b8ad8d',map:stoneTexture,bumpMap:reliefTexture,bumpScale:.04,roughness:1});
+    materials.harbourPaint=new THREE.MeshStandardMaterial({color:'#e0c994',map:stoneTexture,roughness:.87});
+    makePool('ballast-pavers','slab','harbourStone',MAX_CELLS);
+    makePool('ballast-brickwork','box','harbourBrick',MAX_CELLS*5);
+    makePool('ballast-steelwork','box','harbourSteel',MAX_CELLS*8);
+    makePool('ballast-rail-heads','cube','harbourRail',24*16);
+    makePool('ballast-rail-beds','cube','harbourSteel',24*8);
+    makePool('ballast-sleepers','box','timber',24*16);
+    makePool('ballast-junctions','cylinder','harbourSteel',24*2);
+    makePool('ballast-wear','cube','harbourPaint',24*16);
+    makePool('ballast-bolts','cylinder','harbourRail',24*28);
+    ballast={action:null,known:new Map(),railCells:new Set(),previous:null,stagedMoves:0,unmatchedMoves:0,cameraSolids:[]};topology='';
+  }
+
+  function ballastWallRun(edges) {
+    const first=edges[0],last=edges.at(-1),{dx,dz}=first;
+    const x=(first.x+last.x)*.5,z=(first.z+last.z)*.5,length=edges.length*CELL_SIZE,rot=dx?Math.PI/2:0,front=dx>0||dz>0;
+    const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>
+      put(key,x+(dx?0:u)+dx*v,y,z+(dx?u:0)+dz*v,sx,sy,sz,rot,tint,rx,rz);
+    stats.renderedWalls+=edges.length;stats.structuralBoundaryRuns++;
+    place('foundations',0,-1.91,.04,length,3.62,.91,'#a3967e');
+    place('cornices',0,-.20,.02,length,.24,.94,'#b7a383');
+    const contactTurn=dx?(dx<0?Math.PI/2:-Math.PI/2):(dz<0?0:Math.PI);
+    put('wall-contact',x-dx*.65,.007,z-dz*.65,length-.1,1.06,1,0,'#ffffff',-Math.PI/2,contactTurn);
+    if(front){
+      place('ballast-brickwork',0,.26,0,length,.52,.56,'#a99172');
+      place('cornices',0,.56,0,length+.03,.13,.70,'#bdb398');
+      place('woodwork',0,.31,-.34,length-.20,.24,.19,'#806b4f');
+      for(let i=0;i<edges.length;i++){
+        const u=-length*.5+(i+.5)*CELL_SIZE;
+        place('ballast-steelwork',u,.31,-.45,.14,.45,.08,'#d6c6a4');
+      }
+      return;
+    }
+    const height=4.65;
+    cameraSolids.push({minX:x-(dx?.60:length*.5+.20),maxX:x+(dx?.60:length*.5+.20),
+      minZ:z-(dz?.60:length*.5+.20),maxZ:z+(dz?.60:length*.5+.20),minY:0,maxY:height+.15});
+    place('ballast-brickwork',0,height*.5,0,length,height,.57,'#c2a481');
+    place('masonry',0,.35,-.04,length,.70,.65,'#aba28a');
+    place('cornices',0,.76,-.05,length,.13,.70,'#c9b997');
+    place('woodwork',0,4.49,-.10,length+.03,.27,.76,'#8d7755');
+    place('ballast-steelwork',0,4.68,-.08,length+.08,.12,.85,'#b6b6a4');
+    for(let bay=0;bay<edges.length;bay+=2){
+      const count=Math.min(2,edges.length-bay),span=count*CELL_SIZE,u=-length*.5+(bay+count*.5)*CELL_SIZE;
+      stats.architecturalBays++;
+      // Deep retaining piers and a timber lifting frame are structural bays,
+      // not windows standing as a greenhouse wall around an empty floor.
+      for(const side of [-1,1]){
+        const at=u+side*(span*.5-.20);
+        place('ballast-brickwork',at,2.25,-.10,.58,4.50,.83,'#af8d69');
+        place('cornices',at,.20,-.14,.81,.40,.96,'#b4a688');
+        place('woodwork',at,3.19,-.53,.23,2.67,.27,'#ab8d5e');
+        place('ballast-steelwork',at,2.07,-.70,.34,.29,.07,'#c5bda2');
+        place('ballast-steelwork',at,4.27,-.70,.34,.29,.07,'#c5bda2');
+      }
+      const width=span-1.18;
+      place('recesses',u,3.38,-.33,width,1.13,.09,'#9faaa3');
+      place('ballast-steelwork',u,3.38,-.39,width-.12,1.02,.10,'#b1ada0');
+      place('patina',u,3.42,-.456,width-.28,.78,.016,'#ddd3a8');
+      for(let pane=1;pane<Math.ceil(width/.72);pane++)
+        place('ballast-steelwork',u-width*.5+pane*width/Math.ceil(width/.72),3.40,-.48,.06,.96,.055,'#d2c9ad');
+      place('cornices',u,2.81,-.42,width+.23,.17,.37,'#c7b698');
+      place('woodwork',u,4.18,-.53,span-.18,.25,.29,'#b5a075');
+      for(const side of [-1,1])place('woodwork',u+side*(span*.5-.66),3.83,-.53,1.31,.17,.25,'#a68d61',0,side*.72);
+      place('woodwork',u,1.05,-.40,span-.70,.23,.19,'#9c8560');
+      for(const side of [-1,1])place('ballast-steelwork',u+side*width*.32,1.05,-.52,.12,.35,.065,'#c9b992');
+      // The lower closed loading-shutter recess carries rubbed vertical boards.
+      // It remains backed by solid masonry and has no handle or false passage.
+      place('recesses',u,1.82,-.34,Math.min(width,2.20),1.21,.07,'#817b65');
+      for(let slat=0;slat<7;slat++)place('woodwork',u+(slat-3)*.27,1.82,-.40,.24,1.12,.11,slat%2?'#9d8b64':'#ad9870');
+      for(const y of [1.40,2.23])place('ballast-steelwork',u,y,-.48,2.04,.075,.05,'#c1bba1');
+      if(bay%4===0){
+        const lu=u-width*.5-.24;
+        place('ballast-steelwork',lu,2.36,-.51,.12,.52,.13,'#c8bfa5');
+        place('ballast-steelwork',lu,2.61,-.68,.36,.10,.52,'#c1b69a');
+        place('lanterns',lu,2.31,-.76,.23,.35,.23);
+        for(const side of [-1,1])place('ballast-steelwork',lu+side*.17,2.31,-.76,.035,.42,.24,'#c0b797');
+        place('cornices',lu,2.08,-.74,.43,.12,.43,'#b9a47b');
+        lampPositions.push({x:x+(dx?0:lu)-dx*.83,y:2.32,z:z+(dx?lu:0)-dz*.83});
+      }
+    }
+  }
+
+  function addBallastRails(s,known) {
+    if(!ballast)return;
+    const rails=new Set((s.adventure.ballast.railCells||[]).filter(id=>known.has(id)&&!known.get(id).blocked));
+    ballast.railCells=rails;
+    const weighingCells=new Set((s.adventure.ballast.plates||[]).map(p=>p.cell));
+    if(rails.size>24)throw new RangeError('Ballast public rail budget exceeded');
+    for(const id of rails){
+      const c=known.get(id),p=cellPosition(id,s.width,s.height),directions=[];
+      for(const [dx,dz]of [[0,-1],[1,0],[0,1],[-1,0]]){
+        const next=id+dx+dz*s.width;
+        if(rails.has(next)&&c.neighbors.includes(next)&&known.get(next)?.neighbors.includes(id))directions.push([dx,dz]);
+      }
+      const junction=directions.some(d=>d[0])&&directions.some(d=>d[1]);
+      // A single known terminus still has a real supporting inspection bed.
+      if(!weighingCells.has(id))put('ballast-rail-beds',p.x,.009,p.z,1.62,.018,1.62);
+      if(junction&&!weighingCells.has(id)){
+        put('ballast-junctions',p.x,.020,p.z,2.34,.030,2.34,0,'#aaad9c');
+        put('ballast-junctions',p.x,.038,p.z,.43,.014,.43,0,'#c6bfa5');
+        for(let bolt=0;bolt<8;bolt++){const a=bolt*TAU/8;
+          put('ballast-bolts',p.x+Math.sin(a)*1.04,.043,p.z+Math.cos(a)*1.04,.055,.025,.055);}
+      }
+      const axes=directions.length?directions:[[0,1],[0,-1]];
+      for(const [dx,dz]of axes){
+        const connected=directions.length>0,reach=connected?CELL_SIZE*.5:.72,rot=dx?Math.PI/2:0;
+        const x=p.x+dx*reach*.5,z=p.z+dz*reach*.5;
+        // The weighing platform owns its central rail contact. A second
+        // fixed rail through it would intersect the wheels as the bed yields.
+        const start=weighingCells.has(id)?1.02:0,run=Math.max(0,reach-start),middle=(reach+start)*.5;
+        if(run>0)put('ballast-rail-beds',p.x+dx*middle,.010,p.z+dz*middle,1.38,.020,run,rot,'#a0a490');
+        for(const side of [-1,1]){
+          if(run>0)put('ballast-rail-heads',p.x+dx*middle+dz*side*.54,.032,p.z+dz*middle+dx*side*.54,.092,.024,run,rot);
+          if(run>0)put('ballast-wear',p.x+dx*middle+dz*side*.66,.018,p.z+dz*middle+dx*side*.66,.025,.010,run*.93,rot,'#988f74');
+        }
+        for(let sleeper=0;sleeper<3;sleeper++){
+          const d=(sleeper+.5)*reach/3;
+          if(d<start)continue;
+          put('ballast-sleepers',p.x+dx*d,.005,p.z+dz*d,1.66,.014,.16,rot,'#8f7853');
+          for(const side of [-1,1])put('ballast-bolts',p.x+dx*d+dz*side*.66,.026,p.z+dz*d+dx*side*.66,.07,.022,.07,0,'#c1b99f');
+        }
+      }
+    }
   }
 
   function buildBackdrop(width, height) {
@@ -508,12 +663,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
       // frontier slabs can join newly disclosed neighbours on topology updates;
       // existing multi-cell patches retain their allocation and uneven seams.
       put('foundations',x,-2.10,z,sx,4.0,sz,0,'#a1aaa0');
-      put(style==='archive'?'floorboards':'flagstones',x,-.065,z,sx,.13,sz,0,colors[cell%3]);
+      put(ballast&&['ballast','winch'].includes(style)?'ballast-pavers':style==='archive'?'floorboards':'flagstones',x,-.065,z,sx,.13,sz,0,colors[cell%3]);
       renderedCells.push(...patch.cells);
     }
     renderedCells.sort((a,b)=>a-b);
   }
   function wallRun(edges) {
+    if(ballast&&['ballast','winch'].includes(edges[0].style)){ballastWallRun(edges);return;}
     const first=edges[0],last=edges.at(-1),{dx,dz,style}=first;
     const x=(first.x+last.x)*.5,z=(first.z+last.z)*.5,length=edges.length*CELL_SIZE;
     const front=dx>0||dz>0,rot=dx?Math.PI/2:0;
@@ -925,6 +1081,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     addFloors(s,known);
     anchorLandmarks(s,known);
     addWalls(s,known);
+    addBallastRails(s,known);
     for(const c of coverCells)addCover(c,s);
     addLandmarks(s,known);
     finishPools(architecture);coverPoseMemory.clear();stats.knownCells=s.cells.length; stats.rebuilds++;
@@ -935,6 +1092,436 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if (fixtureMap.size>=MAX_FIXTURES) throw new RangeError('Tideglass fixture budget exceeded');
     const root=new THREE.Group(); root.name=key; fixtures.add(root);
     const record={root,...create(root)}; fixtureMap.set(key,record); stats.dynamicFixtures=fixtureMap.size; return record;
+  }
+
+  function createBallastTrolley(root,mass) {
+    const frame=fixtureBatch(root,'box','harbourSteel',[
+      ...[-1,1].flatMap(side=>[[side*.65,.45,0,.16,.27,1.54],[0,.45,side*.65,1.54,.27,.16]]),
+      [0,.55,0,1.37,.14,1.37],[0,.39,0,1.15,.14,.25],
+    ],'Ballast riveted load frame');
+    const blocks=fixtureBatch(root,'footing','harbourLoad',Array.from({length:mass},(_,i)=>
+      [0,mass===1?.925:.84+i*.455,0,1.06,mass===1?.57:.40,1.06,0,0,(i%2?.006:-.006)]),'Ballast cargo blocks');
+    const straps=fixtureBatch(root,'box','bronze',[-1,1].flatMap(side=>[
+      [side*.47,mass===1?.93:1.075,0,.055,mass===1?.70:1.0,1.17],
+      [side*.59,.55,0,.16,.10,1.28],
+    ]),'Ballast load retaining straps');
+    const marks=[],plates=[];
+    for(let direction=0;direction<4;direction++){
+      const a=direction*Math.PI/2,cs=Math.cos(a),sn=Math.sin(a),y=mass===1?.93:1.08;
+      plates.push([sn*.717,y,cs*.717,.73,.40,.055,0,a]);
+      for(let mark=0;mark<mass;mark++){
+        const u=(mark-(mass-1)*.5)*.21;
+        marks.push([sn*.751+cs*u,y,cs*.751-sn*u,.079,.25,.022,0,a]);
+      }
+    }
+    const plaques=fixtureBatch(root,'box','harbourPaint',plates,'Ballast load count plaques');
+    const incisions=fixtureBatch(root,'cube','harbourSteel',marks,'Ballast load count incisions');
+    const handles=[];
+    for(let i=0;i<4;i++){
+      const handle=new THREE.Group();handle.name=`Ballast push crossbar ${i}`;handle.rotation.y=i*Math.PI/2;root.add(handle);
+      const bar=mesh('cylinder','timber',handle,0,.95,-1.20,.095,.94,.095,0,0,Math.PI/2);bar.name='Ballast push handrail';
+      for(const side of [-1,1]){
+        const strut=mesh('cylinder','harbourSteel',handle,0,0,0);fitLink(strut,side*.43,.43,-.62,side*.43,.95,-1.20,.065);
+        const grip=new THREE.Object3D();grip.name=`Ballast push grip ${side}`;grip.position.set(side*.24,.95,-1.20);handle.add(grip);
+        const collar=mesh('cylinder','bronze',handle,side*.44,.95,-1.20,.13,.055,.13,0,0,Math.PI/2);collar.name='Ballast handle collar';
+      }
+      handles.push(handle);
+    }
+    const wheels=[];
+    for(const x of [-.54,.54])for(const z of [-.54,.54]){
+      const carrier=new THREE.Group();carrier.position.set(x,.284,z);root.add(carrier);
+      carrier.name='Ballast steering bogie';
+      const fork=fixtureBatch(carrier,'box','harbourSteel',[
+        [-.105,.065,0,.05,.30,.29],[.105,.065,0,.05,.30,.29],[0,.23,0,.29,.07,.30],
+      ],'Ballast bogie fork');
+      const spin=new THREE.Group();spin.name='Ballast wheel axle';carrier.add(spin);
+      const tyre=mesh('cylinder','harbourSteel',spin,0,0,0,.48,.15,.48,0,0,Math.PI/2);tyre.name='Ballast wheel tyre';
+      mesh('cylinder','harbourRail',spin,.085,0,0,.18,.055,.18,0,0,Math.PI/2);
+      const spoke=mesh('box','harbourRail',spin,.12,0,0,.025,.33,.065);spoke.name='Ballast rolling wheel spoke';
+      mesh('cylinder','bronze',carrier,0,.21,0,.17,.18,.17);
+      wheels.push({carrier,spin,fork});
+    }
+    const towEyes=[];
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2,eye=mesh('ring','bronze',root,Math.sin(a)*.80,.32,Math.cos(a)*.80,.18,.18,.18,0,a);
+      eye.name=`Ballast tow eye ${i}`;towEyes.push(eye);
+    }
+    return{kind:'ballastTrolley',mass,handles,wheels,towEyes,heading:0,wheelDistance:0,settlement:0,tetherRoute:null,
+      ownedInstances:[frame,blocks,straps,plaques,incisions,...wheels.map(w=>w.fork)]};
+  }
+
+  function createBallastPlate(root,requiredMass) {
+    const frame=fixtureBatch(root,'box','harbourSteel',[
+      ...[-1,1].flatMap(side=>[[side*1.13,.035,0,.16,.07,2.42],[0,.035,side*1.13,2.42,.07,.16]]),
+      [.99,.17,.84,.31,.34,.46],
+    ],'Ballast weighing bed frame');
+    const platen=new THREE.Group();platen.name='Ballast weighing platen';root.add(platen);
+    const deck=mesh('box','harbourSteel',platen,0,.019,0,2.06,.038,2.06);deck.name='Ballast pressure deck';
+    const tracks=fixtureBatch(platen,'cube','harbourRail',[-1,1].flatMap(side=>[
+      [side*.54,.032,0,.092,.024,2.04],[0,.032,side*.54,2.04,.024,.092],
+    ]),'Ballast weighing rails');
+    const marks=[],backings=[];
+    for(const side of [-1,1]){
+      backings.push([0,.079,side*1.13,.80,.035,.29]);
+      for(let i=0;i<requiredMass;i++)marks.push([(i-(requiredMass-1)*.5)*.22,.101,side*1.13,.075,.018,.22]);
+    }
+    const plaques=fixtureBatch(root,'box','harbourPaint',backings,'Ballast socket count plaques');
+    const incisions=fixtureBatch(root,'cube','harbourSteel',marks,'Ballast socket count incisions');
+    const springs=fixtureBatch(root,'ring','bronze',[-1,1].flatMap(x=>[-1,1].flatMap(z=>[0,1,2].map(i=>
+      [x*.90,-.02-i*.045,z*.90,.22,.22,.22,Math.PI/2]))),'Ballast bed spring stacks');
+    const lever=new THREE.Group();lever.name='Ballast scale lever';lever.position.set(1.0,.28,.80);root.add(lever);
+    mesh('box','bronze',lever,0,0,-.27,.085,.09,.69);
+    const follower=mesh('cylinder','harbourRail',root,0,0,0);follower.name='Ballast pressure follower';
+    const piston=mesh('cylinder','bronze',root,1.0,.19,.29,.17,.38,.17);piston.name='Ballast pressure piston';
+    const signal=new THREE.Group();signal.position.set(1.0,.39,.80);signal.name='Ballast observed pressure latch';root.add(signal);
+    mesh('box','harbourPaint',signal,0,.15,0,.13,.32,.085);
+    return{kind:'ballastPlate',requiredMass,platen,lever,follower,piston,signal,load:0,engaged:false,
+      ownedInstances:[frame,tracks,plaques,incisions,springs]};
+  }
+
+  function poseBallastPlate(r,load,engaged) {
+    r.load=load;r.platen.position.y=load>0?-.022*load:0;r.lever.rotation.x=load>0?-load*.27:0;
+    const end=new THREE.Vector3(0,0,-.57).applyEuler(r.lever.rotation).add(r.lever.position);
+    fitLink(r.follower,1.0,.035-.022*load,.23,end.x,end.y,end.z,.065);
+    r.piston.scale.y=.38+load*.11;r.piston.position.y=.19+load*.055;
+    r.signal.rotation.x=engaged?-.72:.12;
+  }
+
+  function createBallastWinch(root) {
+    const frame=fixtureBatch(root,'box','harbourSteel',[
+      [0,.09,0,1.16,.18,1.03],[-.43,.48,0,.19,.83,.71],[.43,.48,0,.19,.83,.71],
+      [0,.81,-.18,1.06,.16,.38],[0,.33,-.40,1.03,.19,.18],
+    ],'Ballast capstan bed and bearings');
+    const drums=[];
+    for(let i=0;i<2;i++){
+      // Independent barrels pay out for their own load. A common crank and
+      // enclosed selector wind the one publicly returned trolley, without
+      // implying that the stationary second load also moves.
+      const x=(i-.5)*.40,axle=new THREE.Group();axle.name=i?'Ballast return drum 2':'Ballast return drum';
+      axle.position.set(x,.60,-.14);root.add(axle);
+      const drum=mesh('cylinder','timber',axle,0,0,0,.45,.31,.45,0,0,Math.PI/2);drum.name='Ballast rope barrel';
+      const cheeks=fixtureBatch(axle,'cylinder','harbourSteel',[-1,1].map(side=>[side*.17,0,0,.60,.035,.60,0,0,Math.PI/2]),'Ballast spool cheeks');
+      for(let turn=0;turn<5;turn++)mesh('ring','bronze',axle,(turn-2)*.058,0,0,.475,.475,.475,0,Math.PI/2);
+      const outlet=new THREE.Object3D();outlet.position.set(x,.39,.14);outlet.name=`Ballast cable fairlead outlet ${i+1}`;root.add(outlet);
+      mesh('ring','bronze',root,x,.39,.14,.18,.18,.18,Math.PI/2);
+      const lead=mesh('cylinder','bronze',root,0,0,0);fitLink(lead,x,.56,.09,x,.39,.14,.025);
+      drums.push({axle,drum,cheeks,outlet});
+    }
+    const wheel=new THREE.Group();wheel.name='Ballast return hand crank';wheel.position.set(0,.91,.10);root.add(wheel);
+    mesh('ring','harbourSteel',wheel,0,0,0,.64,.64,.64);
+    mesh('box','bronze',wheel,0,0,.035,.51,.075,.075);
+    const pin=mesh('cylinder','timber',wheel,.23,0,.23,.092,.20,.092,Math.PI/2);pin.name='Ballast crank grip';
+    const anchor=new THREE.Object3D();anchor.name='Ballast winch hand anchor';anchor.position.set(.23,0,.31);wheel.add(anchor);
+    mesh('cylinder','bronze',root,0,.91,-.03,.16,.30,.16,Math.PI/2);
+    const gearbox=mesh('box','harbourSteel',root,0,.76,-.32,.38,.50,.38);gearbox.name='Ballast bevel gearbox';
+    mesh('cylinder','bronze',root,0,.60,-.14,.12,.93,.12,0,0,Math.PI/2);
+    const gear=mesh('ring','bronze',root,.46,.60,-.14,.66,.66,.66,0,Math.PI/2);gear.name='Ballast capstan transmission gear';
+    const plaque=mesh('box','harbourPaint',root,0,.42,.525,.86,.33,.045);plaque.name='Ballast return instruction plate';
+    const instructions=fixtureBatch(root,'cube','harbourSteel',[
+      [0,.42,.553,.58,.036,.022],[-.22,.47,.553,.20,.036,.022,0,0,-.54],[-.22,.37,.553,.20,.036,.022,0,0,.54],
+      [.24,.49,.553,.055,.17,.022],[.15,.565,.553,.23,.035,.022],
+    ],'Ballast return instruction relief');
+    return{kind:'ballastWinch',wheel,anchor,drums,gear,ownedInstances:[frame,...drums.map(d=>d.cheeks),instructions]};
+  }
+
+  function ballastRoute(s,from,to) {
+    const known=new Map(s.cells.map(c=>[c.cell,c])),doors=new Set((s.doors||[]).map(d=>[d.a,d.b].sort((a,b)=>a-b).join(':')));
+    if(!known.has(from)||!known.has(to)||known.get(from).blocked||known.get(to).blocked)return null;
+    const queue=[from],parent=new Map([[from,null]]);
+    for(let i=0;i<queue.length&&queue.length<=MAX_CELLS;i++){
+      const cell=queue[i];if(cell===to){const result=[];for(let at=to;at!==null;at=parent.get(at))result.push(at);return result.reverse();}
+      for(const next of [...known.get(cell).neighbors].sort((a,b)=>a-b))if(known.has(next)&&!known.get(next).blocked
+        &&known.get(next).neighbors.includes(cell)&&!parent.has(next)&&!doors.has([cell,next].sort((a,b)=>a-b).join(':'))){parent.set(next,cell);queue.push(next);}
+    }return null;
+  }
+
+  function createBallastCable(root,pressure=false) {
+    const cable=new THREE.InstancedMesh(geometries.cylinder,materials[pressure?'bronze':'harbourSteel'],MAX_BALLAST_CABLE_POINTS);
+    cable.name=pressure?'Ballast pressure pipe':'Ballast return tether';cable.count=0;cable.frustumCulled=false;
+    cable.instanceMatrix.setUsage(THREE.DynamicDrawUsage);root.add(cable);
+    const guides=new THREE.InstancedMesh(geometries.cylinder,materials[pressure?'harbourSteel':'bronze'],MAX_BALLAST_CABLE_POINTS);
+    guides.name=pressure?'Ballast pipe saddles':'Ballast cable fairleads';guides.count=0;guides.frustumCulled=false;
+    guides.instanceMatrix.setUsage(THREE.DynamicDrawUsage);root.add(guides);
+    return{kind:pressure?'ballastPressure':'ballastTether',cable,guides,route:null,ownedInstances:[cable,guides]};
+  }
+
+  function poseBallastCable(r,points,pressure=false) {
+    r.cable.count=0;r.guides.count=0;
+    if(points.length>MAX_BALLAST_CABLE_POINTS)throw new RangeError('Ballast disclosed cable budget exceeded');
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i];if(a.distanceToSquared(b)<1e-8)continue;
+      fitLink(scratch,a.x,a.y,a.z,b.x,b.y,b.z,pressure?.065:.032);scratch.updateMatrix();r.cable.setMatrixAt(r.cable.count++,scratch.matrix);
+      if(i<points.length-1){scratch.position.copy(b);scratch.rotation.set(0,0,0);scratch.scale.set(pressure?.15:.20,.045,pressure?.15:.20);scratch.updateMatrix();r.guides.setMatrixAt(r.guides.count++,scratch.matrix);}
+    }
+    for(const batch of [r.cable,r.guides])if(batch.count){batch.instanceMatrix.clearUpdateRanges();batch.instanceMatrix.addUpdateRange(0,batch.count*16);batch.instanceMatrix.needsUpdate=true;batch.boundingSphere=null;batch.boundingBox=null;}
+  }
+
+  function addBallastBridgeLatch(r) {
+    if(r.ballastLatch)return;
+    const bracket=new THREE.Group();bracket.name='Ballast bridge ratchet';bracket.position.set(.18,2.82,.81);r.root.add(bracket);
+    mesh('ring','harbourSteel',bracket,0,0,0,.72,.72,.72);
+    const teeth=fixtureBatch(bracket,'box','harbourRail',Array.from({length:16},(_,i)=>{
+      const a=i*TAU/16;return[Math.sin(a)*.36,Math.cos(a)*.36,0,.13,.11,.10,0,0,-a-.34];
+    }),'Ballast bridge ratchet teeth');
+    const pawl=new THREE.Group();pawl.name='Ballast bridge retaining pawl';pawl.position.set(.34,-.43,.06);bracket.add(pawl);
+    mesh('box','bronze',pawl,0,.20,0,.12,.49,.13,0,0,-.27);
+    mesh('cylinder','harbourRail',pawl,0,0,0,.19,.14,.19,Math.PI/2);
+    r.ballastLatch={bracket,pawl,latched:false};r.ownedInstances.push(teeth);
+  }
+
+  function createBallastGantry(root,span) {
+    const structure=[],iron=[],width=span*CELL_SIZE-.12,postX=width*.5-.225;
+    for(const x of [-postX,postX])for(const z of [-1.35,1.35]){
+      const shoe=mesh('box','harbourSteel',root,x,.08,z,.45,.16,.45);shoe.name='Harbour gantry shoe';structure.push(shoe);
+      structure.push(mesh('box','timber',root,x,2.18,z,.27,4.04,.27));
+      iron.push([x,.46,z,.34,.18,.34],[x,3.98,z,.34,.17,.34]);
+      const brace=mesh('box','timber',root,0,0,0),inside=x-Math.sign(x)*1.05;
+      fitLink(brace,x,3.15,z,inside,4.12,z,.20);structure.push(brace);
+    }
+    for(const z of [-1.35,1.35])structure.push(mesh('box','timber',root,0,4.23,z,width,.30,.32));
+    for(const x of [-postX,0,postX])structure.push(mesh('box','timber',root,x,4.24,0,.27,.25,2.98));
+    const straps=fixtureBatch(root,'box','harbourSteel',iron,'Harbour gantry iron collars');
+    // This fixed loading block belongs to the installed building. It never
+    // raises a load or implies another action beyond the public push/winch.
+    mesh('cylinder','bronze',root,0,4.02,0,.13,.34,.13);
+    const pulley=mesh('ring','harbourSteel',root,0,3.81,0,.53,.53,.53);pulley.name='Harbour suspended loading block';
+    for(const side of [-1,1])mesh('cylinder','harbourSteel',root,side*.11,3.42,0,.035,.64,.035);
+    mesh('ring','bronze',root,0,3.07,0,.25,.25,.25);
+    mesh('box','harbourSteel',root,-.58,3.90,.42,.43,.10,.39);
+    const taskLight=mesh('sphere','amber',root,-.58,3.69,.42,.22,.33,.22);taskLight.name='Harbour rail task lantern';
+    for(const side of [-1,1])mesh('box','harbourSteel',root,-.58+side*.16,3.70,.42,.035,.39,.25);
+    return{kind:'ballastGantry',span,structure,taskLight,ownedInstances:[straps]};
+  }
+
+  function syncBallastGantry(s) {
+    const bridgeCells=new Set(s.adventure.bridge?[s.adventure.bridge.a,s.adventure.bridge.b]:[]);
+    const blockedSpan=new Set([...bridgeCells,...(s.adventure.coverCells||[])]);
+    let r=fixtureMap.get('ballast:gantry');
+    if(r){
+      r.root.visible=r.cells.every((id,i)=>!blockedSpan.has(id)&&ballast.railCells.has(id)&&ballast.known.has(id)
+        &&(!i||ballast.known.get(id).neighbors.includes(r.cells[i-1])&&ballast.known.get(r.cells[i-1]).neighbors.includes(id)));
+      return;
+    }
+    let selected=null;
+    for(const start of [...ballast.railCells].sort((a,b)=>a-b))for(const delta of [1,s.width]){
+      if(blockedSpan.has(start))continue;
+      const cells=[start];
+      while(cells.length<3){const from=cells.at(-1),next=from+delta;
+        if(blockedSpan.has(next)||!ballast.railCells.has(next)||!ballast.known.get(from)?.neighbors.includes(next)||!ballast.known.get(next)?.neighbors.includes(from)
+          ||(s.doors||[]).some(d=>(d.a===from&&d.b===next)||(d.b===from&&d.a===next)))break;
+        cells.push(next);
+      }
+      if(cells.length>1&&(!selected||cells.length>selected.cells.length))selected={cells,delta};
+    }
+    if(!selected)return;
+    r=newFixture('ballast:gantry',root=>createBallastGantry(root,selected.cells.length));r.cells=selected.cells;r.root.visible=true;
+    const a=cellPosition(r.cells[0],s.width,s.height),b=cellPosition(r.cells.at(-1),s.width,s.height);
+    r.root.position.set((a.x+b.x)*.5,0,(a.z+b.z)*.5);r.root.rotation.y=selected.delta===1?0:Math.PI/2;
+  }
+
+  function syncBallastFixtures(s) {
+    if(!ballast)return;
+    const data=s.adventure.ballast,known=new Map(s.cells.map(c=>[c.cell,c])),visible=new Set(s.visibleCells||[]);
+    ballast.known=known;
+    if((data.trolleys?.length||0)>2||(data.plates?.length||0)>2)throw new RangeError('Ballast public fixture budget exceeded');
+    const activity=s.adventure.activity,prior=ballast.previous;
+    if(ballast.action&&ballast.action.phase>=1&&activity?.tick!==ballast.action.tick)ballast.action=null;
+    for(const trolley of data.trolleys||[]){
+      if(!known.has(trolley.cell)||known.get(trolley.cell).blocked||![1,2].includes(trolley.mass))continue;
+      const r=newFixture(`ballast:trolley:${trolley.id}`,root=>createBallastTrolley(root,trolley.mass));
+      const p=cellPosition(trolley.cell,s.width,s.height),oldCell=r.cell;
+      if(r.initialized&&oldCell!==trolley.cell){
+        const adjacent=Math.abs(oldCell%s.width-trolley.cell%s.width)+Math.abs(Math.floor(oldCell/s.width)-Math.floor(trolley.cell/s.width))===1;
+        const legal=adjacent&&ballast.railCells.has(oldCell)&&ballast.railCells.has(trolley.cell)
+          &&known.get(oldCell)?.neighbors.includes(trolley.cell)&&known.get(trolley.cell)?.neighbors.includes(oldCell);
+        const kind=activity?.tick===trolley.lastMovedTick&&['push','return'].includes(activity.kind)?activity.kind:null;
+        if(legal&&kind&&trolley.lastMovedTick>r.lastMovedTick&&(!ballast.action||ballast.action.phase>=1)){
+          const from=cellPosition(oldCell,s.width,s.height);
+          ballast.action={kind,id:trolley.id,tick:trolley.lastMovedTick,fromCell:oldCell,toCell:trolley.cell,mass:trolley.mass,
+            heading:Math.atan2(p.x-from.x,p.z-from.z),from,to:p,progress:0,phase:0,winchCell:data.winch?.cell??null,
+            currentlyVisible:visible.has(trolley.cell),lastSeenTick:trolley.lastSeenTick,fromHeading:r.heading,fromWheelDistance:r.wheelDistance,
+            priorPendingReturns:prior?.pendingReturns??0};
+          ballast.stagedMoves++;
+          if(r.tetherRoute?.at(-1)===oldCell){
+            if(r.tetherRoute.at(-2)===trolley.cell)r.tetherRoute.pop();
+            else if(r.tetherRoute.length<MAX_BALLAST_CABLE_POINTS-4)r.tetherRoute.push(trolley.cell);
+            else throw new RangeError('Ballast remembered cable trail budget exceeded');
+          }
+        }else{ballast.unmatchedMoves++;r.root.position.set(p.x,0,p.z);}
+      }
+      r.root.visible=true;r.cell=trolley.cell;r.id=trolley.id;r.lastMovedTick=trolley.lastMovedTick;
+      r.root.userData.lastSeenTick=trolley.lastSeenTick;r.root.userData.currentlyVisible=visible.has(trolley.cell)&&trolley.lastSeenTick===s.tick;
+      r.root.userData.publicCell=trolley.cell;r.root.userData.mass=trolley.mass;
+      if(!r.initialized){r.root.position.set(p.x,0,p.z);r.initialized=true;}
+    }
+    for(const plate of data.plates||[]){
+      if(!known.has(plate.cell)||known.get(plate.cell).blocked||![1,2].includes(plate.requiredMass))continue;
+      const r=newFixture(`ballast:plate:${plate.id}`,root=>createBallastPlate(root,plate.requiredMass)),p=cellPosition(plate.cell,s.width,s.height);
+      r.root.position.set(p.x,0,p.z);r.root.visible=true;r.cell=plate.cell;r.id=plate.id;r.observedEngaged=plate.engaged===true;
+      r.root.userData.lastSeenTick=plate.lastSeenTick;
+      r.root.userData.currentlyVisible=visible.has(plate.cell)&&plate.lastSeenTick===s.tick;
+    }
+    if(data.winch&&known.has(data.winch.cell)&&!known.get(data.winch.cell).blocked){
+      const r=newFixture(`ballast:winch:${data.winch.id}`,createBallastWinch),p=cellPosition(data.winch.cell,s.width,s.height);
+      r.root.position.set(p.x+.88,0,p.z-.8);r.root.visible=true;r.cell=data.winch.cell;r.id=data.winch.id;
+      r.root.userData.instructionsRead=data.winch.instructionsRead===true;
+    }
+    syncBallastGantry(s);
+    ballast.previous={pendingReturns:data.pendingReturns,tick:s.tick};
+    poseBallastLoads();updateBallastSightlines();
+  }
+
+  function ballastKnownRoute(route) {
+    return route?.length>0&&route.every((id,i)=>ballast.known.has(id)&&!ballast.known.get(id).blocked
+      &&(!i||ballast.known.get(id).neighbors.includes(route[i-1])&&ballast.known.get(route[i-1]).neighbors.includes(id)
+        &&!(latest.doors||[]).some(d=>(d.a===id&&d.b===route[i-1])||(d.b===id&&d.a===route[i-1]))));
+  }
+
+  function syncBallastCables(s) {
+    if(!ballast)return;
+    const data=s.adventure.ballast,winch=data.winch?fixtureMap.get(`ballast:winch:${data.winch.id}`):null;
+    if(winch?.root.visible)for(const item of data.trolleys||[]){
+      const trolley=fixtureMap.get(`ballast:trolley:${item.id}`);if(!trolley?.root.visible)continue;
+      if(!trolley.tetherRoute||!ballastKnownRoute(trolley.tetherRoute))trolley.tetherRoute=ballastRoute(s,winch.cell,trolley.cell);
+      if(!trolley.tetherRoute)continue;
+      const cable=newFixture(`ballast:tether:${item.id}`,root=>createBallastCable(root));
+      cable.root.visible=true;cable.trolley=trolley;cable.winch=winch;cable.spool=winch.drums[trolley.mass-1];cable.route=trolley.tetherRoute;
+      poseBallastTether(cable);
+    }
+    const bridge=s.adventure.bridge,receiver=bridge?fixtureMap.get(`door:${bridge.id}`):null;
+    if(receiver?.root.visible){
+      addBallastBridgeLatch(receiver);
+      for(const plate of data.plates||[]){
+        const source=fixtureMap.get(`ballast:plate:${plate.id}`);if(!source?.root.visible)continue;
+        let cable=fixtureMap.get(`ballast:pressure:${plate.id}`);
+        const route=cable?.route||ballastRoute(s,plate.cell,bridge.a);if(!route||!ballastKnownRoute(route))continue;
+        cable??=newFixture(`ballast:pressure:${plate.id}`,root=>createBallastCable(root,true));
+        cable.root.visible=true;cable.route=route;cable.source=source;cable.receiver=receiver;
+        const channel=plate.requiredMass===1?-.19:.19,points=[];
+        points.push(source.root.localToWorld(new THREE.Vector3(1.0,.075,.29)));
+        const first=cellPosition(route[0],s.width,s.height);points.push(new THREE.Vector3(first.x,.057,first.z+channel));
+        for(const id of route.slice(1)){const p=cellPosition(id,s.width,s.height);points.push(new THREE.Vector3(p.x,.057,p.z+channel));}
+        const inlet=receiver.root.localToWorld(new THREE.Vector3(-.72,.12,1.34));
+        const last=points.at(-1);points.push(new THREE.Vector3(inlet.x,.057,last.z));points.push(inlet);
+        poseBallastCable(cable,points,true);
+      }
+    }
+  }
+
+  function poseBallastTether(r) {
+    if(!r.root.visible||!ballastKnownRoute(r.route))return;
+    const points=[r.spool.outlet.getWorldPosition(new THREE.Vector3())];
+    const returning=ballast.action?.id===r.trolley.id&&ballast.action.kind==='return';
+    for(const id of returning?r.route:r.route.slice(0,-1)){
+      const p=cellPosition(id,latest.width,latest.height);points.push(new THREE.Vector3(p.x,.052,p.z));
+    }
+    const trolley=r.trolley,pos=trolley.root.position,prior=points.at(-1),direction=Math.atan2(prior.x-pos.x,prior.z-pos.z);
+    trolley.towIndex??=((Math.round(direction/(Math.PI/2))%4)+4)%4;
+    const eye=trolley.towEyes[trolley.towIndex].getWorldPosition(new THREE.Vector3());
+    if(points.length===1){const p=cellPosition(r.route[0],latest.width,latest.height);points.push(new THREE.Vector3(p.x,.052,p.z));}
+    // The final real cable follows the observed cell edge to the attached eye.
+    // No path point is derived from a private rail graph or an unseen load.
+    points.push(new THREE.Vector3(eye.x,.052,eye.z));points.push(eye);poseBallastCable(r,points);
+    let length=0;for(let i=1;i<points.length;i++)length+=points[i].distanceTo(points[i-1]);
+    const action=ballast.action;
+    if(action?.id===trolley.id){
+      if(r.motionTick!==action.tick){r.motionTick=action.tick;r.motionLength=length;r.motionAngle=r.spool.axle.rotation.x;}
+      r.spool.axle.rotation.x=r.motionAngle+(length-r.motionLength)/.225;
+      if(action.kind==='return')r.winch.gear.rotation.x=r.spool.axle.rotation.x;
+    }
+  }
+
+  function poseBallastLoads() {
+    if(!ballast)return;
+    const action=ballast.action,settle=action?clamp((action.phase-.86)/.14,0,1):1,settled=settle*settle*(3-2*settle);
+    for(const r of fixtureMap.values())if(r.kind==='ballastPlate'&&r.root.visible){
+      let load=0;
+      for(const trolley of fixtureMap.values())if(trolley.kind==='ballastTrolley'&&trolley.root.visible){
+        if(action?.id===trolley.id&&action.phase<1){
+          if(r.cell===action.fromCell)load+=trolley.mass*(1-clamp(action.progress/.30,0,1));
+          if(r.cell===action.toCell)load+=trolley.mass*settled;
+        }else if(trolley.cell===r.cell)load+=trolley.mass;
+      }
+      const waits=action&&[action.fromCell,action.toCell].includes(r.cell)&&action.phase<1;
+      poseBallastPlate(r,load,r.observedEngaged&&(!waits||settled>=1));
+    }
+    for(const trolley of fixtureMap.values())if(trolley.kind==='ballastTrolley'&&trolley.root.visible){
+      const contacts=trolley.wheels.map(wheel=>{
+        const x=trolley.root.position.x+wheel.carrier.position.x,z=trolley.root.position.z+wheel.carrier.position.z;
+        for(const plate of fixtureMap.values())if(plate.kind==='ballastPlate'&&plate.root.visible
+          &&Math.abs(x-plate.root.position.x)<1.02&&Math.abs(z-plate.root.position.z)<1.02)return plate.platen.position.y;
+        return 0;
+      });
+      const sink=contacts.reduce((sum,h)=>sum+h,0)/contacts.length;trolley.root.position.y=sink;
+      trolley.wheels.forEach((wheel,i)=>{wheel.carrier.position.y=.284+contacts[i]-sink;});
+    }
+  }
+
+  function animateBallast(settings,reduced) {
+    if(!ballast)return;
+    const action=ballast.action,active=settings.activeBallast;
+    if(action&&active?.tick===action.tick&&Number.isFinite(active.phase)){
+      action.phase=Math.max(action.phase,clamp(active.phase,0,1));
+      const t=clamp((action.phase-.40)/.46,0,1);action.progress=t*t*(3-2*t);
+      const trolley=fixtureMap.get(`ballast:trolley:${action.id}`);
+      if(trolley){
+        trolley.root.position.x=THREE.MathUtils.lerp(action.from.x,action.to.x,action.progress);
+        trolley.root.position.z=THREE.MathUtils.lerp(action.from.z,action.to.z,action.progress);
+        const steer=clamp(action.phase/.32,0,1),turn=Math.atan2(Math.sin(action.heading-action.fromHeading),Math.cos(action.heading-action.fromHeading));
+        const heading=action.fromHeading+turn*steer*steer*(3-2*steer);
+        trolley.heading=heading;trolley.wheelDistance=action.fromWheelDistance+CELL_SIZE*action.progress;
+        for(const wheel of trolley.wheels){wheel.carrier.rotation.y=heading;wheel.spin.rotation.x=trolley.wheelDistance/.24;}
+      }
+      if(action.kind==='return'){
+        const winch=[...fixtureMap.values()].find(r=>r.kind==='ballastWinch'&&r.cell===action.winchCell&&r.root.visible);
+        if(winch)winch.wheel.rotation.z=-TAU*action.progress;
+      }
+    }
+    poseBallastLoads();
+    for(const r of fixtureMap.values())if(r.kind==='ballastTether'&&r.root.visible)poseBallastTether(r);
+    updateBallastSightlines();
+  }
+
+  function updateBallastSightlines() {
+    if(!ballast)return;ballast.cameraSolids.length=0;
+    for(const r of fixtureMap.values())if(r.root.visible&&['ballastTrolley','ballastWinch'].includes(r.kind)){
+      const parts=r.kind==='ballastTrolley'?['Ballast cargo blocks','Ballast riveted load frame']:['Ballast capstan bed and bearings'];
+      r.root.updateWorldMatrix(true,true);
+      for(const name of parts){const part=r.root.getObjectByName(name);if(!part)continue;
+        const box=new THREE.Box3().setFromObject(part);ballast.cameraSolids.push({minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z});}
+    }
+    const gantry=fixtureMap.get('ballast:gantry');
+    if(gantry?.root.visible){gantry.root.updateWorldMatrix(true,true);for(const part of gantry.structure){
+      const box=new THREE.Box3().setFromObject(part);ballast.cameraSolids.push({minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z});
+    }}
+  }
+
+  function ballastAction() {
+    const a=ballast?.action;if(!a)return null;
+    const trolley=fixtureMap.get(`ballast:trolley:${a.id}`),p=trolley?.root.getWorldPosition(new THREE.Vector3());
+    return{kind:a.kind,id:a.id,tick:a.tick,fromCell:a.fromCell,toCell:a.toCell,mass:a.mass,heading:a.heading,
+      progress:a.progress,phase:a.phase,winchCell:a.winchCell,currentlyVisible:trolley?.root.userData.currentlyVisible===true,lastSeenTick:trolley?.root.userData.lastSeenTick??a.lastSeenTick,
+      ...(p?{position:{x:p.x,y:p.y,z:p.z}}:{})};
+  }
+  function ballastPending(){return Boolean(ballast?.action&&ballast.action.phase<1);}
+  function ballastObject() {
+    const a=ballast?.action;if(!a)return null;
+    if(a.kind==='push')return fixtureMap.get(`ballast:trolley:${a.id}`)?.root??null;
+    for(const r of fixtureMap.values())if(r.kind==='ballastWinch'&&r.cell===a.winchCell&&r.root.visible)return r.root;
+    return null;
+  }
+  function ballastAnchor(kind,target,side=-1) {
+    const a=ballast?.action;if(!a||a.kind!==kind)return false;
+    if(kind==='push'){
+      const r=fixtureMap.get(`ballast:trolley:${a.id}`);if(!r?.root.visible)return false;
+      const index=((Math.round(a.heading/(Math.PI/2))%4)+4)%4;
+      const grip=r.handles[index].getObjectByName(`Ballast push grip ${side<0?-1:1}`);
+      r.root.updateWorldMatrix(true,true);grip.getWorldPosition(target);return true;
+    }
+    for(const r of fixtureMap.values())if(r.kind==='ballastWinch'&&r.cell===a.winchCell&&r.root.visible){
+      r.root.updateWorldMatrix(true,true);r.anchor.getWorldPosition(target);return true;
+    }
+    return false;
   }
 
   function glyphBatch(parent,material='ink') {
@@ -1231,6 +1818,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       r.readMark.visible=Boolean(fact);
       if(!r.initialized){r.shutter.rotation.x=r.target;r.initialized=true;}
     }
+    syncBallastFixtures(s);
     const doors=s.doors||[], bridge=s.adventure?.bridge;
     for(const d of doors) {
       const isBridge=d.id===bridge?.id;
@@ -1239,7 +1827,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       r.root.position.set((a.x+b.x)/2,0,(a.z+b.z)/2);r.root.rotation.y=Math.atan2(-(b.z-a.z),b.x-a.x);
       r.root.visible=true;r.target=isBridge?(d.open?0:Math.PI*.46):(d.open?2.7:0);
       if(!r.initialized){
-        if(isBridge)r.moving.rotation.z=r.target;else r.moving.position.y=r.target;
+        if(isBridge)r.moving.rotation.z=ballastPending()&&r.target===0?Math.PI*.46:r.target;else r.moving.position.y=r.target;
         r.initialized=true;
       }
       if(isBridge)poseBridgeTransmission(r);
@@ -1266,6 +1854,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       }
     }
     syncPressureLines(s);
+    syncBallastCables(s);
   }
 
   function update(snapshot) {
@@ -1276,13 +1865,16 @@ export function createAdventureWorld({ balanced = false } = {}) {
       runToken=snapshot.runToken;topology='';
       for(const r of fixtureMap.values()){for(const instance of r.ownedInstances||[])instance.dispose();fixtures.remove(r.root);}
       fixtureMap.clear();landmarkAnchors.clear();floorPatches.clear();floorAssignments.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraRefugeSolids.length=0;renderedCells=[];stats.dynamicFixtures=0;
+      if(ballast){ballast.action=null;ballast.previous=null;ballast.stagedMoves=0;ballast.unmatchedMoves=0;ballast.cameraSolids.length=0;}
     }
+    configureBallast(Boolean(snapshot.adventure?.ballast));
     latest=snapshot;buildBackdrop(snapshot.width,snapshot.height);
     const a=snapshot.adventure;
     const signature=JSON.stringify([snapshot.width,snapshot.height,
       snapshot.cells.map(c=>[c.cell,c.neighbors,c.blocked,c.trap,c.checkpoint]),
       snapshot.doors?.map(d=>[d.id,d.a,d.b]),
-      a?.landmarks?.map(l=>[l.id,l.style,l.cells]),a?.coverCells,a?.bridge?[a.bridge.id,a.bridge.a,a.bridge.b]:null]);
+      a?.landmarks?.map(l=>[l.id,l.style,l.cells]),a?.coverCells,a?.bridge?[a.bridge.id,a.bridge.a,a.bridge.b]:null,
+      ...(a?.ballast?[[a.ballast.railCells,a.ballast.plates?.map(p=>[p.id,p.cell,p.requiredMass]),a.ballast.winch?[a.ballast.winch.id,a.ballast.winch.cell]:null]]:[])]);
     if(signature!==topology){topology=signature;rebuild(snapshot);}
     syncFixtures(snapshot);
     const here=cellPosition(snapshot.currentCell,snapshot.width,snapshot.height);
@@ -1291,6 +1883,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if(exit?.root.visible){
       const p=exit.beaconLight.getWorldPosition(new THREE.Vector3());sources.push({x:p.x,y:p.y,z:p.z});
     }
+    const gantry=ballast?fixtureMap.get('ballast:gantry'):null;
+    if(gantry?.root.visible){const p=gantry.taskLight.getWorldPosition(new THREE.Vector3());sources.push({x:p.x,y:p.y,z:p.z});}
     const nearest=sources.map(p=>({...p,d:(p.x-here.x)**2+(p.z-here.z)**2})).sort((a,b)=>a.d-b.d).slice(0,3);
     lanternLights.forEach((light,i)=>{
       const p=nearest[i];light.intensity=p?13:0;
@@ -1302,6 +1896,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     animationTime=Number.isFinite(time)?time:animationTime;
     const reduced=settings.reducedMotion===true,blend=reduced?1:1-Math.exp(-Math.max(0,delta||0)*5);
     if(!reduced){waterTexture.offset.x=animationTime*.0012;waterTexture.offset.y=animationTime*.0007;}
+    animateBallast(settings,reduced);
     for(const r of fixtureMap.values()) {
       const active=settings.activeMechanism?.cell===r.cell&&Number.isFinite(settings.activeMechanism?.phase);
       const phase=active?clamp(settings.activeMechanism.phase,0,1):null;
@@ -1323,8 +1918,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
       } else if(r.kind==='bridge'){
         // A newly observed opening follows the completed wheel contact. The
         // authority may already permit traversal; this only stages its image.
-        if(!(settings.holdBridge===true&&r.target===0))r.moving.rotation.z+=(r.target-r.moving.rotation.z)*blend;
+        if(!((settings.holdBridge===true||ballastPending())&&r.target===0))r.moving.rotation.z+=(r.target-r.moving.rotation.z)*blend;
         poseBridgeTransmission(r);
+        if(r.ballastLatch){
+          if(r.target===0&&Math.abs(r.moving.rotation.z)<.035)r.ballastLatch.latched=true;
+          if(r.target!==0)r.ballastLatch.latched=false;
+          r.ballastLatch.pawl.rotation.z=r.ballastLatch.latched?-.12:-.68;
+        }
       }
       else if(r.kind==='gate')r.moving.position.y+=(r.target-r.moving.position.y)*blend;
       else if(r.kind==='pressure'){
@@ -1401,14 +2001,20 @@ export function createAdventureWorld({ balanced = false } = {}) {
       coverRushClumps:coverPlants.length,bentRushClumps:coverPlants.filter(p=>Math.abs(p.bendX)+Math.abs(p.bendZ)>.02).length,
       pressureLines:[...fixtureMap.values()].filter(r=>r.kind==='pressure'&&r.root.visible).map(r=>({cell:r.cell,route:[...r.route],pulseVisible:r.marker.visible})),
       refugeArrivalProgress:fixtureMap.get('exit')?.arrivalProgress??null,
+      ...(ballast?{ballast:{stagedMoves:ballast.stagedMoves,unmatchedMoves:ballast.unmatchedMoves,pending:ballastPending(),
+        action:ballastAction(),railCells:[...ballast.railCells],
+        trolleys:[...fixtureMap.values()].filter(r=>r.kind==='ballastTrolley'&&r.root.visible).map(r=>({id:r.id,cell:r.cell,
+          lastSeenTick:r.root.userData.lastSeenTick,currentlyVisible:r.root.userData.currentlyVisible,position:r.root.position.toArray()})),
+        cables:[...fixtureMap.values()].filter(r=>['ballastTether','ballastPressure'].includes(r.kind)&&r.root.visible).map(r=>({kind:r.kind,route:[...r.route],segments:r.cable.count}))}}:{}),
       publicOnly:true,runToken,disposed};
   }
   function interactionObject(cell){
+    if(ballast)for(const r of fixtureMap.values())if(r.kind==='ballastWinch'&&r.cell===cell&&r.root.visible)return r.root;
     for(const r of fixtureMap.values())if(r.cell===cell&&r.root.visible&&r.anchor)return r.root;
     return null;
   }
   function interactionAnchor(cell,target){
-    for(const r of fixtureMap.values())if(r.cell===cell&&r.root.visible&&r.anchor){
+    for(const r of fixtureMap.values())if(r.kind!=='ballastWinch'&&r.cell===cell&&r.root.visible&&r.anchor){
       r.root.updateWorldMatrix(true,true);r.anchor.getWorldPosition(target);return true;
     }
     return false;
@@ -1436,6 +2042,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const box of cameraSolids)if(intersects(box))return true;
     for(const box of cameraDoorSolids)if(intersects(box))return true;
     for(const box of cameraRefugeSolids)if(intersects(box))return true;
+    for(const box of ballast?.cameraSolids||[])if(intersects(box))return true;
     if(occupiedCover&&Math.hypot(subject.x-occupiedCover.x,subject.z-occupiedCover.z)<.85){
       // A hidden explorer can be framed through the genuine open crown. Test
       // the same opaque triangles seen in the image, not a camera-only wall.
@@ -1453,7 +2060,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const g of Object.values(geometries))g.dispose();
     for(const m of Object.values(materials))m.dispose();
     for(const t of textures)t.dispose();
-    fixtureMap.clear();landmarkAnchors.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;
+    fixtureMap.clear();landmarkAnchors.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;ballast=null;
   }
-  return{group,update,animate,presentActors,arrivalObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked};
+  return{group,update,animate,presentActors,arrivalObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked,
+    ballastAction,ballastPending,ballastAnchor,ballastObject};
 }

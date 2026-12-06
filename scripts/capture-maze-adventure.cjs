@@ -353,7 +353,7 @@ async function main(){
   fs.mkdirSync(out,{recursive:true});
   fs.copyFileSync(__filename,path.join(out,'capture-source.cjs'),fs.constants.COPYFILE_EXCL);
   const files=['public/ai-maze-escape/adventure-app.js','public/ai-maze-escape/adventure-scene.js',
-    'public/ai-maze-escape/adventure-world.js','public/ai-maze-escape/adventure-motion.mjs',
+    'public/ai-maze-escape/adventure-world.js','public/ai-maze-escape/adventure-motion.mjs','public/ai-maze-escape/adventure-ballast.mjs',
     'public/ai-maze-escape/adventure-rig.js','public/ai-maze-escape/adventure-pose.js','public/ai-maze-escape/characters.js',
     'public/ai-maze-escape/adventure.css','public/ai-maze-escape/adventure.html','scripts/serve-maze-stream.cjs',
     'scripts/maze-adventure-config.cjs','scripts/maze-flagship-chapter.cjs','public/ai-maze-escape/audio.js','scripts/capture-maze-adventure.cjs',
