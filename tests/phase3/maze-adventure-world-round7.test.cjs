@@ -35,7 +35,7 @@ function endpoint(mesh,sign){return mesh.localToWorld(new THREE.Vector3(0,sign*.
 function position(object){return object.getWorldPosition(new THREE.Vector3());}
 function requirePart(root,name){const part=root.getObjectByName(name);assert.ok(part,`Missing physical part: ${name}`);return part;}
 
-test('cover remains a real shelter while its shared parapet recorder clears the elevated spectator sightline',()=>{
+test('cover remains a real shelter when the disclosed foreground facade cuts above its shared parapet',()=>{
   const frame=snapshot([2,3,4,7,8,9,12,13,14,17,18,19],{currentCell:8,blockedEdges:[[7,12],[8,13],[9,14]]});
   frame.adventure.landmarks=[{id:'archive',style:'archive',cells:[2,3,4,7,8,9]},
     {id:'pump',style:'orrery',cells:[13,14,18,19]}];
@@ -44,14 +44,21 @@ test('cover remains a real shelter while its shared parapet recorder clears the 
   try{
     world.update(frame);
     const face=new THREE.Vector3(p.x,1.13,p.z);
-    // Round 8 supersedes the exposed-face composition. The spectator peeks
-    // into the real open crown at an attainable 0.94-radian camera pitch.
-    const radius=Math.hypot(7,8.2,12.2),bearing=Math.hypot(7,12.2),pitch=.94;
-    const spectator=solidHits(world,new THREE.Vector3(p.x+7/bearing*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,p.z+12.2/bearing*Math.cos(pitch)*radius),face);
+    // The larger installed pump bay correctly blocks an uncut lower view.
+    // The approved facade cut must clear actual triangles at a normal pitch,
+    // while preserving this same physical cover and the shared stone sill.
+    const radius=Math.hypot(7,8.2,12.2),bearing=Math.hypot(7,12.2),pitch=.66;
+    const eye=new THREE.Vector3(p.x+7/bearing*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,p.z+12.2/bearing*Math.cos(pitch)*radius);
+    assert.ok(solidHits(world,eye,face).length,'The test begins with a real foreground obstruction');
+    const cuts=world.cameraWallHits(eye,[face]);assert.ok(cuts.length);
+    world.setCameraCutaways(cuts);
+    const spectator=solidHits(world,eye,face);
     assert.equal(spectator.length,0,`The actual eye ray is masked by ${spectator.map(h=>h.object.name).join(', ')}`);
     const lowEye=solidHits(world,new THREE.Vector3(p.x,1.1,p.z+4),new THREE.Vector3(p.x,1.1,p.z));
     assert.ok(lowEye.some(hit=>['cover-masses','broad-leaves','reeds','woodwork'].includes(hit.object.name)),
       'The same pocket must retain physical foliage/screen concealment at a searching creature’s level');
+    const sill=solidHits(world,new THREE.Vector3(p.x,.3,p.z+4),new THREE.Vector3(p.x,.3,p.z));
+    assert.ok(sill.some(hit=>['masonry','cornices'].includes(hit.object.name)),'The cut leaves the real shared boundary below it');
     assert.equal(JSON.stringify(frame),before);
   }finally{world.dispose();}
 });

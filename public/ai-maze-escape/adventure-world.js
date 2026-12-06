@@ -95,6 +95,17 @@ function batteredFootingGeometry() {
   result.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return result;
 }
 
+function pitchedRoofGeometry() {
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute([
+    -.5,0,-.5,.5,0,-.5,-.5,.5,0,.5,.5,0,-.5,0,.5,.5,0,.5,
+  ],3));
+  g.setIndex([0,2,3,0,3,1,2,4,5,2,5,3,0,4,2,1,3,5,0,1,5,0,5,4]);
+  const result=g.toNonIndexed();g.dispose();result.computeVertexNormals();
+  const p=result.getAttribute('position'),uv=[];for(let i=0;i<p.count;i++)uv.push(p.getX(i)+.5,p.getZ(i)+.5);
+  result.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return result;
+}
+
 function architecturalSurface(material,kind,density=.36) {
   // Texture density belongs to metres, not to a cell or instance. A wall run
   // can grow on disclosure without stretching the stone grain across it.
@@ -236,16 +247,20 @@ function reedGeometry() {
 }
 
 function shelterRushGeometry() {
-  const vertices=[],colors=[],base=new THREE.Color('#66744d'),tip=new THREE.Color('#abb884'),color=new THREE.Color();
-  const triangle=(a,b,c)=>{for(const p of [a,b,c]){vertices.push(...p);color.copy(base).lerp(tip,clamp(p[1]/2,0,1));colors.push(color.r,color.g,color.b);}};
-  // Overlapping, folded rush blades make a protected bank, with air above its
-  // crown and between its rooted bases. There is no opaque sphere inside it.
-  for(let row=0;row<2;row++)for(let leaf=0;leaf<7;leaf++){
-    const x=(leaf-3)*.155+(row?.055:0),z=(row-.5)*.23,height=1.92+noise(leaf+row*17)*.11;
-    const at=t=>{const width=.14*Math.pow(Math.max(0,1-t*t),.36),cx=x+Math.sin(t*Math.PI)*.025*(leaf%2?1:-1),cz=z+.20*t*t;
-      return[[cx-width,height*t,cz],[cx,height*t,cz+.045],[cx+width,height*t,cz]];};
-    for(let step=0;step<6;step++){
-      const a=at(step/6),b=at((step+1)/6);
+  const vertices=[],colors=[],base=new THREE.Color('#455c3b'),tip=new THREE.Color('#99aa72'),color=new THREE.Color();
+  const triangle=(a,b,c)=>{for(const p of [a,b,c]){vertices.push(...p);color.copy(base).lerp(tip,clamp((p[1]-.28)/2.2,0,1));colors.push(color.r,color.g,color.b);}};
+  // A rooted fan spreads from a small rhizome into overlapping broad blades.
+  // Staggered fans, not a row of equal-height panels, form the shelter. Each
+  // blade has a different crown and a folded, curved surface; there is no
+  // opaque filler inside the real crouching pocket. This replaces 336 with
+  // 320 triangles per stand rather than adding a second dense foliage shell.
+  for(let leaf=0;leaf<16;leaf++){
+    const x=(leaf-7.5)*.045,z=(noise(leaf+53)-.5)*.19,height=2.10+noise(leaf+7)*.36;
+    const at=t=>{const width=(.135+noise(leaf+41)*.035)*Math.pow(Math.max(0,1-t*t),.42),
+      cx=x*(1+.67*Math.pow(t,1.6))+.035*Math.sin(t*Math.PI+leaf),cz=z+.22*t*t+.05*Math.sin(leaf*1.7)*t;
+      return[[cx-width,height*t,cz],[cx,height*t+.025*Math.sin(t*Math.PI),cz+.050],[cx+width,height*t,cz]];};
+    for(let step=0;step<5;step++){
+      const a=at(step/5),b=at((step+1)/5);
       for(let side=0;side<2;side++){triangle(a[side],a[side+1],b[side+1]);triangle(a[side],b[side+1],b[side]);}
     }
   }
@@ -316,7 +331,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     mist: new THREE.MeshBasicMaterial({color: '#91bdb2', transparent: true, opacity: .055, depthWrite: false, side: THREE.DoubleSide}),
   };
   const geometries = {
-    box: bevelBox(), cube: new THREE.BoxGeometry(1, 1, 1), arch: archGeometry(),slab:slabGeometry(),broadleaf:broadLeafGeometry(),footing:batteredFootingGeometry(),shelter:shelterRushGeometry(),
+    box: bevelBox(), cube: new THREE.BoxGeometry(1, 1, 1), arch: archGeometry(),slab:slabGeometry(),broadleaf:broadLeafGeometry(),footing:batteredFootingGeometry(),shelter:shelterRushGeometry(),roof:pitchedRoofGeometry(),
     window:windowGeometry(),bell:bellGeometry(),dome:new THREE.SphereGeometry(.5,24,10,0,TAU,0,Math.PI/2),
     cylinder: new THREE.CylinderGeometry(.5, .5, 1, balanced ? 10 : 16),
     cone: new THREE.CylinderGeometry(.34, .5, 1, balanced ? 8 : 12),
@@ -330,12 +345,19 @@ export function createAdventureWorld({ balanced = false } = {}) {
   const fixtureMap = new Map();
   const landmarkAnchors = new Map();
   const coverPlants=[],coverCenters=new Map(),coverPoseMemory=new Map();
+  const coverBeds=[],roomInstallations=[],roomAnchors=new Map();
+  group.userData.coverBeds=coverBeds;group.userData.roomInstallations=roomInstallations;
   const coverRay=new THREE.Raycaster(),coverRayDirection=new THREE.Vector3(),coverHits=[];
   const coverOrient=new THREE.Quaternion(),coverBend=new THREE.Quaternion(),coverEuler=new THREE.Euler();
   let occupiedCover=null;
-  // Only already disclosed solid construction participates in spectator
-  // sightlines. Cover plants and undiscovered rooms cannot steer the camera.
+  // Disclosed solid construction and the occupied real cover participate in
+  // spectator sightlines. Undiscovered rooms cannot steer the camera.
   const cameraSolids=[],cameraDoorSolids=[],cameraRefugeSolids=[];
+  const wallRanges=new Map(),wallForEdge=new Map(),cameraCutaways=new Set();
+  let recordingWall=null;
+  const pooledBounds=new THREE.Box3(),pooledMatrix=new THREE.Matrix4(),cutMatrix=new THREE.Matrix4(),cutScale=new THREE.Vector3(0,0,0);
+  const wallRay=new THREE.Raycaster(),wallRayDirection=new THREE.Vector3(),wallRayHits=[];
+  const wallProbe=new THREE.Mesh(geometries.cube,materials.stone);wallProbe.matrixAutoUpdate=false;
   const doorSolid=new THREE.Box3();
   const floorPatches=new Map(),floorAssignments=new Map();
   let renderedCells=[];
@@ -368,7 +390,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   makePool('ironwork','cube','iron',MAX_CELLS*20);
   makePool('wall-contact','plane','contact',MAX_CELLS*3,architecture,false);
   makePool('arches', 'arch', 'stone', MAX_CELLS * 2);
-  makePool('bedrock', 'rock', 'rock', MAX_CELLS * 7);
+  makePool('bedrock', 'rock', 'rock', MAX_CELLS * 10);
   makePool('ferns', 'fern', 'foliage', MAX_CELLS * 4, architecture, false);
   makePool('reeds', 'reed', 'reed', MAX_CELLS * 3, architecture, false);
   makePool('cover-masses','shelter','reed',MAX_CELLS*8,architecture,false);
@@ -384,6 +406,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
   makePool('horizon-arches', 'arch', 'stone', 30, scenery, false);
   makePool('horizon-towers','cylinder','stone',12,scenery,false);
   makePool('horizon-domes','dome','iron',8,scenery,false);
+  makePool('horizon-roofs','roof','iron',6,scenery,false);
   makePool('basin-banks','footing','rock',4,scenery,false);
   const water = new THREE.Mesh(geometries.plane, materials.water);
   water.name = 'Inaccessible lower cistern water'; water.rotation.x = -Math.PI / 2;
@@ -395,6 +418,19 @@ export function createAdventureWorld({ balanced = false } = {}) {
     scratch.position.set(x, y, z); scratch.rotation.set(rx, ry, rz); scratch.scale.set(sx, sy, sz); scratch.updateMatrix();
     p.mesh.setMatrixAt(index, scratch.matrix);
     colour.set(tint || '#ffffff'); p.mesh.setColorAt(index, colour); p.mesh.count++;
+    if(recordingWall)recordFacadePart(recordingWall,key,index);
+  }
+  function instanceBounds(key,index,target=pooledBounds) {
+    const object=pools.get(key).mesh;if(!object.geometry.boundingBox)object.geometry.computeBoundingBox();
+    object.getMatrixAt(index,pooledMatrix);return target.copy(object.geometry.boundingBox).applyMatrix4(pooledMatrix);
+  }
+  function recordFacadePart(wall,key,index) {
+    const object=pools.get(key).mesh;if(object.material.transparent)return;
+    const box=instanceBounds(key,index);
+    if(box.max.y<=.015)return;
+    const matrix=new THREE.Matrix4();object.getMatrixAt(index,matrix);
+    const part={pool:key,index,matrix,box:{minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z}};
+    (box.max.y>.82?wall.parts:wall.retainedParts).push(part);
   }
   function finishPools(parent) {
     for (const {mesh, parent: owner} of pools.values()) if (owner === parent) {
@@ -500,12 +536,19 @@ export function createAdventureWorld({ balanced = false } = {}) {
         place('ballast-steelwork',at,4.27,-.70,.34,.29,.07,'#c5bda2');
       }
       const width=span-1.18;
-      place('recesses',u,3.38,-.33,width,1.13,.09,'#9faaa3');
-      place('ballast-steelwork',u,3.38,-.39,width-.12,1.02,.10,'#b1ada0');
-      place('patina',u,3.42,-.456,width-.28,.78,.016,'#ddd3a8');
-      for(let pane=1;pane<Math.ceil(width/.72);pane++)
-        place('ballast-steelwork',u-width*.5+pane*width/Math.ceil(width/.72),3.40,-.48,.06,.96,.055,'#d2c9ad');
-      place('cornices',u,2.81,-.42,width+.23,.17,.37,'#c7b698');
+      if(bay===0){
+        place('recesses',u,3.38,-.33,width,1.13,.09,'#9faaa3');
+        place('ballast-steelwork',u,3.38,-.39,width-.12,1.02,.10,'#b1ada0');
+        place('patina',u,3.42,-.456,width-.28,.78,.016,'#ddd3a8');
+        for(let pane=1;pane<Math.ceil(width/.72);pane++)
+          place('ballast-steelwork',u-width*.5+pane*width/Math.ceil(width/.72),3.40,-.48,.06,.96,.055,'#d2c9ad');
+        place('cornices',u,2.81,-.42,width+.23,.17,.37,'#c7b698');
+      }else{
+        // One clerestory lights a loading wall. The adjoining shoulder is
+        // solid weight-bearing masonry, not another identical luminous strip.
+        place('ballast-brickwork',u,3.27,-.38,width,1.27,.14,'#a18e6d');
+        for(const side of [-1,1])place('ballast-steelwork',u+side*width*.25,3.29,-.47,.16,1.05,.075,'#b5b49a');
+      }
       place('woodwork',u,4.18,-.53,span-.18,.25,.29,'#b5a075');
       for(const side of [-1,1])place('woodwork',u+side*(span*.5-.66),3.83,-.53,1.31,.17,.25,'#a68d61',0,side*.72);
       place('woodwork',u,1.05,-.40,span-.70,.23,.19,'#9c8560');
@@ -575,48 +618,69 @@ export function createAdventureWorld({ balanced = false } = {}) {
     backdrop = signature;
     for (const {mesh, parent} of pools.values()) if (parent === scenery) mesh.count = 0;
     const hx = width * CELL_SIZE / 2, hz = height * CELL_SIZE / 2;
-    // Substantial sloped retaining masonry encloses the reservoir. It is a
-    // lower civil structure, not a thin line suggesting a hidden upper route.
-    for(const side of [-1,1]){
-      put('basin-banks',side*(hx+4.3),-2.25,0,3.4,3.0,height*CELL_SIZE+12.0,0,'#8c9c8d');
-      put('basin-banks',0,-2.25,side*(hz+4.3),width*CELL_SIZE+12.0,3.0,3.4,0,'#87998c');
+    // One working waterfront, not four thin rectangles around the map. Broad
+    // northern/western quays carry the service buildings; two detached lower
+    // breakwaters identify the waterline in the foreground. Every footprint
+    // lies beyond the ENTIRE grid, and uses dimensions alone, never room data.
+    put('basin-banks',0,-2.70,-hz-7.4,width*CELL_SIZE+16,4.60,8.0,0,'#8b9688');
+    put('basin-banks',-hx-6.2,-2.70,0,5.7,4.60,height*CELL_SIZE+13,0,'#879383');
+    put('basin-banks',hx+6.9,-3.38,-hz*.22,4.5,2.88,15.4,0,'#7a8b7e');
+    put('basin-banks',-hx*.18,-3.38,hz+6.9,17.4,2.88,4.5,0,'#7a8b7e');
+    // Vertical fenders and tide-washed courses meet actual water. Their
+    // interrupted lengths read as a quay face rather than a future path.
+    for(let i=0;i<7;i++){
+      const x=(i-3)*Math.min(6.4,(width*CELL_SIZE+9)/7),z=-hz-3.32;
+      put('horizon-columns',x,-1.59,z,.44,3.16,.46,0,'#627b6e');
+      put('horizon-columns',x,-2.54,z+.08,.50,.10,.56,0,'#a9b9a5');
     }
-    // Enclosed buildings have a consistent scale and a legible roof line.
-    // They occupy only the region beyond the ENTIRE possible public grid.
-    // Their dimensions depend on bounds, never on seed, rooms or hidden cells.
-    const tx=-hx-10,tz=-hz-8;
-    put('horizon-columns',tx,-1.3,tz,11,7.2,11,0,'#738882');
-    put('horizon-towers',tx,6.4,tz,7.9,12.8,7.9,0,'#91a59d');
-    put('horizon-towers',tx,12.7,tz,8.7,.55,8.7,0,'#a3b4a7');
-    put('horizon-domes',tx,13,tz,8.4,7.3,8.4,0,'#829f9a');
-    put('horizon-towers',tx,17,tz,1.3,2,1.3,0,'#9eb3a8');
-    put('horizon-domes',tx,18,tz,1.9,1.9,1.9,0,'#a6bab0');
-    for(let i=0;i<10;i++) {
-      const a=i*TAU/10;
-      put('horizon-windows',tx+Math.sin(a)*3.96,9.7,tz+Math.cos(a)*3.96,.72,2.1,.12,a,'#7c9995');
+    for(let i=0;i<5;i++){
+      const z=(i-2)*Math.min(5.5,(height*CELL_SIZE+5)/5),x=-hx-3.30;
+      put('horizon-columns',x,-1.55,z,.44,3.10,.45,0,'#627b6e');
+      put('horizon-columns',x+.05,-2.54,z,.56,.10,.51,0,'#a3b59f');
     }
-    const px=tx+16,pz=-hz-13;
-    put('horizon-columns',px,2.1,pz,17,9.8,9,0,'#8da098');
-    put('horizon-columns',px,7,pz,18,.5,10,0,'#a5b4a5');
-    for(const side of [-1,1])put('horizon-columns',px,8.1,pz+side*2.3,18,.45,5.2,0,'#526e72',side*.39);
-    for(let i=-2;i<=2;i++) {
-      put('horizon-windows',px+i*2.8,4.2,pz+4.56,1.15,2.8,.15,0,'#638786');
-      put('horizon-columns',px+i*2.8,1.25,pz+4.65,1.5,.22,.46,0,'#a1b0a3');
+    // The high storage tank is carried by four masonry legs. Its outlet feeds
+    // the nearby aqueduct, instead of being an unrelated palace silhouette.
+    const tx=-hx-7.3,tz=-hz-7.1;
+    put('horizon-columns',tx,-1.60,tz,7.3,3.8,7.3,0,'#819182');
+    for(const x of [-2.4,2.4])for(const z of [-2.4,2.4])
+      put('horizon-columns',tx+x,3.05,tz+z,1.03,6.90,1.03,0,'#a4ad97');
+    put('horizon-towers',tx,6.69,tz,7.22,.46,7.22,0,'#b3b9a1');
+    put('horizon-towers',tx,8.70,tz,6.76,3.66,6.76,0,'#78958b');
+    for(const y of [7.15,10.17])put('horizon-towers',tx,y,tz,6.94,.14,6.94,0,'#b2bba4');
+    put('horizon-domes',tx,10.57,tz,7.16,1.82,7.16,0,'#778f89');
+    const az=-hz-7.1,step=6.4,spans=Math.min(5,Math.max(2,Math.floor(width*CELL_SIZE/step))),start=tx+3.0;
+    for(let i=0;i<=spans;i++){
+      const x=start+i*step;
+      put('horizon-columns',x,1.55,az,1.03,4.70,1.92,0,'#a1ac97');
+      if(i<spans)put('horizon-arches',x+step*.5,-.72,az,2.04,1.45,2.62,0,'#b0b6a0');
     }
-    // A few real aqueduct spans belong to the remote waterworks. The previous
-    // wall of enormous repeated pillars and polygonal rocks is removed.
-    const az=-hz-20;
-    put('horizon-columns',5,-2.5,az,42,4.4,4.8,0,'#6b827e');
-    for(let i=0;i<5;i++) {
-      const x=-8+i*7;
-      put('horizon-columns',x,1.65,az,1.3,7.3,2.1,0,'#849c94');
-      if(i<4)put('horizon-arches',x+3.5,1.7,az,2.3,1.15,2.5,0,'#95a79a');
+    put('horizon-columns',start+spans*step*.5,4.24,az,spans*step+1.2,.36,2.12,0,'#b8bda5');
+    put('horizon-towers',start+spans*step*.5,5.02,az,1.48,spans*step+1.8,1.48,0,'#8da393',0,Math.PI/2);
+    // A closed pump house has a single heavy roof, deep loading shutters and
+    // a chimney. Its unequal mass is legible behind the lower working rooms.
+    const px=Math.min(hx*.28,5.8),pz=-hz-14.8,pw=Math.min(19,width*CELL_SIZE+1.5);
+    put('horizon-columns',px,.34,pz,pw,6.1,7.6,0,'#959d87');
+    put('horizon-roofs',px,3.39,pz,pw+1.0,4.0,8.5,0,'#526f6b');
+    put('horizon-columns',px+pw*.30,5.75,pz-1.0,1.30,7.3,1.40,0,'#9da58e');
+    put('horizon-columns',px+pw*.30,9.48,pz-1.0,1.62,.30,1.72,0,'#b4b7a1');
+    put('horizon-windows',px-.6,.92,pz+3.84,4.12,3.71,.12,0,'#8b9180');
+    for(const side of [-1,1])put('horizon-columns',px-.6+side*2.19,1.08,pz+3.95,.34,4.09,.45,0,'#bcc0a6');
+    put('horizon-columns',px-.6,3.20,pz+3.95,4.73,.25,.46,0,'#b9bea6');
+    for(const x of [-pw*.36,pw*.35])put('horizon-windows',px+x,2.05,pz+3.85,1.22,1.91,.13,0,'#748e83');
+    // A parked loading derrick and two short breakwater beacons establish a
+    // harbour scale. They stand on the lower closed quay, with no connecting
+    // upper walkway and no simulated boat departure or onward journey.
+    const cx=-hx-6.3,cz=hz*.36;
+    put('horizon-columns',cx,.11,cz,2.12,1.0,2.35,0,'#a6ac94');
+    put('horizon-columns',cx,4.19,cz,.46,7.16,.46,0,'#657e70');
+    put('horizon-columns',cx,6.17,cz+1.72,.45,.46,6.36,0,'#708a78',-.19);
+    put('horizon-columns',cx,5.83,cz-.42,.16,3.59,.16,0,'#8e9d86',-.56);
+    put('horizon-columns',cx,3.70,cz+4.20,.073,3.75,.073,0,'#758879');
+    for(const [x,z]of [[hx+6.9,-hz*.22-5.8],[-hx*.18+6.8,hz+6.9]]){
+      put('horizon-towers',x,-.66,z,.69,2.66,.69,0,'#a7b19a');
+      put('horizon-towers',x,.72,z,1.01,.14,1.01,0,'#b6bda5');
+      put('horizon-windows',x,1.07,z,.49,.60,.49,0,'#b0bda4');
     }
-    put('horizon-columns',6,5.6,az,30,.6,2.5,0,'#a4b3a3');
-    const cx=hx+9,cz=-hz*.4;
-    put('horizon-columns',cx,.8,cz,6.5,6.8,7,0,'#7d928c');
-    put('horizon-towers',cx,7.4,cz,3.1,11.8,3.1,0,'#7e9692');
-    put('horizon-towers',cx,13.3,cz,3.9,.7,3.9,0,'#a6b9ac');
     finishPools(scenery);
   }
 
@@ -669,14 +733,30 @@ export function createAdventureWorld({ balanced = false } = {}) {
     renderedCells.sort((a,b)=>a-b);
   }
   function wallRun(edges) {
+    const first=edges[0],key=`wall:${first.dx}:${first.dz}:${first.cell}:${edges.at(-1).cell}`,
+      wall={key,dx:first.dx,dz:first.dz,cells:edges.map(e=>e.cell),parts:[],retainedParts:[]};
+    wallRanges.set(key,wall);for(const cell of wall.cells)wallForEdge.set(`${cell}:${first.dx}:${first.dz}`,key);
+    const before=cameraSolids.length;recordingWall=wall;
+    try{wallRunGeometry(edges);}finally{recordingWall=null;}
+    // The old one-box approximation extended beyond the actual tall facade
+    // and falsely blocked a visible boot ray. Keep it only as a broad phase;
+    // clearance below tests the real individual pieces, including the sill.
+    cameraSolids.splice(before);
+    const parts=[...wall.parts,...wall.retainedParts];
+    if(parts.length)cameraSolids.push({wallKey:key,wallRecord:wall,
+      minX:Math.min(...parts.map(p=>p.box.minX)),maxX:Math.max(...parts.map(p=>p.box.maxX)),
+      minY:Math.min(...parts.map(p=>p.box.minY)),maxY:Math.max(...parts.map(p=>p.box.maxY)),
+      minZ:Math.min(...parts.map(p=>p.box.minZ)),maxZ:Math.max(...parts.map(p=>p.box.maxZ))});
+  }
+  function wallRunGeometry(edges) {
     if(ballast&&['ballast','winch'].includes(edges[0].style)){ballastWallRun(edges);return;}
     const first=edges[0],last=edges.at(-1),{dx,dz,style}=first;
     const x=(first.x+last.x)*.5,z=(first.z+last.z)*.5,length=edges.length*CELL_SIZE;
-    const front=dx>0||dz>0,rot=dx?Math.PI/2:0;
+    const front=dx>0||dz>0||style==='harbour-refuge',rot=dx?Math.PI/2:0;
     const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>
       put(key,x+(dx?0:u)+dx*v,y,z+(dx?u:0)+dz*v,sx,sy,sz,rot,tint,rx,rz);
     const plasterTint={landing:'#c1bda6',orrery:'#a6b8b0',archive:'#c7b797',conservatory:'#a1b5a4'}[style]||'#b6b8a5';
-    const height={landing:3.42,orrery:3.92,archive:3.88,conservatory:4.26}[style]||3.42;
+    const height={landing:3.32,orrery:5.15,archive:4.50,conservatory:3.72}[style]||3.42;
     stats.renderedWalls+=edges.length;stats.structuralBoundaryRuns++;
 
     // Shallow ambient contact grounds the wall where the software tier has
@@ -815,9 +895,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
           place('ironwork',at,2.53,-.57,.50,.18,.13,'#81968e');
         }
       } else if(style==='conservatory') {
-        fanlight(u,1.06,Math.min(4.8,span-.88),2.85,'#bfd0b5');
+        if(bay===0)fanlight(u,1.08,Math.min(2.68,span-1.12),2.28,'#bfd0b5');
+        else{
+          place('recesses',u,2.06,-.35,span-1.02,2.06,.055,'#8f9d88');
+          for(const side of [-1,1])place('woodwork',u+side*(span*.5-.75),2.06,-.42,.16,2.19,.13,'#a2ab8b');
+          place('woodwork',u,1.08,-.42,span-1.15,.16,.13,'#b1ae8b');
+        }
         place('ironwork',u,.96,-.43,span-.40,.09,.14,'#a2b69b');
-        if(count===2)for(const side of [-1,1])place('ironwork',u+side*1.2,2.14,-.44,.052,2.10,.09,'#b0bfa3');
         // A rooted vine grows at a structural pier, never as floor confetti.
         if(variant%2===0)place('broad-leaves',u-span*.5+.38,.72,-.43,.57,.78,.36,'#a1b486');
       } else {
@@ -853,7 +937,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
         const nx=cx+dx,ny=cy+dz,neighbor=ny*s.width+nx,exists=nx>=0&&nx<s.width&&ny>=0&&ny<s.height;
         if(exists&&c.neighbors?.includes(neighbor))continue;
         if(exists&&known.has(neighbor)&&neighbor<c.cell)continue;
-        const style=districtFor(c.cell,s.adventure),line=dx?cx*2+dx:cy*2+dz;
+        const style=c.cell===s.exitCell?'harbour-refuge':districtFor(c.cell,s.adventure),line=dx?cx*2+dx:cy*2+dz;
         const key=`${dx}:${dz}:${line}:${style}`,along=dx?cy:cx;
         const edge={cell:c.cell,dx,dz,along,style,x:p.x+dx*CELL_SIZE*.5,z:p.z+dz*CELL_SIZE*.5};
         if(!rows.has(key))rows.set(key,[]);rows.get(key).push(edge);
@@ -870,52 +954,45 @@ export function createAdventureWorld({ balanced = false } = {}) {
   }
 
   function addCover(c,s) {
-    const p=cellPosition(c.cell,s.width,s.height),style=districtFor(c.cell,s.adventure),n=noise(c.cell+22);
-    put('bedrock',p.x-.04,.014,p.z+.02,2.75,.028,2.60,n*TAU,'#b7a57d');
+    const p=cellPosition(c.cell,s.width,s.height),n=noise(c.cell+22),bed={cell:c.cell,retaining:[]};coverBeds.push(bed);
     coverCenters.set(c.cell,{x:p.x,z:p.z});
-    // An open-topped ring of overlapping rush screens encloses a real body-
-    // sized interior. The marked northern tread meets a flexible entry curtain;
-    // it is not a rigid collider or a hole facing the searching creature.
-    put('recesses',p.x,.019,p.z-.91,.58,.016,1.20,0,'#b0a587');
-    for(let clump=0;clump<8;clump++){
-      const angle=clump*TAU/8,x=p.x+Math.sin(angle)*1.03,z=p.z+Math.cos(angle)*1.03;
+    const retain=(key,...args)=>{const index=pools.get(key).mesh.count;put(key,...args);bed.retaining.push({pool:key,index});};
+    // The bed was once a planted drain at the quay. Its broken retaining
+    // corners leave real soft entries; a four-way cell never gains a stone
+    // barrier across a legal walk. Discrete damp soil patches unite the
+    // offset stands rather than drawing a circular game marker around Pip.
+    for(const [x,z,sx,sz]of [[-1.34,-1.32,.34,.40],[1.31,-1.34,.42,.32],[-1.33,1.33,.38,.36],[1.35,1.31,.31,.42]])
+      retain('masonry',p.x+x,.10,p.z+z,sx,.20,sz,0,'#a4ad8e');
+    for(const [dx,dz]of [[0,-1],[-1,0],[1,0],[0,1]]){
+      const x=c.cell%s.width+dx,z=Math.floor(c.cell/s.width)+dz;
+      if(x>=0&&x<s.width&&z>=0&&z<s.height&&c.neighbors.includes(z*s.width+x))continue;
+      retain('masonry',p.x+dx*1.43,.12,p.z+dz*1.43,dx?.27:2.64,.24,dx?2.64:.27,0,'#b1b59a');
+      retain('cornices',p.x+dx*1.43,.25,p.z+dz*1.43,dx?.31:2.69,.05,dx?2.69:.31,0,'#c1c1a2');
+    }
+    // Root positions, crown heights and bearings are authored asymmetrically.
+    // Taller growth backs the pocket; lower overlapping front stands reveal
+    // a restrained helmet/eye view from above while blocking guardian eyes.
+    const stands=[[-.35,-.91,Math.PI-.12,1.02,1.02],[.55,-1.08,Math.PI+.11,.96,1.09],
+      [1.06,-.35,Math.PI*.5+.12,1.02,.91],[1.23,.59,Math.PI*.5-.10,1.05,.74],
+      [.27,1.25,.05,1.18,.74],[-.63,.83,-.19,1.06,.86],
+      [-1.13,-.35,-Math.PI*.5+.14,.98,1.05],[-.84,.46,-Math.PI*.5-.19,1.05,.94]];
+    for(let clump=0;clump<stands.length;clump++){
+      const [ox,oz,angle,sx,sy]=stands[clump],x=p.x+ox,z=p.z+oz;
+      put('bedrock',x,.005,z,.85,.09,.67,angle,'#6f7352');
       const index=pools.get('cover-masses').mesh.count;
-      put('cover-masses',x,.015,z,1,.96,1,angle,'#d1d5ad');
-      const prior=coverPoseMemory.get(`${c.cell}:${clump}`),plant={cell:c.cell,clump,index,x,z,angle,
+      put('cover-masses',x,.035,z,sx,sy,1,angle,clump%3?'#c5cfaa':'#aebd92');
+      const prior=coverPoseMemory.get(`${c.cell}:${clump}`),plant={cell:c.cell,clump,index,x,z,angle,sx,sy,sz:1,baseY:.035,
         bendX:prior?.bendX??0,bendZ:prior?.bendZ??0,compression:prior?.compression??1};
       coverPlants.push(plant);if(prior)writeCoverPose(plant);
     }
-    put('ferns',p.x-.87,.015,p.z+.88,.85,.88,.85,n*TAU,'#c8d4ac');
-
-    // A screen belongs to a disclosed solid boundary. Full four-way cells use
-    // only the traversable thicket, keeping every 2 m cardinal passage clear.
-    const wallDirection=[[0,-1],[-1,0],[1,0],[0,1]].find(([dx,dz])=>{
-      const x=c.cell%s.width+dx,y=Math.floor(c.cell/s.width)+dz;
-      return x<0||x>=s.width||y<0||y>=s.height||!c.neighbors.includes(y*s.width+x);
-    });
-    if(wallDirection) {
-      const [dx,dz]=wallDirection,tx=-dz,tz=dx,rot=dx?Math.PI/2:0;
-      const x=p.x+dx*1.46,z=p.z+dz*1.46,front=dx>0||dz>0;
-      if(style==='archive') {
-        const height=front?1.43:1.88;
-        for(const side of [-1,1])put('woodwork',x+tx*side*1.04,height*.5,z+tz*side*1.04,.17,height,.18,rot,'#e2c597');
-        for(let slat=0;slat<5;slat++)put('woodwork',x,.31+slat*(height-.4)/4,z,2.20,.13,.13,rot,'#d2be91');
-        put('cornices',x,.11,z,2.48,.20,.37,rot,'#d5c7a0');
-      } else {
-        // Broken retaining stones and the raised soil edge explain why the
-        // water-loving growth has collected here, instead of in every cell.
-        for(const side of [-1,1]) {
-          put('masonry',x+tx*side*.97,.41,z+tz*side*.97,.46,.80,.38,rot,'#acb695');
-          put('cornices',x+tx*side*.97,.83,z+tz*side*.97,.56,.16,.49,rot,'#c5c8a6');
-        }
-        put('woodwork',x,.54,z,1.70,.18,.19,rot,'#d0bb8f');
-      }
-    }
+    for(const [x,z,angle,scale]of [[-.98,-.62,-.6,.45],[.83,-.96,.8,.40],[-.90,.84,2.4,.47],[.80,.90,1.1,.39]])
+      put('broad-leaves',p.x+x,.025,p.z+z,scale,scale*.82,scale,angle,'#a2b68a');
+    put('ferns',p.x-.91,.018,p.z+.94,.66,.68,.66,n*TAU,'#becba3');
     stats.renderedCoverCells++;
   }
 
   function writeCoverPose(plant) {
-    scratch.position.set(plant.x,.015,plant.z);scratch.scale.set(1,.96*plant.compression,1);
+    scratch.position.set(plant.x,plant.baseY,plant.z);scratch.scale.set(plant.sx,plant.sy*plant.compression,plant.sz);
     if(Math.abs(plant.bendX)+Math.abs(plant.bendZ)<1e-8)scratch.rotation.set(0,plant.angle,0);
     else{
       coverBend.setFromEuler(coverEuler.set(plant.bendX,0,plant.bendZ));coverOrient.setFromEuler(coverEuler.set(0,plant.angle,0));
@@ -941,92 +1018,158 @@ export function createAdventureWorld({ balanced = false } = {}) {
     }
   }
 
-  function addLandmarks(s,known) {
-    anchorLandmarks(s,known);
-    for(const landmark of s.adventure?.landmarks||[]) {
-      const a=landmarkAnchors.get(landmark.id);if(!a)continue;
-      const p=cellPosition(a.cell,s.width,s.height),x=p.x+a.dx*1.60,z=p.z+a.dz*1.60;
-      const nx=a.cell%s.width+a.dx,nz=Math.floor(a.cell/s.width)+a.dz,neighbor=a.cell+a.dx+a.dz*s.width;
-      const tallBacking=nx<0||nx>=s.width||nz<0||nz>=s.height||!known.has(neighbor)||neighbor>a.cell;
-      const rot=a.dx?Math.PI/2:0;
-      const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0)=>{
-        // Every grounded element fits the disclosed boundary strip. Its centre
-        // never migrates when another part of the room becomes observable.
-        const offset=clamp(v,-.60,.12),depth=Math.min(sz,.56);
-        put(key,x+(a.dx?0:u)+a.dx*offset,y,z+(a.dx?-u:0)+a.dz*offset,sx,sy,depth,rot,tint,rx,rz);
+  function addRoomInstallations(s,known) {
+    const doors=new Set((s.doors||[]).map(d=>[d.a,d.b].sort((a,b)=>a-b).join(':')));
+    const connected=(a,b)=>known.get(a)?.neighbors.includes(b)&&known.get(b)?.neighbors.includes(a)&&!doors.has([a,b].sort((a,b)=>a-b).join(':'));
+    const reserved=new Set([...(s.adventure?.coverCells||[]),...(s.adventure?.dials||[]).map(d=>d.cell),
+      ...(s.adventure?.inscriptions||[]).map(i=>i.cell),...(s.adventure?.ballast?.plates||[]).map(p=>p.cell),
+      ...(s.adventure?.ballast?.winch?[s.adventure.ballast.winch.cell]:[])]);
+    for(const landmark of (s.adventure?.landmarks||[]).slice(0,12)){
+      let anchor=roomAnchors.get(landmark.id);
+      if(anchor&&(!known.has(anchor.cell)||anchor.cell===s.exitCell)){roomAnchors.delete(landmark.id);anchor=null;}
+      if(!anchor){
+        const candidates=[...landmark.cells].filter(id=>known.has(id)&&!known.get(id).blocked&&id!==s.exitCell)
+          .sort((a,b)=>Number(reserved.has(a))-Number(reserved.has(b))||a-b);
+        for(const cell of candidates){
+          for(const [dx,dz]of [[0,-1],[-1,0]]){
+            const nx=cell%s.width+dx,nz=Math.floor(cell/s.width)+dz;
+            if(nx<0||nz<0||!known.get(cell).neighbors.includes(nz*s.width+nx)){
+              anchor={cell,dx,dz};break;
+            }
+          }
+          if(anchor)break;
+        }
+        if(anchor)roomAnchors.set(landmark.id,anchor);
+      }
+      if(!anchor)continue;
+      const {cell,dx,dz}=anchor,step=dx?s.width:1,cells=[cell],allowed=new Set(landmark.cells);
+      for(let i=1;i<3;i++){
+        const id=cell+i*step,c=known.get(id),previous=cells.at(-1);
+        if(!c||c.blocked||id===s.exitCell||!allowed.has(id)||!connected(previous,id)||
+          (!dx&&Math.floor(id/s.width)!==Math.floor(cell/s.width)))break;
+        const nx=id%s.width+dx,nz=Math.floor(id/s.width)+dz;
+        if(nx>=0&&nz>=0&&c.neighbors.includes(nz*s.width+nx))break;
+        cells.push(id);
+      }
+      const p=cellPosition(cell,s.width,s.height),x=p.x+dx*1.60,z=p.z+dz*1.60,rot=dx?Math.PI/2:0,
+        span=cells.length*CELL_SIZE-.26,centre=(cells.length-1)*CELL_SIZE*.5,style=landmark.style,
+        installation={id:landmark.id,style,cells:[...cells],parts:[]};roomInstallations.push(installation);
+      const neighbor=cell+dx+dz*s.width,wallKey=wallForEdge.get(`${cell}:${dx}:${dz}`)
+        ??(known.has(neighbor)?wallForEdge.get(`${neighbor}:${-dx}:${-dz}`):null),wall=wallRanges.get(wallKey);
+      const place=(key,u,y,v,sx,sy,sz,tint,rx=0,rz=0,supports=cells)=>{
+        const index=pools.get(key).mesh.count;
+        recordingWall=wall||null;put(key,x+(dx?0:u)+dx*v,y,z+(dx?u:0)+dz*v,sx,sy,sz,rot,tint,rx,rz);recordingWall=null;
+        installation.parts.push({pool:key,index,cells:[...supports]});
+        const box=instanceBounds(key,index);
+        if(box.max.y>.10&&!pools.get(key).mesh.material.transparent)
+          cameraSolids.push({minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z,
+            geometryPart:{pool:key,index,matrix:pooledMatrix.clone()},
+            ...(wall&&box.max.y>.82?{wallKey:wall.key,cutawayPart:true}:{})});
       };
-      if(landmark.style==='orrery') {
-        if(!tallBacking){
-          // A shared boundary is a low quay parapet. Its recorder is a squat
-          // horizontal inspection console, never an unsupported tall screen.
-          place('ironwork',0,.68,-.28,1.84,.18,.52,'#aab7a1');
-          place('recesses',0,.785,-.29,1.52,.025,.41,'#c2c5aa');
-          for(const side of [-1,1])place('cornices',side*.88,.72,-.26,.12,.23,.56,'#c3c7a9');
-          place('landmark-rings',-.43,.82,-.30,.49,.49,.20,'#c6b98f',-Math.PI/2);
-          for(let mark=0;mark<5;mark++)place('ironwork',.10+mark*.14,.81,-.30,.035,.018,.25,'#bfc6a6');
-          continue;
+      // These are installed service bays with a continuous load path into the
+      // disclosed retaining wall. Low furniture stays in its shallow strip;
+      // projecting upper work starts above the tall actor envelope. No room
+      // receives a new walkable floor, ladder, control or undisclosed span.
+      if(style==='orrery'){
+        for(let i=0;i<cells.length;i++){
+          const u=i*CELL_SIZE;
+          place('recesses',u,2.45,-.19,2.62,4.90,.14,'#819187',0,0,[cells[i]]);
+          for(const side of [-1,1]){
+            place('masonry',u+side*1.27,2.34,-.27,.32,4.68,.48,'#b3b9a2',0,0,[cells[i]]);
+            if(!reserved.has(cells[i])){
+              place('metalwork',u+side*.91,1.88,-.28,.44,3.46,.44,'#9ba997',0,0,[cells[i]]);
+              place('cornices',u+side*.91,.16,-.28,.53,.30,.53,'#a5a88c',0,0,[cells[i]]);
+            }
+          }
+          // Tall air receivers give the pump hall its own vertical silhouette.
+          place('metalwork',u,4.82,-.35,.62,1.80,.62,'#b0a77f',0,0,[cells[i]]);
+          place('cornices',u,5.73,-.35,.88,.14,.72,'#b3b598',0,0,[cells[i]]);
         }
-        // A human-scale tide recorder is built into the pump-hall wall. The
-        // enormous free-floating armillary rings no longer mask other rooms.
-        place('recesses',0,1.86,-.35,1.97,2.78,.08,'#a4b1a4');
-        place('ironwork',0,1.83,-.40,1.74,2.62,.18,'#a8b8a6');
-        place('recesses',0,1.86,-.50,1.45,2.30,.035,'#c1c6ae');
-        for(const side of [-1,1])place('cornices',side*.96,1.85,-.15,.16,2.87,.53,'#c3cbb1');
-        place('cornices',0,3.30,-.15,2.14,.20,.55,'#c7c8aa');
-        place('glazing',-.31,.83,-.56,.29,1.91,.18,'#a1c5b7');
-        for(const y of [.82,2.73])place('ironwork',-.31,y,-.50,.46,.11,.16,'#b5ba9c');
-        for(let mark=0;mark<10;mark++)place('ironwork',.16,1.02+mark*.17,-.555,mark%2?.20:.33,.026,.035,'#c5c2a1');
-        place('landmark-rings',.39,2.87,-.55,.56,.56,.34,'#c6b98f');
-        place('ironwork',.39,2.87,-.59,.025,.33,.055,'#b6c0a6',0,.47);
-        place('metalwork',-.84,.43,-.28,.19,.78,.19,'#b1ad8c');
-        place('metalwork',.84,.43,-.28,.19,.78,.19,'#b1ad8c');
-      } else if(landmark.style==='landing') {
-        // The arrival signal is a cast bell, with a crown, lip and suspension.
-        // Its load is visibly carried by one fixed timber frame at the quay.
-        place('recesses',0,2.36,-.35,1.82,2.15,.055,'#a2afa0');
-        for(const side of [-1,1]) {
-          place('woodwork',side*.77,2.12,-.40,.17,2.56,.29,'#aaa58b');
-          place('ironwork',side*.77,1.19,-.50,.23,.20,.12,'#b6c0a7');
+        place('metalwork',centre,4.12,-.67,1.14,span,1.14,'#a2af99',0,Math.PI/2);
+        place('ironwork',centre,3.45,-.61,span,.24,1.06,'#adb69e');
+        for(const u of [-1.18,(cells.length-1)*CELL_SIZE+1.18])
+          place('ironwork',u,3.82,-.65,.16,1.31,1.30,'#b4b9a0');
+      }else if(style==='archive'){
+        for(let i=0;i<cells.length;i++){
+          const u=i*CELL_SIZE;
+          place('woodwork',u,1.76,-.28,2.80,3.52,.51,'#a79371',0,0,[cells[i]]);
+          place('recesses',u,2.12,-.55,2.48,2.47,.035,'#9a967f',0,0,[cells[i]]);
+          for(const side of [-1,1])place('woodwork',u+side*1.30,2.05,-.31,.18,4.10,.55,'#c1a77b',0,0,[cells[i]]);
+          if(!reserved.has(cells[i]))for(let drawer=0;drawer<5;drawer++){
+            place('woodwork',u,.28+drawer*.27,-.45,2.41,.23,.26,drawer%2?'#b19a76':'#c3ac81',0,0,[cells[i]]);
+            for(const side of [-1,1])place('ironwork',u+side*.69,.28+drawer*.27,-.59,.26,.036,.035,'#cdbb8b',0,0,[cells[i]]);
+          }
+          // Full-height rolled surveys are stored vertically above the chest;
+          // their large lengths and deep shelf shadow carry the room identity.
+          for(let roll=0;roll<5;roll++)place('metalwork',u+(roll-2)*.43,2.39,-.34,.29,1.67+roll%2*.31,.29,
+            roll%2?'#d2c69f':'#aaa888',0,0,[cells[i]]);
         }
-        place('woodwork',0,3.39,-.40,1.96,.24,.36,'#b0a68c');
-        place('metalwork',0,3.08,-.40,.075,.38,.075,'#c9b78f');
-        place('tidal-bells',0,2.17,-.39,1.25,1.28,.56,'#c2b087');
-        place('metalwork',0,2.12,-.40,.075,.26,.075,'#baa581');
-        place('woodwork',0,1.25,-.35,1.28,.12,.24,'#a79f85');
-      } else if(landmark.style==='archive') {
-        // An aged celestial survey sheet, framed over a shallow chart chest.
-        // These static decorative lines contain no numbers or puzzle equation.
-        place('woodwork',0,2.21,-.40,2.08,2.03,.18,'#aea084');
-        place('plaster',0,2.21,-.50,1.86,1.81,.035,'#d5c9a6');
-        for(const side of [-1,1])place('woodwork',side*1.03,2.20,-.50,.065,2.11,.07,'#807b68');
-        const stars=[[-.59,2.63],[-.23,2.80],[.26,2.50],[.61,2.68],[.42,1.94],[-.21,1.67],[-.58,1.98]];
-        for(let i=0;i<stars.length;i++) {
-          const [u,y]=stars[i];place('ironwork',u,y,-.535,.045,.045,.025,'#7c8d7b');
-          if(i>0) {
-            const [pu,py]=stars[i-1],du=u-pu,dy=y-py;
-            place('ironwork',(u+pu)*.5,(y+py)*.5,-.535,Math.hypot(du,dy),.013,.022,'#a4ae92',0,Math.atan2(dy,du));
+        place('woodwork',centre,3.70,-.70,span,.29,1.33,'#b99c6e');
+        place('woodwork',centre,4.14,-.46,span,.20,.83,'#a38e6b');
+        place('woodwork',centre,4.48,-.27,span,.34,.49,'#ad9672');
+        for(const u of [-1.18,(cells.length-1)*CELL_SIZE+1.18])place('woodwork',u,3.76,-.83,.21,.86,1.27,'#c3a777',.47);
+      }else if(style==='conservatory'){
+        for(let i=0;i<cells.length;i++){
+          const u=i*CELL_SIZE;
+          place('masonry',u,.28,-.28,2.76,.56,.54,'#9eaa8b',0,0,[cells[i]]);
+          place('recesses',u,.58,-.28,2.40,.045,.43,'#777e61',0,0,[cells[i]]);
+          for(const side of [-1,1]){
+            place('ironwork',u+side*1.25,2.35,-.28,.12,4.70,.34,'#a1b49c',0,0,[cells[i]]);
+            place('metalwork',u+side*.89,2.11,-.27,.31,2.88,.31,'#aeb89d',0,0,[cells[i]]);
+          }
+          // Filter beds and a high header replace another wall of fanlights.
+          // Low planting is confined to this solid-wall trough, not new cover.
+          for(const bx of [-.73,.20,.89])place('broad-leaves',u+bx,.60,-.25,.24,.83,.22,'#a5bc8c',0,0,[cells[i]]);
+          place('woodwork',u,1.08,-.29,2.54,.11,.45,'#bca47c',0,0,[cells[i]]);
+          place('woodwork',u,2.77,-.29,2.54,.11,.45,'#b3a47d',0,0,[cells[i]]);
+        }
+        place('metalwork',centre,4.10,-.62,.88,span,.88,'#a5b99b',0,Math.PI/2);
+        place('ironwork',centre,3.53,-.63,span,.14,1.15,'#b3c1a2');
+        for(const u of [-1.13,(cells.length-1)*CELL_SIZE+1.13]){
+          place('metalwork',u,4.72,-.27,.42,.84,.42,'#aeb89a');
+          place('cornices',u,5.17,-.27,.59,.09,.48,'#c0c5a5');
+        }
+      }else if(ballast&&(style==='ballast'||style==='winch')){
+        for(let i=0;i<cells.length;i++){
+          const u=i*CELL_SIZE;
+          place('ballast-brickwork',u,2.55,-.20,2.82,5.10,.33,'#b69b77',0,0,[cells[i]]);
+          for(const side of [-1,1]){
+            place('masonry',u+side*1.24,2.43,-.29,.39,4.86,.53,'#b7af94',0,0,[cells[i]]);
+            place('ballast-steelwork',u+side*1.24,3.21,-.49,.49,.30,.13,'#c2bca1',0,0,[cells[i]]);
+          }
+          place('recesses',u,2.00,-.39,1.71,2.44,.08,'#858671',0,0,[cells[i]]);
+          for(let slat=0;slat<6;slat++)place('woodwork',u+(slat-2.5)*.26,2.01,-.46,.22,2.33,.10,
+            slat%2?'#ac9470':'#96866a',0,0,[cells[i]]);
+        }
+        place('woodwork',centre,4.30,-.69,span,.41,1.37,'#ae8b59');
+        place('ballast-steelwork',centre,4.62,-.74,span,.16,1.48,'#bec0a7');
+        // Closed hoist machinery is installed above the loading opening.
+        // Its static drum is not a second usable winch or a puzzle handle.
+        place('metalwork',centre,5.17,-.43,.84,Math.min(2.36,span-.5),.84,'#ada482',0,Math.PI/2);
+        place('woodwork',centre,5.66,-.34,Math.min(2.83,span),.19,.65,'#bb9e71');
+      }else{
+        for(let i=0;i<cells.length;i++){
+          const u=i*CELL_SIZE;
+          for(const side of [-1,1])place('woodwork',u+side*1.27,1.94,-.27,.22,3.88,.43,'#b7a27d',0,0,[cells[i]]);
+          if(!reserved.has(cells[i])){
+            place('woodwork',u,.39,-.28,2.64,.19,.52,'#bca67f',0,0,[cells[i]]);
+            place('masonry',u,.15,-.27,2.41,.30,.48,'#afb29a',0,0,[cells[i]]);
           }
         }
-        for(let row=0;row<3;row++) {
-          place('woodwork',0,.42+row*.23,-.42,1.98,.20,.36,'#b1a083');
-          place('ironwork',0,.42+row*.23,-.50,.25,.034,.10,'#c5b791');
-        }
-      } else if(landmark.style==='conservatory') {
-        place('recesses',0,2.52,-.35,2.63,2.94,.06,'#a8baac');
-        place('glazing',0,1.08,-.40,2.42,2.80,.22,'#cbd7b9');
-        for(const side of [-1,1])place('ironwork',side*1.26,2.22,-.46,.10,2.83,.15,'#a9bca3');
-        for(let pane=-2;pane<=2;pane++)place('ironwork',pane*.42,2.22,-.48,.04,2.26,.10,'#b5c4a8');
-        for(const y of [1.91,2.82])place('ironwork',0,y,-.48,2.42,.045,.10,'#b2c1a4');
-        place('cornices',0,1.03,-.29,2.76,.15,.54,'#c0cbb0');
-        place('broad-leaves',-.96,.60,-.38,.55,1.23,.48,'#a7bd93');
+        place('woodwork',centre,3.77,-.65,span,.29,1.26,'#c5ad82');
+        place('woodwork',centre,4.02,-.35,span,.18,.64,'#baa37f');
+        place('metalwork',centre,3.34,-.27,.09,.56,.09,'#c5b187');
+        place('tidal-bells',centre,2.35,-.27,1.36,1.36,.54,'#bda87f');
       }
     }
   }
 
   function rebuild(s) {
+    const previousCuts=[...cameraCutaways];cameraCutaways.clear();wallRanges.clear();wallForEdge.clear();
     cameraSolids.length=0;
     coverPoseMemory.clear();for(const plant of coverPlants)coverPoseMemory.set(`${plant.cell}:${plant.clump}`,plant);
     coverPlants.length=0;coverCenters.clear();occupiedCover=null;
+    coverBeds.length=0;roomInstallations.length=0;
     for (const {mesh, parent} of pools.values()) if (parent === architecture) mesh.count = 0;
     stats.renderedWalls=0;stats.arches=0;stats.capacityDrops=0;stats.structuralBoundaryRuns=0;stats.architecturalBays=0;lampPositions.length=0;
     const known = new Map(s.cells.map(c => [c.cell, c]));
@@ -1083,8 +1226,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
     addWalls(s,known);
     addBallastRails(s,known);
     for(const c of coverCells)addCover(c,s);
-    addLandmarks(s,known);
-    finishPools(architecture);coverPoseMemory.clear();stats.knownCells=s.cells.length; stats.rebuilds++;
+    addRoomInstallations(s,known);
+    finishPools(architecture);setCameraCutaways(previousCuts);coverPoseMemory.clear();stats.knownCells=s.cells.length; stats.rebuilds++;
   }
 
   function newFixture(key, create) {
@@ -1695,18 +1838,46 @@ export function createAdventureWorld({ balanced = false } = {}) {
 
   function createExit(root) {
     const plaque=new THREE.Group();plaque.name='Tideglass exit landing plaque';root.add(plaque);
-    mesh('slab','stone',plaque,0,-.015,0,1.92,.08,1.76);
+    mesh('slab','stone',plaque,0,-.015,0,2.92,.08,2.92);
     const inlays=fixtureBatch(plaque,'box','bronze',[
-      [-.84,.032,0,.035,.014,1.50],[.84,.032,0,.035,.014,1.50],
-      [0,.032,-.75,1.70,.014,.035],[0,.032,.75,1.70,.014,.035],
-      ...[-.38,0,.38].map(x=>[x,.032,0,.038,.014,.82]),
-    ],'Harbour landing brass inlays');
+      [-1.26,.032,0,.025,.014,2.54],[1.26,.032,0,.025,.014,2.54],
+      [0,.032,-1.27,2.54,.014,.035],[0,.032,1.27,2.54,.014,.035],
+      ...[-.34,0,.34].map(x=>[x,.032,-1.08,.065,.014,.32]),
+    ],'Harbour threshold wear strips');
+    // The exit is a small harbour watch-room installed on the disclosed quay,
+    // with a real entry behind Pip and a view over its lower seaward wall.
+    // Its shell, bench and window have different masses from the service halls.
+    // All parts fit the one exit cell; neither roof nor floor invents travel.
+    const walls=fixtureBatch(root,'box','stone',[
+      [-1.44,.64,0,.22,1.28,2.68],[1.44,.64,0,.22,1.28,2.68],
+      [-1.28,1.48,-1.43,.34,2.96,.27],[1.28,1.48,-1.43,.34,2.96,.27],
+      [0,3.04,-1.43,2.92,.27,.27],
+      [-1.44,2.05,-1.12,.22,1.54,.42],[-1.44,2.05,1.12,.22,1.54,.42],
+      [-1.44,2.89,0,.22,.20,2.68],
+      [-1.44,.12,0,.31,.24,2.80],[1.44,.12,0,.31,.24,2.80],
+      [1.15,.19,.67,.40,.38,.96],
+    ],'Harbour watch-room masonry');
     const frame=fixtureBatch(root,'box','timber',[
-      [-1.18,1.13,-1.18,.17,2.26,.17],[1.18,1.13,-1.18,.17,2.26,.17],
-      [0,2.29,-1.18,2.58,.18,.22],[0,2.42,-.98,2.60,.10,.72,.08],
-      [-1.18,.09,-1.18,.34,.18,.34],[1.18,.09,-1.18,.34,.18,.34],
+      [-1.18,1.55,-1.23,.16,3.10,.18],[1.18,1.55,-1.23,.16,3.10,.18],
+      [0,3.16,-1.24,2.61,.20,.31],
+      [-1.37,1.32,0,.19,.15,2.75],[1.37,1.32,0,.19,.15,2.75],
+      [-1.38,2.83,0,.18,.16,2.64],[-1.38,2.06,-.86,.18,1.48,.16],[-1.38,2.06,.86,.18,1.48,.16],
+      [-1.15,3.17,.10,.57,.17,2.69,0,0,-.13],[1.15,3.17,.10,.57,.17,2.69,0,0,.13],
+      [-1.35,2.10,1.22,.16,1.52,.16],[1.35,2.10,1.22,.16,1.52,.16],
+      [1.13,.43,.67,.49,.15,1.13],[1.35,.78,.67,.12,.62,1.13],
+      [-1.15,.97,.65,.45,.12,1.07],[-1.20,.48,.24,.15,.88,.17],[-1.20,.48,1.07,.15,.88,.17],
     ],'Refuge shelter frame');
-    const shutters=[],ownedInstances=[inlays,frame];
+    const plaster=fixtureBatch(root,'box','plaster',[
+      [-1.315,.85,.03,.025,.78,2.43],[1.315,.85,.03,.025,.78,2.43],
+      [-1.14,1.037,.66,.37,.018,.79],
+    ],'Harbour interior limewash and survey table');
+    const windowFrame=fixtureBatch(root,'box','iron',[
+      [-1.37,2.06,0,.085,1.43,.065],[-1.37,2.06,0,.085,.065,1.72],
+      [-1.37,1.41,0,.085,.10,1.72],[-1.37,2.74,0,.085,.10,1.72],
+      [-1.37,2.06,-.83,.085,1.42,.075],[-1.37,2.06,.83,.085,1.42,.075],
+      [1.13,.43,.18,.53,.075,.07],[1.13,.43,1.15,.53,.075,.07],
+    ],'Harbour sea-window and bench fittings');
+    const shutters=[],ownedInstances=[inlays,walls,frame,plaster,windowFrame];
     for(const side of [-1,1]){
       const pivot=new THREE.Group();pivot.name=`Refuge storm shutter ${side}`;pivot.position.set(side*1.12,0,-1.12);root.add(pivot);
       const shield=mesh('box','timber',pivot,0,.77,.55,.085,1.36,1.10);shield.name=`Refuge rear shield ${side}`;
@@ -1725,7 +1896,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     mesh('box','bronze',hood,0,-.18,0,.36,.36,.035);
     const beaconLight=new THREE.Object3D();beaconLight.position.set(0,1.95,0);beacon.add(beaconLight);
     ownedInstances.push(mast);
-    return{kind:'exit',shutters,hood,beaconLight,arrivalProgress:0,ownedInstances};
+    return{kind:'exit',shutters,hood,beaconLight,arrivalProgress:0,ownedInstances,solidBatches:[walls,frame,plaster,windowFrame]};
   }
 
   function disclosedPressureRoute(s,dial) {
@@ -1838,7 +2009,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
         cameraDoorSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
       }
     }
-    if(Number.isInteger(s.exitCell)) {
+    if(Number.isInteger(s.exitCell)&&s.cells.some(c=>c.cell===s.exitCell&&!c.blocked)) {
       const r=newFixture('exit',createExit),p=cellPosition(s.exitCell,s.width,s.height);
       r.root.position.set(p.x,0,p.z);r.root.visible=true;
       if(!r.oriented){
@@ -1864,13 +2035,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
     if(snapshot.runToken!==runToken) {
       runToken=snapshot.runToken;topology='';
       for(const r of fixtureMap.values()){for(const instance of r.ownedInstances||[])instance.dispose();fixtures.remove(r.root);}
-      fixtureMap.clear();landmarkAnchors.clear();floorPatches.clear();floorAssignments.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraRefugeSolids.length=0;renderedCells=[];stats.dynamicFixtures=0;
+      fixtureMap.clear();landmarkAnchors.clear();roomAnchors.clear();cameraCutaways.clear();floorPatches.clear();floorAssignments.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraRefugeSolids.length=0;renderedCells=[];stats.dynamicFixtures=0;
       if(ballast){ballast.action=null;ballast.previous=null;ballast.stagedMoves=0;ballast.unmatchedMoves=0;ballast.cameraSolids.length=0;}
     }
     configureBallast(Boolean(snapshot.adventure?.ballast));
     latest=snapshot;buildBackdrop(snapshot.width,snapshot.height);
     const a=snapshot.adventure;
-    const signature=JSON.stringify([snapshot.width,snapshot.height,
+    const signature=JSON.stringify([snapshot.width,snapshot.height,snapshot.exitCell,
       snapshot.cells.map(c=>[c.cell,c.neighbors,c.blocked,c.trap,c.checkpoint]),
       snapshot.doors?.map(d=>[d.id,d.a,d.b]),
       a?.landmarks?.map(l=>[l.id,l.style,l.cells]),a?.coverCells,a?.bridge?[a.bridge.id,a.bridge.a,a.bridge.b]:null,
@@ -1976,16 +2147,19 @@ export function createAdventureWorld({ balanced = false } = {}) {
         doorSolid.copy(part.geometry.boundingBox).applyMatrix4(part.matrixWorld);
         cameraRefugeSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
       }
-      const frame=exit.root.getObjectByName('Refuge shelter frame');
-      if(!frame.geometry.boundingBox)frame.geometry.computeBoundingBox();
-      for(let i=0;i<frame.count;i++){
-        frame.getMatrixAt(i,refugeInstanceMatrix);refugeWorldMatrix.multiplyMatrices(frame.matrixWorld,refugeInstanceMatrix);
-        doorSolid.copy(frame.geometry.boundingBox).applyMatrix4(refugeWorldMatrix);
-        cameraRefugeSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
+      for(const batch of exit.solidBatches){
+        if(!batch.geometry.boundingBox)batch.geometry.computeBoundingBox();
+        for(let i=0;i<batch.count;i++){
+          batch.getMatrixAt(i,refugeInstanceMatrix);refugeWorldMatrix.multiplyMatrices(batch.matrixWorld,refugeInstanceMatrix);
+          doorSolid.copy(batch.geometry.boundingBox).applyMatrix4(refugeWorldMatrix);
+          cameraRefugeSolids.push({minX:doorSolid.min.x,maxX:doorSolid.max.x,minY:doorSolid.min.y,maxY:doorSolid.max.y,minZ:doorSolid.min.z,maxZ:doorSolid.max.z});
+        }
       }
     }
   }
   function arrivalObject(){const exit=fixtureMap.get('exit');return exit?.root.visible?exit.root:null;}
+  function bridgeObject(){for(const r of fixtureMap.values())if(r.kind==='bridge'&&r.root.visible)return r.root;return null;}
+  function ballastMovingObject(){const action=ballast?.action,r=action?fixtureMap.get(`ballast:trolley:${action.id}`):null;return r?.root.visible?r.root:null;}
   function diagnostics() {
     let instances=0;for(const {mesh} of pools.values())instances+=mesh.count;
     return{...stats,instances,geometryResources:Object.keys(geometries).length,
@@ -2025,10 +2199,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
       return r.target===0&&Math.abs(r.moving.rotation.z)>.035;
     return false;
   }
-  function viewBlocked(eye,subject){
-    // Segment/slab intersection avoids raycasting every decorative triangle.
-    // Individual gate posts and lintels preserve the real opening between them.
-    const intersects=box=>{
+  function segmentHitsBox(eye,subject,box){
       let near=0,far=1;
       for(const axis of ['X','Y','Z']){
         const key=axis.toLowerCase(),start=subject[key],delta=eye[key]-start;
@@ -2038,8 +2209,72 @@ export function createAdventureWorld({ balanced = false } = {}) {
         near=Math.max(near,a);far=Math.min(far,b);if(near>far)return false;
       }
       return far>.015&&near<.985;
+  }
+  function cameraWallHits(eye,subjects=[]){
+    const keys=[];
+    for(const wall of wallRanges.values()){
+      let hit=false;
+      for(const subject of subjects){
+        wallRayDirection.subVectors(subject,eye);const distance=wallRayDirection.length();
+        if(distance<.05)continue;wallRay.set(eye,wallRayDirection.normalize());wallRay.near=.025;wallRay.far=distance-.025;
+        for(const part of wall.parts){
+          if(!segmentHitsBox(eye,subject,part.box))continue;
+          // Probe the original actual triangles, including after a cutaway.
+          // A hollow arch or a gap between pieces is not an enclosing wall box.
+          const object=pools.get(part.pool).mesh;wallProbe.geometry=object.geometry;wallProbe.material=object.material;
+          wallProbe.matrixWorld.copy(part.matrix);wallRayHits.length=0;wallRay.intersectObject(wallProbe,false,wallRayHits);
+          if(wallRayHits.some(h=>h.point.y>.82)){hit=true;break;}
+        }
+        if(hit)break;
+      }
+      if(hit)keys.push(wall.key);
+    }
+    return keys;
+  }
+  function setCameraCutaways(keys=[]){
+    const next=new Set([...keys].filter(key=>wallRanges.has(key))),changedPools=new Set();
+    for(const wall of wallRanges.values()){
+      const hide=next.has(wall.key);if(hide===cameraCutaways.has(wall.key))continue;
+      for(const part of wall.parts){
+        const object=pools.get(part.pool).mesh;
+        object.setMatrixAt(part.index,hide?cutMatrix.copy(part.matrix).scale(cutScale):part.matrix);changedPools.add(object);
+      }
+    }
+    cameraCutaways.clear();for(const key of next)cameraCutaways.add(key);
+    for(const object of changedPools){
+      object.instanceMatrix.clearUpdateRanges();object.instanceMatrix.addUpdateRange(0,object.count*16);object.instanceMatrix.needsUpdate=true;
+      object.boundingBox=null;object.boundingSphere=null;
+    }
+  }
+  function viewBlocked(eye,subject,{cutawayKeys}={}){
+    // The public camera may score a prospective cut without mutating the
+    // rendered matrices. Every other solid, mechanism and real cover remains.
+    const cuts=cutawayKeys===undefined?cameraCutaways:new Set(cutawayKeys);
+    const actualPartHit=part=>{
+      const object=pools.get(part.pool).mesh;
+      wallRayDirection.subVectors(subject,eye);const distance=wallRayDirection.length();
+      if(distance<.05)return false;wallRay.set(eye,wallRayDirection.normalize());wallRay.near=.025;wallRay.far=distance-.025;
+      wallProbe.geometry=object.geometry;wallProbe.material=object.material;wallProbe.matrixWorld.copy(part.matrix);
+      wallRayHits.length=0;wallRay.intersectObject(wallProbe,false,wallRayHits);return wallRayHits.length>0;
     };
-    for(const box of cameraSolids)if(intersects(box))return true;
+    const intersects=box=>{
+      if(!segmentHitsBox(eye,subject,box))return false;
+      if(!box.geometryPart)return true;
+      return actualPartHit(box.geometryPart);
+    };
+    for(const box of cameraSolids){
+      if(box.wallRecord){
+        if(!segmentHitsBox(eye,subject,box))continue;
+        const wall=box.wallRecord;
+        for(const part of wall.retainedParts)if(segmentHitsBox(eye,subject,part.box)&&actualPartHit(part))return true;
+        if(!cuts.has(wall.key))for(const part of wall.parts)if(segmentHitsBox(eye,subject,part.box)&&actualPartHit(part))return true;
+        continue;
+      }
+      if(box.wallKey&&cuts.has(box.wallKey)){
+        if(box.cutawayPart)continue;
+        if(intersects({...box,maxY:Math.min(box.maxY,.70)}))return true;
+      }else if(intersects(box))return true;
+    }
     for(const box of cameraDoorSolids)if(intersects(box))return true;
     for(const box of cameraRefugeSolids)if(intersects(box))return true;
     for(const box of ballast?.cameraSolids||[])if(intersects(box))return true;
@@ -2060,8 +2295,8 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const g of Object.values(geometries))g.dispose();
     for(const m of Object.values(materials))m.dispose();
     for(const t of textures)t.dispose();
-    fixtureMap.clear();landmarkAnchors.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;ballast=null;
+    fixtureMap.clear();landmarkAnchors.clear();roomAnchors.clear();roomInstallations.length=0;coverBeds.length=0;wallRanges.clear();wallForEdge.clear();cameraCutaways.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;ballast=null;
   }
-  return{group,update,animate,presentActors,arrivalObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked,
-    ballastAction,ballastPending,ballastAnchor,ballastObject};
+  return{group,update,animate,presentActors,arrivalObject,bridgeObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked,cameraWallHits,setCameraCutaways,
+    ballastAction,ballastPending,ballastAnchor,ballastObject,ballastMovingObject};
 }

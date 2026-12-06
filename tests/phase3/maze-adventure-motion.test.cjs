@@ -117,7 +117,7 @@ test('the connected glove reaches the real moving wheel grip and inscription lat
   }finally{global.document=savedDocument;}
 });
 
-test('disclosed structural sightlines detect the recorded conservatory obstruction and retain an open doorway',async()=>{
+test('disclosed facade cuts clear the recorded conservatory obstruction at normal pitch and retain an open doorway',async()=>{
   const savedDocument=global.document;
   global.document={createElement:()=>({getContext:()=>({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
     putImageData(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}})})};
@@ -130,8 +130,7 @@ test('disclosed structural sightlines detect the recorded conservatory obstructi
     assert.equal(snapshot.currentCell,107,'this regression uses the actually recorded obstructed approach');
     world.update(snapshot);world.animate(1,1,{reducedMotion:true});world.group.updateMatrixWorld(true);
     const p=cellPosition(snapshot.currentCell,snapshot.width,snapshot.height),body=new THREE.Vector3(p.x,1.3,p.z),
-      oldEye=new THREE.Vector3(p.x+7,8.75,p.z+12.2),radius=Math.hypot(7,8.2,12.2),horizontal=Math.hypot(7,12.2),pitch=1.13;
-    const clearEye=new THREE.Vector3(p.x+7/horizontal*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,p.z+12.2/horizontal*Math.cos(pitch)*radius);
+      oldEye=new THREE.Vector3(p.x+7,8.75,p.z+12.2),radius=15.6,bearing=Math.atan2(7,12.2);
     const hits=eye=>{
       const delta=body.clone().sub(eye),distance=delta.length();
       const ray=new THREE.Raycaster(eye,delta.normalize(),0,distance-.08);
@@ -142,8 +141,17 @@ test('disclosed structural sightlines detect the recorded conservatory obstructi
     };
     assert.ok(hits(oldEye).some(hit=>hit.object.name==='glazing'),'actual mesh triangles obstruct the old camera');
     assert.equal(world.viewBlocked(oldEye,body),true);
-    assert.equal(world.viewBlocked(clearEye,body),false);
-    assert.equal(hits(clearEye).length,0,'the raised sightline clears actual geometry, independently of the box approximation');
+    const candidates=[];
+    for(const pitch of [.54,.60,.66,.68])for(const turn of [0,.24,-.24,.48,-.48]){
+      const eye=new THREE.Vector3(p.x+Math.sin(bearing+turn)*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,
+        p.z+Math.cos(bearing+turn)*Math.cos(pitch)*radius),cuts=world.cameraWallHits(eye,[body]);
+      candidates.push({eye,cuts});
+    }
+    const selected=candidates.find(({eye,cuts})=>cuts.length&&!world.viewBlocked(eye,body,{cutawayKeys:cuts}));
+    assert.ok(selected,'A bounded normal-angle shot clears only its intersecting disclosed facade');
+    world.setCameraCutaways(selected.cuts);world.group.updateMatrixWorld(true);
+    assert.equal(world.viewBlocked(selected.eye,body),false);
+    assert.equal(hits(selected.eye).length,0,'actual cut instance triangles agree with the normal-angle clearance result');
     const bridge=snapshot.adventure.bridge,a=cellPosition(bridge.a,snapshot.width,snapshot.height),b=cellPosition(bridge.b,snapshot.width,snapshot.height);
     assert.equal(bridge.open,true);
     assert.equal(world.viewBlocked(new THREE.Vector3(a.x,1.2,a.z),new THREE.Vector3(b.x,1.2,b.z)),false,'posts and lintel must leave the actual open threshold clear');

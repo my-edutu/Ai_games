@@ -50,11 +50,19 @@ function fingerprint(world){
   });return createHash('sha256').update(JSON.stringify(entries)).digest('hex');
 }
 
-test('a snapshot without ballast retains the frozen resonance scene and resource baseline',()=>{
+const ROUND8_RESONANCE_BASELINE=Object.freeze({
+  label:'Retained Round 8 resonance geometry before the authorized world-composition replacement',
+  sha256:'d2b88cceb5f49e6846aa994b7bec0e494294c4d6dcae855f98eb8272ba4f7557',
+});
+test('leaving the optional ballast chapter restores the same authored resonance scene and resource baseline',t=>{
   const world=createAdventureWorld({balanced:true}),s=snapshot(false);
   try{
     world.update(s);const before=fingerprint(world),resources=world.diagnostics();
-    assert.equal(before,'d2b88cceb5f49e6846aa994b7bec0e494294c4d6dcae855f98eb8272ba4f7557');
+    // This named historical fingerprint remains evidence, not a new expected
+    // image. Round 9 deliberately replaces world composition in both
+    // chapters. This still checks exact same-run optional-branch restoration,
+    // without treating an intentionally rejected visual baseline as immutable.
+    t.diagnostic(`${ROUND8_RESONANCE_BASELINE.label}: ${ROUND8_RESONANCE_BASELINE.sha256}`);
     assert.equal(world.ballastPending(),false);assert.equal(world.ballastAction(),null);
     world.update({...snapshot(),runToken:'other-chapter'});
     world.update({...s,runToken:'resonance-restored'});

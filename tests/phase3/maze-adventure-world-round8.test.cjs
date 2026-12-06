@@ -81,10 +81,12 @@ test('the real Thornback pupils cannot see Pip’s concealed eyes or helmet from
       }
     }
     t.diagnostic(`Actual connected pupil height ranges in metres: ${JSON.stringify(heightRanges)}`);
-    const radius=Math.hypot(7,8.2,12.2),bearing=Math.hypot(7,12.2),basePitch=Math.atan2(8.2,bearing),maxPitch=1.24;
+    const radius=Math.hypot(7,8.2,12.2),bearing=Math.hypot(7,12.2),basePitch=Math.atan2(8.2,bearing),maxPitch=.68;
     // The rig's crouch can change without moving a sightline endpoint by
     // hand. Try the scene's bounded elevation samples at its normal radius
     // and bearing; both real eyes and the helmet must share a clear view.
+    // The replacement bed now supports the camera's normal 39-degree ceiling,
+    // rather than requiring Round 8's rejected emergency overhead angle.
     const spectator=Array.from({length:13},(_,i)=>basePitch+(maxPitch-basePitch)*i/12).find(pitch=>{
       const camera=new THREE.Vector3(7/bearing*Math.cos(pitch)*radius,.55+Math.sin(pitch)*radius,12.2/bearing*Math.cos(pitch)*radius);
       return targets.every(target=>hits(world,camera,target).length===0);
@@ -92,6 +94,41 @@ test('the real Thornback pupils cannot see Pip’s concealed eyes or helmet from
     assert.ok(Number.isFinite(spectator)&&spectator<=maxPitch,'An attainable elevated view sees into the real open top');
     t.diagnostic(`Both concealed eyes and the helmet clear at camera pitch ${spectator} radians`);
   }finally{world.dispose();pip.dispose();guardian.dispose();}
+});
+
+test('the lower spectator-facing growth still protects actual concealed gaze and peek poses in every approach heading',t=>{
+  const world=createAdventureWorld({balanced:true}),s=frame();s.adventure.coverCells=[12];
+  const guardian=createWarden({balanced:true,adventure:true});guardian.group.scale.setScalar(1.02);
+  let checked=0,maxHelmet=-Infinity;
+  try{
+    world.update(s);
+    for(const heading of [0,Math.PI*.5,Math.PI,-Math.PI*.5]){
+      const pip=adventureExplorerPose(createExplorer({balanced:true,adventure:true}));pip.group.scale.setScalar(1.12);
+      try{
+        for(const [x,z]of [[0,3.2],[3.2,0],[0,-3.2],[-3.2,0]])for(const guardianMode of ['investigate','search','pursue']){
+          guardian.reset();guardian.group.position.set(x,0,z);const threatHeading=Math.atan2(-x,-z);
+          pip.update({time:0,presentationDelta:0,reducedMotion:true,moving:false,heading,hidden:true,guardianMode,
+            attentionHeading:Math.atan2(x,z),attentionStrength:1});
+          for(let i=0;i<36;i++){
+            const time=i*.2;
+            pip.update({time,presentationDelta:.2,moving:false,travelDistance:0,heading,hidden:true,guardianMode,
+              attentionHeading:Math.atan2(x,z),attentionStrength:1});
+            guardian.update({time,presentationDelta:.2,moving:false,travelDistance:0,heading:threatHeading,guardianMode,
+              danger:guardianMode==='pursue'?1:.3,attentionStrength:0});
+            pip.group.updateMatrixWorld(true);guardian.group.updateMatrixWorld(true);
+            const head=part(pip.group,'curious head'),bounds=new THREE.Box3().setFromObject(head),helmet=bounds.getCenter(new THREE.Vector3());
+            helmet.y=bounds.max.y-.045;maxHelmet=Math.max(maxHelmet,helmet.y);
+            for(const side of [-1,1])for(const target of [point(part(pip.group,'eye -1')),point(part(pip.group,'eye 1')),helmet]){
+              const eye=point(part(guardian.group,`rooted guardian readable pupil ${side}`));
+              assert.ok(hits(world,eye,target).some(h=>h.object.name==='cover-masses'),
+                `Concealed gaze exposes Pip: heading ${heading}, threat ${x},${z}, ${guardianMode}, t ${time}, pupil ${side} at ${eye.toArray()}, target ${target.toArray()}`);checked++;
+            }
+          }
+        }
+      }finally{pip.dispose();}
+    }
+    t.diagnostic(`${checked} extra real-pupil rays across four Pip headings and full concealed gaze/peek cycles; maximum sampled helmet target y=${maxHelmet}`);
+  }finally{world.dispose();guardian.dispose();}
 });
 
 test('disclosed occupant passage bends rooted rushes and releases them without removing the shelter',()=>{
