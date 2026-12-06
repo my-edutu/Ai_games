@@ -36,3 +36,10 @@
 .comparison-actions p{font-size:.78rem;color:#a5babd;flex:1 1 18rem;margin:0}
 .comparison-actions button:disabled{opacity:.5}
 @media(max-width:760px){.comparison-heading{display:block}.comparison-picker{margin-top:1.2rem;max-width:100%}.comparison-pair{grid-template-columns:1fr}.comparison-actions p{flex-basis:100%}}
+.media-frame>img{display:block;width:100%;height:100%;object-fit:contain}
+.media-archive{padding:24px 20px;min-width:0;color:var(--muted)}
+.media-archive h3{margin:8px 0 14px;font-size:28px;color:var(--ink)}
+.media-archive>.text-link{margin:10px 20px 0 0}
+.archived-identities{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.archived-identities summary{min-height:44px;cursor:pointer;color:var(--gold)}
+.archived-identities p{margin-top:8px}

@@ -1,0 +1,257 @@
+{
+  "files": [
+    {
+      "file": "round9-resonance-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/manifest.json",
+      "bytes": 6855230,
+      "sha256": "da0df53744946cbe1e832a684c7132d096ec6e94d7088aea6a188088f362678e",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-resonance-evidence.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/capture-evidence.jsonl",
+      "bytes": 3224844,
+      "sha256": "12fb07852aff488f9b8605fb86d0834c68193ee90f803babc35feda5db953f05",
+      "scope": "Byte-identical original; JSONL and stderr use host-compatible .txt filenames."
+    },
+    {
+      "file": "round9-resonance-browser-stderr.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/browser-process-stderr.log",
+      "bytes": 6088,
+      "sha256": "8e241c9fa1b1480871891f9a9edb271d44c50d98aecfcbe77d3bac2bb7112b15",
+      "scope": "Byte-identical original; JSONL and stderr use host-compatible .txt filenames."
+    },
+    {
+      "file": "round9-resonance-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/gameplay-canvas-av.webm",
+      "bytes": 6848156,
+      "sha256": "feae02f8792cebc0acdb98ad6198ec0b869eed92fe3925146f8c99ada5522894",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-resonance-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/gameplay.webm",
+      "bytes": 24432615,
+      "sha256": "4213177e823cf6dafc8912a2d5a64e20d78a3183d37a26e94055414fd2e952d7",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-resonance-measurements.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-resonance-20261206-root-measurements.json",
+      "bytes": 7606,
+      "sha256": "3cb9810be649808578fd56d8db63c927c0a3a4f3b03ab33bd55600192a293151",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-resonance-explicit-decode.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-resonance-20261206-explicit-timebase-decode.json",
+      "bytes": 848,
+      "sha256": "d7f25c3002faf8239212b0d0142a9b0e73826f068d8b3b715133e058776b37f4",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-resonance-native-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-world-fresh-critic/frames/K-resonance-native/0007.png",
+      "bytes": 787899,
+      "sha256": "fe622272dc5917a07bf005ff6679b2e19b457a1d5000d8f24d3d60e09ca45b8a",
+      "scope": "Unmodified original-resolution decoded frame: native PTS 25.064 s, a retained independent failure example."
+    },
+    {
+      "file": "round9-resonance-page-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/frame-002-read.png",
+      "bytes": 913285,
+      "sha256": "5672e46fad75c2a011d30612f8b6feefbd9febe0067bb7c76b2d916da7ea5bbd",
+      "scope": "Unmodified original full-page screenshot from the capture"
+    },
+    {
+      "file": "round9-ballast-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/manifest.json",
+      "bytes": 10071973,
+      "sha256": "70ad71bc69a0999fa2e60dd1151bbaaa0cd4c654cde93ad8ca45a6151679f5a4",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-ballast-evidence.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/capture-evidence.jsonl",
+      "bytes": 7127562,
+      "sha256": "c792bfa217c97451ef9ba539ee992435fa55c61c79ae20f03200e09773f3d1d2",
+      "scope": "Byte-identical original; JSONL and stderr use host-compatible .txt filenames."
+    },
+    {
+      "file": "round9-ballast-browser-stderr.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/browser-process-stderr.log",
+      "bytes": 5923,
+      "sha256": "acc2eda6a5b6de344efe75a3a33aebe0c671d93531cb80fbc53d1cfdddeeb2d3",
+      "scope": "Byte-identical original; JSONL and stderr use host-compatible .txt filenames."
+    },
+    {
+      "file": "round9-ballast-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay-canvas-av.webm",
+      "bytes": 13782062,
+      "sha256": "89bda5ecff9f83f3596094eedc48a50d24ae74d363de8185a910f7a8a217ccd6",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-ballast-page.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay.webm",
+      "bytes": 44700960,
+      "sha256": "cd77de5231a20115c26b8c58beff5b9f1a36d1b956cec013f11001a9aec03b7d",
+      "scope": "Byte-identical original capture"
+    },
+    {
+      "file": "round9-ballast-measurements.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-ballast-20261206-root-measurements.json",
+      "bytes": 5769,
+      "sha256": "6a43724227604ae463f566db562a61f315323ab0214981d109ce33a251b892f5",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-ballast-explicit-decode.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-ballast-20261206-explicit-timebase-decode.json",
+      "bytes": 846,
+      "sha256": "27f46864e7806bf292cbe2ab80bd286bfb2b3c64107744f76fe537fe3ee1f65d",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-ballast-native-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-camera-fresh-critic/dense_exact/K-ballast-native-34-58/0017.png",
+      "bytes": 1016339,
+      "sha256": "d236a66c77bb79d905b8116443280a06c92f523616140299170430d22c230654",
+      "scope": "Unmodified original-resolution decoded frame: native PTS 44.485 s, a retained independent failure example."
+    },
+    {
+      "file": "round9-ballast-page-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/frame-004-push.png",
+      "bytes": 942855,
+      "sha256": "f147779339f54626e29c5b5ee7eccd7c1e36134d1ac46f2c4b4a3b8e2186afb9",
+      "scope": "Unmodified original full-page screenshot from the capture"
+    },
+    {
+      "file": "ballast-prior-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/gameplay-canvas-av.webm",
+      "bytes": 14116478,
+      "sha256": "b7cabc0ede2075e4b56d6cde1b058388fd13c230c5fbeae2e03712ae3e20717a",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "ballast-prior-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-world-fresh-critic/frames/M-ballast-native/0006.png",
+      "bytes": 837511,
+      "sha256": "d9361ac2238025604d60e343161865029f1f4a099ea803163d43dbcfd3d33cb5",
+      "scope": "Unmodified decoded full frame from the prior ballast recording, native PTS 21.656 s"
+    },
+    {
+      "file": "ballast-prior-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-ballast-render/artifacts/maze-adventure/ballast-integrated-20261206/manifest.json",
+      "bytes": 10122119,
+      "sha256": "64ebc477678b7cf1fca9ae470a9e50d2e95f403d8f9e1607b39e821c6986fdc8",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-world-independent-locked.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/docs/reviews/maze-3d/2026-12-06-round9-world-independent.locked.md",
+      "bytes": 7587,
+      "sha256": "b62434a879d0c116fceb843e70f10581bbbb94add7e67ba7fa6aac48f7788630",
+      "scope": "Exact locked independent critic bytes; no post-disclosure rewrite"
+    },
+    {
+      "file": "round9-world-inspection.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/docs/reviews/maze-3d/2026-12-06-round9-world-inspection.md",
+      "bytes": 3956,
+      "sha256": "ea780075a6020a971849114914d9b72bf40ecc860c30ba32e1717e4f3d18d047",
+      "scope": "Exact locked independent critic bytes; no post-disclosure rewrite"
+    },
+    {
+      "file": "round9-camera-independent-locked.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/docs/reviews/maze-3d/2026-12-06-round9-camera-independent.locked.md",
+      "bytes": 7135,
+      "sha256": "8d2a4d33191409e379ab72c8e547e4fef72ccd9276db78874ec3e3fa6fccfa01",
+      "scope": "Exact locked independent critic bytes; no post-disclosure rewrite"
+    },
+    {
+      "file": "round9-camera-inspection.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/docs/reviews/maze-3d/2026-12-06-round9-camera-inspection.md",
+      "bytes": 5389,
+      "sha256": "c09ca27f7fff69347f89cbeda4f81d682b07402bbef03a78ebcfe03339fccd0b",
+      "scope": "Exact locked independent critic bytes; no post-disclosure rewrite"
+    },
+    {
+      "file": "ballast-prior-independent-locked.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/docs/reviews/maze-3d/2026-12-06-ballast-render-independent.locked.md",
+      "bytes": 17148,
+      "sha256": "632a9fcd9a95ed8e42c6a54be893ee4d19a0299e93b84ca72b3ef837322fe0c1",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "ballast-prior-inspection.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/docs/reviews/maze-3d/2026-12-06-ballast-render-inspection.md",
+      "bytes": 6535,
+      "sha256": "90c0b3ce82fc87b02289711e3e7d05d8b49e57136a85cd3fea4518c4b2d5f67d",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-guardian-obstruction.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-world-fresh-critic/frames/K-resonance-native/0010.png",
+      "bytes": 945807,
+      "sha256": "5ec1e400e37e014160cf1c0a90d4a04b69f6ffc3d6c95574cae9b56bdf3c160b",
+      "scope": "Unmodified decoded 1280×720 frame, native PTS 38.191 s"
+    },
+    {
+      "file": "round9-originals-archive-index.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-originals-archive-index.json",
+      "bytes": 455,
+      "sha256": "9c87cbd63d1d5172fb7f4116cc93165ea8c85a01e53b47af1c351cd8a711bd94",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-originals-save-receipt.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-originals-save-receipt.json",
+      "bytes": 2288,
+      "sha256": "136d3cf66328885c45d20619b348512ad9aef6a5129238c675409f4142e09414",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-remote-source-receipt.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-remote-source-receipt.json",
+      "bytes": 1071,
+      "sha256": "14aa42669767cd12cedad1714cf8843b5cecdac09c4943a7012d685b4f65a77a",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-independent-reviews-archive-index.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-independent-reviews-archive-index.json",
+      "bytes": 271,
+      "sha256": "357d92049f86d2260f75e83e060059057a6edd03bd53615e5037eef88fab0acd",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round9-post-lock-source-map.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-masked-packet-private.json",
+      "bytes": 4669,
+      "sha256": "d9981e3379a01be7a358303c2903f93cd1c11bb20838d5885cc1e78d061f3953",
+      "scope": "Original opaque-version mapping disclosed after both verdicts were locked; unchanged bytes"
+    },
+    {
+      "file": "site-v3-publication.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/evidence/maze-3d/journal-r4-2026-12-06/publication-receipt.json",
+      "bytes": 1590,
+      "sha256": "9c888ed596bdab42bf8154fbbd596d62a24e1da0e514ca36e26767ac3a8cc832",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round8-journal-r4-independent.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/docs/reviews/maze-3d/2026-12-06-round8-journal-independent-recheck-r4.md",
+      "bytes": 7763,
+      "sha256": "689d0e034253cf80b5b99705aae378592180c2ab17cbf758b222e5658b9ec314",
+      "scope": "Unmodified original bytes"
+    },
+    {
+      "file": "round8-journal-r4-publication.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/docs/reviews/maze-3d/2026-12-06-round8-journal-publication.md",
+      "bytes": 3464,
+      "sha256": "0e6967f086651d5a7bbc2f19d31db0e671f49a6ccbff92cc18c660d2401249d4",
+      "scope": "Unmodified original bytes"
+    }
+  ],
+  "scope": "Byte copies only. No media re-encoding, timestamp change or locked-review rewrite. Original paths are provenance, not required routes in the static package."
+}

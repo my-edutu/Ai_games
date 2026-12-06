@@ -1,13 +1,105 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-06T06:36:45.802873Z",
+  "updatedAt": "2026-12-06T07:29:06.952970Z",
   "status": {
     "title": "Commercial benchmark unmet",
-    "summary": "The fresh masked world critic modestly prefers Round7; the separate acting critic narrowly prefers Round8 for interaction and spectator coherence while preferring Round7’s visual finish. Both reject the commercial bar. Hollow grass cylinders, wide search framing, repeated empty rooms, weak exertion and a thin harbour reveal remain substantial gaps.",
-    "nextEvidence": "Independent review of the newly captured ballast gameplay, distinctive room and destination composition, believable planted cover, calmer camera framing, physical acting, and smooth sustained operation with listening review on the intended hardware."
+    "summary": "Two fresh independent critics prefer Round 9’s sampled world and camera composition to the preceding sources. Both withhold commercial or cinematic approval. Reeds hide Pip on entry, doorway machinery masks the guardian, a gantry crosses cart contact, and the mechanism and refuge still lack a convincing dramatic payoff.",
+    "nextEvidence": "Clear actor, guardian and handle relationships through the full action; a visible bridge consequence and inhabited setting; continuous playback and listening on identified target hardware. The earlier crashes remain unresolved."
   },
-  "comparisonNote": "The featured recording is the rejected Round 8 integrated ordinary run, with one observed escape and natural restart. Its full-page recording is silent; the separate native canvas recording retains actual game audio, with listening unverified. Round 7 remains available as historical footage. The camera-only take uses Round 7 art with changed camera logic and is separate from the combined Round 8 revision. Paired excerpts retain original speed; they are not pose-locked or matched hardware comparisons.",
+  "comparisonNote": "Round 9 is actual ordinary gameplay from source 4b70af4: two observed escapes in each chapter, followed by an incomplete third attempt. Native canvas recordings retain actual post-master game sound; separate page recordings are silent and include the HUD. Their start times and durations differ. The locked critics inspected chronological and dense decoded images; no real-time playback or listening approval was obtained. Older recorded failures are explicitly archived with their original links and retained verdicts.",
   "captures": [
+    {
+      "id": "round9-resonance-native",
+      "eyebrow": "Round 9 · Resonance",
+      "shortTitle": "Native canvas + sound",
+      "title": "Round 9 · Resonance · native + sound",
+      "state": "rejected",
+      "statusLabel": "Relative preference · quality still rejected",
+      "statusShort": "Commercial bar unmet",
+      "availability": "available",
+      "video": "/maze/evidence/round9-resonance-native.webm",
+      "videoType": "video/webm; codecs=\"vp8, opus\"",
+      "poster": "/maze/evidence/round9-resonance-native-poster.png",
+      "recordedAt": "2026-12-06T06:53:16.741Z",
+      "mediaLabel": "182.835 s · 1280 × 720 · original native canvas + post-master sound",
+      "summary": "Two observed escapes and natural restarts; the third attempt is incomplete. The first resonance attempt includes a recovery. Both critics prefer the revised sampled composition, while recording near-total reed obstruction at native 25.064 s and guardian/doorway overlap at 36.505–38.191 s.",
+      "audioNote": "Actual game audio is present in this canvas/post-master source. It excludes DOM HUD, captions and CSS. Full structural decode succeeded; no independent listening, perceived synchronization or continuous-motion approval was obtained.",
+      "provenance": "Captured exact local source 4b70af42499b0d3dff2345d617ca193109ad3e13, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3, clean at capture. All 121 listed inputs were independently rehashed. Ordinary autonomous host and normal clocks; no pose, action, timestamp or speed changes. 214 append-only observations; all 214 also retained in the manifest. Software WebGL, readback stalls and audio fallback/glitch telemetry remain in the original evidence. Full dependency coverage is not claimed.",
+      "manifest": "/maze/evidence/round9-resonance-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-517cdee9b67c8191add498e4ef1f1810_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "videoSha256": "feae02f8792cebc0acdb98ad6198ec0b869eed92fe3925146f8c99ada5522894",
+      "captureComplete": true,
+      "review": "/maze/evidence/round9-world-independent-locked.md"
+    },
+    {
+      "id": "round9-ballast-native",
+      "eyebrow": "Round 9 · Ballast",
+      "shortTitle": "Native canvas + sound",
+      "title": "Round 9 · Ballast · native + sound",
+      "state": "rejected",
+      "statusLabel": "Relative preference · quality still rejected",
+      "statusShort": "Commercial bar unmet",
+      "availability": "available",
+      "video": "/maze/evidence/round9-ballast-native.webm",
+      "videoType": "video/webm; codecs=\"vp8, opus\"",
+      "poster": "/maze/evidence/round9-ballast-native-poster.png",
+      "recordedAt": "2026-12-06T07:00:11.976Z",
+      "mediaLabel": "362.398 s · 1280 × 720 · original native canvas + post-master sound",
+      "summary": "Two observed escapes and natural restarts; the incomplete third attempt includes two recoveries. The critics prefer the larger working view, but a gantry post crosses the character/handle at native 44.485–46.087 s. The load-to-bridge payoff and visible setback remain unapproved.",
+      "audioNote": "Actual game audio is present in this canvas/post-master source. It excludes DOM HUD, captions and CSS. Full structural decode succeeded; no independent listening, perceived synchronization or continuous-motion approval was obtained.",
+      "provenance": "Captured exact local source 4b70af42499b0d3dff2345d617ca193109ad3e13, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3, clean at capture. All 121 listed inputs were independently rehashed. Ordinary autonomous host and normal clocks; no pose, action, timestamp or speed changes. 405 append-only observations; the manifest retains only its last 256; all 405 are in the original incremental evidence file. Software WebGL, readback stalls and audio fallback/glitch telemetry remain in the original evidence. Full dependency coverage is not claimed.",
+      "manifest": "/maze/evidence/round9-ballast-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-0e458b2d324c81919daf6d15861f48e9_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "videoSha256": "89bda5ecff9f83f3596094eedc48a50d24ae74d363de8185a910f7a8a217ccd6",
+      "captureComplete": true,
+      "review": "/maze/evidence/round9-camera-independent-locked.md"
+    },
+    {
+      "id": "round9-resonance-page",
+      "eyebrow": "Round 9 · Resonance",
+      "shortTitle": "Full page · silent",
+      "title": "Round 9 · Resonance · page + HUD",
+      "state": "rejected",
+      "statusLabel": "Relative preference · quality still rejected",
+      "statusShort": "Commercial bar unmet",
+      "availability": "available",
+      "video": "/maze/evidence/round9-resonance-page.webm",
+      "videoType": "video/webm; codecs=\"vp8\"",
+      "poster": "/maze/evidence/round9-resonance-page-poster.png",
+      "recordedAt": "2026-12-06T06:53:16.741Z",
+      "mediaLabel": "202.840 s · 1280 × 720 · original full-page silent recording",
+      "summary": "Two observed escapes and natural restarts; the third attempt is incomplete. The first resonance attempt includes a recovery. Both critics prefer the revised sampled composition, while recording near-total reed obstruction at native 25.064 s and guardian/doorway overlap at 36.505–38.191 s.",
+      "audioNote": "This full-page recording is silent. Its separate native recording contains actual post-master game sound. Page and native clocks start separately; identical timestamps do not identify identical actions.",
+      "provenance": "Captured exact local source 4b70af42499b0d3dff2345d617ca193109ad3e13, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3, clean at capture. All 121 listed inputs were independently rehashed. Ordinary autonomous host and normal clocks; no pose, action, timestamp or speed changes. 214 append-only observations; all 214 also retained in the manifest. Software WebGL, readback stalls and audio fallback/glitch telemetry remain in the original evidence. Full dependency coverage is not claimed.",
+      "manifest": "/maze/evidence/round9-resonance-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-517cdee9b67c8191add498e4ef1f1810_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "videoSha256": "4213177e823cf6dafc8912a2d5a64e20d78a3183d37a26e94055414fd2e952d7",
+      "captureComplete": true,
+      "review": "/maze/evidence/round9-world-independent-locked.md"
+    },
+    {
+      "id": "round9-ballast-page",
+      "eyebrow": "Round 9 · Ballast",
+      "shortTitle": "Full page · silent",
+      "title": "Round 9 · Ballast · page + HUD",
+      "state": "rejected",
+      "statusLabel": "Relative preference · quality still rejected",
+      "statusShort": "Commercial bar unmet",
+      "availability": "available",
+      "video": "/maze/evidence/round9-ballast-page.webm",
+      "videoType": "video/webm; codecs=\"vp8\"",
+      "poster": "/maze/evidence/round9-ballast-page-poster.png",
+      "recordedAt": "2026-12-06T07:00:11.976Z",
+      "mediaLabel": "385.680 s · 1280 × 720 · original full-page silent recording",
+      "summary": "Two observed escapes and natural restarts; the incomplete third attempt includes two recoveries. The critics prefer the larger working view, but a gantry post crosses the character/handle at native 44.485–46.087 s. The load-to-bridge payoff and visible setback remain unapproved.",
+      "audioNote": "This full-page recording is silent. Its separate native recording contains actual post-master game sound. Page and native clocks start separately; identical timestamps do not identify identical actions.",
+      "provenance": "Captured exact local source 4b70af42499b0d3dff2345d617ca193109ad3e13, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3, clean at capture. All 121 listed inputs were independently rehashed. Ordinary autonomous host and normal clocks; no pose, action, timestamp or speed changes. 405 append-only observations; the manifest retains only its last 256; all 405 are in the original incremental evidence file. Software WebGL, readback stalls and audio fallback/glitch telemetry remain in the original evidence. Full dependency coverage is not claimed.",
+      "manifest": "/maze/evidence/round9-ballast-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-0e458b2d324c81919daf6d15861f48e9_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "videoSha256": "cd77de5231a20115c26b8c58beff5b9f1a36d1b956cec013f11001a9aec03b7d",
+      "captureComplete": true,
+      "review": "/maze/evidence/round9-camera-independent-locked.md"
+    },
     {
       "id": "round8-integrated",
       "eyebrow": "Round 8 integrated",
@@ -24,7 +116,29 @@
       "summary": "One observed escape and natural restart. The world critic prefers the earlier version’s cohesion and framing. The separate acting critic narrowly prefers the newer setback, environmental response and arrival sequence while preferring the earlier visual finish. Neither approves the commercial experience.",
       "audioNote": "This full-page original is silent. The separate native canvas recording in the paired viewer includes actual game sound; listening remains unverified.",
       "provenance": "Exact local game source 72dffc1, tree81e8764. The ordinary host and normal clocks were recorded without action or pose injection. All112 manifest-listed runtime and dependency files independently match. The worktree flag is false because of an untracked dependency symlink. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.",
-      "manifest": "/maze/evidence/round8-integrated-manifest-compact.json"
+      "manifest": "/maze/evidence/round8-integrated-manifest-compact.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-4262dfb0303c819193c3884724806515_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+    },
+    {
+      "id": "ballast-prior-native",
+      "eyebrow": "Prior ballast · M",
+      "shortTitle": "Earlier ballast native",
+      "title": "Prior ballast · original native recording",
+      "state": "rejected",
+      "statusLabel": "Independent commercial rejection",
+      "statusShort": "Rejected",
+      "availability": "available",
+      "video": "/maze/evidence/ballast-prior-native.webm",
+      "videoType": "video/webm; codecs=\"vp8, opus\"",
+      "poster": "/maze/evidence/ballast-prior-poster.png",
+      "recordedAt": "2026-12-06T06:10:50.419Z",
+      "mediaLabel": "362.728 s · 1280 × 720 · original native canvas + sound",
+      "summary": "The prior six-minute ballast source is the M comparison in the locked Round 9 review. It shows two escapes and an incomplete third attempt with two recoveries. Both fresh critics prefer K’s sampled composition; neither approves the commercial experience.",
+      "audioNote": "Actual post-master game sound is present; no independent listening approval. Page footage is preserved in the original archive.",
+      "provenance": "Exact local source ae58949c549d497ecc7bd3a0d7692e2f20517bc7; remote content twin 6b9d940456f599c11da1513f9a2f0e1b970fee29; tree 499eb7d65aaef1f16a7f31775311c31c579eb3a6. This remains a separate version from Round 8 resonance and Round 9.",
+      "manifest": "/maze/evidence/ballast-prior-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-07d91ecda9d4819183aada4bec301984_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "review": "/maze/evidence/ballast-prior-independent-locked.md"
     },
     {
       "id": "round7-integrated",
@@ -34,16 +148,37 @@
       "state": "rejected",
       "statusLabel": "Independently rejected",
       "statusShort": "Rejected",
-      "availability": "available",
-      "video": "/maze/evidence/round7-integrated-page.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/round7-integrated-poster.png",
       "recordedAt": "2026-12-06T04:35:25.851Z",
-      "mediaLabel": "1280 × 720 · original full-page recording",
-      "summary": "One ordinary escape and natural restart. Fresh world and character critics reject commercial quality; the character critic narrowly preferred the preceding baseline. The separate native canvas/audio source is available in the paired viewer.",
+      "mediaLabel": "Archived original recording · retained full frame",
+      "summary": "One ordinary escape and natural restart. Fresh world and character critics reject commercial quality; the character critic narrowly preferred the preceding baseline. The separate native canvas/audio source is preserved in the same original archive.",
       "audioNote": "This full-page original is silent. The separate native canvas recording contains actual game audio.",
-      "provenance": "Same default resonance-first-light autonomous seed and fixed-step configuration. No action, pose, simulation-clock or output-timestamp manipulation. Exact source identities and completion boundaries are in the manifest. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.",
+      "provenance": "Same default resonance-first-light autonomous seed and fixed-step configuration. No action, pose, simulation-clock or output-timestamp manipulation. Exact source identities and completion boundaries are in the manifest. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source. The current inline comparisons use Round 8 and Round 9. Historical Round 7 action windows are retained in the JSON evidence index.",
       "manifest": "/maze/evidence/round7-integrated-manifest-compact.json",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "round7-integrated-page.webm",
+          "bytes": 18380578,
+          "sha256": "26d4d4e1efd6506d04122b37278d9e73eb74c2b61aa4ce3c422409db720883e8",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        },
+        {
+          "filename": "round7-integrated-native.webm",
+          "bytes": 5313934,
+          "sha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "review": "/maze/evidence/round7-world-independent.md"
     },
     {
       "id": "round7-fresh-baseline",
@@ -109,17 +244,30 @@
       "title": "Round one: a rejected candidate",
       "state": "rejected",
       "statusLabel": "Independent visual rejection",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round-1.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round-1.png",
       "recordedAt": "2026-12-04T15:55:44.574Z",
-      "mediaLabel": "184.9 s video · 1280 × 720 · earlier build",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "The first integrated adventure had nearly black floors, arbitrary repeated arches, obstructed views of Pip, and weak architectural identity. The recorded run reaches escape; it does not show a completed restart.",
       "audioNote": "This video has no audio track. Sound design remains unreviewed.",
       "provenance": "Uninterrupted headless-Chromium recording on software WebGL. Source-file hashes are in the manifest. The working tree was modified; e9133bb is its base, not the recorded candidate's exact commit.",
       "manifest": "/maze/evidence/round-1-manifest.json",
       "statusShort": "Rejected",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-da749c02b6088191aff27ca9f16a9bc3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-da749c02b6088191aff27ca9f16a9bc3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "tideglass-round-1.webm",
+          "bytes": 18716504,
+          "sha256": "348b8c45ce2449e9df3161ed0781b8d3e741af7dced89850991c8a92e8d37641",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-da749c02b6088191aff27ca9f16a9bc3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "review": "/maze/evidence/2026-12-04-world.md",
+      "reviewLinkLabel": "Read the builder record of the earlier rejection ↗"
     },
     {
       "id": "round-2",
@@ -128,27 +276,46 @@
       "title": "Round two: independently rejected",
       "state": "rejected",
       "statusLabel": "Independent visual rejection",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round-2-view.mp4",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round-2.png",
       "recordedAt": "2026-12-04T16:17:38.101Z",
-      "mediaLabel": "249.44 s · 1280 × 720 · H.264 / VP8 viewing copies",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "This historical full episode reaches escape and a real restart, but was independently rejected for text/body disagreement, missed action phases, weak concealment and framing, and stop-start motion. Later candidate-four and new-world recordings do not retroactively change that verdict.",
       "audioNote": "This video has no audio track. Sound design remains unreviewed.",
-      "provenance": "The round-two rejection was based on all 17 original PNGs and temporal samples spanning its original native video. The player uses disclosed smaller viewing copies. This is historical earlier-world and earlier-policy evidence; candidate-four complete episodes and the later failed new-world capture have separate records.",
+      "provenance": "The round-two rejection was based on all 17 original PNGs and temporal samples spanning its original native video. The earlier journal used disclosed smaller viewing copies. This archive link opens the unmodified source recording. This is historical earlier-world and earlier-policy evidence; candidate-four complete episodes and the later failed new-world capture have separate records.",
       "manifest": "/maze/evidence/round-2-manifest.json",
       "statusShort": "Rejected",
       "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
       "videoLinkLabel": "Open viewing copy ↗",
-      "encodingNote": "Both viewing copies preserve all 6,236 original presentation timestamps, 249.44 seconds, resolution, and playback speed. H.264 CRF23 and the VP8 fallback are lossy encodings; pixels and bytes differ from the original. No audio or interpolated frames were added. The unmodified VP8 recording is privately archived.",
       "transcodeManifest": "/maze/evidence/round-2-view-transcode.json",
       "videoType": "video/mp4; codecs=\"avc1.64001f\"",
-      "videoAlternates": [
+      "archivedMedia": [
         {
-          "url": "/maze/evidence/tideglass-round-2-view.webm",
-          "type": "video/webm; codecs=\"vp8\""
+          "filename": "tideglass-round-2-view.mp4",
+          "bytes": 13905537,
+          "sha256": "e324f795e0bf565e2c00f434700650c43feca887deafbebdb20905df595854dd",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording. This file is a historical lossy viewing derivative; its hash is not the archived source hash. See the retained round-two transcode manifest."
+        },
+        {
+          "filename": "tideglass-round-2-view.webm",
+          "bytes": 14740967,
+          "sha256": "5578b1fd02fe50a42cac4332b24879cf341b070ad801fb347fbfe98aa164db57",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording. This file is a historical lossy viewing derivative; its hash is not the archived source hash. See the retained round-two transcode manifest."
         }
-      ]
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "originalRecordingIdentity": {
+        "bytes": 29925645,
+        "sha256": "e5acb22710bbec805703bbcf30819beb68bfce16d752a8aca2c5eb6defcc655e",
+        "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      },
+      "review": "/maze/evidence/round2-integrated-review.md"
     },
     {
       "id": "round-4-default",
@@ -157,11 +324,10 @@
       "title": "Candidate four: complete default episode",
       "state": "rejected",
       "statusLabel": "Independent integrated rejection",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round4-default.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round4-default.png",
       "recordedAt": "2026-12-04T18:34:27.641Z",
-      "mediaLabel": "227.64 s · 1280 × 720 · original full-page VP8",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "The actual default episode reaches escape at tick 79 and restarts. The independent visual critic rejected the delivered presentation: repeated platforms, weakly communicated dial effort, camera occlusion, caption/body disagreement, unclear setback and a thin ending. This recording predates the architectural and caption/arrival repairs.",
       "audioNote": "This full-page recording is silent. Its separate canvas/audio attempt failed native finalization and is preserved as failed evidence.",
       "provenance": "Recorded at dirty-tree source ce0490ad… with candidate-four policy 2443dfcd… and old world 1388dedb…. Original bytes and timing are unchanged. The critic inspected all ten stills, chronological samples and denser action windows; this was not native-rate listening or a target-GPU benchmark. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.",
@@ -171,7 +337,20 @@
       "videoSha256": "813070e1205ef07e6dc359a61003aa53d29bd8af5810160b9c8c06cd85615141",
       "captureComplete": true,
       "videoLinkLabel": "Open original silent recording ↗",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-6566575adbd48191bd00961329017567_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-6566575adbd48191bd00961329017567_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "tideglass-round4-default.webm",
+          "bytes": 25007409,
+          "sha256": "813070e1205ef07e6dc359a61003aa53d29bd8af5810160b9c8c06cd85615141",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-6566575adbd48191bd00961329017567_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "review": "/maze/evidence/round4-integrated-before-world-review.md"
     },
     {
       "id": "round-4-adverse-24",
@@ -180,11 +359,10 @@
       "title": "Candidate four: complete adverse episode",
       "state": "rejected",
       "statusLabel": "Independent integrated rejection",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round4-adverse24.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round4-adverse24.png",
       "recordedAt": "2026-12-04T18:39:55.446Z",
-      "mediaLabel": "205.28 s · 1280 × 720 · original full-page VP8",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "The adverse seed reaches escape at tick 126 and restarts. Its extended travel, cover, setback and return are part of the independent rejection. A successful logical outcome does not make the small body actions, cover safety or repetitive movement compelling. It uses the same old world as the default episode.",
       "audioNote": "This original full-page video has no audio track. It is not the native recording with post-master sound.",
       "provenance": "Source ce0490ad…; exact per-file hashes remain in the manifest. The independent critic inspected all ten stills and chronological/dense action samples. The capture remains unchanged; encoded 25 fps is not proof of 25 newly rendered game frames each second. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.",
@@ -194,7 +372,20 @@
       "videoSha256": "82b2d7ab421af2586b9a5323d891e258eb91843b5fa0ce8a9d7aec3eacc7b636",
       "captureComplete": true,
       "videoLinkLabel": "Open original silent recording ↗",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-e6b018ce60cc8191b0917d514f08e9a6_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-e6b018ce60cc8191b0917d514f08e9a6_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "tideglass-round4-adverse24.webm",
+          "bytes": 24807774,
+          "sha256": "82b2d7ab421af2586b9a5323d891e258eb91843b5fa0ce8a9d7aec3eacc7b636",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-e6b018ce60cc8191b0917d514f08e9a6_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "review": "/maze/evidence/round4-integrated-before-world-review.md"
     },
     {
       "id": "round-5-partial",
@@ -203,11 +394,10 @@
       "title": "Round five: failed capture, surviving evidence",
       "state": "rejected",
       "statusLabel": "Integrated reliability failure · partial",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round5-partial.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round5-partial.png",
       "recordedAt": "2026-12-04T18:53:54.471Z",
-      "mediaLabel": "110.640 s survivor · 1280 × 720 · silent full-page VP8",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "The new first episode visibly reaches escape and restarts, with clearer rooms, dial captions and cover labels. The independent critic still rejects commercial quality: Pip is repeatedly hidden by passage architecture, recovery acting is weak, and a completion subline appears before ring arrival. The capture then crashes; this is surviving evidence, not a completed reliability run.",
       "audioNote": "This surviving full-page file is silent. The separate native canvas/audio partial ends prematurely and is unverified; it is not merged with this file.",
       "provenance": "Source d9ca2f68…; world 0ee41a18…, app 52f78240…, scene 181288ae…, policy 2443dfcd…. The critic inspected all six PNGs and chronological original-frame samples. The silent file and separate premature native AV were not merged. A later ordinary sound-enabled run without video/tap also crashed. Neither failure has an established cause.",
@@ -218,7 +408,19 @@
       "captureComplete": false,
       "videoLinkLabel": "Open surviving silent partial ↗",
       "review": "/maze/evidence/round5-integrated-partial-review.md",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "tideglass-round5-partial.webm",
+          "bytes": 13568834,
+          "sha256": "eb052da07e8be39278d266eaf963a4897e6f79bc6a505aedd20208125970f473",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict."
     },
     {
       "id": "round-6-sightlines",
@@ -227,11 +429,10 @@
       "title": "Round six: completed capture, quality rejected",
       "state": "rejected",
       "statusLabel": "Passage improves · commercial verdict rejected",
-      "availability": "available",
-      "video": "/maze/evidence/tideglass-round6-sightlines.webm",
+      "availability": "archived",
       "poster": "/maze/evidence/tideglass-round6-passage.png",
       "recordedAt": "2026-12-04T19:27:13.363Z",
-      "mediaLabel": "152.400 s · 1280 × 720 · original full-page VP8",
+      "mediaLabel": "Archived original recording · retained full frame",
       "summary": "This ordinary run reaches escape at tick 79 and naturally restarts. The independent critic prefers the sampled passage view over Round 5, but the actual recording retains an early success toast, loss of Pip in cover, a cropped guardian, weak physical consequences and a thin ending. Local rendering is approximately 1.75 fps over the recorded counter interval.",
       "audioNote": "This full-page original is silent. The separate native canvas/post-master recording fully decodes as 234 VP8 pictures and 2,211 Opus frames, with matching browser/disk/physical bytes. It excludes HUD, captions and CSS. Low cadence and logged underruns remain; listening is UNVERIFIED.",
       "provenance": "Exact source checkpoint 68d53c1a… / tree 8aa50158…; dirty-tree manifest separately hashes 112 inputs and helper beeb7b59…. All 132 full observations and eleven PNGs are retained. The second run reaches tick 31 in regular observations, 36 after the last screenshot and 39 in recorder-finalization telemetry; these are distinct boundaries. The later caption gate is outside this recording. The manifest link opens a lossless JSON viewing copy with compacted whitespace and equivalent string escapes. Parsed values are identical; the original byte-identical manifest is retained in the originals archive linked under Evidence and source.",
@@ -241,10 +442,77 @@
       "videoSha256": "88d6e35896e507ef309de4b9035236cf15e9dec938f96e5076c7668a599b5692",
       "captureComplete": true,
       "videoLinkLabel": "Open original silent recording ↗",
-      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "archivedMedia": [
+        {
+          "filename": "tideglass-round6-sightlines.webm",
+          "bytes": 18484549,
+          "sha256": "88d6e35896e507ef309de4b9035236cf15e9dec938f96e5076c7668a599b5692",
+          "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "priorFrozenExport": "round8-journal-export-r4",
+          "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+          "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+        }
+      ],
+      "archiveNote": "Recorded footage is retained in the private original archive. This inline package keeps its original still, capture manifest and independent rejection. Archiving does not complete a failed capture or change its verdict.",
+      "review": "/maze/evidence/round6-integrated-review.md"
     }
   ],
   "reviews": [
+    {
+      "state": "rejected",
+      "verdict": "Relative preference · commercial bar unmet",
+      "title": "The stronger refuge wins; foreground reeds still hide Pip.",
+      "summary": "The locked world critic prefers K, now disclosed as Round 9, with moderate confidence. Closer subject scale, industrial framing and the refuge improve the sampled images. The critic retains the reed obstruction at 25.064 s, doorway/guardian overlap at 36.505–38.191 s, implausible indoor reeds, repeated empty platforms and a weak load-to-route payoff.",
+      "provenance": "Fresh version-masked environmental review. All 13 source files were hashed; chronological coverage, 359 dense native frames and 27 full-resolution stills were inspected. No real-time audiovisual playback or listening. Recognizable commercial references were unmatched in scene, length and cadence.",
+      "source": "/maze/evidence/round9-world-independent-locked.md",
+      "sourceLabel": "Read the unchanged locked world verdict ↗",
+      "links": [
+        {
+          "title": "Exact inspection method",
+          "url": "/maze/evidence/round9-world-inspection.md"
+        },
+        {
+          "title": "Reed failure · native 25.064 s",
+          "url": "/maze/evidence/round9-resonance-native-poster.png"
+        },
+        {
+          "title": "Guardian overlap · 38.191 s",
+          "url": "/maze/evidence/round9-guardian-obstruction.png"
+        },
+        {
+          "title": "Original review archive",
+          "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+        }
+      ]
+    },
+    {
+      "state": "rejected",
+      "verdict": "Sampled framing preferred · cinematic approval withheld",
+      "title": "The working view is closer; the handle still crosses a gantry post.",
+      "summary": "The locked camera critic prefers K’s sampled scale and interaction readability. At ballast 44.485–46.087 s a gantry post obscures the character/handle area. The bridge changes visibly, but competes for attention; darkness and the HUD do not establish a readable bodily setback or emotional refuge payoff.",
+      "provenance": "Fresh version-masked camera review: 427 chronological samples, 507 dense native frames and 32 original-resolution stills. The allocated real-time playback attempt failed before any footage played; no audio was heard. Continuous contact, natural movement, camera comfort and sustained real-time enjoyment remain unverified.",
+      "source": "/maze/evidence/round9-camera-independent-locked.md",
+      "sourceLabel": "Read the unchanged locked camera verdict ↗",
+      "links": [
+        {
+          "title": "Exact method and playback failure",
+          "url": "/maze/evidence/round9-camera-inspection.md"
+        },
+        {
+          "title": "Gantry failure · native 44.485 s",
+          "url": "/maze/evidence/round9-ballast-native-poster.png"
+        },
+        {
+          "title": "Post-lock source identities",
+          "url": "/maze/evidence/round9-post-lock-source-map.json"
+        },
+        {
+          "title": "Original review archive",
+          "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+        }
+      ]
+    },
     {
       "title": "Clearer rules did not produce a more convincing place.",
       "verdict": "Round 8 world · earlier version preferred",
@@ -366,7 +634,7 @@
       "links": [
         {
           "title": "Focused caption replay · diagnostic, silent",
-          "url": "/maze/evidence/tideglass-round6-caption-replay.webm"
+          "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
         },
         {
           "title": "Independent narrow caption-fix addendum",
@@ -454,15 +722,34 @@
       "Pacing candidate three was independently rejected despite 384 escapes and 1,000 invariance/restore passes: completed-retreat waiting renewed a reversal prohibition, failed concealment was treated as blocked terrain, and 24 real danger-time null decisions handed control away. These failures and the earlier candidate-two rejection remain preserved.",
       "Candidate four was independently rerun for all 384 baseline/candidate pairs with no builder-field mismatches, zero rejected actions and zero nullable decisions. Median completion is 68 ticks, p95 109 and maximum 140; total recoveries are 126. The separate 1,101 public-input invariance/restore checks, seven exact semantic probes and 38 focused tests pass. The critic closes the three specific defects within this scope and reproduces no new correctness blocker. Pacing and audiovisual quality remain unapproved. It is separate from the historical version-one candidate-three Worker.",
       "Candidate four improves 42 configurations against candidate three and lengthens none, but seed 24 still has 31 movements in one interval without discovery/read/adjustment, seed 3 retains a 28-action wait, and seed 83 remains 105 ticks with 72 moves. These diagnostics omit guardian changes and do not establish how the footage feels. The builder reports a separate 64/64 gate; its raw output remains linked.",
-      "Complete candidate-four old-world default and adverse-seed recordings received a separate commercial-presentation rejection. Round 5 then crashed; the completed Round 6 adds a scoped passage improvement but remains rejected overall. The policy’s functional closure does not certify rendering quality or capture/restart reliability."
+      "Complete candidate-four old-world default and adverse-seed recordings received a separate commercial-presentation rejection. Round 5 then crashed; the completed Round 6 adds a scoped passage improvement but remains rejected overall. The policy’s functional closure does not certify rendering quality or capture/restart reliability.",
+      "The later opt-in ballast chapter uses weighted trolleys, load pads and a return winch. Its separate nine-group authority repair recheck is linked below. Current Round 9 recordings show two escapes in each chapter and an incomplete third attempt; those finite outcomes neither repeat the historical 384-world campaign on this exact source nor certify animation, listening, endurance or commercial presentation."
     ],
     "earlierReportedUpperOrderWaitPercent": 36,
     "waitSummary": "Conventional median per-run waiting fractions are baseline 34.165%, candidate one 13.559%, candidate two 20.705%, candidate three 16.784%, and candidate four 16.080%. The earlier 36% baseline used an upper-order statistic. Logical ticks are not seconds or presented animation beats; lower waiting cannot approve entertainment."
   },
   "performance": {
-    "summary": "The separate six-minute ballast recording measured 1.84 rendered frame increments per second across 359.662 seconds of observations. Fresh unchanged, Round 7 and Round 8 recordings measured about 2.16, 2.13 and 2.23. Different scenes and sessions prevent causal performance claims. These are software-rendered host measurements; intended-machine performance remains unverified.",
+    "summary": "Round 9 resonance measured 330 rendered counter increments across 179.501 seconds (about 1.84/s); ballast measured 631 across 359.425 seconds (about 1.76/s). The native files contain 335 and 636 actual video pictures respectively. These sparse software-WebGL captures cannot establish smooth motion. Separate scene populations, recording lengths and sessions prevent a causal performance comparison.",
     "context": "Linux x64; AMD EPYC 9V74 host; nine reported logical CPUs; Chromium; ANGLE Vulkan SwiftShader Device (Subzero); 1280 × 720; screen recording active.",
     "records": [
+      {
+        "title": "Round 9 resonance",
+        "note": "Last first-run rolling summary · observation 89 at 101.865 s · original evidence retained",
+        "p50": 550,
+        "p95": 750,
+        "p99": 966.6,
+        "samples": 165,
+        "manifest": "/maze/evidence/round9-resonance-manifest.json"
+      },
+      {
+        "title": "Round 9 ballast",
+        "note": "Last first-run rolling summary · observation 128 at 139.046 s · original evidence retained",
+        "p50": 550,
+        "p95": 766.6,
+        "p99": 883.2,
+        "samples": 240,
+        "manifest": "/maze/evidence/round9-ballast-manifest.json"
+      },
       {
         "title": "Round8 integrated",
         "note": "Last first-run rolling summary ·6December · original manifest bytes archived",
@@ -527,7 +814,7 @@
         "manifest": "/maze/evidence/round-2-manifest.json"
       }
     ],
-    "limit": "The new frame-interval rows are last published first-run rolling summaries, refreshed every fifteen frames and reset on restart; they are not whole-recording percentiles. Distinct sessions and scene populations prevent causal attribution. Sparse software-rendered output cannot certify smooth motion, audio perception or intended-GPU performance. Two earlier actual renderer crashes remain unresolved.",
+    "limit": "Rows are the last first-run rolling frame-interval summaries, refreshed every fifteen frames and reset on restart. They are not whole-recording percentiles. Counter rates and encoded page fps describe different things. ReadPixels stalls, audio fallback/glitch telemetry, historical audio underruns, both earlier renderer crashes and the failed independent real-time playback attempt remain visible. Intended GPU, listening, natural movement and sustained reliability are unapproved.",
     "historicalRound6": {
       "source": "/maze/evidence/round6-sightlines-manifest-compact.json",
       "review": "/maze/evidence/round6-integrated-review.md",
@@ -546,15 +833,6 @@
       "nativePicturesPerSecond": 1.7455652199859757,
       "nativeMaximumPicturePtsGapSeconds": 0.985,
       "nativeAudit": "/maze/evidence/round6-actual-capture-review.md"
-    },
-    "currentCapture": {
-      "source": "/maze/evidence/round8-integrated-manifest-compact.json",
-      "review": "/maze/evidence/round8-world-independent.md",
-      "observations": 210,
-      "renderedFrameIncrements": 310,
-      "observationSpanSeconds": 139.267,
-      "renderedFramesPerSecond": 2.2259401006699364,
-      "scope": "Root counter arithmetic, separate from independent decoded-frame visual review and unverified native-rate perception."
     },
     "historicalRound7": {
       "source": "/maze/evidence/round7-integrated-manifest-compact.json",
@@ -575,7 +853,30 @@
       "renderedFramesPerSecond": 1.840617023761198,
       "measurements": "/maze/evidence/ballast-integrated-root-measurements.json",
       "scope": "Root measurement from ordinary captured observations. Two escapes and natural restarts, then two recoveries in a partial third attempt. No target-GPU, endurance, perceptual, audio-listening or commercial-quality approval."
-    }
+    },
+    "historicalRound8": {
+      "source": "/maze/evidence/round8-integrated-manifest-compact.json",
+      "review": "/maze/evidence/round8-world-independent.md",
+      "observations": 210,
+      "renderedFrameIncrements": 310,
+      "observationSpanSeconds": 139.267,
+      "renderedFramesPerSecond": 2.2259401006699364,
+      "scope": "Root counter arithmetic, separate from independent decoded-frame visual review and unverified native-rate perception."
+    },
+    "currentCaptures": [
+      {
+        "chapter": "resonance",
+        "sourceCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+        "measurements": "/maze/evidence/round9-resonance-measurements.json",
+        "scope": "Root arithmetic from every append-only observation; independent critics judged decoded images separately. No native real-time playback or listening approval."
+      },
+      {
+        "chapter": "ballast",
+        "sourceCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+        "measurements": "/maze/evidence/round9-ballast-measurements.json",
+        "scope": "Root arithmetic from every append-only observation; independent critics judged decoded images separately. No native real-time playback or listening approval."
+      }
+    ]
   },
   "references": [
     {
@@ -652,24 +953,29 @@
   ],
   "gaps": [
     {
-      "title": "Recompose the world instead of adding detail to rejected shapes",
-      "summary": "The fresh Round8 world review prefers Round7. Circular grass containers, broad empty floors, repeated windows, wide steep search views and a weak final shelter remain substantial failures. Functional concealment and cleared proxy rays do not make the experience immersive.",
-      "nextEvidence": "A new actual ordinary recording with irregular rooted cover, distinct room functions, calmer threat composition, a readable mechanism chain and a genuine harbour reveal; separate masked world and acting verdicts."
+      "title": "Keep Pip, the guardian and the handle visible through the action",
+      "summary": "Round 9 is preferred relatively, yet the actual native images retain near-total reed obstruction at resonance 25.064 s, doorway/guardian overlap at 36.505–38.191 s, and a gantry across cart contact at ballast 44.485–46.087 s. Clear sampled proxy rays did not eliminate these visible failures.",
+      "nextEvidence": "A new source-bound ordinary recording and separate masked critique of these complete action windows."
     },
     {
-      "title": "Demonstrate the distinct ballast puzzle through actual play",
-      "summary": "The opt-in weighted-trolley authority now passes an independent nine-group repair recheck. Invented early latch/knowledge, unheard trolley noise and an unrecoverable imported socket obstruction were rejected in the prior candidate and repaired. A normal restored agent uses the return winch to escape a real deadlock. Integrated rendering is still unverified.",
-      "nextEvidence": "Actual push contact, rail movement, pressure settlement, one-cell winch returns, guardian adaptation and full autonomous completion, reviewed separately from source correctness."
+      "title": "Make the machinery transform a believable place",
+      "summary": "Both critics can see a real wheel/load-to-bridge relationship. Its payoff competes with other action, and the surrounding rooms still lack coherent work, storage, weathering and history. Indoor reeds, repeated platforms and empty water remain significant world-art failures.",
+      "nextEvidence": "Visible load, force, gate transformation and traversal staged within rooms whose contents explain their purpose."
+    },
+    {
+      "title": "Give setback and safety visible physical consequences",
+      "summary": "Round 9’s warmer refuge is a clear relative world preference. Dark transitions and recovery captions do not establish a readable impact, recoil and retreat performance, and the arrival remains weak as a change in place and bodily relief.",
+      "nextEvidence": "Continuous actual action and listening-capable review of the setback and arrival, beyond decoded stills and HUD claims."
+    },
+    {
+      "title": "Establish motion and sound on identified target hardware",
+      "summary": "Native recordings contain actual post-master sound, and full decoding with an explicit timebase succeeds. Neither critic heard audio or watched uninterrupted playback. Sparse output around 1.84/1.76 rendered increments per second and the unavailable target-machine connector leave cadence, contact and audio perception unapproved.",
+      "nextEvidence": "An identified intended GPU, full native-rate playback and event-level listening review; retain all original timing and warnings."
     },
     {
       "title": "Explain the crashes during captured and ordinary play",
-      "summary": "Two earlier actual crashes remain unresolved. A later no-video diagnostic and the new Round 6 recording completed finite runs without a crash. The sources, instrumentation and observed boundaries differ, and no production resource fix is established. These non-reproductions neither identify the cause nor close reliability.",
+      "summary": "Two earlier actual crashes remain unresolved. Round 9 completes its bounded recordings without a reported crash, and each shows two escapes; the incomplete third ballast attempt includes two recoveries. Non-reproduction does not identify a cause, prove a fix or establish production endurance.",
       "nextEvidence": "Next evidence: bounded failure-safe diagnostics, a supported cause, and repeatable healthy ordinary and recorded restart sequences."
-    },
-    {
-      "title": "Make cover, threat and completion fully readable",
-      "summary": "Round 6 improves the selected doorway, but cover conceals Pip and the guardian is cropped. A later focused replay closes the early-toast defect; an approximately 333 ms late transition remains in that replay. The retained ordinary capture predates the caption gate and still shows its original failure.",
-      "nextEvidence": "Next evidence: ordinary native footage of the later caption source, readable cover and guardian relationships, coherent arrival signals and convincing physical consequences."
     },
     {
       "title": "Resolve the remaining pacing tails",
@@ -677,23 +983,8 @@
       "nextEvidence": "Next evidence: current-world default and adverse episodes judged for visible purpose, threat changes, suspense and repetition."
     },
     {
-      "title": "Give the improved rooms and exit stronger physical meaning",
-      "summary": "The complete Round 6 evidence adds a readable archive, bell niche, floor change and visible victory pose. Repeated modules, broad lightly articulated floors, symbolic props and empty blue exterior space remain. Puzzle causes and the ending still rely heavily on interface text.",
-      "nextEvidence": "Next evidence: deliberately staged hand/object/mechanism consequences, distinct room functions and an authored environmental and character payoff."
-    },
-    {
-      "title": "Hear the actual integrated sound",
-      "summary": "Round 6 actual native canvas/post-master media independently passes byte reconciliation and full video/audio decoding. Its audio sample duration differs from the packet-time span and underruns are logged. These structural results, earlier r1 evidence and the 27-check audio-module result supply no listening judgment.",
-      "nextEvidence": "Next evidence: listening-capable independent review, event-level audiovisual checks and identified target-device/stream playback."
-    },
-    {
-      "title": "Establish continuous cadence and sustained operation",
-      "summary": "Round 6 shows roughly 1.75 rendered fps over the measured interval despite completing its bounded capture. SwiftShader, readback and recording conditions prevent a fair prediction for consumer hardware. Logged underruns, held frames and the unresolved earlier crashes prevent production-readiness claims.",
-      "nextEvidence": "Next evidence: smooth actual motion with diagnostics on identified hardware, followed by repeatable longer ordinary and recorded restart sequences."
-    },
-    {
       "title": "Add real puzzle and episode variety",
-      "summary": "The 384 starting configurations vary one two-rotor puzzle family and spatial arrangement. They do not establish distinct mechanisms or hours of sustained spectator interest. Neither lower waiting nor revised walls closes that content gap.",
+      "summary": "The resonance grammar varies one two-rotor family. Ballast adds a distinct weighted-trolley mechanism, but the fresh six-minute review still finds that repeated cart, guardian and refuge cycles exhaust environmental discovery early. These finite captures do not establish hours of sustained spectator interest.",
       "nextEvidence": "Next evidence: distinct playable puzzle families and episode structures judged through complete actual gameplay."
     }
   ],
@@ -707,8 +998,124 @@
       "draft": true,
       "merged": false
     },
-    "sourceStatus": "Draft PR #80 remains unmerged. The featured Round 8 recording and playable resonance preview use local source 72dffc1 / remote e8d1da1, exact tree 81e8764. The newer opt-in ballast presentation is checkpointed as local ae58949 / remote 6b9d940, exact tree 499eb7d, and has a separate six-minute ordinary recording with two escapes and two subsequent recoveries. That recording awaits independent visual and listening verdicts at this journal freeze; it does not replace the featured rejected Round 8 recording. New camera and world revisions are separate unapproved candidates.",
+    "sourceStatus": "Draft PR #80 remains unmerged. This journal’s Round 9 footage and playable preview use exact local game source 4b70af4 / remote content twin e52933c, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3. The preview includes both resonance and opt-in ballast; later changes in this export are confined to journal/evidence tooling. The prior R8 resonance (72dffc1) and ballast (ae58949) recordings remain separately identified. Both fresh critics prefer sampled Round 9 composition but reject commercial/cinematic acceptance.",
     "links": [
+      {
+        "title": "Round 9 · unchanged locked world verdict",
+        "url": "/maze/evidence/round9-world-independent-locked.md"
+      },
+      {
+        "title": "Round 9 · world inspection coverage",
+        "url": "/maze/evidence/round9-world-inspection.md"
+      },
+      {
+        "title": "Round 9 · unchanged locked camera verdict",
+        "url": "/maze/evidence/round9-camera-independent-locked.md"
+      },
+      {
+        "title": "Round 9 · camera method and failed real-time playback",
+        "url": "/maze/evidence/round9-camera-inspection.md"
+      },
+      {
+        "title": "Round 9 · identity disclosed only after lock",
+        "url": "/maze/evidence/round9-post-lock-source-map.json"
+      },
+      {
+        "title": "Round 9 · archive relocation and preserved media hashes",
+        "url": "/maze/evidence/round9-inline-archive-index.json"
+      },
+      {
+        "title": "Round 9 · original archives and hashes",
+        "url": "/maze/evidence/round9-originals-archive-index.json"
+      },
+      {
+        "title": "Round 9 · original save receipts",
+        "url": "/maze/evidence/round9-originals-save-receipt.json"
+      },
+      {
+        "title": "Round 9 · independent review archive index",
+        "url": "/maze/evidence/round9-independent-reviews-archive-index.json"
+      },
+      {
+        "title": "Round 9 · exact remote/local source receipt",
+        "url": "/maze/evidence/round9-remote-source-receipt.json"
+      },
+      {
+        "title": "Prior ballast · original independent locked rejection",
+        "url": "/maze/evidence/ballast-prior-independent-locked.md"
+      },
+      {
+        "title": "Prior ballast · inspection method",
+        "url": "/maze/evidence/ballast-prior-inspection.md"
+      },
+      {
+        "title": "Version 3 · owner-only publication receipt",
+        "url": "/maze/evidence/site-v3-publication.json"
+      },
+      {
+        "title": "Prior R4 journal · narrow independent acceptance",
+        "url": "/maze/evidence/round8-journal-r4-independent.md"
+      },
+      {
+        "title": "Prior R4 journal · exact publication record",
+        "url": "/maze/evidence/round8-journal-r4-publication.md"
+      },
+      {
+        "title": "Round 9 resonance · original native audiovisual recording",
+        "url": "/maze/evidence/round9-resonance-native.webm"
+      },
+      {
+        "title": "Round 9 resonance · separate original silent page recording",
+        "url": "/maze/evidence/round9-resonance-page.webm"
+      },
+      {
+        "title": "Round 9 resonance · original manifest",
+        "url": "/maze/evidence/round9-resonance-manifest.json"
+      },
+      {
+        "title": "Round 9 resonance · all append-only observations, unchanged JSONL bytes",
+        "url": "/maze/evidence/round9-resonance-evidence.txt"
+      },
+      {
+        "title": "Round 9 resonance · original browser stderr, including warnings",
+        "url": "/maze/evidence/round9-resonance-browser-stderr.txt"
+      },
+      {
+        "title": "Round 9 resonance · root arithmetic and earlier decode warnings",
+        "url": "/maze/evidence/round9-resonance-measurements.json"
+      },
+      {
+        "title": "Round 9 resonance · full explicit-timebase decode result",
+        "url": "/maze/evidence/round9-resonance-explicit-decode.json"
+      },
+      {
+        "title": "Round 9 ballast · original native audiovisual recording",
+        "url": "/maze/evidence/round9-ballast-native.webm"
+      },
+      {
+        "title": "Round 9 ballast · separate original silent page recording",
+        "url": "/maze/evidence/round9-ballast-page.webm"
+      },
+      {
+        "title": "Round 9 ballast · original manifest",
+        "url": "/maze/evidence/round9-ballast-manifest.json"
+      },
+      {
+        "title": "Round 9 ballast · all append-only observations, unchanged JSONL bytes",
+        "url": "/maze/evidence/round9-ballast-evidence.txt"
+      },
+      {
+        "title": "Round 9 ballast · original browser stderr, including warnings",
+        "url": "/maze/evidence/round9-ballast-browser-stderr.txt"
+      },
+      {
+        "title": "Round 9 ballast · root arithmetic and earlier decode warnings",
+        "url": "/maze/evidence/round9-ballast-measurements.json"
+      },
+      {
+        "title": "Round 9 ballast · full explicit-timebase decode result",
+        "url": "/maze/evidence/round9-ballast-explicit-decode.json"
+      },
       {
         "title": "Original byte-identical manifests archive",
         "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-3fb8c9a9b1a88191a685fbeaa4fff63c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
@@ -730,11 +1137,11 @@
         "url": "/maze/evidence/round8-journal-r3-independent-recheck.md"
       },
       {
-        "title": "New ballast ordinary capture · root measurements",
+        "title": "Prior ballast ordinary capture · root measurements",
         "url": "/maze/evidence/ballast-integrated-root-measurements.json"
       },
       {
-        "title": "New ballast original archive index",
+        "title": "Prior ballast original archive index",
         "url": "/maze/evidence/ballast-native-originals-index.json"
       },
       {
@@ -1387,11 +1794,11 @@
       },
       {
         "title": "tideglass round6 sightlines",
-        "url": "/maze/evidence/tideglass-round6-sightlines.webm"
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
       },
       {
         "title": "tideglass round6 canvas av",
-        "url": "/maze/evidence/tideglass-round6-canvas-av.webm"
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-24e5a933cc2c8191a2ed249e9a498516_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
       },
       {
         "title": "tideglass round6 passage",
@@ -1507,7 +1914,7 @@
       },
       {
         "title": "tideglass round6 caption replay",
-        "url": "/maze/evidence/tideglass-round6-caption-replay.webm"
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
       },
       {
         "title": "tideglass round6 caption replay after",
@@ -1616,15 +2023,46 @@
       {
         "title": "Round 8 R2 rejection — exact evidence alias index",
         "url": "/maze/evidence/round8-journal-r2-review-aliases.json"
+      },
+      {
+        "title": "Round 9 · preserved independent review archive",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      },
+      {
+        "title": "Round 9 · actual archive-entry failure, 25.064 s",
+        "url": "/maze/evidence/round9-resonance-native-poster.png"
+      },
+      {
+        "title": "Round 9 · actual guardian overlap, 38.191 s",
+        "url": "/maze/evidence/round9-guardian-obstruction.png"
+      },
+      {
+        "title": "Round 9 · actual gantry failure, 44.485 s",
+        "url": "/maze/evidence/round9-ballast-native-poster.png"
       }
     ],
-    "gameUrl": "/maze?chapter=adventure",
-    "previewNote": "Each browser expedition is independent. Published releases are identified by explicit receipts, and recordings by their named source hashes. Shared broadcast timing, durable recovery, target-device performance and listening remain unverified.",
+    "gameUrl": "/maze/?chapter=adventure",
+    "previewNote": "Each visitor starts an independent real partial-observation expedition. Open adventure for resonance, or choose the ballast chapter. This static preview is not the shared production broadcast and does not establish durable recovery, target-device performance, listening or long-running reliability.",
     "archivedRecordings": [
       {
-        "title": "New ballast ordinary gameplay · original evidence archive",
+        "title": "Round 9 resonance · all original captures and metrics",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-517cdee9b67c8191add498e4ef1f1810_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "45,548,365 bytes · SHA-256 32eda6b7e08e81ba1b7fefe91697177d6c44be97cb0ea869193c0a2c73b53658. Native audiovisual and separate silent page recordings, 14 original PNGs, source inventory, all observations and warnings. Two escapes, incomplete third attempt; quality rejected."
+      },
+      {
+        "title": "Round 9 ballast · all original captures and metrics",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-0e458b2d324c81919daf6d15861f48e9_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "86,266,187 bytes · SHA-256 724dee73d123150b6f6b1c8403a936f0d89668c0cb5168b0b7e18ec144cac1fe. Native audiovisual and separate silent page recordings, 28 PNGs, all 405 observations and warnings. Two escapes, then an incomplete third attempt with two recoveries; quality rejected."
+      },
+      {
+        "title": "Round 9 independent reviews · locked reports and inspected frames",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "101,441,780 bytes · SHA-256 a80eb9db429d8dddb763aa6ed436d74c2a5d4ae2bcb4fb7f73c0b020731d40bf. 244 retained files; exact verdicts and methods, all contact sheets and indexes, 59 individually inspected full-resolution frames. 1,757 reproducible decoded cache files are separately hash-inventoried. No real-time playback or listening approval."
+      },
+      {
+        "title": "Prior ballast ordinary gameplay · original evidence archive",
         "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-07d91ecda9d4819183aada4bec301984_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
-        "note": "87,332,237 bytes; SHA-256 499cc312ce5ce11014381c376588deff3806a930a0216ec2ec9e84c13f9325d5. Actual 362.728-second native audiovisual recording, separate full-page silent recording, 27 PNGs, all 433 observations and source identity. Two escapes; third attempt includes two recoveries and remains incomplete. Independent visual and listening review pending at this freeze."
+        "note": "87,332,237 bytes; SHA-256 499cc312ce5ce11014381c376588deff3806a930a0216ec2ec9e84c13f9325d5. Actual 362.728-second native audiovisual recording, separate full-page silent recording, 27 PNGs, all 433 observations and source identity. Two escapes; third attempt includes two recoveries and remains incomplete. Now retained as the M source in the locked Round 9 comparison. Its earlier independent visual rejection and the new relative preference are preserved; listening remains unverified."
       },
       {
         "title": "Round 8 presentation evidence archive",
@@ -1649,7 +2087,7 @@
       {
         "title": "Round-two original",
         "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
-        "note": "Unmodified 249.44-second VP8 recording used by the independent critic; the player above uses a lossy H.264 viewing copy."
+        "note": "Unmodified 249.44-second VP8 recording used by the independent critic; the historical lossy viewing derivatives remain identified in the archive index and immutable earlier export."
       },
       {
         "title": "Earlier round-three smoke original",
@@ -1680,6 +2118,16 @@
         "title": "Focused caption replay · diagnostic original",
         "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
         "note": "19.520-second silent diagnostic replay of two existing controller frames, not another autonomous episode. Early caption fixed in this evidence; approximately 333 ms late transition remains."
+      },
+      {
+        "title": "Round 5 surviving silent partial · original failed capture",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "13,568,834 bytes · SHA-256 eb052da07e8be39278d266eaf963a4897e6f79bc6a505aedd20208125970f473. The failed recording is archived, not absent or completed. Crash reports, retained poster and independent rejection stay available."
+      },
+      {
+        "title": "Earlier verified native audiovisual probe · original",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-c3f6f27e25a08191a2329fe5694a7704_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "6,038,566 bytes · SHA-256 c720ea9f9b56212754a67ead979e295a29f30f4882401a2f943185ac088f92fc. Old-world native canvas/post-master recording; structural verification does not establish listening or current-source quality."
       }
     ],
     "archiveIndex": {
@@ -1687,35 +2135,21 @@
       "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-d2b2b95082848191bdc48aca271dd6c3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
     },
     "sourceIdentities": {
-      "observedAt": "2026-12-04T19:53:57Z",
-      "repositoryHead": "abc86e780334b6eead9842386f7417a6d9a73ee4",
-      "candidate4SourceSha256": "6ebae0fcee90ca68fade8cb02c806145093a0089b17e7cab72c0d277f9c47047",
-      "candidate4CompiledPolicySha256": "2443dfcdf539c11e9dd05f0188f6cde630c078a336092858e714713ef2b0e4e7",
-      "candidate3CompiledPolicySha256": "13f9f88b652246fb7b16585938e178d01d49afa6994f7fe1be2063a0e8542815",
-      "policyAdapterSha256": "725e0e4cf9c1e9ef307f3e3e39284d44a7416b2633218177d656f3d7af7b5e61",
-      "audioModuleSha256": "0c48b25041dfd7435a40c1e0b1c9b7accd2a31906c37ada864926209e116c90a",
-      "audioSmokePolicySha256": "d839b1bdbb9e19c391a4585940a94c3e2df8db68f8d2620580b2bf2280f37b64",
-      "scope": "Per-file source identities and the observed upstream commit are separate from the publication commit, current journal bytes and recorded media. No final quality approval.",
-      "repositoryHeadScope": "Current pushed source includes the later caption gate and final capture-helper evidence patch. Ordinary Round 6 footage remains checkpoint 68d53c1a; the later caption change has only a focused isolated replay.",
-      "worldBeforeSha256": "1388dedb4dc3376199fee86d15f0f7c359cd162c2190f6c6f82871f0c2debe74",
-      "worldSmokeSha256": "4b4d377abfb3a93794605b55ad3229b933cc2150982086a757a7f4d766c2e4d2",
-      "currentCandidateTree": "0734713c48bce417103e45ffac6a453d2f530efe",
-      "reviewedCaptureCommit": "68d53c1aa0de0487ba9b05ca5e72bae7c172d816",
-      "reviewedCaptureTree": "8aa501589da1b789d454c8376fbe01413e3755ca",
-      "reviewedCaptureWorldSha256": "bca8e2e3c3fda156cc9e6887360d36a7867149bc7de6571e6b3304fb1a7893a6",
-      "reviewedCaptureHostSha256": "2669d7f19d8f231f64552f6e874b90c16c1ec26618faac9045c15bead2126676",
-      "reviewedCaptureSceneSha256": "d49439220e507907cdf4713d9d595279bb46a33ce41331a56de07da6af38de85",
-      "reviewedCaptureHelperSha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008",
-      "currentHostSha256": "86bd82bd91870f7feff3f9527834dff8c65082eaf94ecb2ce260db3c39e44de5",
-      "sourcePushReceipt": "/maze/evidence/final-source-push-receipt.json"
+      "sourceCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+      "sourceTree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+      "remoteContentTwin": "e52933c22f2c654e35616f42125eb79b40993c9b",
+      "receipt": "/maze/evidence/round9-remote-source-receipt.json",
+      "scope": "Exact R9 capture game-source identity. Historical source identities remain in round8FrozenStatusFields. Journal and publication identity are separate."
     },
     "publication": {
-      "state": "published",
-      "version": "4 December version 2",
-      "publishedAt": "2026-12-04T20:13:47Z",
-      "sourceSha": "3b2a86360a5fcfd7640c88b5023ea94fd2eafb45",
-      "tree": "b29f233810bbd402296eb76572ef155eb5257490",
-      "scope": "Historical live deployment before this journal update. The next export/publication requires its own receipt."
+      "state": "historical_published",
+      "version": 3,
+      "publishedAt": "2026-12-06T06:49:15.902703Z",
+      "sourceSha": "12816c08cdddeb01815fbc9e08f76697cd8cba62",
+      "tree": "cbb1373ab9c76a3c550120428d7128f5a1ae409a",
+      "visibility": "owner only",
+      "receipt": "/maze/evidence/site-v3-publication.json",
+      "scope": "Exact reviewed R4 journal publication with R8 resonance preview. This is not a publication receipt or quality approval for the R9 journal candidate."
     },
     "ci": {
       "runId": 47394605400,
@@ -1777,16 +2211,8 @@
       "scope": "Load-isolation diagnostic. Crash also occurs without recording/tap, so neither is a necessary condition. Cause remains unresolved. No second complete episode, target-GPU, long-run or commercial approval."
     },
     "latestCiObservation": {
-      "runId": 47412113869,
-      "url": "https://github.com/my-edutu/Ai_games/actions/runs/47412113869",
-      "headSha": "abc86e780334b6eead9842386f7417a6d9a73ee4",
-      "tree": "0734713c48bce417103e45ffac6a453d2f530efe",
-      "status": "in_progress",
-      "conclusion": null,
-      "receipt": null,
-      "observationSource": "Coordinator reported the exact-source run in progress for this frozen record; no final API receipt was supplied. A later result must be reported separately from this freeze.",
-      "scope": "No successful result is claimed for this later caption/helper commit. The successful 68d53c1a CI result remains a separate earlier checkpoint.",
-      "observedAt": "2026-12-04T19:53:57Z"
+      "state": "no_new_exact_round9_ci_receipt_in_this_journal",
+      "scope": "Historical CI receipts remain linked with their own source hashes. This journal does not transfer any earlier CI result to R9 or to the new export."
     },
     "captureFailures": [
       {
@@ -1823,11 +2249,20 @@
       }
     ],
     "currentVisualReview": {
-      "round7World": "/maze/evidence/round7-world-independent.md",
-      "round7Acting": "/maze/evidence/round7-character-independent.md",
-      "cameraOnly": "/maze/evidence/round8-camera-independent.md",
-      "verdict": "rejected",
-      "nextIntegrated": "not yet captured or reviewed"
+      "world": "/maze/evidence/round9-world-independent-locked.md",
+      "camera": "/maze/evidence/round9-camera-independent-locked.md",
+      "mapping": "/maze/evidence/round9-post-lock-source-map.json",
+      "verdict": "relative_K_preference_commercial_rejected",
+      "worldFailureNativeSeconds": [
+        25.064,
+        36.505,
+        38.191
+      ],
+      "cartFailureNativeSeconds": [
+        44.485,
+        46.087
+      ],
+      "scope": "Locked before identity disclosure; review bytes remain unchanged. No continuous real-time playback or listening approval."
     },
     "round5OriginalsArchive": {
       "receipt": "/maze/evidence/round5-originals-save-receipt.json",
@@ -1991,14 +2426,11 @@
       ]
     },
     "currentCandidate": {
-      "commit": "abc86e780334b6eead9842386f7417a6d9a73ee4",
-      "tree": "0734713c48bce417103e45ffac6a453d2f530efe",
-      "builderReport": "/maze/evidence/round6-sightlines-candidate.md",
-      "state": "focused_caption_closure_without_new_ordinary_run",
-      "scope": "Pushed source includes the later caption gate and independently reviewed helper. The isolated replay closes the early caption only; no full autonomous recording of this later source or commercial/reliability approval.",
-      "captureStatus": "Latest complete ordinary recording is the earlier 68d53c1a checkpoint; the later source has a separate 19.520-second isolated caption replay.",
-      "equivalentLocalCommit": "5133da68acf48b55d98a69f63637e32465e3f13b",
-      "captionReview": "/maze/evidence/round6-caption-replay-review.md"
+      "commit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+      "tree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+      "remoteContentTwin": "e52933c22f2c654e35616f42125eb79b40993c9b",
+      "state": "recorded_relative_preference_commercial_rejected",
+      "scope": "Two actual ordinary R9 chapter captures; two independent locked version-masked decoded-image reviews. Motion naturalness, real-time viewing, listening, target hardware and endurance remain unapproved."
     },
     "ciHistory": [
       {
@@ -2039,17 +2471,10 @@
       }
     ],
     "candidateExportStatus": {
-      "state": "export_failed_jsonl_compatibility_corrected_rerun_pending",
-      "sourceCandidate": "abc86e780334b6eead9842386f7417a6d9a73ee4",
-      "postCaptureHostSha256": "86bd82bd91870f7feff3f9527834dff8c65082eaf94ecb2ce260db3c39e44de5",
-      "workerSha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b",
-      "workerBytes": 196314,
-      "workerModules": 39,
+      "state": "round9_source_bound_export_candidate",
+      "sourceCandidate": "4b70af42499b0d3dff2345d617ca193109ad3e13",
       "publicationReceipt": null,
-      "identitySource": "Coordinator-reported existing compiled authority bundle generated by the unchanged bundleWorker before export; exported-file comparison still pending.",
-      "scope": "Candidate Worker and pushed later caption/helper source identities only. No completed new export, independently compared exported Worker, saved-version identifier or version-two publication is asserted.",
-      "sourceTree": "0734713c48bce417103e45ffac6a453d2f530efe",
-      "failedAttemptReport": "/maze/evidence/round6-export-jsonl-failure.json"
+      "scope": "Exporter requires byte equality with every listed R9 capture input and rejects a nonempty output directory. Its emitted preview-build.json and separately frozen inventory identify the resulting package. Independent browser review and publication remain pending."
     },
     "visualReviewHistory": [
       {
@@ -2101,7 +2526,7 @@
       "completeDependencyGraph": false,
       "changedSourceFiles": [],
       "captureHelperSha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008",
-      "nativeVideo": "/maze/evidence/tideglass-round6-canvas-av.webm",
+      "nativeVideo": "https://chatgpt.com/library?file_id=libfile_fde3_f-24e5a933cc2c8191a2ed249e9a498516_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
       "nativeBytes": 4865272,
       "nativeSha256": "2f2ffc8098c573f7d5a792a82017e4a36c79daf46349fff01ccfd23c5b0d5f9b",
       "independentActualMediaReviewStatus": "Scoped structural capture evidence and full native audio/video decode independently passed.",
@@ -2292,7 +2717,7 @@
       "state": "scoped_early_caption_closure",
       "kind": "isolated_public_frame_presentation_replay",
       "ordinaryAutonomousRun": false,
-      "video": "/maze/evidence/tideglass-round6-caption-replay.webm",
+      "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
       "videoSha256": "13fbc73c4f47c488e29865d405b455a0020fb44dbcef925ad3c74a771b7e8105",
       "videoBytes": 2000010,
       "videoDurationSeconds": 19.52,
@@ -2359,12 +2784,10 @@
       "scope": "Functional CI for the exact committed Round 6 source checkpoint. The dirty-tree capture manifest separately identifies actual inputs. This pass does not cover the later uncommitted caption gate, prove reliability, or approve presentation, listening or target hardware."
     },
     "currentJournalReviewStatus": {
-      "state": "r2_source_exhaustion_rejected_correction_awaiting_independent_review",
-      "review": "/maze/evidence/round8-journal-r2-independent-rejected.md",
-      "browserAudit": "/maze/evidence/round8-journal-r2-browser-audit.json",
-      "sourceAudit": "/maze/evidence/round8-journal-r2-source-audit.json",
-      "failureScreenshot": "/maze/evidence/round8-journal-r2-missing-copy-failure.png",
-      "scope": "The independent native R2 review closed the first export’s original layout/content/navigation and successful fallback findings, and verified the main native controls through 60 seconds of same-record refresh on the exact R2 bytes. R2 remains rejected because aborting a usable WebM fallback left pair startup unresolved and one pane playing without an honest failure status. This later correction handles source exhaustion, rejected play calls and a five-second startup deadline, with cancellation on sequence changes, Pause and page exit. Only focused simulated-media regression tests have been run on these new bytes; a fresh frozen-export native failure/recovery recheck is required. Changed-record refresh, game quality, listening, target-GPU performance and sustained reliability receive no new approval."
+      "state": "round9_frozen_candidate_independent_review_pending",
+      "priorAcceptedReview": "/maze/evidence/round8-journal-r4-independent.md",
+      "priorPublication": "/maze/evidence/site-v3-publication.json",
+      "scope": "The prior R4 journal received narrow export/browser acceptance. This new R9 data, archive-state rendering and game-preview package requires its own independent review. Unit and source checks do not establish native playback or layout acceptance."
     },
     "exportCompatibilityFailure": {
       "state": "failed_prior_freeze",
@@ -2405,14 +2828,15 @@
       "reviewedQuality": "rejected",
       "receipt": "/maze/evidence/round7-source-checkpoint.md"
     },
-    "publicationStatus": "Previous publication receipt: 4 December version 2, published at 21:13:47 WAT. The corrected Round 8 journal passed its narrow independent playback-failure recheck, but its first publication package was rejected by the host's 256 MiB expanded-size limit. This package uses disclosed lossless JSON viewing copies and retains every original manifest in a separate archive; no media bytes or verdicts changed. At this freeze the smaller package awaits its export recheck and a successful publication receipt. The earlier receipt does not identify this candidate; this page does not independently establish which revision is live.",
+    "publicationStatus": "The last saved publication receipt is owner-only version 3, published 6 December at 06:49:15 UTC (07:49:15 WAT), from the independently reviewed R4 journal export. Its playable game was Round 8 resonance. This later Round 9 journal freeze has no publication receipt and awaits its own independent export/browser review. The version-3 receipt does not establish which revision is currently live.",
     "currentRecordIdentity": {
-      "recordType": "local_round8_presentation_candidate_with_corrected_journal",
-      "capturedSourceSha": "72dffc1db0250eb58a975075b7a67c78e9640734",
-      "remoteCheckpoint": "e8d1da1da4d0819f06a9101422407204ee2af531",
-      "sourceTree": "81e8764ccd13d4ef4768e7b532d1b04ee71243d3",
+      "recordType": "round9_journal_candidate_awaiting_separate_review",
+      "capturedSourceSha": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+      "remoteCheckpoint": "e52933c22f2c654e35616f42125eb79b40993c9b",
+      "sourceTree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+      "journalBaseSha": "74b2dbf94522851e2548bf96f5faf3db670b8cd0",
       "publicationReceipt": null,
-      "scope": "Captured presentation checkpoint plus a later journal-only correction. This does not identify current ballast runtime or establish publication; a later private-preview publication needs its own exact receipt."
+      "scope": "Both R9 chapters are captured from this exact game source. The later journal/evidence-only edits are a separate candidate, with no transferred browser or quality approval."
     },
     "round8PresentationArchive": {
       "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-4262dfb0303c819193c3884724806515_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
@@ -2429,9 +2853,429 @@
         "sourceAudit": "/maze/evidence/round8-journal-first-source-audit.json",
         "scope": "The first frozen Round 8 journal was rejected for mobile overflow, a stale featured caption, truncated evidence navigation and two unsupported MP4 comparison sources. This journal adds corrections and disclosed VP8 viewing copies; a fresh exported-page review is required. Individual native-control advancement and refresh during active playback were not established in the first audit; that audit limitation is not a known application defect, and no pass is claimed."
       }
-    ]
+    ],
+    "historicalComparisons": [
+      {
+        "id": "round8-cover",
+        "title": "Cover and search · Round7 / Round8",
+        "left": {
+          "title": "Round7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 34,
+          "end": 52,
+          "note": "Original native source 34–52s. Actual sound; initially muted."
+        },
+        "right": {
+          "title": "Round8 integrated",
+          "video": "/maze/evidence/round8-integrated-native.webm",
+          "start": 34,
+          "end": 52,
+          "note": "Original native source 34–52s. The world critic prefers Round7 overall."
+        },
+        "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      },
+      {
+        "id": "round8-mechanism",
+        "title": "Wheel consequence · Round7 / Round8",
+        "left": {
+          "title": "Round7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 60,
+          "end": 66,
+          "note": "Original native source 60–66s. Actual sound; initially muted."
+        },
+        "right": {
+          "title": "Round8 integrated",
+          "video": "/maze/evidence/round8-integrated-native.webm",
+          "start": 61,
+          "end": 67,
+          "note": "Original native source 61–67s. The world critic prefers Round7 overall."
+        },
+        "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      },
+      {
+        "id": "round8-recovery",
+        "title": "Setback · Round7 / Round8",
+        "left": {
+          "title": "Round7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 63,
+          "end": 71,
+          "note": "Original native source 63–71s. Actual sound; initially muted."
+        },
+        "right": {
+          "title": "Round8 integrated",
+          "video": "/maze/evidence/round8-integrated-native.webm",
+          "start": 65,
+          "end": 73,
+          "note": "Original native source 65–73s. The world critic prefers Round7 overall."
+        },
+        "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      },
+      {
+        "id": "round8-arrival",
+        "title": "Arrival · Round7 / Round8",
+        "left": {
+          "title": "Round7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 82,
+          "end": 91,
+          "note": "Original native source 82–91s. Actual sound; initially muted."
+        },
+        "right": {
+          "title": "Round8 integrated",
+          "video": "/maze/evidence/round8-integrated-native.webm",
+          "start": 82,
+          "end": 91,
+          "note": "Original native source 82–91s. The world critic prefers Round7 overall."
+        },
+        "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      },
+      {
+        "id": "world-cover",
+        "title": "Cover · unchanged / Round 7",
+        "left": {
+          "title": "Unchanged baseline",
+          "video": "/maze/evidence/round7-baseline-native.webm",
+          "start": 33,
+          "end": 41,
+          "note": "Original native source 33–41 s. Actual game audio; muted initially."
+        },
+        "right": {
+          "title": "Round 7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 33,
+          "end": 41,
+          "note": "Original native source 33–41 s. Both versions were rejected."
+        },
+        "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
+      },
+      {
+        "id": "wheel-effort",
+        "title": "Wheel effort · unchanged / Round 7",
+        "left": {
+          "title": "Unchanged baseline",
+          "video": "/maze/evidence/round7-baseline-native.webm",
+          "start": 61,
+          "end": 69,
+          "note": "Original native source 61–69 s."
+        },
+        "right": {
+          "title": "Round 7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 61,
+          "end": 69,
+          "note": "Original native source 61–69 s."
+        },
+        "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
+      },
+      {
+        "id": "camera-crossing",
+        "title": "Crossing · Round 7 / camera-only candidate",
+        "left": {
+          "title": "Round 7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 72,
+          "end": 84,
+          "note": "Original native source 72–84 s."
+        },
+        "right": {
+          "title": "Camera-only candidate",
+          "video": "/maze/evidence/round8-camera-native.webm",
+          "start": 72,
+          "end": 84,
+          "note": "Round 7 art with changed camera logic. Source72–84 s; the critic narrowly prefers the handoff but still rejects cinematic quality."
+        },
+        "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
+      },
+      {
+        "id": "reference-cover",
+        "title": "Concealment · our game / commercial reference",
+        "left": {
+          "title": "Round 7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 33,
+          "end": 41,
+          "note": "Ordinary autonomous cover sequence; original native source 33–41 s."
+        },
+        "right": {
+          "title": "Little Nightmares II · official excerpt",
+          "video": "/maze/evidence/reference-ln2-concealment.mp4",
+          "start": 0,
+          "end": 4.4,
+          "note": "Official Gamescom trailer excerpt, source 47.8–52.2 s, no audio. The player offers a lossy VP8 WebM viewing derivative if MP4 is unsupported. This is not the original file; frame count and source presentation times are preserved within WebM millisecond rounding, without retiming, interpolation or added audio.",
+          "videoType": "video/mp4",
+          "videoAlternates": [
+            {
+              "url": "/maze/evidence/reference-ln2-concealment-view-vp8.webm",
+              "type": "video/webm; codecs=\"vp8\""
+            }
+          ],
+          "transcodeManifest": "/maze/evidence/round8-reference-viewing-copies.json"
+        },
+        "method": "This compares how rendered geometry explains concealment. Different viewpoints, promotional context, recognizable identities and very different actual cadence prevent a fair blind full-experience comparison. The reference is used for criticism, never as a game asset."
+      },
+      {
+        "id": "reference-causality",
+        "title": "Causal mechanisms · our game / commercial reference",
+        "left": {
+          "title": "Round 7 integrated",
+          "video": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+          "start": 61,
+          "end": 69,
+          "note": "Ordinary autonomous wheel and bridge sequence."
+        },
+        "right": {
+          "title": "Portal 2 · prerelease mechanism demonstration",
+          "video": "/maze/evidence/reference-portal-causality.mp4",
+          "start": 0,
+          "end": 11.5,
+          "note": "Official E3 beam-to-stairs excerpt, source 75–86.5 s, original 940×528 enlarged to 1280×720; no audio. The player offers a lossy VP8 WebM viewing derivative if MP4 is unsupported. This is not the original file; frame count and source presentation times are preserved within WebM millisecond rounding, without retiming, interpolation or added audio.",
+          "videoType": "video/mp4",
+          "videoAlternates": [
+            {
+              "url": "/maze/evidence/reference-portal-causality-view-vp8.webm",
+              "type": "video/webm; codecs=\"vp8\""
+            }
+          ],
+          "transcodeManifest": "/maze/evidence/round8-reference-viewing-copies.json"
+        },
+        "method": "The comparison concerns visible control-to-consequence relationships. First-person prerelease footage, different mechanics, upscaling and different cadence prevent matched commercial parity. Neither original playback speed is altered."
+      }
+    ],
+    "round8FrozenStatusFields": {
+      "sourceIdentities": {
+        "observedAt": "2026-12-04T19:53:57Z",
+        "repositoryHead": "abc86e780334b6eead9842386f7417a6d9a73ee4",
+        "candidate4SourceSha256": "6ebae0fcee90ca68fade8cb02c806145093a0089b17e7cab72c0d277f9c47047",
+        "candidate4CompiledPolicySha256": "2443dfcdf539c11e9dd05f0188f6cde630c078a336092858e714713ef2b0e4e7",
+        "candidate3CompiledPolicySha256": "13f9f88b652246fb7b16585938e178d01d49afa6994f7fe1be2063a0e8542815",
+        "policyAdapterSha256": "725e0e4cf9c1e9ef307f3e3e39284d44a7416b2633218177d656f3d7af7b5e61",
+        "audioModuleSha256": "0c48b25041dfd7435a40c1e0b1c9b7accd2a31906c37ada864926209e116c90a",
+        "audioSmokePolicySha256": "d839b1bdbb9e19c391a4585940a94c3e2df8db68f8d2620580b2bf2280f37b64",
+        "scope": "Per-file source identities and the observed upstream commit are separate from the publication commit, current journal bytes and recorded media. No final quality approval.",
+        "repositoryHeadScope": "Current pushed source includes the later caption gate and final capture-helper evidence patch. Ordinary Round 6 footage remains checkpoint 68d53c1a; the later caption change has only a focused isolated replay.",
+        "worldBeforeSha256": "1388dedb4dc3376199fee86d15f0f7c359cd162c2190f6c6f82871f0c2debe74",
+        "worldSmokeSha256": "4b4d377abfb3a93794605b55ad3229b933cc2150982086a757a7f4d766c2e4d2",
+        "currentCandidateTree": "0734713c48bce417103e45ffac6a453d2f530efe",
+        "reviewedCaptureCommit": "68d53c1aa0de0487ba9b05ca5e72bae7c172d816",
+        "reviewedCaptureTree": "8aa501589da1b789d454c8376fbe01413e3755ca",
+        "reviewedCaptureWorldSha256": "bca8e2e3c3fda156cc9e6887360d36a7867149bc7de6571e6b3304fb1a7893a6",
+        "reviewedCaptureHostSha256": "2669d7f19d8f231f64552f6e874b90c16c1ec26618faac9045c15bead2126676",
+        "reviewedCaptureSceneSha256": "d49439220e507907cdf4713d9d595279bb46a33ce41331a56de07da6af38de85",
+        "reviewedCaptureHelperSha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008",
+        "currentHostSha256": "86bd82bd91870f7feff3f9527834dff8c65082eaf94ecb2ce260db3c39e44de5",
+        "sourcePushReceipt": "/maze/evidence/final-source-push-receipt.json"
+      },
+      "currentCandidate": {
+        "commit": "abc86e780334b6eead9842386f7417a6d9a73ee4",
+        "tree": "0734713c48bce417103e45ffac6a453d2f530efe",
+        "builderReport": "/maze/evidence/round6-sightlines-candidate.md",
+        "state": "focused_caption_closure_without_new_ordinary_run",
+        "scope": "Pushed source includes the later caption gate and independently reviewed helper. The isolated replay closes the early caption only; no full autonomous recording of this later source or commercial/reliability approval.",
+        "captureStatus": "Latest complete ordinary recording is the earlier 68d53c1a checkpoint; the later source has a separate 19.520-second isolated caption replay.",
+        "equivalentLocalCommit": "5133da68acf48b55d98a69f63637e32465e3f13b",
+        "captionReview": "/maze/evidence/round6-caption-replay-review.md"
+      },
+      "candidateExportStatus": {
+        "state": "export_failed_jsonl_compatibility_corrected_rerun_pending",
+        "sourceCandidate": "abc86e780334b6eead9842386f7417a6d9a73ee4",
+        "postCaptureHostSha256": "86bd82bd91870f7feff3f9527834dff8c65082eaf94ecb2ce260db3c39e44de5",
+        "workerSha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b",
+        "workerBytes": 196314,
+        "workerModules": 39,
+        "publicationReceipt": null,
+        "identitySource": "Coordinator-reported existing compiled authority bundle generated by the unchanged bundleWorker before export; exported-file comparison still pending.",
+        "scope": "Candidate Worker and pushed later caption/helper source identities only. No completed new export, independently compared exported Worker, saved-version identifier or version-two publication is asserted.",
+        "sourceTree": "0734713c48bce417103e45ffac6a453d2f530efe",
+        "failedAttemptReport": "/maze/evidence/round6-export-jsonl-failure.json"
+      },
+      "currentVisualReview": {
+        "round7World": "/maze/evidence/round7-world-independent.md",
+        "round7Acting": "/maze/evidence/round7-character-independent.md",
+        "cameraOnly": "/maze/evidence/round8-camera-independent.md",
+        "verdict": "rejected",
+        "nextIntegrated": "not yet captured or reviewed"
+      },
+      "currentJournalReviewStatus": {
+        "state": "r2_source_exhaustion_rejected_correction_awaiting_independent_review",
+        "review": "/maze/evidence/round8-journal-r2-independent-rejected.md",
+        "browserAudit": "/maze/evidence/round8-journal-r2-browser-audit.json",
+        "sourceAudit": "/maze/evidence/round8-journal-r2-source-audit.json",
+        "failureScreenshot": "/maze/evidence/round8-journal-r2-missing-copy-failure.png",
+        "scope": "The independent native R2 review closed the first export’s original layout/content/navigation and successful fallback findings, and verified the main native controls through 60 seconds of same-record refresh on the exact R2 bytes. R2 remains rejected because aborting a usable WebM fallback left pair startup unresolved and one pane playing without an honest failure status. This later correction handles source exhaustion, rejected play calls and a five-second startup deadline, with cancellation on sequence changes, Pause and page exit. Only focused simulated-media regression tests have been run on these new bytes; a fresh frozen-export native failure/recovery recheck is required. Changed-record refresh, game quality, listening, target-GPU performance and sustained reliability receive no new approval."
+      },
+      "currentRecordIdentity": {
+        "recordType": "local_round8_presentation_candidate_with_corrected_journal",
+        "capturedSourceSha": "72dffc1db0250eb58a975075b7a67c78e9640734",
+        "remoteCheckpoint": "e8d1da1da4d0819f06a9101422407204ee2af531",
+        "sourceTree": "81e8764ccd13d4ef4768e7b532d1b04ee71243d3",
+        "publicationReceipt": null,
+        "scope": "Captured presentation checkpoint plus a later journal-only correction. This does not identify current ballast runtime or establish publication; a later private-preview publication needs its own exact receipt."
+      },
+      "publication": {
+        "state": "published",
+        "version": "4 December version 2",
+        "publishedAt": "2026-12-04T20:13:47Z",
+        "sourceSha": "3b2a86360a5fcfd7640c88b5023ea94fd2eafb45",
+        "tree": "b29f233810bbd402296eb76572ef155eb5257490",
+        "scope": "Historical live deployment before this journal update. The next export/publication requires its own receipt."
+      },
+      "latestCiObservation": {
+        "runId": 47412113869,
+        "url": "https://github.com/my-edutu/Ai_games/actions/runs/47412113869",
+        "headSha": "abc86e780334b6eead9842386f7417a6d9a73ee4",
+        "tree": "0734713c48bce417103e45ffac6a453d2f530efe",
+        "status": "in_progress",
+        "conclusion": null,
+        "receipt": null,
+        "observationSource": "Coordinator reported the exact-source run in progress for this frozen record; no final API receipt was supplied. A later result must be reported separately from this freeze.",
+        "scope": "No successful result is claimed for this later caption/helper commit. The successful 68d53c1a CI result remains a separate earlier checkpoint.",
+        "observedAt": "2026-12-04T19:53:57Z"
+      }
+    },
+    "ballastGameUrl": "/maze/?chapter=ballast",
+    "previewSource": {
+      "localCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+      "remoteContentTwin": "e52933c22f2c654e35616f42125eb79b40993c9b",
+      "tree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+      "inputSha256": {
+        "public/ai-maze-escape/adventure-app.js": "697ffa86170a5863a17790c1caefb7ba8ca7b7e34b1c1718cdfbaad6f6ea66a5",
+        "public/ai-maze-escape/adventure-scene.js": "298a5df6198e1d5fe8f43d67440ebf7b938d8ca63c6f1f8ecb9472b6789139ab",
+        "public/ai-maze-escape/adventure-world.js": "9eb531fef81e777e391705c0580a48166eda6cb2b75bc904958c1d9a9c91e460",
+        "public/ai-maze-escape/adventure-motion.mjs": "93363a6445e35c3b4184980ab3ff86ca6334d3bad6857bf1350d7b4159a10787",
+        "public/ai-maze-escape/adventure-ballast.mjs": "f70d0195fa3c37acb0484a570899faf389bfca39765275756b27dcfb1f07aaca",
+        "public/ai-maze-escape/adventure-rig.js": "b07c5eafe7890b4049761dd79ed8e4f8cba6f1eaba5816daca4b8617bb6c4e55",
+        "public/ai-maze-escape/adventure-pose.js": "8923ebd75babc861d9f5f47037aaeb9b80317c59f376cf3f018f3eb5b18a0074",
+        "public/ai-maze-escape/characters.js": "6f3696e7a9554e8167aade50b7016081f2f6a008846e1f4fe2a5f9ec237691ea",
+        "public/ai-maze-escape/adventure.css": "082a346a20cac7d0cf4a9e2903a26e1be91162db38240788acb7017d433906f6",
+        "public/ai-maze-escape/adventure.html": "96af3c25c327bc1bdc370fbb78194b1e508377f69c568544967e6ca4c24b7f53",
+        "scripts/serve-maze-stream.cjs": "f1bfb547f219865344c6da0fd83dd8168b24f5ff5c5fdaea37c64fcf1406df74",
+        "scripts/maze-adventure-config.cjs": "5c3106a6e912f3a0700e1364c8af2c3a1daf3162fa3c202650e27e2f52ef6a61",
+        "scripts/maze-flagship-chapter.cjs": "74877d2781bbba16f28a42f92664b2073298a32057dc11c3f418604bbfb74666",
+        "public/ai-maze-escape/audio.js": "cd42dfacc80298c207a99c1b2f717b7fbf8398e01e54bdd0a2ed49bf90751988",
+        "scripts/capture-maze-adventure.cjs": "92e5a281f7d7268eb3b9f6baadf01bc43712ebce2ea334ffe7a51b479e3e88db",
+        "public/ai-maze-escape/map-view.mjs": "fde1f44053f0a8623b853dc00a547a905ce322df66ee407a3ecc553b1c09d18b",
+        "public/ai-maze-escape/fonts/tideglass-sans.woff": "94f007d656a1644d913f36e98082ced0c1750c42a5e75fd032734fe6bd15eb63",
+        "public/ai-maze-escape/fonts/tideglass-serif.woff": "ceb170c5d432d3a2f6543eefa6e2b00a7adafad495b83771aaf9b8cadbaea7e9",
+        "node_modules/three/build/three.module.js": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+        "node_modules/three/build/three.core.js": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6",
+        "node_modules/three/package.json": "ab4ff6950aab522dfe6980f19914a5eb2cadb689a36c6c44f4d3869c5e46dc89",
+        "public/ai-maze-escape/adventure-audio.js": "8a09fca10f55186a7a4dec77098ac7b66403bb5ce195de838b00f75c4eea0c6e",
+        "dist/games/ai-maze-escape/src/adventure/ballast-interactions.js": "08479c96aa76bbbfb8203f68124e47b463466c9872813307cb35a1b797e18b22",
+        "dist/games/ai-maze-escape/src/adventure/ballast-knowledge.js": "4d4e4f8a17d595ecaf3abafc4724bc68743904dd528e4c2e65c381547d603989",
+        "dist/games/ai-maze-escape/src/adventure/ballast-search.js": "e00007196a5fa7f1d71fdaca7d2f51a0d2a45ddff6ea5e2f1437452b2bdba63b",
+        "dist/games/ai-maze-escape/src/adventure/ballast-solver.js": "ce066ff8e7e8ca306d136ae53cf181e4a67e72f93258168829efcaa5c8729943",
+        "dist/games/ai-maze-escape/src/adventure/ballast-types.js": "676ce2a2b1148db5a34d2a0d5eb2c64ef8e94b85edef8c0e4107e3ee57164627",
+        "dist/games/ai-maze-escape/src/adventure/interactions.js": "ae328afb817734bcaa910ffdc34ec6ec7e832b60ba6f7477573ba50408474c61",
+        "dist/games/ai-maze-escape/src/adventure/knowledge.js": "d3a8f8bb9b601018b340fdfea0ccb81f159d7455a004ef1a2cef2581b2729dfb",
+        "dist/games/ai-maze-escape/src/adventure/solver.js": "1a478ed6510932a6eb9ddacb32818f75e1229f7a380a9109633d3b9517daa732",
+        "dist/games/ai-maze-escape/src/adventure/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "dist/games/ai-maze-escape/src/ai/adventure-policy.js": "3a435e733e9039f7c906f9167cfa50c622b5970e7cea929a586aa780ca8fb231",
+        "dist/games/ai-maze-escape/src/ai/ballast-policy.js": "2e27080e7dc9b498a08f5fd63e94f9d324ab6759fb40d84e2c363725f8d2c325",
+        "dist/games/ai-maze-escape/src/ai/belief.js": "0eadc16c6b2039a57ed07ffd9df2a6f36d1dfe6051223817a7d307e41c7a3d5e",
+        "dist/games/ai-maze-escape/src/ai/observation.js": "02717438518fd194a42b69ecb4f56f30887bd2a42caeb19a5d50bd17d6de07b5",
+        "dist/games/ai-maze-escape/src/ai/pathing.js": "b198f4ffb59d33700e6eff20586dc57be2ec576838be29d04fd1f65be5e65fec",
+        "dist/games/ai-maze-escape/src/ai/policy.js": "725e0e4cf9c1e9ef307f3e3e39284d44a7416b2633218177d656f3d7af7b5e61",
+        "dist/games/ai-maze-escape/src/ai/stuck.js": "7393b7a981506eeeff0e2d354214a523f9bd8a40d950430de86822d6568b8a6a",
+        "dist/games/ai-maze-escape/src/config/schema.js": "0e62613639dec32b23a59d261c1581ae7e06e71e8fbfb57c29313528dddc4d5a",
+        "dist/games/ai-maze-escape/src/generation/ballast-chapter.js": "e4e14c8e9b70b90369eb0c9e17ff52fa87724119afbd7ffe03461a2ae99bd83b",
+        "dist/games/ai-maze-escape/src/generation/content.js": "fd7b08a48f2d706c5a5d4b1c29586cb1175a417b36de75cd86ecc5b0a68457ac",
+        "dist/games/ai-maze-escape/src/generation/guardian-court.js": "97bc99e396a3a5ee3426f8515c6f447f570a61d1a1c6bbfb233e640b2aee4ebe",
+        "dist/games/ai-maze-escape/src/generation/resonance-chapter.js": "1f1336e666af50a02466c0aa0f7dabd0f29132e7988f16f17e8073b8a17a235d",
+        "dist/games/ai-maze-escape/src/generation/solver.js": "db7fdec81fbb9f6ec853d8cc3a1fc66314e340d35a9faf69a36e4a8a501aee3a",
+        "dist/games/ai-maze-escape/src/generation/topology.js": "41399f5f1f38b442bd2aeaf09c084d63cd03a443e4d80fab2c120bfad68ac474",
+        "dist/games/ai-maze-escape/src/generation/validator.js": "4484f58af90f0b08198fb40ec02d39e8fbfb30983874a1ddf1ac1750fa06b427",
+        "dist/games/ai-maze-escape/src/index.js": "9e298ce6e76ddf1872831298555699ebdeb011694140f74030c9740836313e57",
+        "dist/games/ai-maze-escape/src/influence/apply.js": "668770cc18f067f90fedbff5331c909c2a42eb2db25a4823bc16da4b9931e7aa",
+        "dist/games/ai-maze-escape/src/influence/candidates.js": "3eb50d3f20e5c7d63837b5f7c48f746b8b98245b3ea3d416856525d6623e05bb",
+        "dist/games/ai-maze-escape/src/influence/catalogue.js": "be8db60aa5e93d6e9562b59b00e2504df1d33b43e8d6d09b85b2af1ab62a882f",
+        "dist/games/ai-maze-escape/src/influence/director.js": "c6bdef87117f7493f8ecc22c860b0a62fa463ec7292f2e1ac2796de6a7ba0c70",
+        "dist/games/ai-maze-escape/src/influence/index.js": "e74a40dafa0edf79980349f43d45458edfe0dc0b502b24d8c47c67f3de2afb56",
+        "dist/games/ai-maze-escape/src/influence/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "dist/games/ai-maze-escape/src/manifest.js": "614fe6079282a8a4d7c7c76bccec493d489b4db4dc245d72111972d11556a7d4",
+        "dist/games/ai-maze-escape/src/operations/chaos.js": "66c7b894fb57b93f23e31a6568d77ea2b711ddf3262caa11f1534275f204cae3",
+        "dist/games/ai-maze-escape/src/operations/drills.js": "f3d27c83bf2e77107ba523a2c2301de4c549f7295b324e84658a223a445761ea",
+        "dist/games/ai-maze-escape/src/operations/health.js": "70bff9ea05d03bb7df1b74194de0ddc4eb02c4477c20923d4c607597fb6028c5",
+        "dist/games/ai-maze-escape/src/persistence/adventure-validation.js": "d6d7133547e1680c0d95de9d1780421c3ce9d5843f1012a191cc2e83a87b942a",
+        "dist/games/ai-maze-escape/src/persistence/ballast-validation.js": "b893c78317c300d53a7e7370eb3a80d2b3116346c136294fbf43bec2ed31065e",
+        "dist/games/ai-maze-escape/src/persistence/snapshot.js": "516834f6136d9b81202ced9081aa1bd5f6cac45d58df89b3cd1ae1a8bbda3966",
+        "dist/games/ai-maze-escape/src/presentation/audio.js": "d70373c2f9718c135d60c6737e98b20b1b3d042df147024e4c9804ee9632f391",
+        "dist/games/ai-maze-escape/src/presentation/camera.js": "a3aa436ba837d499b525e709ac65e866676ea4ab629007150714f7013e6f4064",
+        "dist/games/ai-maze-escape/src/presentation/controller.js": "49d6bbf1a76849656b463e4aab2182c7ce3d875ec9764609f8d565045dbc524f",
+        "dist/games/ai-maze-escape/src/presentation/layout.js": "6c7784bde1aaff5d17d95e050531acc74ed52fbe6bf12ef5db7bd1f6024356dd",
+        "dist/games/ai-maze-escape/src/presentation/snapshot.js": "9f9c996aea6617c73d222cc3501d51a96f1c7b5d5adada15b61797174fede42b",
+        "dist/games/ai-maze-escape/src/release/score.js": "c1adf2d3791b57881f1a7a8da09aef296fe62df778b7e94017a9a5b074bbf0b4",
+        "dist/games/ai-maze-escape/src/release/validation.js": "42212bfbd72d012cbf448bef8d4edfb00beb18825c68011dcd012936d0d7987c",
+        "dist/games/ai-maze-escape/src/rules/step.js": "ee8e13224c52a35d3fed2a6704684812b614ff7c9aa613c9159440233fed6540",
+        "dist/games/ai-maze-escape/src/runtime/run.js": "dd4fd2bf8d35148cb170fa3a0da7aaf826f7c4501319ae0f695c39fb98f76e7d",
+        "dist/games/ai-maze-escape/src/state/types.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "dist/games/ai-maze-escape/src/testing/campaign.js": "360ed7a15f11400fd790aedc828d0f838fd20c5e8a2ee0b37647388e26291d40",
+        "dist/games/ai-maze-escape/src/testing/headless.js": "825dcbfbdd3cc265e1d771d507483642d8630690830521fa229e44d3d26f6133",
+        "dist/games/ai-maze-escape/src/threats/guardian.js": "d08b0a919964a9ad5bc8c2b49a5a7b381f31f40d909e19ac29b2cec350805604",
+        "dist/games/ai-maze-escape/src/threats/step.js": "60fff5c51999f5d7e2e3c282a96b52b8c826b91ada07b772c73f1528247da6a9",
+        "dist/packages/audience-contracts/src/index.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "dist/packages/audience-gateway/src/dedupe.js": "b692753c4c968fb0d24ede8400e73f9405183ecdbf723a98753686416207b2dc",
+        "dist/packages/audience-gateway/src/errors.js": "6e2a0ffa029fc627eee362845278cd670b9668ee3434b855290affc036d02530",
+        "dist/packages/audience-gateway/src/gateway.js": "bde2f212636ffce0fa9820d7d73140cdbebc660e16d73b24c5a55f0b86805911",
+        "dist/packages/audience-gateway/src/identity.js": "111a2e66fd3ad52637eb5312547c766eedda457d41fda075102d9cfd896961fe",
+        "dist/packages/audience-gateway/src/index.js": "fb7468533a10bc0318f7d740fec6ee251e40a969e4f70e88cca04564a84a875e",
+        "dist/packages/audience-gateway/src/moderation.js": "3e8f6d905e89e94082097741d3ec67716996a89dca7df981ed7c7c2daa53e2a4",
+        "dist/packages/audience-gateway/src/providers/twitch.js": "6b73de386972f522e100235714312f5943c00221469cc7e377cba6f3179aa58a",
+        "dist/packages/audience-gateway/src/providers/youtube.js": "05b6ee262a1efc8b7f9e70bbc2b2bc2e91e06273bf954ff71de73f58a3656b52",
+        "dist/packages/audience-gateway/src/rate-limit.js": "3324f85e92a0846c16b5b9f0c35eb15fbec0d7ae1be8120b6377bf6636a07035",
+        "dist/packages/canary-control/src/index.js": "67ff2fcbc2e772d7026b36cf0530031103013ccd9ddae5096316c346d630b192",
+        "dist/packages/chaos-harness/src/index.js": "2cb0af8cd0c53c89186153e45e2fff48c37762c05ee9612b53ee2750be1d7a55",
+        "dist/packages/durable-store/src/file-store.js": "0b9c5c6134f6b4e76a4e296792e8f1b1ec96cfe45097dbbbd11991a2de942151",
+        "dist/packages/durable-store/src/index.js": "ae265919fe35c0aa4afbb96891383e53a4baab190daa1ee80bba735ac00433ab",
+        "dist/packages/game-contracts/src/index.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "dist/packages/interaction-core/src/index.js": "8c5d65670f8e2271dbdc53371b6947189e02a544f7fea1769df8a2db7b2b3fb8",
+        "dist/packages/interaction-core/src/rounds.js": "bbf0fdcc26284bf90a917d2d54a6f0d52a099a7d7348882a34576d64b5b4bfe0",
+        "dist/packages/interaction-core/src/votes.js": "0fe7f2f60c1b75b24b895d75de40d578e6fefcb71a45564c22f5db02db0987c1",
+        "dist/packages/observability/src/index.js": "9c43243d0cadffa512bac4ef8476c97e147a14634a0a2e4591ba73c354d88a0c",
+        "dist/packages/operations-core/src/breaker.js": "9c9c4d70bd5e1aff988ba6b213e24671cca415119c7a44e0c63076b482a4dda3",
+        "dist/packages/operations-core/src/event-store.js": "dba264b49f3094c037e517be4be698212aba9d38e4c31766ffae7cd597a67d75",
+        "dist/packages/operations-core/src/index.js": "5e5502b708b5f2321d61475fa3cdae61b200589ef1487b03340c664e27571e2e",
+        "dist/packages/operations-core/src/lease.js": "816c05511dc2cba158d37cedd1a554620867ec33df7b534539fd25785e094c55",
+        "dist/packages/operations-core/src/operator.js": "444ee3b35b177bcc37250e3b8ee1cd34a0aa370e9c035b0f5b454a8e84d104e1",
+        "dist/packages/operations-core/src/queue.js": "6064f6a8297b5b1e737e85ea4cd42d230f35c853e6b617b337644dfc26a3343b",
+        "dist/packages/operations-core/src/recovery.js": "7de20532516a8fbdfa45a55876e599d0e5cf35e6b0b50d9deaadd5d4f8c6d9f4",
+        "dist/packages/operator-control/src/index.js": "ae3c5f80c223befc12863cff4b981e674c7938c22140c3ab0c3f1298d3243f28",
+        "dist/packages/ops-contracts/src/index.js": "c772efd4ba0b6143aa875c5cf7a3edaf0737ca1f50cb57a8936a4618efcea9bf",
+        "dist/packages/output-health/src/index.js": "3d370f4cd88a14c2c7f41bc1a642359668493dddc344294c443cde2a1aea9306",
+        "dist/packages/readiness-assessor/src/index.js": "e6efa4d2f7c6d24432a82df816ecfcefb8a09511eb67279466cc1f64f2266a7a",
+        "dist/packages/recovery/src/index.js": "1919d019cccb85b5fc71af9e264e3d8889769229eef72850696b3aac48e05bde",
+        "dist/packages/release-governance/src/hashes.js": "cbc2c505b167e1eeb6b2d25ed9b76f92f3cfefca12e479548de1ed46a1848b81",
+        "dist/packages/release-governance/src/index.js": "57b4df72fb5489a9c21d10d1c9aa88f902d1b213617a1154e5c86d1f5ab70a94",
+        "dist/packages/release-governance/src/manifest.js": "df1da0ea2649113533c445e50fdaa65865815ac3460e5079d0aca8bbc72baa38",
+        "dist/packages/release-governance/src/traceability.js": "6aa63758150799d8c4e5bae81b1f374d0c388cae2edb104f59a906fbf6e1f8e5",
+        "dist/packages/release-validation/src/attestations.js": "516eeba5a514b2108c66362438b5bfecafd5897d35703932800db6af23ebd55d",
+        "dist/packages/release-validation/src/bundle.js": "50f6463490b8b544e0326f4df193c87c0928e84bfe76457edbba342e6c3c361b",
+        "dist/packages/release-validation/src/campaign.js": "3e5a3bfd124d17e5ec96d2dff98d0348cda6416d6d4c7734719d1db0dae80f26",
+        "dist/packages/release-validation/src/capacity.js": "f443736e8ee44df6ac0b5e1e4f03658b8e5784d50475d66564b071fa5f590d93",
+        "dist/packages/release-validation/src/drill-runner.js": "9ab3bf77f25f72d0eeaa90da9b174ef47408d4fa5321be0361b97bcb190b28d6",
+        "dist/packages/release-validation/src/drills.js": "c247cc2ea7b75cf3084df8b63289b0f4db1e25f1cb1fb3c43a07c8279fc34f6c",
+        "dist/packages/release-validation/src/endurance.js": "be7bf96960e6b54eb227c57c10cb04540439543a520e98603736f25fdd94935e",
+        "dist/packages/release-validation/src/index.js": "4902ca634686c8de8cfa6f378090a72120d88fc589c6306349ddc198f1e242c7",
+        "dist/packages/replay/src/index.js": "a7223f3812cb890e3571919a8140c934df86936523a6ab7a7c96601aa992cb08",
+        "dist/packages/seeded-rng/src/index.js": "5ff41e09ea31d178d560fc88e24d1f2bc73bfd788ea6bee3ad389c7e0f84b7f0",
+        "dist/packages/supervisor/src/index.js": "1b9962878b10b2e6192753a4cc435293401732092788e6ebc076e6b7503d28ee",
+        "dist/packages/telemetry-contracts/src/index.js": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+        "scripts/maze-browser-worker.cjs": "ed08a0aa608ffe85ac3f13e5ed861f2eacc0207aff7752bedc8f07b28b641454"
+      },
+      "scope": "All 121 capture-listed files plus the static Worker wrapper must match before export. This includes compiled authority, presentation, fonts and Three. The static Worker wrapper is additionally checked against the captured source commit. Browser/system libraries and the full dependency graph are outside this inventory."
+    },
+    "archivedMediaIndex": "/maze/evidence/round9-inline-archive-index.json",
+    "round9ReviewArchive": {
+      "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "bytes": 101441780,
+      "sha256": "a80eb9db429d8dddb763aa6ed436d74c2a5d4ae2bcb4fb7f73c0b020731d40bf",
+      "includedFiles": 244,
+      "reproducibleCacheFilesOmitted": 1757,
+      "scope": "Locked reports, methods, contact sheets, indexes, 59 individually inspected full-resolution frames, commercial excerpts and post-lock mapping. Omitted reproducible decoded caches are individually hash-inventoried; original gameplay videos are in separate R9 and prior archives."
+    }
   },
-  "featuredCapture": "round8-integrated",
+  "featuredCapture": "round9-resonance-native",
   "referenceEvidence": [
     {
       "title": "6 December reference recovery and limits",
@@ -2772,7 +3616,7 @@
           "links": [
             {
               "title": "Open actual canvas + audio · old world",
-              "url": "/maze/evidence/tideglass-av-probe-r1.webm"
+              "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-c3f6f27e25a08191a2329fe5694a7704_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
             },
             {
               "title": "Exact successful r1 manifest · compact JSON",
@@ -2879,7 +3723,7 @@
           "links": [
             {
               "title": "Focused caption replay · diagnostic, silent",
-              "url": "/maze/evidence/tideglass-round6-caption-replay.webm"
+              "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
             },
             {
               "title": "Independent narrow caption-fix addendum",
@@ -2956,7 +3800,7 @@
           "links": [
             {
               "title": "Open actual Round 6 canvas + audio",
-              "url": "/maze/evidence/tideglass-round6-canvas-av.webm"
+              "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-24e5a933cc2c8191a2ed249e9a498516_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
             },
             {
               "title": "Independent probe and full-decode record",
@@ -3139,147 +3983,128 @@
   ],
   "comparisons": [
     {
-      "id": "round8-cover",
-      "title": "Cover and search · Round7 / Round8",
+      "id": "round9-archive",
+      "title": "Archive entry and search · prior / Round 9",
       "left": {
-        "title": "Round7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 34,
-        "end": 52,
-        "note": "Original native source 34–52s. Actual sound; initially muted."
+        "title": "Prior Round 8 resonance · M",
+        "video": "/maze/evidence/round8-integrated-native.webm",
+        "start": 22,
+        "end": 54,
+        "note": "Original native 22–54 s. The earlier approach at 24.828–26.325 s remains readable; the search view at 37.593–39.453 s is clearer."
       },
       "right": {
-        "title": "Round8 integrated",
-        "video": "/maze/evidence/round8-integrated-native.webm",
-        "start": 34,
-        "end": 52,
-        "note": "Original native source 34–52s. The world critic prefers Round7 overall."
+        "title": "Round 9 resonance · K",
+        "video": "/maze/evidence/round9-resonance-native.webm",
+        "start": 22,
+        "end": 54,
+        "note": "Original native 22–54 s. Reeds nearly hide Pip at 25.064 s; doorway machinery partly masks the guardian at 36.505–38.191 s. Clue reading returns to view at 28.442–28.935 s."
       },
-      "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
     },
     {
-      "id": "round8-mechanism",
-      "title": "Wheel consequence · Round7 / Round8",
+      "id": "round9-cart",
+      "title": "Cart work and gantry obstruction · prior / Round 9",
       "left": {
-        "title": "Round7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 60,
-        "end": 66,
-        "note": "Original native source 60–66s. Actual sound; initially muted."
+        "title": "Prior ballast · M",
+        "video": "/maze/evidence/ballast-prior-native.webm",
+        "start": 37,
+        "end": 57,
+        "note": "Original native 37–57 s. Steep views look through the gantry toward the helmet and cart roof."
       },
       "right": {
-        "title": "Round8 integrated",
-        "video": "/maze/evidence/round8-integrated-native.webm",
-        "start": 61,
-        "end": 67,
-        "note": "Original native source 61–67s. The world critic prefers Round7 overall."
+        "title": "Round 9 ballast · K",
+        "video": "/maze/evidence/round9-ballast-native.webm",
+        "start": 37,
+        "end": 57,
+        "note": "Original native 37–57 s. The working view is preferred, but a post crosses the character/handle at 44.485–46.087 s. Continuous grip and exertion remain unverified."
       },
-      "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
     },
     {
-      "id": "round8-recovery",
-      "title": "Setback · Round7 / Round8",
+      "id": "round9-wheel",
+      "title": "Wheel and bridge consequence · prior / Round 9",
       "left": {
-        "title": "Round7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 63,
-        "end": 71,
-        "note": "Original native source 63–71s. Actual sound; initially muted."
+        "title": "Prior Round 8 resonance · M",
+        "video": "/maze/evidence/round8-integrated-native.webm",
+        "start": 59,
+        "end": 76,
+        "note": "Original native 59–76 s. Wheel work at 63.574 s is followed by a horizontal bridge at 65.808 s; the threshold view is steep."
       },
       "right": {
-        "title": "Round8 integrated",
-        "video": "/maze/evidence/round8-integrated-native.webm",
-        "start": 65,
-        "end": 73,
-        "note": "Original native source 65–73s. The world critic prefers Round7 overall."
+        "title": "Round 9 resonance · K",
+        "video": "/maze/evidence/round9-resonance-native.webm",
+        "start": 59,
+        "end": 76,
+        "note": "Original native 59–76 s. Wheel work at 63.075 s is followed by a horizontal bridge at 65.691 s. The bridge event still competes with the guardian and repositioning."
       },
-      "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
     },
     {
-      "id": "round8-arrival",
-      "title": "Arrival · Round7 / Round8",
+      "id": "round9-load-route",
+      "title": "Final load to bridge crossing · prior / Round 9",
       "left": {
-        "title": "Round7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 82,
+        "title": "Prior ballast · M",
+        "video": "/maze/evidence/ballast-prior-native.webm",
+        "start": 100,
+        "end": 120,
+        "note": "Original native 100–120 s. Socketed loads, floor connections and the open bridge appear together at 100.247–108.817 s."
+      },
+      "right": {
+        "title": "Round 9 ballast · K",
+        "video": "/maze/evidence/round9-ballast-native.webm",
+        "start": 100,
+        "end": 117,
+        "note": "Original native 100–117 s. The corresponding 100.298–108.379 s views show real cause-and-consequence geography, but the opening is not a strong dramatic turning point."
+      },
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
+    },
+    {
+      "id": "round9-arrival",
+      "title": "Refuge arrival · prior / Round 9",
+      "left": {
+        "title": "Prior Round 8 resonance · M",
+        "video": "/maze/evidence/round8-integrated-native.webm",
+        "start": 79,
         "end": 91,
-        "note": "Original native source 82–91s. Actual sound; initially muted."
+        "note": "Original native 79–91 s. At 85.325 s the prior destination remains a small canopy marker."
       },
       "right": {
-        "title": "Round8 integrated",
-        "video": "/maze/evidence/round8-integrated-native.webm",
-        "start": 82,
+        "title": "Round 9 resonance · K",
+        "video": "/maze/evidence/round9-resonance-native.webm",
+        "start": 79,
         "end": 91,
-        "note": "Original native source 82–91s. The world critic prefers Round7 overall."
+        "note": "Original native 79–91 s. At 84.976 s the bench, enclosure and warm landing give the refuge a stronger identity; the wider harbour and bodily relief remain weak."
       },
-      "method": "Two ordinary runs at1280×720 with the same seed and configuration. Actions are visually matched, not frame-locked. Both original playback rates are unchanged. Sparse native cadence does not establish animation smoothness. The critic locked the preference before the version mapping was released."
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
     },
     {
-      "id": "world-cover",
-      "title": "Cover · unchanged / Round 7",
+      "id": "round9-setback",
+      "title": "Late ballast setback · corresponding actions",
       "left": {
-        "title": "Unchanged baseline",
-        "video": "/maze/evidence/round7-baseline-native.webm",
-        "start": 33,
-        "end": 41,
-        "note": "Original native source 33–41 s. Actual game audio; muted initially."
+        "title": "Prior ballast · M",
+        "video": "/maze/evidence/ballast-prior-native.webm",
+        "start": 326,
+        "end": 343,
+        "note": "Original native 326–343 s. The camera critic’s separate prior setback window contains dark frames at 336.056–336.563 s."
       },
       "right": {
-        "title": "Round 7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 33,
-        "end": 41,
-        "note": "Original native source 33–41 s. Both versions were rejected."
+        "title": "Round 9 ballast · K",
+        "video": "/maze/evidence/round9-ballast-native.webm",
+        "start": 291,
+        "end": 307,
+        "note": "Original native 291–307 s. Dark frames occur at 300.745–301.255 s, then Pip reappears in cover. These are different episode moments; darkness alone does not identify the cause or prove physical recovery."
       },
-      "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
-    },
-    {
-      "id": "wheel-effort",
-      "title": "Wheel effort · unchanged / Round 7",
-      "left": {
-        "title": "Unchanged baseline",
-        "video": "/maze/evidence/round7-baseline-native.webm",
-        "start": 61,
-        "end": 69,
-        "note": "Original native source 61–69 s."
-      },
-      "right": {
-        "title": "Round 7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 61,
-        "end": 69,
-        "note": "Original native source 61–69 s."
-      },
-      "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
-    },
-    {
-      "id": "camera-crossing",
-      "title": "Crossing · Round 7 / camera-only candidate",
-      "left": {
-        "title": "Round 7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 72,
-        "end": 84,
-        "note": "Original native source 72–84 s."
-      },
-      "right": {
-        "title": "Camera-only candidate",
-        "video": "/maze/evidence/round8-camera-native.webm",
-        "start": 72,
-        "end": 84,
-        "note": "Round 7 art with changed camera logic. Source72–84 s; the critic narrowly prefers the handoff but still rejects cinematic quality."
-      },
-      "method": "Both are ordinary runs at 1280 × 720 with the same seed and configuration. Browser timing and coalesced public-frame delivery differ, so these are corresponding situations, not exact pose locks. Playback remains at original speed. Sparse frame cadence cannot establish motion smoothness."
+      "method": "Both sides are unchanged native recordings at 1280 × 720. Left M is the preceding source; right K is Round 9. Windows follow the locked critics’ corresponding actions, not a synchronization offset. Captures have different clocks, duration and sparse cadence; the longer take is not a completion-speed or sustained-interest win. Both critics prefer sampled K composition while withholding commercial approval. No motion, listening or target-hardware approval."
     },
     {
       "id": "reference-cover",
-      "title": "Concealment · our game / commercial reference",
+      "title": "Concealment · Round 9 / Little Nightmares II",
       "left": {
-        "title": "Round 7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
-        "start": 33,
-        "end": 41,
-        "note": "Ordinary autonomous cover sequence; original native source 33–41 s."
+        "title": "Round 9 resonance",
+        "video": "/maze/evidence/round9-resonance-native.webm",
+        "start": 29.448,
+        "end": 51.1,
+        "note": "Original native 29.448–51.1 s. Visible character–threat–cover relationships."
       },
       "right": {
         "title": "Little Nightmares II · official excerpt",
@@ -3296,17 +4121,17 @@
         ],
         "transcodeManifest": "/maze/evidence/round8-reference-viewing-copies.json"
       },
-      "method": "This compares how rendered geometry explains concealment. Different viewpoints, promotional context, recognizable identities and very different actual cadence prevent a fair blind full-experience comparison. The reference is used for criticism, never as a game asset."
+      "method": "Visible character–threat–cover relationships. Source speeds are unchanged. The promotional/prerelease commercial excerpt is much shorter, recognizable, and differs in camera, scene and cadence. This is a component criticism, not a brand-blind, matched-hardware or whole-game ranking. No independent critic prefers Tideglass over the supplied commercial references."
     },
     {
       "id": "reference-causality",
-      "title": "Causal mechanisms · our game / commercial reference",
+      "title": "Mechanism consequence · Round 9 / Portal 2",
       "left": {
-        "title": "Round 7 integrated",
-        "video": "/maze/evidence/round7-integrated-native.webm",
+        "title": "Round 9 resonance",
+        "video": "/maze/evidence/round9-resonance-native.webm",
         "start": 61,
-        "end": 69,
-        "note": "Ordinary autonomous wheel and bridge sequence."
+        "end": 75,
+        "note": "Original native 61–75 s. Visible wheel–bridge response and route opening."
       },
       "right": {
         "title": "Portal 2 · prerelease mechanism demonstration",
@@ -3323,7 +4148,7 @@
         ],
         "transcodeManifest": "/maze/evidence/round8-reference-viewing-copies.json"
       },
-      "method": "The comparison concerns visible control-to-consequence relationships. First-person prerelease footage, different mechanics, upscaling and different cadence prevent matched commercial parity. Neither original playback speed is altered."
+      "method": "Visible wheel–bridge response and route opening. Source speeds are unchanged. The promotional/prerelease commercial excerpt is much shorter, recognizable, and differs in camera, scene and cadence. This is a component criticism, not a brand-blind, matched-hardware or whole-game ranking. No independent critic prefers Tideglass over the supplied commercial references."
     }
   ]
 }

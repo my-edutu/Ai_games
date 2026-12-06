@@ -1,0 +1,119 @@
+{
+  "reason": "Make room for actual R9 native/page captures within the 256 MiB static hosting limit without re-encoding media, discarding failures or changing locked verdict bytes.",
+  "priorFrozenExport": "round8-journal-export-r4",
+  "priorFileCount": 250,
+  "priorBytes": 265229413,
+  "priorInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "removedInlineMedia": [
+    {
+      "filename": "round7-integrated-page.webm",
+      "bytes": 18380578,
+      "sha256": "26d4d4e1efd6506d04122b37278d9e73eb74c2b61aa4ce3c422409db720883e8",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "round7-integrated-native.webm",
+      "bytes": 5313934,
+      "sha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-36cebe01595081919edb6066cc12117e_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round-1.webm",
+      "bytes": 18716504,
+      "sha256": "348b8c45ce2449e9df3161ed0781b8d3e741af7dced89850991c8a92e8d37641",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-da749c02b6088191aff27ca9f16a9bc3_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round-2-view.mp4",
+      "bytes": 13905537,
+      "sha256": "e324f795e0bf565e2c00f434700650c43feca887deafbebdb20905df595854dd",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording. This file is a historical lossy viewing derivative; its hash is not the archived source hash. See the retained round-two transcode manifest."
+    },
+    {
+      "filename": "tideglass-round-2-view.webm",
+      "bytes": 14740967,
+      "sha256": "5578b1fd02fe50a42cac4332b24879cf341b070ad801fb347fbfe98aa164db57",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-adc8ff91393881919a09b2108e629c99_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording. This file is a historical lossy viewing derivative; its hash is not the archived source hash. See the retained round-two transcode manifest."
+    },
+    {
+      "filename": "tideglass-round4-default.webm",
+      "bytes": 25007409,
+      "sha256": "813070e1205ef07e6dc359a61003aa53d29bd8af5810160b9c8c06cd85615141",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-6566575adbd48191bd00961329017567_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round4-adverse24.webm",
+      "bytes": 24807774,
+      "sha256": "82b2d7ab421af2586b9a5323d891e258eb91843b5fa0ce8a9d7aec3eacc7b636",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-e6b018ce60cc8191b0917d514f08e9a6_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round5-partial.webm",
+      "bytes": 13568834,
+      "sha256": "eb052da07e8be39278d266eaf963a4897e6f79bc6a505aedd20208125970f473",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-d57d963b87d8819196cebe5e1784fcda_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round6-sightlines.webm",
+      "bytes": 18484549,
+      "sha256": "88d6e35896e507ef309de4b9035236cf15e9dec938f96e5076c7668a599b5692",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-16c4e4742d408191ada730a2d6074835_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round6-canvas-av.webm",
+      "bytes": 4865272,
+      "sha256": "2f2ffc8098c573f7d5a792a82017e4a36c79daf46349fff01ccfd23c5b0d5f9b",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-24e5a933cc2c8191a2ed249e9a498516_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-round6-caption-replay.webm",
+      "bytes": 2000010,
+      "sha256": "13fbc73c4f47c488e29865d405b455a0020fb44dbcef925ad3c74a771b7e8105",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-01c05666045881918275cbf224ee3f1c_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    },
+    {
+      "filename": "tideglass-av-probe-r1.webm",
+      "bytes": 6038566,
+      "sha256": "c720ea9f9b56212754a67ead979e295a29f30f4882401a2f943185ac088f92fc",
+      "originalArchiveUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-c3f6f27e25a08191a2329fe5694a7704_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "priorFrozenExport": "round8-journal-export-r4",
+      "priorFrozenExportInventoryDigest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+      "scope": "Removed from this inline package; exact former inline bytes remain in the immutable prior export. The linked original archive preserves the actual source recording."
+    }
+  ],
+  "originalAccess": "Authenticated private original links are preserved. Archive saves are documented; this build did not independently retest authenticated access.",
+  "scope": "Only hosting location changes. Earlier reports, manifests, thumbnails, transcode provenance and original Library URLs remain available. The prior export is not edited."
+}

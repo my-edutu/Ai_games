@@ -1,0 +1,57 @@
+{
+  "scope": "Builder verification of journal behavior, byte identity and static export only. No browser/capture, native playback, layout, listening or game-quality acceptance.",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0
+  },
+  "focusedTests": {
+    "command": "node --test tests/phase3/maze-journal-comparison-startup.test.cjs",
+    "passed": 16,
+    "failed": 0,
+    "newRegressionsFailedBeforeFix": 3,
+    "newCases": [
+      "Archived captures preserve poster, original archive and rejected verdict without pending-capture wording",
+      "Known unavailable recordings do not appear unrecorded",
+      "Original archive navigation renders entries beyond twelve"
+    ]
+  },
+  "syntax": [
+    "node --check public/ai-maze-escape/progress.js",
+    "node --check scripts/export-maze-preview.cjs"
+  ],
+  "diffWhitespace": "git diff --check passed",
+  "sourceInputHashesMatched": 122,
+  "originalR9CaptureInputCount": 121,
+  "extraVerifiedInput": "scripts/maze-browser-worker.cjs, byte-matched to 4b70af4",
+  "localEvidenceReferences": 249,
+  "renderedAuditLinks": 260,
+  "captureSelections": 16,
+  "archivedCaptureSelections": 7,
+  "originalArchiveEntries": 17,
+  "comparisonSequences": 8,
+  "reviewCards": 13,
+  "existingFrozenExportMutationGuard": "Calling exportPreview with the existing nonempty R9 export throws before writing.",
+  "lockedReviewHashes": {
+    "world": "b62434a879d0c116fceb843e70f10581bbbb94add7e67ba7fa6aac48f7788630",
+    "camera": "8d2a4d33191409e379ab72c8e547e4fef72ccd9276db78874ec3e3fa6fccfa01"
+  },
+  "pageMetadata": {
+    "method": "Read-only ffprobe -v error -threads 1 -show_entries format=duration,size:stream=index,codec_name,codec_type,width,height -of json; no decoding, rewriting or playback",
+    "resonance": {
+      "durationSeconds": 202.84,
+      "bytes": 24432615,
+      "codec": "vp8",
+      "width": 1280,
+      "height": 720,
+      "audioTracks": 0
+    },
+    "ballast": {
+      "durationSeconds": 385.68,
+      "bytes": 44700960,
+      "codec": "vp8",
+      "width": 1280,
+      "height": 720,
+      "audioTracks": 0
+    }
+  }
+}
