@@ -1,0 +1,44 @@
+{
+  "scope": "Narrow R2 journal repair and separate original component evidence. No new build, browser, capture, media decode/re-encode, deployment or visual acceptance.",
+  "targetedTests": {
+    "command": "node --test tests/phase3/maze-journal-comparison-startup.test.cjs",
+    "passed": 18,
+    "failed": 0,
+    "redOnOriginalR1": {
+      "passed": 16,
+      "failed": 2
+    },
+    "redLog": "original-red.txt",
+    "rootGreenLog": "repaired-green.txt",
+    "finalLog": "final-targeted-tests.txt"
+  },
+  "checks": {
+    "syntax": [
+      "public/ai-maze-escape/progress.js",
+      "scripts/export-maze-preview.cjs"
+    ],
+    "gitDiffCheck": "passed",
+    "localEvidenceReferences": 276,
+    "missingEvidenceFiles": 0,
+    "captureSelections": 18,
+    "reviewCards": 14,
+    "originalArchiveEntries": 19,
+    "auditLinks": 289,
+    "r9SourceInputsUnchangedAndMatched": 122,
+    "workerModules": 46,
+    "workerBytes": 242064,
+    "workerSha256": "42b84394d66597bca5375d15f831beb7b00625cebb66a722e834ef30d5f39864",
+    "featuredCaptureUnchanged": "round9-resonance-native",
+    "comparisonObjectsUnchanged": 8,
+    "r1EvidenceFilesRetainedByteIdentical": 249,
+    "removedR1Paths": 0,
+    "newMaterialNativeOriginalsByteIdentical": 2
+  },
+  "awaitingIndependentRecheck": [
+    "Actual standalone HTTP 404 produces visible accessible failure status",
+    "A failed primary with successful alternate does not falsely report unavailable",
+    "320/390 px source identity wraps without document overflow",
+    "Both new short material originals play at 1\u00d7 with accurate component scope"
+  ],
+  "claimBoundary": "The added material review is a local surface preference with commercial rejection and explicit inspection limits. The camera experiment entry is a builder engineering rejection, not an independent visual verdict, and remains outside the preview."
+}

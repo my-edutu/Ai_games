@@ -143,6 +143,27 @@ test('exhausted source elements fail before play without starting a lone pane', 
 
 const nodeText = node => [node.textContent, ...node.children.map(nodeText)].join(' ');
 
+test('a standalone source load failure explicitly marks the recording unavailable without relying on video.error', () => {
+  const h = harness(), view = h.renderTake({ availability: 'available', title: 'Recorded take',
+    video: '/maze/evidence/game.webm', originalUrl: 'https://chatgpt.com/library?file_id=original&account_id=personal' });
+  const video = view.querySelector('video');
+  video.querySelector('source').emit('error');
+  assert.match(nodeText(view), /unavailable evidence, not a reviewed playback/i);
+  video.emit('error');
+  assert.equal((nodeText(view).match(/unavailable evidence/g) || []).length, 1);
+  assert.ok(view.querySelectorAll('a').some(node => node.href.includes('file_id=original')));
+});
+
+test('a standalone failed primary source keeps a successful alternate available', () => {
+  const h = harness(), view = h.renderTake({ availability: 'available', title: 'Recorded take',
+    video: '/maze/evidence/game.mp4', videoAlternates: [{ url: '/maze/evidence/game.webm' }] });
+  const video = view.querySelector('video'), sources = video.querySelectorAll('source');
+  sources[0].emit('error'); video.readyState = 4; video.emit('canplay');
+  assert.doesNotMatch(nodeText(view), /unavailable evidence/i);
+  sources[1].emit('error');
+  assert.match(nodeText(view), /unavailable evidence/i);
+});
+
 test('archived recordings retain their poster, original link and rejected verdict without claiming no capture exists', () => {
   const h = harness(), originalUrl = 'https://chatgpt.com/library?file_id=test-original&account_id=personal';
   const view = h.renderTake({ id: 'older', availability: 'archived', state: 'rejected', title: 'Earlier failed capture',

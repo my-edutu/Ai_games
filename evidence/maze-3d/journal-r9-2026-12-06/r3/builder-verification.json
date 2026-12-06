@@ -1,0 +1,39 @@
+{
+  "scope": "Narrow CSS sizing/wrapping correction and exact R2 review-evidence retention. Native rendered validation remains pending.",
+  "cssChanges": {
+    "playerInfo": "min-width:0",
+    "mobilePlayerTrack": "minmax(0,1fr)",
+    "provenance": [
+      "min-width:0",
+      "max-width:100%",
+      "overflow-wrap:anywhere"
+    ]
+  },
+  "checks": {
+    "gitDiffCheck": "passed",
+    "localEvidenceFiles": 288,
+    "missingEvidenceFiles": 0,
+    "auditLinks": 301,
+    "unchangedR2EvidenceFiles": 276,
+    "removedR2Paths": 0,
+    "captureObjectsUnchanged": 18,
+    "fullFeaturedProvenanceUnchanged": true,
+    "comparisonObjectsUnchanged": 8,
+    "previewInputsUnchangedAndMatched": 122,
+    "journalJavaScriptUnchanged": true,
+    "workerBytes": 242064,
+    "workerSha256": "42b84394d66597bca5375d15f831beb7b00625cebb66a722e834ef30d5f39864",
+    "r2LockedRejectionSha256": "fb2730eb88f38037ec2f6dce8a4b9c1b8da2647624dfcebda25fbb3e3ba6ba89"
+  },
+  "notRun": [
+    "Browser",
+    "Build",
+    "Tests",
+    "FFmpeg or other media processing",
+    "Profiling",
+    "Compression",
+    "Deployment",
+    "Push"
+  ],
+  "requiredIndependentDelta": "Default featured R9 recording at 320 and 390 px: document/body widths equal viewport, player main/info fit its track, complete provenance identities remain readable and are not truncated or hidden."
+}

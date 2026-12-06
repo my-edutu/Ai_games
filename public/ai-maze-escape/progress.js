@@ -111,19 +111,30 @@ function renderPlayer(take) {
     video.setAttribute('aria-label', `${take.title}. ${take.audioNote || 'Audio coverage is not recorded.'}`);
     video.setAttribute('aria-describedby', 'current-recording-description');
     if (stillSource) video.poster = stillSource;
+    let unavailable = false;
+    const showUnavailable = () => {
+      if (unavailable) return;
+      unavailable = true;
+      const message = element('p', 'The recording could not be loaded. This is unavailable evidence, not a reviewed playback.', 'media-error');
+      message.setAttribute('role', 'status');
+      main.append(message);
+    };
+    const failedSources = new Set();
     const sources=[{url:videoSource,type:take.videoType},...(take.videoAlternates||[]).slice(0,3)];
     for(const item of sources){
       const url=safeUrl(item.url,true);if(!url)continue;
       const source=element('source');source.src=url;
       source.type=item.type||(url.endsWith('.mp4')?'video/mp4':'video/webm');
+      source.addEventListener('error', () => {
+        failedSources.add(source);
+        if (failedSources.size === video.querySelectorAll('source').length) showUnavailable();
+      }, { once: true });
       video.append(source);
     }
     video.append(element('p', 'Your browser cannot play this recording. Use the original recording link below.'));
     video.addEventListener('play', () => { setStatus('Record refreshes quietly; playing footage is preserved.'); });
     video.addEventListener('ended', () => { if (pendingRecord) setStatus('New evidence is available. Use “Load new evidence” to update.'); });
-    video.addEventListener('error', () => {
-      if (!main.querySelector('.media-error')) main.append(element('p', 'The recording could not be loaded. This is unavailable evidence, not a reviewed playback.', 'media-error'));
-    }, { once: true });
+    video.addEventListener('error', showUnavailable, { once: true });
     frame.append(video);
     main.append(frame);
     const caption = element('div', null, 'player-caption');

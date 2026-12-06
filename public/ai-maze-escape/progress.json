@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-06T07:29:06.952970Z",
+  "updatedAt": "2026-12-06T08:04:10.690866Z",
   "status": {
     "title": "Commercial benchmark unmet",
-    "summary": "Two fresh independent critics prefer Round 9’s sampled world and camera composition to the preceding sources. Both withhold commercial or cinematic approval. Reeds hide Pip on entry, doorway machinery masks the guardian, a gantry crosses cart contact, and the mechanism and refuge still lack a convincing dramatic payoff.",
+    "summary": "Two fresh independent critics prefer Round 9’s sampled world and camera composition to the preceding sources. A later material-component review moderately prefers the new surfaces, with only a modest immersion gain. All retain the commercial rejection. Reeds, doorway machinery and a gantry still obstruct action; the mechanism and refuge lack a convincing dramatic payoff.",
     "nextEvidence": "Clear actor, guardian and handle relationships through the full action; a visible bridge consequence and inhabited setting; continuous playback and listening on identified target hardware. The earlier crashes remain unresolved."
   },
-  "comparisonNote": "Round 9 is actual ordinary gameplay from source 4b70af4: two observed escapes in each chapter, followed by an incomplete third attempt. Native canvas recordings retain actual post-master game sound; separate page recordings are silent and include the HUD. Their start times and durations differ. The locked critics inspected chronological and dense decoded images; no real-time playback or listening approval was obtained. Older recorded failures are explicitly archived with their original links and retained verdicts.",
+  "comparisonNote": "Round 9 is actual ordinary gameplay from source 4b70af4: two observed escapes in each chapter, followed by an incomplete third attempt. Native canvas recordings retain actual post-master game sound; separate page recordings are silent and include the HUD. Their start times and durations differ. The locked critics inspected chronological and dense decoded images; no real-time playback or listening approval was obtained. Older recorded failures are explicitly archived with their original links and retained verdicts. Two later material-component takes are short original recordings, not complete episodes, and do not include the later camera repair. The featured complete-run evidence and all eight paired comparisons remain R9.",
   "captures": [
     {
       "id": "round9-resonance-native",
@@ -99,6 +99,58 @@
       "videoSha256": "cd77de5231a20115c26b8c58beff5b9f1a36d1b956cec013f11001a9aec03b7d",
       "captureComplete": true,
       "review": "/maze/evidence/round9-camera-independent-locked.md"
+    },
+    {
+      "id": "material-resonance-component",
+      "eyebrow": "Later material component",
+      "shortTitle": "Resonance · short take",
+      "title": "Later surface-art component · Resonance",
+      "state": "rejected",
+      "statusLabel": "Moderate surface preference · commercial bar unmet",
+      "statusShort": "Short component · rejected",
+      "availability": "available",
+      "video": "/maze/evidence/material-resonance-native.webm",
+      "videoType": "video/webm; codecs=\"vp8, opus\"",
+      "videoSha256": "d380e7a0fdd834e1596ddaf39825167f8bc523ae7d728f7ad514e1211c44d2f3",
+      "videoBytes": 1798058,
+      "poster": "/maze/evidence/material-resonance-poster.png",
+      "recordedAt": "2026-12-06T07:11:21.276Z",
+      "mediaLabel": "47.267 s · 1280 × 720 · original short component capture",
+      "summary": "A short surface-art component recording, not a complete episode or a later camera-repair capture. The independent material critic moderately prefers this version’s surfaces, especially large timber, and finds only a modest immersion gain. Repeated clean forms, weak contact shading, vegetation/actor obstruction and the large commercial-finish gap remain.",
+      "audioNote": "Actual post-master game audio is included; the canvas excludes DOM HUD, captions and CSS. Listening, real-time animation quality, fine moving-texture stability and target-hardware performance remain unverified.",
+      "provenance": "Exact component source fd84b57; remote content twin 8d9255e; tree 4e6057b. The clean-source bounded capture retained 46 observations and ReadPixels warnings. The locked comparison inspected six original PNGs and all 111 decoded frames from six short comparison excerpts, plus 30 sampled reference frames. It did not review this whole original take in real time. The playable preview remains the separately labeled R9 source 4b70af4. Full identities are retained in the manifest and component-provenance record.",
+      "manifest": "/maze/evidence/material-resonance-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "review": "/maze/evidence/material-component-independent-locked.md",
+      "captureComplete": true,
+      "episodeComplete": false,
+      "componentOnly": true
+    },
+    {
+      "id": "material-ballast-component",
+      "eyebrow": "Later material component",
+      "shortTitle": "Ballast · short take",
+      "title": "Later surface-art component · Ballast",
+      "state": "rejected",
+      "statusLabel": "Moderate surface preference · commercial bar unmet",
+      "statusShort": "Short component · rejected",
+      "availability": "available",
+      "video": "/maze/evidence/material-ballast-native.webm",
+      "videoType": "video/webm; codecs=\"vp8, opus\"",
+      "videoSha256": "e56d6ac59ca9820176ec3f404694a86bb58dd57bfe7c9e1b5f98a1e513a2e6b9",
+      "videoBytes": 2936388,
+      "poster": "/maze/evidence/material-ballast-poster.png",
+      "recordedAt": "2026-12-06T07:13:09.668Z",
+      "mediaLabel": "77.289 s · 1280 × 720 · original short component capture",
+      "summary": "A short surface-art component recording, not a complete episode or a later camera-repair capture. The independent material critic moderately prefers this version’s surfaces, especially large timber, and finds only a modest immersion gain. Repeated clean forms, weak contact shading, vegetation/actor obstruction and the large commercial-finish gap remain.",
+      "audioNote": "Actual post-master game audio is included; the canvas excludes DOM HUD, captions and CSS. Listening, real-time animation quality, fine moving-texture stability and target-hardware performance remain unverified.",
+      "provenance": "Exact component source fd84b57; remote content twin 8d9255e; tree 4e6057b. The clean-source bounded capture retained 88 observations and ReadPixels warnings. The locked comparison inspected six original PNGs and all 111 decoded frames from six short comparison excerpts, plus 30 sampled reference frames. It did not review this whole original take in real time. The playable preview remains the separately labeled R9 source 4b70af4. Full identities are retained in the manifest and component-provenance record.",
+      "manifest": "/maze/evidence/material-ballast-manifest.json",
+      "originalUrl": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+      "review": "/maze/evidence/material-component-independent-locked.md",
+      "captureComplete": true,
+      "episodeComplete": false,
+      "componentOnly": true
     },
     {
       "id": "round8-integrated",
@@ -510,6 +562,33 @@
         {
           "title": "Original review archive",
           "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+        }
+      ]
+    },
+    {
+      "state": "rejected",
+      "verdict": "Moderate local surface preference · commercial benchmark rejected",
+      "title": "Timber reads more clearly; the overall finish remains far below the references.",
+      "summary": "The fresh version-masked critic prefers material variant K, now disclosed as fd84b57, most clearly on large timber. Plaster/stone and archive joinery show smaller gains; the overall immersion gain is modest. Repeated edges and paving, limited grounding, diagrammatic rails and vegetation/actor obstruction remain. Fine texture stability on moving parts is unverified.",
+      "provenance": "Locked before source disclosure. Six original full-resolution PNGs, all 111 decoded game frames from six short comparison excerpts, and 30 sampled commercial frames were inspected. The critic did not operate the game, hear audio or watch real-time playback. The excerpts have separate clocks and include disclosed re-encoding; the two selectable recordings here are the unmodified native originals. Short component evidence does not establish a completed episode or cover later camera repair.",
+      "source": "/maze/evidence/material-component-independent-locked.md",
+      "sourceLabel": "Read the unchanged locked material verdict ↗",
+      "links": [
+        {
+          "title": "Exact inspection method and limits",
+          "url": "/maze/evidence/material-component-inspection.md"
+        },
+        {
+          "title": "Inspected game-frame index",
+          "url": "/maze/evidence/material-component-frame-manifest.json"
+        },
+        {
+          "title": "Post-lock source and original-capture identities",
+          "url": "/maze/evidence/material-component-provenance.json"
+        },
+        {
+          "title": "All original component evidence",
+          "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
         }
       ]
     },
@@ -998,8 +1077,172 @@
       "draft": true,
       "merged": false
     },
-    "sourceStatus": "Draft PR #80 remains unmerged. This journal’s Round 9 footage and playable preview use exact local game source 4b70af4 / remote content twin e52933c, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3. The preview includes both resonance and opt-in ballast; later changes in this export are confined to journal/evidence tooling. The prior R8 resonance (72dffc1) and ballast (ae58949) recordings remain separately identified. Both fresh critics prefer sampled Round 9 composition but reject commercial/cinematic acceptance.",
+    "sourceStatus": "Draft PR #80 remains unmerged. This journal’s Round 9 footage and playable preview use exact local game source 4b70af4 / remote content twin e52933c, tree 562841f2c9a52e32d18b2bb015fdef162d8fe3e3. The preview includes both resonance and opt-in ballast; later changes in this export are confined to journal/evidence tooling. The prior R8 resonance (72dffc1) and ballast (ae58949) recordings remain separately identified. Both fresh critics prefer sampled Round 9 composition but reject commercial/cinematic acceptance. Separately, short material-component recordings use fd84b57 / remote 8d9255e, tree 4e6057b. Their material-only relative preference does not change the R9 preview or approve the later camera repair. A separate 7d72759 camera experiment is rejected by its builder after expensive phase-0 search and native-finalization failure; it is not integrated and its independent visual review is pending.",
     "links": [
+      {
+        "title": "R2 exact locked rejection · default featured-player mobile overflow",
+        "url": "/maze/evidence/round9-journal-r2-independent-rejected.md"
+      },
+      {
+        "title": "R2 locked rejection · machine-readable identity",
+        "url": "/maze/evidence/round9-journal-r2-independent-rejected.json"
+      },
+      {
+        "title": "R2 actual default-player overflow at 320 px · scrollX zero",
+        "url": "/maze/evidence/round9-journal-r2-default-player-overflow.png"
+      },
+      {
+        "title": "R2 default-player grid and provenance measurements",
+        "url": "/maze/evidence/round9-journal-r2-player-overflow-geometry.json"
+      },
+      {
+        "title": "R2 final unshifted mobile failure state",
+        "url": "/maze/evidence/round9-journal-r2-final-mobile-failure.json"
+      },
+      {
+        "title": "R2 desktop and 320/390 layout observations",
+        "url": "/maze/evidence/round9-journal-r2-render-and-mobile.json"
+      },
+      {
+        "title": "R2 actual component playback, links and remaining default-layout failure",
+        "url": "/maze/evidence/round9-journal-r2-component-playback-and-links.json"
+      },
+      {
+        "title": "R2 actual standalone 404 and successful-alternate checks",
+        "url": "/maze/evidence/round9-journal-r2-featured-media-recheck.json"
+      },
+      {
+        "title": "R2 identical-original alternate fixture · explicit controlled method",
+        "url": "/maze/evidence/round9-journal-r2-alternate-fixture.json"
+      },
+      {
+        "title": "R2 independent unchanged-export and rendered-link verification",
+        "url": "/maze/evidence/round9-journal-r2-final-integrity-and-links.json"
+      },
+      {
+        "title": "R2 original material and historical failure retention audit",
+        "url": "/maze/evidence/round9-journal-r2-provenance-and-retention.json"
+      },
+      {
+        "title": "R2 bounded session cleanup and prior-session limitation",
+        "url": "/maze/evidence/round9-journal-r2-cleanup-status.json"
+      },
+      {
+        "title": "Later camera experiment · builder engineering rejection, independent visual review pending",
+        "url": "/maze/evidence/camera-experiment-builder-failure.md"
+      },
+      {
+        "title": "Later camera experiment · actual expensive phase-0 and native-finalization failure",
+        "url": "/maze/evidence/camera-experiment-native-failure.json"
+      },
+      {
+        "title": "Later camera experiment · original failure archive identity",
+        "url": "/maze/evidence/camera-experiment-failure-archive-index.json"
+      },
+      {
+        "title": "Later camera experiment · all surviving originals and failures",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1a12ea4a22a4819190678b35e2d56f2b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      },
+      {
+        "title": "R1 exact locked journal rejection · source exhaustion and mobile overflow",
+        "url": "/maze/evidence/round9-journal-r1-independent-rejected.md"
+      },
+      {
+        "title": "R1 locked rejection · machine-readable identity",
+        "url": "/maze/evidence/round9-journal-r1-independent-rejected.json"
+      },
+      {
+        "title": "R1 actual controlled 404 · featured player missing failure status",
+        "url": "/maze/evidence/round9-journal-r1-missing-main-recording.png"
+      },
+      {
+        "title": "R1 actual 320 px source-identity overflow · corrected scroll position",
+        "url": "/maze/evidence/round9-journal-r1-mobile-source-overflow.png"
+      },
+      {
+        "title": "R1 controlled missing-media states",
+        "url": "/maze/evidence/round9-journal-r1-missing-media-checks.json"
+      },
+      {
+        "title": "R1 320/390 document-width measurements",
+        "url": "/maze/evidence/round9-journal-r1-mobile-overflow-checks.json"
+      },
+      {
+        "title": "R1 offending source-identity text range",
+        "url": "/maze/evidence/round9-journal-r1-mobile-text-overflow.json"
+      },
+      {
+        "title": "R1 failed initial blank-browser setup · cleanup limitation retained",
+        "url": "/maze/evidence/round9-journal-r1-failed-blank-setup.json"
+      },
+      {
+        "title": "R1 historical failed URL-normalization audit · superseded by correction",
+        "url": "/maze/evidence/round9-journal-r1-failed-link-normalization.json"
+      },
+      {
+        "title": "R1 actual bounded native session · unchanged JSONL text",
+        "url": "/maze/evidence/round9-journal-r1-native-session.txt"
+      },
+      {
+        "title": "R1 critic post-review unchanged-export verification",
+        "url": "/maze/evidence/round9-journal-r1-post-review-integrity.json"
+      },
+      {
+        "title": "R1 standalone-source regressions · 16 pass, 2 fail",
+        "url": "/maze/evidence/round9-journal-r2-original-regressions.txt"
+      },
+      {
+        "title": "R2 focused controlled-media checks · 18 pass",
+        "url": "/maze/evidence/round9-journal-r2-repaired-regressions.txt"
+      },
+      {
+        "title": "Later material component · unchanged locked independent review",
+        "url": "/maze/evidence/material-component-independent-locked.md"
+      },
+      {
+        "title": "Later material component · exact inspection limits",
+        "url": "/maze/evidence/material-component-inspection.md"
+      },
+      {
+        "title": "Later material component · source, original hashes and archive identity",
+        "url": "/maze/evidence/material-component-provenance.json"
+      },
+      {
+        "title": "Later material component · original evidence archive",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal"
+      },
+      {
+        "title": "Later material component · inspected game-frame index",
+        "url": "/maze/evidence/material-component-frame-manifest.json"
+      },
+      {
+        "title": "Later material component · sampled reference-frame index",
+        "url": "/maze/evidence/material-component-reference-frames.json"
+      },
+      {
+        "title": "Later material resonance · original short native recording",
+        "url": "/maze/evidence/material-resonance-native.webm"
+      },
+      {
+        "title": "Later material resonance · original component screenshot",
+        "url": "/maze/evidence/material-resonance-poster.png"
+      },
+      {
+        "title": "Later material resonance · complete original capture manifest",
+        "url": "/maze/evidence/material-resonance-manifest.json"
+      },
+      {
+        "title": "Later material ballast · original short native recording",
+        "url": "/maze/evidence/material-ballast-native.webm"
+      },
+      {
+        "title": "Later material ballast · original component screenshot",
+        "url": "/maze/evidence/material-ballast-poster.png"
+      },
+      {
+        "title": "Later material ballast · complete original capture manifest",
+        "url": "/maze/evidence/material-ballast-manifest.json"
+      },
       {
         "title": "Round 9 · unchanged locked world verdict",
         "url": "/maze/evidence/round9-world-independent-locked.md"
@@ -2045,6 +2288,16 @@
     "previewNote": "Each visitor starts an independent real partial-observation expedition. Open adventure for resonance, or choose the ballast chapter. This static preview is not the shared production broadcast and does not establish durable recovery, target-device performance, listening or long-running reliability.",
     "archivedRecordings": [
       {
+        "title": "Later material component · all original evidence and locked review",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "55 files / 69,679,382 bytes · SHA-256 e91938d761a105bf3241d0188d4eda415db283d60c613ce960847888342fa3a7. Original short component captures, manifests, screenshots and separate locked material review. Moderate local surface preference; modest immersion gain; commercial benchmark rejected. Not complete episodes or later camera-repair evidence."
+      },
+      {
+        "title": "Later camera experiment · original failed checkpoint",
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1a12ea4a22a4819190678b35e2d56f2b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "note": "32 files / 44,950,459 bytes · original failure preserved. Builder rejection of source 7d72759; not integrated; independent visual review pending. A phase-0 push evaluated 392 candidates and used 2,807.2 ms render CPU. Ballast native finalization timed out; retained 58.313-second native partial is unverified without final browser totals. Full silent page recording and all surviving data are retained."
+      },
+      {
         "title": "Round 9 resonance · all original captures and metrics",
         "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-517cdee9b67c8191add498e4ef1f1810_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
         "note": "45,548,365 bytes · SHA-256 32eda6b7e08e81ba1b7fefe91697177d6c44be97cb0ea869193c0a2c73b53658. Native audiovisual and separate silent page recordings, 14 original PNGs, source inventory, all observations and warnings. Two escapes, incomplete third attempt; quality rejected."
@@ -2471,10 +2724,10 @@
       }
     ],
     "candidateExportStatus": {
-      "state": "round9_source_bound_export_candidate",
+      "state": "round9_r3_player_css_correction_awaiting_independent_recheck",
       "sourceCandidate": "4b70af42499b0d3dff2345d617ca193109ad3e13",
       "publicationReceipt": null,
-      "scope": "Exporter requires byte equality with every listed R9 capture input and rejects a nonempty output directory. Its emitted preview-build.json and separately frozen inventory identify the resulting package. Independent browser review and publication remain pending."
+      "scope": "R3 changes only player sizing/wrapping and the journal record of the R2 rejection. Existing capture objects, media, comparisons, 122 R9 preview input hashes and 46-module Worker are unchanged. The new frozen inventory identifies the package; no R3 rendered-layout acceptance or publication is asserted."
     },
     "visualReviewHistory": [
       {
@@ -2784,10 +3037,12 @@
       "scope": "Functional CI for the exact committed Round 6 source checkpoint. The dirty-tree capture manifest separately identifies actual inputs. This pass does not cover the later uncommitted caption gate, prove reliability, or approve presentation, listening or target hardware."
     },
     "currentJournalReviewStatus": {
-      "state": "round9_frozen_candidate_independent_review_pending",
-      "priorAcceptedReview": "/maze/evidence/round8-journal-r4-independent.md",
-      "priorPublication": "/maze/evidence/site-v3-publication.json",
-      "scope": "The prior R4 journal received narrow export/browser acceptance. This new R9 data, archive-state rendering and game-preview package requires its own independent review. Unit and source checks do not establish native playback or layout acceptance."
+      "state": "r2_rejected_r3_player_css_correction_awaiting_targeted_recheck",
+      "priorRejectedReview": "/maze/evidence/round9-journal-r2-independent-rejected.md",
+      "earlierRejectedReview": "/maze/evidence/round9-journal-r1-independent-rejected.md",
+      "actualDefaultPlayerOverflow": "/maze/evidence/round9-journal-r2-default-player-overflow.png",
+      "actualDefaultPlayerGeometry": "/maze/evidence/round9-journal-r2-player-overflow-geometry.json",
+      "scope": "R2 independently closed standalone 404/fallback, source-status wrapping and the bounded added-material playback checks, but rejected the default featured-player overflow. R3 permits the player grid item and mobile track to shrink and wraps complete provenance identifiers. No content is truncated or hidden. Actual default-state 320/390 layout requires the next independent recheck."
     },
     "exportCompatibilityFailure": {
       "state": "failed_prior_freeze",
@@ -2828,15 +3083,15 @@
       "reviewedQuality": "rejected",
       "receipt": "/maze/evidence/round7-source-checkpoint.md"
     },
-    "publicationStatus": "The last saved publication receipt is owner-only version 3, published 6 December at 06:49:15 UTC (07:49:15 WAT), from the independently reviewed R4 journal export. Its playable game was Round 8 resonance. This later Round 9 journal freeze has no publication receipt and awaits its own independent export/browser review. The version-3 receipt does not establish which revision is currently live.",
+    "publicationStatus": "The last saved publication receipt is owner-only version 3, published 6 December at 06:49:15 UTC (07:49:15 WAT), from the reviewed R4 journal with Round 8 resonance. Later R9 journal R1 and R2 remain retained rejected freezes. R2 repaired standalone 404/fallback behavior and source-status wrapping, but its default featured player still overflowed mobile viewports. This R3 sizing/wrapping correction awaits a focused independent recheck and its own publication receipt. The playable preview remains exact R9 source 4b70af4; later component and failed-experiment evidence remains separate.",
     "currentRecordIdentity": {
-      "recordType": "round9_journal_candidate_awaiting_separate_review",
+      "recordType": "round9_journal_r3_default_player_wrapping_correction",
       "capturedSourceSha": "4b70af42499b0d3dff2345d617ca193109ad3e13",
       "remoteCheckpoint": "e52933c22f2c654e35616f42125eb79b40993c9b",
       "sourceTree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
       "journalBaseSha": "74b2dbf94522851e2548bf96f5faf3db670b8cd0",
       "publicationReceipt": null,
-      "scope": "Both R9 chapters are captured from this exact game source. The later journal/evidence-only edits are a separate candidate, with no transferred browser or quality approval."
+      "scope": "Featured recordings and playable preview remain exact captured R9 source 4b70af4. The separate material component and failed camera experiment retain their R2 identities and limits. R1 and R2 rejection evidence remains unchanged; R3 awaits the targeted mobile-layout recheck and publication."
     },
     "round8PresentationArchive": {
       "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-4262dfb0303c819193c3884724806515_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
@@ -3273,6 +3528,119 @@
       "includedFiles": 244,
       "reproducibleCacheFilesOmitted": 1757,
       "scope": "Locked reports, methods, contact sheets, indexes, 59 individually inspected full-resolution frames, commercial excerpts and post-lock mapping. Omitted reproducible decoded caches are individually hash-inventoried; original gameplay videos are in separate R9 and prior archives."
+    },
+    "round9JournalReviewHistory": [
+      {
+        "freeze": "round9-journal-export-r1",
+        "fileCount": 276,
+        "expandedStaticBytes": 246451738,
+        "inventoryDigest": "29d9000200022c2e5f64f7c93da4384649c0422d95d641bb8ce5d0b6952a0b8a",
+        "state": "independently_rejected",
+        "review": "/maze/evidence/round9-journal-r1-independent-rejected.md",
+        "reviewSha256": "1d1c42fa8a9e0b40cf0afebdec59c7f63a8c82131294dbf38023f0b9eb7c1f70",
+        "findings": [
+          "Controlled standalone recording HTTP 404 left a poster without an unavailable-evidence status.",
+          "Full source tree hash overflowed the 320/390 px document."
+        ],
+        "scope": "Exact immutable failed freeze and actual failure artifacts retained. Successful native R1 observations do not approve this R2 correction or the game."
+      },
+      {
+        "freeze": "round9-journal-export-r2",
+        "fileCount": 303,
+        "expandedStaticBytes": 259216291,
+        "inventoryDigest": "6282d1f03722050f2ea27478d53783be2ef082924cdf1f39a52f2b04ba78e7f3",
+        "state": "independently_rejected",
+        "review": "/maze/evidence/round9-journal-r2-independent-rejected.md",
+        "reviewSha256": "fb2730eb88f38037ec2f6dce8a4b9c1b8da2647624dfcebda25fbb3e3ba6ba89",
+        "remainingFinding": "Default featured player remained 410 CSS pixels wide at both 320 and 390 px viewports because of grid minimum-content sizing and unwrapped provenance identities.",
+        "repairedInR2": [
+          "Actual standalone HTTP 404 now produces an accessible unavailable-evidence message.",
+          "A controlled identical-original alternate starts and advances without a false failure.",
+          "The source-status paragraph wraps its complete identity.",
+          "Both short material originals start and advance at 1× with correctly bounded component labels."
+        ],
+        "scope": "These are the independent R2 observations. No commercial-game, listening, performance or R3 layout acceptance is implied. The default-player finding is not established to have been introduced by R2."
+      }
+    ],
+    "materialComponentCandidate": {
+      "sourceCommit": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+      "remoteContentTwin": "8d9255e483774f7128d6ad8189c0a755ce3c25dc",
+      "sourceTree": "4e6057bc8892e1b75009351737e0704b3468dc5f",
+      "opaqueReviewedVariant": "K",
+      "postLockDisclosure": true,
+      "review": "/maze/evidence/material-component-independent-locked.md",
+      "reviewSha256": "74eb348890119e22f50420ee9028d3186d6f897e573b28505ca0096c36c41c1c",
+      "method": "/maze/evidence/material-component-inspection.md",
+      "methodSha256": "5e78a9e9f57acd5b350bc6c2f90cbd6814d8fabdf009c64f569a5f2d81c86720",
+      "componentCaptures": [
+        {
+          "chapter": "resonance",
+          "nativeFile": "material-resonance-native.webm",
+          "nativeBytes": 1798058,
+          "nativeSha256": "d380e7a0fdd834e1596ddaf39825167f8bc523ae7d728f7ad514e1211c44d2f3",
+          "nativeDurationSeconds": 47.267,
+          "manifestFile": "material-resonance-manifest.json",
+          "manifestSha256": "64a042d40cfd96da0448bb54719c3424482fb6e7e98625fe0992382b0bd82401",
+          "posterOriginalFile": "frame-001-tune.png",
+          "posterSha256": "56c7f79b62dc1a5faf3e37092d0df17793130d920d26bf697a308ae8b252112a",
+          "recordedAt": "2026-12-06T07:11:21.276Z"
+        },
+        {
+          "chapter": "ballast",
+          "nativeFile": "material-ballast-native.webm",
+          "nativeBytes": 2936388,
+          "nativeSha256": "e56d6ac59ca9820176ec3f404694a86bb58dd57bfe7c9e1b5f98a1e513a2e6b9",
+          "nativeDurationSeconds": 77.289,
+          "manifestFile": "material-ballast-manifest.json",
+          "manifestSha256": "91202934316807248a1ae9dd5f3df9460754a47b9c2393d78768568db35f3d19",
+          "posterOriginalFile": "frame-003-push.png",
+          "posterSha256": "9cd8d06cd9469c43bb3e1d275b80dac59ba4c8606eac8a8454825f4e496d6dfb",
+          "recordedAt": "2026-12-06T07:13:09.668Z"
+        }
+      ],
+      "originalArchive": {
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "fileCount": 55,
+        "bytes": 69679382,
+        "sha256": "e91938d761a105bf3241d0188d4eda415db283d60c613ce960847888342fa3a7"
+      },
+      "limits": [
+        "Short component recordings, not full episodes.",
+        "No later camera repair in these captures.",
+        "Fine temporal texture stability, animation, listening, performance and commercial readiness remain unverified.",
+        "The locked verdict used disclosed short comparison excerpts and original PNGs; full original native takes are presented separately here."
+      ],
+      "previewUnchanged": "4b70af42499b0d3dff2345d617ca193109ad3e13 / Worker 42b84394d66597bca5375d15f831beb7b00625cebb66a722e834ef30d5f39864"
+    },
+    "failedCameraExperiment": {
+      "status": "builder_engineering_rejection_not_integrated",
+      "independentVisualVerdict": "pending_at_this_freeze",
+      "sourceCommit": "7d7275921cd79e63cb9f2d2fa33fbe0e088aafad",
+      "remoteContentTwin": "fd3dfbf6ca4318ae4e553dfbc93a45932824806b",
+      "sourceTree": "29477352a02b5f39b6be159155ccfc3d9759a666",
+      "report": "/maze/evidence/camera-experiment-builder-failure.md",
+      "measurements": "/maze/evidence/camera-experiment-native-failure.json",
+      "phaseZeroPush": {
+        "candidateEvaluations": 392,
+        "renderCpuMs": 2807.2,
+        "elapsedSeconds": 50.661,
+        "tick": 39,
+        "frame": 86
+      },
+      "ballastNativeFinalization": "timed_out",
+      "retainedNativeFile": {
+        "verification": "unverified_partial",
+        "bytes": 1819047,
+        "parsedCoverageSeconds": 58.313,
+        "finalBrowserTotalsAvailable": false
+      },
+      "originalArchive": {
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1a12ea4a22a4819190678b35e2d56f2b_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+        "bytes": 44950459,
+        "sha256": "a5bcc2de0db6fe1a70c5096b5af30b20ecab6788b4e85da8109f70a0c9ceb6d9",
+        "files": 32
+      },
+      "scope": "Original full silent page recording and all surviving capture data retained. Solver cost and finalization failure co-occurred; sole causation is not established. No extra media is embedded for this failed experiment. The R9 preview and material component takes exclude this later camera source."
     }
   },
   "featuredCapture": "round9-resonance-native",
