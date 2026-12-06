@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/Maze-Gauntlet-2026-12-06-Surface-material-evidence.zip",
+      "file_id": "file_0000000091d48210a31b5c4bd667c996",
+      "library_file_id": "libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "Maze-Gauntlet-2026-12-06-Surface-material-evidence.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 69679382
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/surface-art-evidence-archive-index.json",
+      "file_id": "file_000000009c1882108a3331f7b47d990a",
+      "library_file_id": "libfile_fde3_f-f79d99ffe8248191b41741030d37b25e_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "surface-art-evidence-archive-index.json",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/json",
+      "library_artifact_type": "other",
+      "file_size_bytes": 219
+    }
+  ],
+  "warnings": [],
+  "external_connectors_accessed": false
+}

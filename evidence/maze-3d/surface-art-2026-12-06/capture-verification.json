@@ -1,0 +1,156 @@
+{
+  "verifiedAt": "2026-12-06T07:13:31.879Z",
+  "reports": [
+    {
+      "chapter": "resonance",
+      "sourceSha": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+      "workingTreeClean": true,
+      "captureComplete": true,
+      "captureErrors": [],
+      "pageErrors": [],
+      "serverErrors": [],
+      "warnings": [
+        "[.WebGL-0x1f14012f6300]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1f14012f6300]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1f14012f6300]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1f14012f6300]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "cleanupErrors": [],
+      "sourceChanges": [],
+      "frameChanges": [],
+      "captures": 5,
+      "observations": 46,
+      "allMapsReady": true,
+      "firstObservedMaps": [
+        {
+          "surface": "stone",
+          "source": "/maze/textures/tideglass-limestone-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "timber",
+          "source": "/maze/textures/tideglass-timber-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "plaster",
+          "source": "/maze/textures/tideglass-plaster-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "paint",
+          "source": "/maze/textures/tideglass-enamel-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        }
+      ],
+      "fullPageRecordingHashMatches": true,
+      "nativeAv": {
+        "verified": true,
+        "durationSeconds": 47.267,
+        "sha256": "d380e7a0fdd834e1596ddaf39825167f8bc523ae7d728f7ad514e1211c44d2f3",
+        "hashMatches": true,
+        "errors": []
+      }
+    },
+    {
+      "chapter": "ballast",
+      "sourceSha": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+      "workingTreeClean": true,
+      "captureComplete": true,
+      "captureErrors": [],
+      "pageErrors": [],
+      "serverErrors": [],
+      "warnings": [
+        "[.WebGL-0x357401172a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x357401172a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x357401172a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x357401172a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "cleanupErrors": [],
+      "sourceChanges": [],
+      "frameChanges": [],
+      "captures": 6,
+      "observations": 88,
+      "allMapsReady": true,
+      "firstObservedMaps": [
+        {
+          "surface": "stone",
+          "source": "/maze/textures/tideglass-limestone-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "timber",
+          "source": "/maze/textures/tideglass-timber-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "plaster",
+          "source": "/maze/textures/tideglass-plaster-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        },
+        {
+          "surface": "paint",
+          "source": "/maze/textures/tideglass-enamel-v1.webp",
+          "status": "ready",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "decodedBytesEstimate": 4194304,
+          "mipmappedGpuBytesEstimate": 5592406
+        }
+      ],
+      "fullPageRecordingHashMatches": true,
+      "nativeAv": {
+        "verified": true,
+        "durationSeconds": 77.289,
+        "sha256": "e56d6ac59ca9820176ec3f404694a86bb58dd57bfe7c9e1b5f98a1e513a2e6b9",
+        "hashMatches": true,
+        "errors": []
+      }
+    }
+  ],
+  "scope": "Source and original media identity plus ready-map observations. No visual approval or performance-gain claim."
+}

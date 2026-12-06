@@ -1,0 +1,11 @@
+{
+  "localIntegratedCommit": "52891c33c787407d7d2272729237f1a4edd89ef4",
+  "remoteIntegratedCommit": "3c37a135419cc19cb5958da862c516ee64943e86",
+  "exactIntegratedTree": "0a180887f827256748611d7ed7b7127960f9040d",
+  "isolatedCaptureLocalCommit": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+  "isolatedCaptureRemoteCommit": "8d9255e483774f7128d6ad8189c0a755ce3c25dc",
+  "captureTree": "4e6057bc8892e1b75009351737e0704b3468dc5f",
+  "verifiedCandidateChangedFiles": 19,
+  "lockedVerdictSha256": "74eb348890119e22f50420ee9028d3186d6f897e573b28505ca0096c36c41c1c",
+  "integrationScope": "Moderate local surface preference only; commercial quality rejected; no camera repair included."
+}
