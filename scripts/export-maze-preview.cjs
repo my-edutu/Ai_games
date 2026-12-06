@@ -31,6 +31,7 @@ function exportPreview(out){
     'adventure.css','characters.js','audio.js','adventure-audio.js','map-view.mjs','progress.html','progress.css','progress.js','progress.json'];
   for(const name of names)fs.copyFileSync(path.join(root,'public/ai-maze-escape',name),path.join(maze,name));
   fs.cpSync(path.join(root,'public/ai-maze-escape/fonts'),path.join(maze,'fonts'),{recursive:true});
+  fs.cpSync(path.join(root,'public/ai-maze-escape/textures'),path.join(maze,'textures'),{recursive:true});
   const html=fs.readFileSync(path.join(root,'public/ai-maze-escape/adventure.html'),'utf8')
     .replace('<meta name="theme-color"','<meta name="maze-runtime" content="browser-preview">\n  <meta name="theme-color"');
   fs.writeFileSync(path.join(maze,'index.html'),html);

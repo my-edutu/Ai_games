@@ -9,7 +9,7 @@ const settings={reducedMotion:query.get('reducedMotion')==='1'||matchMedia('(pre
   highContrast:query.get('highContrast')==='1',cleanFeed:query.get('cleanFeed')==='1',quality:query.get('quality')==='high'?'high':'auto',muted:true};
 const audio=createAdventureAudio();
 let canvas=$('maze'),scene=null,frame=null,latestSource=null,previous=null,stopped=false,raf=0,pollTimer=0,request=null,presentationStatus={},lastPresentationKey='';
-let failed=0,initialising=false,fallback=null,renderState='loading',cameraMode=query.get('camera')??'follow',sourceWorker=null,sourceFault='',sceneGeneration=0;
+let failed=0,initialising=false,fallback=null,renderState='loading',cameraMode=query.get('camera')??'follow',sourceWorker=null,sourceFault='',sceneGeneration=0,releaseSurfaceAssets=null;
 let captionUntil=0,lastEvent='',lastAction=-1,lastRun='',revealed=new Set(),revealTimer=0,networkMessage='',captionKind='',captionAction=null,presentedBridgeOpen=false;
 let lastCheckpointPhase='clear';
 const roman=['I','II','III'];
@@ -151,11 +151,13 @@ function degrade(){
 }
 async function initializeScene(){
   if(stopped||initialising)return;initialising=true;
-  try{const {createMazeScene}=await import('./adventure-scene.js');if(stopped)return;
+  try{const {createMazeScene,preloadAdventureSurfaces,releaseAdventureSurfaces}=await import('./adventure-scene.js');
+    releaseSurfaceAssets=releaseAdventureSurfaces;
+    await preloadAdventureSurfaces();if(stopped){releaseSurfaceAssets();return;}
     scene=createMazeScene(canvas,settings,status=>{if(status==='recovering')degrade();else{renderState='ready';fallback?.remove();fallback=null;$('graphics-status').hidden=true;}});
     sceneGeneration++;
     scene.setCameraMode(cameraMode);if(latestSource)scene.update(latestSource);renderState='ready';fallback?.remove();fallback=null;$('graphics-status').hidden=true;
-  }catch(error){console.warn('Maze 3D initialization failed',error.name,error.message);scene?.dispose();scene=null;degrade();}
+  }catch(error){console.warn('Maze 3D initialization failed',error.name,error.message);scene?.dispose();scene=null;releaseSurfaceAssets?.();degrade();}
   finally{initialising=false;}
 }
 async function poll(){
@@ -196,6 +198,6 @@ $('map-panel').addEventListener('toggle',()=>{if(frame&&$('map-panel').open)draw
 $('retry-3d').addEventListener('click',()=>{if(initialising)return;scene?.dispose();scene=null;const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;initializeScene();});
 addEventListener('resize',()=>{scene?.resize();sourceWorker?.postMessage({type:'viewport',width:innerWidth,height:innerHeight});},{passive:true});
 addEventListener('keydown',event=>{if(event.key==='Escape'){if(settings.cleanFeed){settings.cleanFeed=false;applySettings();}const open=document.activeElement?.closest('details[open]')??document.querySelector('details[open]');if(open){open.open=false;open.querySelector('summary').focus();}}});
-addEventListener('pagehide',()=>{stopped=true;clearTimeout(pollTimer);clearTimeout(revealTimer);request?.abort();sourceWorker?.terminate();cancelAnimationFrame(raf);scene?.dispose();audio.dispose();},{once:true});
+addEventListener('pagehide',()=>{stopped=true;clearTimeout(pollTimer);clearTimeout(revealTimer);request?.abort();sourceWorker?.terminate();cancelAnimationFrame(raf);scene?.dispose();releaseSurfaceAssets?.();audio.dispose();},{once:true});
 addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 applySettings();refreshCard();initializeScene();if(browserPreview)startPreview();else poll();raf=requestAnimationFrame(animate);

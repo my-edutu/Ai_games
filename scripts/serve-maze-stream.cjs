@@ -69,6 +69,8 @@ function publicPresentationDelay(before,after){
 }
 const PUBLIC_ASSETS = ['index.html', 'styles.css', 'ux-v2.css', 'gameplay-hud.css', 'app.js', 'scene.js', 'characters.js', 'world.js', 'gate-moment.mjs', 'pickup-story-camera.mjs', 'guardian-duel-camera.mjs', 'map-view.mjs', 'public-lantern-encounter.mjs', 'public-counter-moment.mjs', 'public-counter-impact.mjs', 'audio.js', 'progress.html', 'progress.css', 'progress.js', 'progress.json'];
 PUBLIC_ASSETS.push('adventure.html','adventure.css','adventure-app.js','adventure-scene.js','adventure-world.js','adventure-motion.mjs','adventure-ballast.mjs','adventure-rig.js','adventure-pose.js','adventure-audio.js','fonts/tideglass-sans.woff','fonts/tideglass-serif.woff','fonts/LICENSE.txt');
+PUBLIC_ASSETS.push('textures/tideglass-plaster-v1.webp','textures/tideglass-limestone-v1.webp',
+  'textures/tideglass-timber-v1.webp','textures/tideglass-enamel-v1.webp');
 
 // Keep the explicit security allowlist, but require every STATIC first-party
 // module import to be reachable from it. A missing asset previously made the
