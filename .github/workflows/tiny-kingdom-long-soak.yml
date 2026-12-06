@@ -106,7 +106,7 @@ jobs:
         run: node scripts/tiny-kingdom-w129-retained-worker-palette-contract.cjs
       - name: W133 original half-hour sun residency and exact live-worker camera LOD contract
         run: node scripts/tiny-kingdom-w133-solar-spine-contract.cjs
-      - name: W134 physical solar stage morph: bounded GPU state and original citizen shadows
+      - name: 'W134 physical solar stage morph: bounded GPU state and original citizen shadows'
         run: node scripts/tiny-kingdom-w134-solar-morph-contract.cjs
       - name: W135 bounded civic GPU forge plume, truthful animation and fallback
         run: node scripts/tiny-kingdom-w135-civic-forge-contract.cjs

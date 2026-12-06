@@ -27,7 +27,9 @@ test('W402 async transfer, cleanup, bounded original synchronous fallback and ev
  assert.match(html,/if\(framesDrawn===0&&groundBaseWorkerState==='building'\)/);
  assert.match(html,/groundBaseWorkerState='timeout'/);
  assert.match(html,/groundBaseWorkerSyncFallbacks\+\+;\s*fillOriginalGroundAtlasBasePixels/);
- assert.match(html,/window\.__tinyKingdom=\{getGroundBaseWorkerAudit,/);
+ const api=html.slice(html.indexOf('window.__tinyKingdom={'));
+ assert.ok(api.startsWith('window.__tinyKingdom={'),'original public inspection interface');
+ assert.match(api,/(?:\{|,)\s*getGroundBaseWorkerAudit\s*,/);
 });
 test('W402 only active authentic documentaries hide duplicate floating world overlays',()=>{
  assert.match(html,/body\[data-command="world"\] #world-ribbon\{display:flex\}/);

@@ -11,7 +11,11 @@ assert.match(code,/function chooseGroundedGrowingTownCamera\(/);
 assert.equal((html.match(/id="camera-farm"/g)||[]).length,1);
 assert.match(html,/function requestRealFarmWorksiteView\(/);
 assert.match(html,/button\('camera-farm',requestRealFarmWorksiteView\)/);
-assert.match(html,/getGrowingTownCameraAudit,requestRealFarmWorksiteView,getPhysicalFarmCameraAudit,getCamera:/);
+const api=html.slice(html.indexOf('window.__tinyKingdom={'));
+assert.ok(api.startsWith('window.__tinyKingdom={'),'original public inspection interface');
+for(const method of ['getGrowingTownCameraAudit','requestRealFarmWorksiteView','getPhysicalFarmCameraAudit'])
+ assert.ok(new RegExp('(?:\\{|,)\\s*'+method+'\\s*,').test(api),'Original exposed '+method);
+assert.match(api,/(?:\{|,)\s*getCamera\s*:\s*\(\)\s*=>/);
 assert.match(html,/case 'r':case 'R':requestRealFarmWorksiteView\(\);break;/);
 const sample={yaw:.82,pitch:.59,zoom:12.8,focus:[23,1]};
 for(const width of [1024,390]){
