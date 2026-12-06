@@ -1,0 +1,55 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/Maze-Gauntlet-2026-12-06-Camera-R2-originals.zip",
+        "file_id": "file_0000000014b88210b569950a77b4610c",
+        "library_file_id": "libfile_fde3_f-5ab2524c130c81919dd2e58af2e79752_f47f8c95325c819180d21eb4f4924fcb",
+        "file_name": "Maze-Gauntlet-2026-12-06-Camera-R2-originals.zip",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "application/zip",
+        "library_artifact_type": "other",
+        "file_size_bytes": 47510933
+      },
+      {
+        "operation": "create_library_file",
+        "status": "succeeded",
+        "path": "/camera-r2-originals-archive-index.json",
+        "file_id": "file_00000000bdfc8210959b72b538df05fc",
+        "library_file_id": "libfile_fde3_f-985fb63398fc8191a2969f5210c66938_f47f8c95325c819180d21eb4f4924fcb",
+        "file_name": "camera-r2-originals-archive-index.json",
+        "current_version_number": 0,
+        "restored_from_version_number": null,
+        "xattrs": [
+          {
+            "name": "user.library-file-version",
+            "value": "0"
+          }
+        ],
+        "directory_id": "personal-root:v1",
+        "mime_type": "application/json",
+        "library_artifact_type": "other",
+        "file_size_bytes": 363
+      }
+    ],
+    "warnings": [],
+    "external_connectors_accessed": false
+  },
+  "isError": false
+}

@@ -61,9 +61,9 @@ function setStatus(message) {
 
 function thumbnail(take) {
   const frame = element('span', null, 'take-thumbnail');
-  const source = take.availability === 'available' ? safeUrl(take.poster, true) : null;
+  const source = ['available', 'archived'].includes(take.availability) ? safeUrl(take.poster, true) : null;
   if (!source) {
-    frame.append(element('span', take.availability === 'available' ? 'Still unavailable' : 'Not yet recorded', 'thumbnail-empty'));
+    frame.append(element('span', take.availability === 'archived' ? 'Archived recording' : take.availability === 'pending' ? 'Not yet recorded' : 'Still unavailable', 'thumbnail-empty'));
     return frame;
   }
   const img = element('img');
@@ -83,7 +83,8 @@ function renderSelector(captures) {
     button.setAttribute('aria-pressed', String(take.id === selectedTake));
     button.setAttribute('aria-controls', 'evidence-player');
     const copy = element('span', null, 'take-copy');
-    copy.append(element('span', take.eyebrow, 'label'), element('span', take.shortTitle, 'take-title'), element('span', take.statusShort || take.statusLabel, `take-status ${take.state === 'pending' ? 'pending' : ''}`));
+    const takeStatus = `${take.availability === 'archived' ? 'Archived · ' : ''}${take.statusShort || take.statusLabel}`;
+    copy.append(element('span', take.eyebrow, 'label'), element('span', take.shortTitle, 'take-title'), element('span', takeStatus, `take-status ${take.state === 'pending' ? 'pending' : ''}`));
     button.append(thumbnail(take), copy);
     button.addEventListener('click', () => {
       if (selectedTake === take.id) return;
@@ -100,7 +101,7 @@ function renderSelector(captures) {
 function renderPlayer(take) {
   const main = element('div', null, 'player-main');
   const videoSource = take.availability === 'available' ? safeUrl(take.video, true) : null;
-  const stillSource = take.availability === 'available' ? safeUrl(take.poster, true) : null;
+  const stillSource = ['available', 'archived'].includes(take.availability) ? safeUrl(take.poster, true) : null;
   if (videoSource) {
     const frame = element('div', null, 'media-frame');
     const video = element('video');
@@ -110,19 +111,30 @@ function renderPlayer(take) {
     video.setAttribute('aria-label', `${take.title}. ${take.audioNote || 'Audio coverage is not recorded.'}`);
     video.setAttribute('aria-describedby', 'current-recording-description');
     if (stillSource) video.poster = stillSource;
+    let unavailable = false;
+    const showUnavailable = () => {
+      if (unavailable) return;
+      unavailable = true;
+      const message = element('p', 'The recording could not be loaded. This is unavailable evidence, not a reviewed playback.', 'media-error');
+      message.setAttribute('role', 'status');
+      main.append(message);
+    };
+    const failedSources = new Set();
     const sources=[{url:videoSource,type:take.videoType},...(take.videoAlternates||[]).slice(0,3)];
     for(const item of sources){
       const url=safeUrl(item.url,true);if(!url)continue;
       const source=element('source');source.src=url;
       source.type=item.type||(url.endsWith('.mp4')?'video/mp4':'video/webm');
+      source.addEventListener('error', () => {
+        failedSources.add(source);
+        if (failedSources.size === video.querySelectorAll('source').length) showUnavailable();
+      }, { once: true });
       video.append(source);
     }
     video.append(element('p', 'Your browser cannot play this recording. Use the original recording link below.'));
     video.addEventListener('play', () => { setStatus('Record refreshes quietly; playing footage is preserved.'); });
     video.addEventListener('ended', () => { if (pendingRecord) setStatus('New evidence is available. Use “Load new evidence” to update.'); });
-    video.addEventListener('error', () => {
-      if (!main.querySelector('.media-error')) main.append(element('p', 'The recording could not be loaded. This is unavailable evidence, not a reviewed playback.', 'media-error'));
-    }, { once: true });
+    video.addEventListener('error', showUnavailable, { once: true });
     frame.append(video);
     main.append(frame);
     const caption = element('div', null, 'player-caption');
@@ -138,9 +150,33 @@ function renderPlayer(take) {
       if (take.transcodeManifest) encoding.append(document.createTextNode(' '), link('Copy provenance ↗', take.transcodeManifest, null, true));
       main.append(encoding);
     }
+  } else if (take.availability === 'archived') {
+    if (stillSource) {
+      const frame = element('div', null, 'media-frame');
+      const still = element('img');
+      still.src = stillSource;
+      still.alt = take.posterAlt || `Retained original still from ${take.title}. The recording is archived.`;
+      frame.append(still);
+      main.append(frame);
+    }
+    const archive = element('div', null, 'media-archive');
+    archive.append(element('p', 'Archived recording', 'label'), element('h3', 'Original footage preserved.'),
+      element('p', take.archiveNote || 'This recording is preserved in the private original archive. Its historical verdict and capture limitations still apply.'));
+    if (take.originalUrl) archive.append(link('Open the original archive ↗', take.originalUrl, 'text-link'));
+    if (stillSource) archive.append(link('Open the retained full frame ↗', take.poster, 'text-link', true));
+    const media = listOf(take.archivedMedia, 4);
+    if (media.length) {
+      const identities = element('details', null, 'archived-identities');
+      identities.append(element('summary', 'Preserved file identities'));
+      for (const item of media) identities.append(element('p', `${item.filename} · SHA-256 ${item.sha256}${item.bytes ? ` · ${item.bytes.toLocaleString('en-GB')} bytes` : ''}`));
+      archive.append(identities);
+    }
+    main.append(archive);
   } else {
     const empty = element('div', null, 'media-empty');
-    empty.append(element('p', 'Latest integrated candidate', 'label'), element('h3', 'Recording not yet available.'), element('p', 'The revised source must be captured before its appearance or movement can be assessed. Earlier footage cannot stand in for this build.'));
+    if (take.availability === 'pending') empty.append(element('p', 'Capture pending', 'label'), element('h3', 'Recording not yet available.'), element('p', 'This source still needs an actual recording before its appearance or movement can be assessed.'));
+    else empty.append(element('p', 'Recording unavailable here', 'label'), element('h3', 'The recording could not be loaded.'), element('p', 'This does not change its recorded history or review status. Check its manifest and original archive below.'));
+    if (take.originalUrl) empty.append(link('Open the original archive ↗', take.originalUrl, 'text-link'));
     main.append(empty);
   }
   const info = element('div', null, 'player-info');
@@ -153,11 +189,12 @@ function renderPlayer(take) {
   if (take.recordedAt) provenance.append(document.createElement('br'), element('span', `Recorded ${timeLabel(take.recordedAt)}.`));
   info.append(provenance);
   if (take.manifest) info.append(link('Read the capture manifest ↗', take.manifest, 'text-link', true));
+  if (take.review) info.append(link(take.reviewLinkLabel || 'Read the retained verdict ↗', take.review, 'text-link', true));
   byId('evidence-player').replaceChildren(main, info);
 }
 
 function renderReviews(reviews) {
-  byId('reviews').replaceChildren(...listOf(reviews, 12).map(review => {
+  byId('reviews').replaceChildren(...listOf(reviews, 32).map(review => {
     const card = element('article', null, 'review-card');
     card.append(badge(review.verdict, review.state), element('h3', review.title), element('p', review.summary), element('p', review.provenance, 'review-provenance'));
     if (review.source) card.append(link(review.sourceLabel || 'Inspect the source ↗', review.source, 'text-link'));
@@ -308,7 +345,7 @@ function renderComparison(pair) {
 }
 
 function renderComparisons(pairs) {
-  const items=listOf(pairs,12);byId('comparison-viewer').hidden=!items.length;
+  const items=listOf(pairs,24);byId('comparison-viewer').hidden=!items.length;
   if(!items.length){comparisonGeneration++;clearComparison();return;}
   if(!items.some(item=>item.id===selectedComparison))selectedComparison=items[0].id;
   const select=byId('comparison-select');select.replaceChildren(...items.map(item=>{const option=element('option',item.title);option.value=item.id;return option;}));
@@ -320,7 +357,7 @@ function renderComparisons(pairs) {
 function renderPerformance(performance) {
   byId('performance-summary').textContent = performance.summary;
   byId('performance-limit').textContent = performance.limit;
-  byId('performance-rows').replaceChildren(...listOf(performance.records, 8).map(record => {
+  byId('performance-rows').replaceChildren(...listOf(performance.records, 16).map(record => {
     const row = element('tr');
     const name = element('th');
     name.scope = 'row';
@@ -347,7 +384,7 @@ function renderReferences(references) {
 }
 
 function renderRecord(data) {
-  const captures = listOf(data.captures, 16);
+  const captures = listOf(data.captures, 32);
   if (!selectedTake) selectedTake = data.featuredCapture || 'round-1';
   if (!captures.some(take => take.id === selectedTake)) selectedTake = captures.find(take => take.availability === 'available')?.id || captures[0]?.id;
   byId('overall-status').textContent = data.status.title;
@@ -389,7 +426,7 @@ function renderRecord(data) {
   byId('audit-links').replaceChildren(...auditLinks.map(item => link(`${item.title} ↗`, item.url)));
   byId('audit-link-count').textContent = `(${auditLinks.length} of ${auditTotal})`;
   if(auditTotal>auditLinks.length)byId('audit-links').append(link(`Open the complete JSON evidence index for all ${auditTotal} records ↗`,'/maze/progress.json',null,true));
-  const originals = listOf(data.audit.archivedRecordings, 12);
+  const originals = listOf(data.audit.archivedRecordings, MAX_AUDIT_LINKS);
   const archive = byId('original-recordings');
   archive.replaceChildren();
   if (originals.length) {

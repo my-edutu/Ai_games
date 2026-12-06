@@ -1,0 +1,13 @@
+{
+  "isError": false,
+  "latest_version_number": 3,
+  "current_live_url": "https://ai-maze-escape-visual-gauntlet.mvplabx.chatgpt.site",
+  "current_user_role": "owner",
+  "access_mode": "custom",
+  "roles": [
+    "owner"
+  ],
+  "groups": 0,
+  "externalVisitors": 0,
+  "policyRevision": 1
+}

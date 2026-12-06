@@ -1,0 +1,9 @@
+{
+  "local": "98a72e781c2b31b83b028c2b738d198885974654",
+  "remote": "cdb7a1f8debbe22072f4aa9cc328c0da0d347f61",
+  "tree": "8ee60c27f56801eef537d9d3d2515775573996bb",
+  "branch": "feat/maze-camera-visibility-20261206",
+  "previousRemote": "fd3dfbf6ca4318ae4e553dfbc93a45932824806b",
+  "scope": "Isolated experimental source preservation. Native capture and independent review pending; not integrated.",
+  "verifiedExactTree": true
+}

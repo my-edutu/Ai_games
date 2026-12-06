@@ -122,6 +122,8 @@ function harness() {
     await flush();
   }
   return { render, byId, window, timers, advance, succeed,
+    renderTake: take => { context.testTake = take; vm.runInContext('renderPlayer(testTake)', context); return byId('evidence-player'); },
+    renderRecord: record => { context.testRecord = record; vm.runInContext('renderRecord(testRecord)', context); },
     rememberRecord: () => vm.runInContext('currentRecord = { comparisons: [testPair] };', context),
     status: () => byId('comparison-play-status').textContent };
 }
@@ -137,6 +139,61 @@ test('exhausted source elements fail before play without starting a lone pane', 
   for (const source of videos[1].querySelectorAll('source')) source.emit('error');
   h.byId('comparison-play').click(); await flush();
   assertStopped(h, videos);
+});
+
+const nodeText = node => [node.textContent, ...node.children.map(nodeText)].join(' ');
+
+test('a standalone source load failure explicitly marks the recording unavailable without relying on video.error', () => {
+  const h = harness(), view = h.renderTake({ availability: 'available', title: 'Recorded take',
+    video: '/maze/evidence/game.webm', originalUrl: 'https://chatgpt.com/library?file_id=original&account_id=personal' });
+  const video = view.querySelector('video');
+  video.querySelector('source').emit('error');
+  assert.match(nodeText(view), /unavailable evidence, not a reviewed playback/i);
+  video.emit('error');
+  assert.equal((nodeText(view).match(/unavailable evidence/g) || []).length, 1);
+  assert.ok(view.querySelectorAll('a').some(node => node.href.includes('file_id=original')));
+});
+
+test('a standalone failed primary source keeps a successful alternate available', () => {
+  const h = harness(), view = h.renderTake({ availability: 'available', title: 'Recorded take',
+    video: '/maze/evidence/game.mp4', videoAlternates: [{ url: '/maze/evidence/game.webm' }] });
+  const video = view.querySelector('video'), sources = video.querySelectorAll('source');
+  sources[0].emit('error'); video.readyState = 4; video.emit('canplay');
+  assert.doesNotMatch(nodeText(view), /unavailable evidence/i);
+  sources[1].emit('error');
+  assert.match(nodeText(view), /unavailable evidence/i);
+});
+
+test('archived recordings retain their poster, original link and rejected verdict without claiming no capture exists', () => {
+  const h = harness(), originalUrl = 'https://chatgpt.com/library?file_id=test-original&account_id=personal';
+  const view = h.renderTake({ id: 'older', availability: 'archived', state: 'rejected', title: 'Earlier failed capture',
+    statusLabel: 'Capture failed', summary: 'The surviving recording remains incomplete.', provenance: 'Original bytes retained.',
+    poster: '/maze/evidence/earlier.png', originalUrl, manifest: '/maze/evidence/earlier-failure.json',
+    review: '/maze/evidence/earlier-rejection.md', archivedMedia: [{ filename: 'earlier.webm', sha256: 'a'.repeat(64) }] });
+  assert.equal(view.querySelectorAll('video').length, 0);
+  assert.equal(view.querySelector('img')?.src, 'http://journal.test/maze/evidence/earlier.png');
+  assert.match(nodeText(view), /archived recording/i);
+  assert.match(nodeText(view), /capture failed/i);
+  assert.doesNotMatch(nodeText(view), /not yet recorded|not yet available|latest integrated candidate/i);
+  assert.ok(view.querySelectorAll('a').some(node => node.href === originalUrl));
+  assert.ok(view.querySelectorAll('a').some(node => node.href.endsWith('/earlier-rejection.md')));
+});
+
+test('a known unavailable recording is not mislabeled as an unrecorded candidate', () => {
+  const h = harness(), view = h.renderTake({ availability: 'available', state: 'rejected', title: 'Recorded take',
+    statusLabel: 'Rejected', video: 'javascript:bad', summary: 'Recorded earlier.', provenance: 'Preserved.' });
+  assert.equal(view.querySelectorAll('video').length, 0);
+  assert.match(nodeText(view), /unavailable/i);
+  assert.doesNotMatch(nodeText(view), /not yet available|must be captured|latest integrated candidate/i);
+});
+
+test('private original navigation includes archives beyond the previous twelve-item limit', () => {
+  const h = harness(), record = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../public/ai-maze-escape/progress.json'), 'utf8'));
+  record.audit.archivedRecordings = Array.from({ length: 20 }, (_, i) => ({ title: `Preserved original ${i + 1}`,
+    url: `https://chatgpt.com/library?file_id=archive-${i + 1}&account_id=personal`, note: 'Original failed evidence retained.' }));
+  h.renderRecord(record);
+  assert.equal(h.byId('original-recordings').querySelectorAll('li').length, 20);
+  assert.match(nodeText(h.byId('original-recordings')), /Preserved original 20/);
 });
 
 test('source exhaustion during unresolved play stops both and restores controls', async () => {

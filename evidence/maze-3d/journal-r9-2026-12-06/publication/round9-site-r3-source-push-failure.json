@@ -1,0 +1,26 @@
+{
+  "operation": "Official Sites source workflow, first reviewed Round 9 R3 transfer group",
+  "projectId": "appgprj_6b12e5482bd081919c2e7f96f3ea24f8",
+  "reviewedExportDigest": "4f288083fecaaf846719bece177fd55cc5945664fd1669193d24d0384d794351",
+  "sourceBefore": "12816c08cdddeb01815fbc9e08f76697cd8cba62",
+  "failedLocalCommit": "af1617981d534170de3df3a0576b09f4a8f30133",
+  "exitCode": 1,
+  "errorCode": "artifacts_git_receive_pack_object_too_large",
+  "path": "dist/maze/evidence/round9-ballast-page.webm",
+  "objectBytes": 44700960,
+  "perObjectLimitBytes": 33554432,
+  "actualDiagnosticExcerpt": "a pushed object is 44,700,960 bytes (42.6 MiB) uncompressed; the per-object limit is 33,554,432 bytes (32.0 MiB).",
+  "providerInstruction": "The limit applies to each file. Remove the file from the pushed commits; a later commit that deletes it is not enough.",
+  "evidenceMethod": "Transcribed from the actual returned unified command result in this session. A later retained-session read returned Unknown process id 72659; it did not rerun the push.",
+  "staging": {
+    "group": 0,
+    "groupFiles": 1,
+    "intermediateStaticFiles": 239,
+    "final": false
+  },
+  "archiveCreated": false,
+  "versionSaved": false,
+  "deploymentRequested": false,
+  "livePublication": "Previous version 3 remains the only current deployed publication; verify separately before retry.",
+  "disposition": "Preserve the failed local commit and original frozen R3. Start a new local staging branch from the previous remote source commit. Move only the oversized full-page video to its direct byte-identical saved original link; retain native playback and all comparisons. Review the resulting new R4 export before publishing."
+}

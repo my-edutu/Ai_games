@@ -1,0 +1,187 @@
+{
+  "files": [
+    {
+      "file": "round9-journal-r1-independent-rejected.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/verdict-r1-locked.md",
+      "bytes": 14134,
+      "sha256": "1d1c42fa8a9e0b40cf0afebdec59c7f63a8c82131294dbf38023f0b9eb7c1f70",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-independent-rejected.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/verdict-r1-locked.json",
+      "bytes": 1430,
+      "sha256": "6bebc8bafac8851864c9eda8fcf36517efb979db2e3c6ab44ce9a77324cad93e",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-missing-main-recording.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/missing-main-recording.png",
+      "bytes": 485358,
+      "sha256": "fbab8593e7c7b1889ce8c451400680fedb8c1ffb7e3f20fcea7425173d31e0e6",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-mobile-source-overflow.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/mobile-320-audit-overflow-corrected.png",
+      "bytes": 46232,
+      "sha256": "9181558b13e2adc7e579fa6f085a8ce2078eaff2a28ea05125760a920d4f4fb9",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-missing-media-checks.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/missing-media-failure-checks.json",
+      "bytes": 2687,
+      "sha256": "f5bde82b90b8bfa0dfddc98fc8bccb3da0291cd89545642525d6f5cd345b6518",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-mobile-overflow-checks.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/mobile-corrected-scroll-and-overflow.json",
+      "bytes": 146,
+      "sha256": "641cde1fcb0402b1f1db39ba67ec3d0fabd3e869d44881fe2c5182b66f841d9d",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-mobile-text-overflow.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/mobile-text-overflow.json",
+      "bytes": 736,
+      "sha256": "d9790698a522ee72625a40fca865f56de456c09e78d40ebdd0b80df0dd54abd0",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-failed-blank-setup.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/failed-blank-setup.json",
+      "bytes": 800,
+      "sha256": "f1081910751767e39d519e1e8a48fcb6a31af85c0f4747cf966f7116d227ea08",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-failed-link-normalization.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/failed-link-normalization-audit.json",
+      "bytes": 44863,
+      "sha256": "9ab9c2c734853b7dc95bffa838734469f4c75693e2cf1813ad43d892418201a3",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-native-session.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/native-corrected-session.jsonl",
+      "bytes": 119032,
+      "sha256": "060a0efc84e87dcdd7b6fe9bd4140d6fcd850a8e08e868d1f577a8a7f9b75438",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r1-post-review-integrity.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/post-review-export-integrity.json",
+      "bytes": 213,
+      "sha256": "dddd2f5dacd0387dc04d05b0427533268270200bca3d1eb6a8cd2e9cad118169",
+      "scope": "Exact independent R1 evidence bytes; a corrected screenshot filename denotes scroll positioning, not a repaired product."
+    },
+    {
+      "file": "round9-journal-r2-original-regressions.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/evidence/maze-3d/journal-r9-2026-12-06/r2/original-red.txt",
+      "bytes": 4570,
+      "sha256": "3ccb6ab86f083e13a8cb0f2d12321d775f5f9880693569496760c8f6ade3305c",
+      "scope": "Exact root-run focused regression output; no native browser acceptance implied."
+    },
+    {
+      "file": "round9-journal-r2-repaired-regressions.txt",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/evidence/maze-3d/journal-r9-2026-12-06/r2/repaired-green.txt",
+      "bytes": 1793,
+      "sha256": "4ce819e59d2bacb9326c5d607c212389e41fb15ef940b39b9b88deee67a74ced",
+      "scope": "Exact root-run focused regression output; no native browser acceptance implied."
+    },
+    {
+      "file": "material-component-independent-locked.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/surface-art-fresh-critic/LOCKED_VERDICT.md",
+      "bytes": 8746,
+      "sha256": "74eb348890119e22f50420ee9028d3186d6f897e573b28505ca0096c36c41c1c",
+      "scope": "Exact locked material verdict, unchanged after source disclosure"
+    },
+    {
+      "file": "material-component-inspection.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/surface-art-fresh-critic/INSPECTION_METHOD.md",
+      "bytes": 4238,
+      "sha256": "5e78a9e9f57acd5b350bc6c2f90cbd6814d8fabdf009c64f569a5f2d81c86720",
+      "scope": "Exact locked inspection method, unchanged after source disclosure"
+    },
+    {
+      "file": "material-component-frame-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/surface-art-fresh-critic/frame-manifest.json",
+      "bytes": 25729,
+      "sha256": "d7ab4a2015110e801b623fb71fd6014d681c5a717eca5a3f258cbcd676432558",
+      "scope": "Original critic inspection index; footage-excerpt times are not full original-capture time origins"
+    },
+    {
+      "file": "material-component-reference-frames.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/surface-art-fresh-critic/reference-frame-manifest.json",
+      "bytes": 13091,
+      "sha256": "7616ed30b51badb772d8a424393b4dcd90a294de6c35959c8c4ced741e539642",
+      "scope": "Original critic inspection index; footage-excerpt times are not full original-capture time origins"
+    },
+    {
+      "file": "material-resonance-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-resonance-20261206/gameplay-canvas-av.webm",
+      "bytes": 1798058,
+      "sha256": "d380e7a0fdd834e1596ddaf39825167f8bc523ae7d728f7ad514e1211c44d2f3",
+      "scope": "Original short native canvas/post-master recording. No re-encoding, trimming or retiming for this journal."
+    },
+    {
+      "file": "material-resonance-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-resonance-20261206/frame-001-tune.png",
+      "bytes": 959349,
+      "sha256": "56c7f79b62dc1a5faf3e37092d0df17793130d920d26bf697a308ae8b252112a",
+      "scope": "Appropriate original screenshot from the short component capture; unchanged pixels."
+    },
+    {
+      "file": "material-resonance-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-resonance-20261206/manifest.json",
+      "bytes": 1557550,
+      "sha256": "64a042d40cfd96da0448bb54719c3424482fb6e7e98625fe0992382b0bd82401",
+      "scope": "Byte-identical complete original component-capture manifest"
+    },
+    {
+      "file": "material-ballast-native.webm",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-ballast-20261206/gameplay-canvas-av.webm",
+      "bytes": 2936388,
+      "sha256": "e56d6ac59ca9820176ec3f404694a86bb58dd57bfe7c9e1b5f98a1e513a2e6b9",
+      "scope": "Original short native canvas/post-master recording. No re-encoding, trimming or retiming for this journal."
+    },
+    {
+      "file": "material-ballast-poster.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-ballast-20261206/frame-003-push.png",
+      "bytes": 1046766,
+      "sha256": "9cd8d06cd9469c43bb3e1d275b80dac59ba4c8606eac8a8454825f4e496d6dfb",
+      "scope": "Appropriate original screenshot from the short component capture; unchanged pixels."
+    },
+    {
+      "file": "material-ballast-manifest.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-surface-art/artifacts/maze-adventure/surface-art-ballast-20261206/manifest.json",
+      "bytes": 3657421,
+      "sha256": "91202934316807248a1ae9dd5f3df9460754a47b9c2393d78768568db35f3d19",
+      "scope": "Byte-identical complete original component-capture manifest"
+    },
+    {
+      "file": "camera-experiment-builder-failure.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-camera-visibility/docs/reviews/maze-3d/2026-12-06-recorded-visibility-native-failure.md",
+      "bytes": 3835,
+      "sha256": "701cbbe2747012fb52e96fa5497e1eae803e3cab2859005781a17a44469c6864",
+      "scope": "Exact original builder failure evidence; not an independent visual verdict. Later repairs cannot replace this failed checkpoint."
+    },
+    {
+      "file": "camera-experiment-native-failure.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-camera-visibility/evidence/maze-3d/captures/recorded-visibility-native-failure.json",
+      "bytes": 7978,
+      "sha256": "1725e7788e45e45985ccb825b6695c4cdc0fff2a7bd0d39e56014aaad8018db0",
+      "scope": "Exact original builder failure evidence; not an independent visual verdict. Later repairs cannot replace this failed checkpoint."
+    },
+    {
+      "file": "camera-experiment-failure-archive-index.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/failed-camera-evidence-archive-index.json",
+      "bytes": 217,
+      "sha256": "59a190eb9cc64b24fb7b9567add2e4e36c1ed7145e829c7053a06c02fc2b8249",
+      "scope": "Exact original builder failure evidence; not an independent visual verdict. Later repairs cannot replace this failed checkpoint."
+    }
+  ],
+  "scope": "R2 byte copies only. Original media, screenshots and locked judgments are unchanged. R1 stays immutable. The R9 featured capture, all eight comparisons, captured preview inputs and Worker remain unchanged."
+}

@@ -1,0 +1,137 @@
+{
+  "lockedAtUTC": "2026-12-06T08:12:05.947307+00:00",
+  "verdictSha256": "037601a98d4ad1dac29b2262836a19daf2a9e3aa6ce334b19d4ceacd306545a0",
+  "methodSha256": "9133ee03a0c6cb597dab73e855a46d1cfc31223cd8f744876a92fa416d8e4af6",
+  "files": [
+    {
+      "path": "css-delta.diff",
+      "bytes": 23534,
+      "sha256": "0f32c0cdd6dc49024ab53e6e42f2e2b04ccb0f87055cfd81b1ed83079077d222"
+    },
+    {
+      "path": "failed-overlong-tty-command.json",
+      "bytes": 4358,
+      "sha256": "efbc1b4840c584102e03cb40793f69abc0674be504846bf3359c51e04f67a34c"
+    },
+    {
+      "path": "mobile-check-command.js",
+      "bytes": 5020,
+      "sha256": "cc92402876dff28a51b1a203716a24e9379f238c4ce5fabe77e5ffb1cc806da9"
+    },
+    {
+      "path": "native-r3-bounded-driver.cjs",
+      "bytes": 6397,
+      "sha256": "34223e442c798859db4b0fdecd7dd083a94511b034ccf1357216750d5ee3c83d"
+    },
+    {
+      "path": "native-r3-session.jsonl",
+      "bytes": 28983,
+      "sha256": "5ce0ed16289285e091c353724a27b095b473a062c8603b861e48265cda716f5f"
+    },
+    {
+      "path": "offline-r3-freeze-audit.json",
+      "bytes": 58813,
+      "sha256": "c94ac4800e0608fbd76e62bc67eb1fc2bfa882f21a82563aadf42ef9f396cee1"
+    },
+    {
+      "path": "r3-320-default-first-render.png",
+      "bytes": 99192,
+      "sha256": "54976014c04c3892c8efac7436c907d464a7a15d9e9cb57331156772341eb4e3"
+    },
+    {
+      "path": "r3-320-default-native-control-playing.png",
+      "bytes": 102735,
+      "sha256": "3c52941740d0076c5d41682ee195c7f225160abc74db77c05b24a90a8332c5fd"
+    },
+    {
+      "path": "r3-320-material-ballast-component-provenance.png",
+      "bytes": 47334,
+      "sha256": "913b57d510d990815445abbab05e52c588442b1e6055d918e0308a7f4f1236fb"
+    },
+    {
+      "path": "r3-320-material-resonance-component-provenance.png",
+      "bytes": 46917,
+      "sha256": "4abb135022144fa5ed8e9eb817ef343f3f9833ad6453e79d4352680a0c4a930c"
+    },
+    {
+      "path": "r3-320-round-5-partial-provenance.png",
+      "bytes": 46471,
+      "sha256": "3b20cd93100a173bc06f8e406e17e45e3eec362e29ce394e59497a81d68dba99"
+    },
+    {
+      "path": "r3-320-round9-resonance-native-provenance.png",
+      "bytes": 48262,
+      "sha256": "f918aac44ec158efdcba9082f436e5d87028ba4daffbe66e4137dd696d08c5dc"
+    },
+    {
+      "path": "r3-390-material-ballast-component-provenance.png",
+      "bytes": 48486,
+      "sha256": "7a4d2c116733828b34372cd4425e3d4ece0bf5b77f8fa1b07f4a3e03c5e588d0"
+    },
+    {
+      "path": "r3-390-material-resonance-component-provenance.png",
+      "bytes": 48147,
+      "sha256": "ea9fb49258cb89b41e873f1ef284da563d365efb5140b8ad74681a3d4db93a80"
+    },
+    {
+      "path": "r3-390-round-5-partial-provenance.png",
+      "bytes": 48361,
+      "sha256": "ba8010cbb5e1a593562ddc2bf09918a1442307d6fcda5346995d01217dac2d9f"
+    },
+    {
+      "path": "r3-390-round9-resonance-native-provenance.png",
+      "bytes": 50019,
+      "sha256": "6bd4dd2b23ba5ed631798e0499549099aa88ea3af9499cc678a1800038c5649b"
+    },
+    {
+      "path": "r3-final-integrity-and-links.json",
+      "bytes": 5242,
+      "sha256": "3230d467117834dde44d05635b11b9f3f06a3785c37f7d6a61d69b01c856fab3"
+    },
+    {
+      "path": "r3-first-render.json",
+      "bytes": 6326,
+      "sha256": "ec7da057cde50b5c550d844e506835022873e774d16a32f8223a1e190b8d115e"
+    },
+    {
+      "path": "r3-method-and-cleanup.json",
+      "bytes": 3585,
+      "sha256": "9133ee03a0c6cb597dab73e855a46d1cfc31223cd8f744876a92fa416d8e4af6"
+    },
+    {
+      "path": "r3-mobile-selection-layout.json",
+      "bytes": 59673,
+      "sha256": "6ef836ef08f59754dd6402137beb8feb74d8447baf4107482114cd33758d09aa"
+    },
+    {
+      "path": "r3-native-controls-and-audit-links.json",
+      "bytes": 42230,
+      "sha256": "cc1f05eee42befb87ab9c7350b61a07c4de5a0d80a85567d87d568186ccb2ab6"
+    },
+    {
+      "path": "r3-offline-preview-identity-and-plan.json",
+      "bytes": 1393,
+      "sha256": "2b7c525573f6ef0a076cda2d5854a2ec799d3f5a1e17cb185701daa198605fdf"
+    },
+    {
+      "path": "r3-offline-retention-and-delta.json",
+      "bytes": 5503,
+      "sha256": "24ba2405186996a467877f55b1ebe8ecc868a0437021c841c85d75b088458d18"
+    },
+    {
+      "path": "verdict-r3-locked.json",
+      "bytes": 1612,
+      "sha256": "6d7e8220147b7a6289747653d65608696c8229e3beb173a3ba0faea88e1bd9bb"
+    },
+    {
+      "path": "verdict-r3-locked.md",
+      "bytes": 10696,
+      "sha256": "037601a98d4ad1dac29b2262836a19daf2a9e3aa6ce334b19d4ceacd306545a0"
+    },
+    {
+      "path": "verdict-r3-locked.sha256",
+      "bytes": 87,
+      "sha256": "075a8e8733a66074664156db80a26d411021d175f6aac02d3d5441d560d4daff"
+    }
+  ]
+}
