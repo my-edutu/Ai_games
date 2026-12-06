@@ -360,6 +360,8 @@ function start(){
       textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software});
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds};
+    // Optional evidence tap observes actual render submissions, not simulation changes.
+    window.marbleCaptureObserveSubmission?.(window.marbleRenderFrame,performance.now());
     if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));
     shell.classList.add('webgl-ready');shell.dataset.renderer='webgl2';shell.dataset.renderEngine='three-0.186.0';shell.dataset.renderTick=String(latest.tick);shell.dataset.renderArena=arenaId;
     frameCount++;if(now-fpsStart>=1000){const fps=frameCount*1000/(now-fpsStart);frameCount=0;fpsStart=now;

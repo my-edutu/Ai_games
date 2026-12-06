@@ -8,6 +8,7 @@ const os = require('node:os');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const { createServer } = require('./serve-complete-runtime.cjs');
+const {createSubmissionObserver}=require('./submission-observer.cjs');
 const root = path.resolve(__dirname, '../../..');
 const out = path.resolve(process.env.MARBLE_CAPTURE_DIR || path.join(root, 'artifacts/marble-tournament-gauntlet'));
 const seed = process.env.MARBLE_CAPTURE_SEED || 'marble-gauntlet-20261204';
@@ -58,6 +59,7 @@ async function main() {
   };
   page.on('pageerror', error => errors.push(error.message));
   try {
+    await page.addInitScript({content:'const marbleObserver=('+createSubmissionObserver.toString()+')(); window.marbleCaptureObserveSubmission=marbleObserver.observe; window.marbleCaptureSubmissionSummary=marbleObserver.summary;'});
     await page.addInitScript(() => {
       // Evidence-only tap after the game's final gain node. It records the
       // actual WebAudio output without replacing any source, cue or parameter.
@@ -106,9 +108,8 @@ async function main() {
     let lastStage = '';
     let lastShot = 0;
     const completed = new Set();
-    const renderedCompletions = [];
-    const renderedRunIds = new Set();
-    let wasRenderedTerminal = false;
+    let submissionSummary=null;
+    let renderedCompletions=[];
     let finalPresentationObserved = false;
     runtime.state.paused = false;
     sampler = setInterval(() => {
@@ -128,27 +129,23 @@ async function main() {
       if (state.result && ['champion','no-winner'].includes(state.result.kind)) completed.add(state.runIndex);
     }, 50);
     while (Date.now() - started < timeoutMs && !finalPresentationObserved) {
-      const rendered = await page.evaluate(() => {
-        const s=window.marbleRenderFrame?.snapshot;
-        return s ? {tick:s.tick,arena:s.arena.id,runIndex:s.runIndex,replay:Boolean(window.marbleRenderFrame.replay),lifecycle:s.lifecycle,championId:s.camera.championId,season:s.season?.completedTournaments,shot:document.querySelector('.broadcast-shell').dataset.cameraFraming} : null;
-      });
-      const terminal=rendered && !rendered.replay && ['tournament-result','intermission'].includes(rendered.lifecycle);
-      const runKey=rendered?.runIndex??rendered?.season;
-      if (terminal && (runKey!==undefined?!renderedRunIds.has(runKey):!wasRenderedTerminal)) {renderedCompletions.push({atMs:Date.now()-started,...rendered});if(runKey!==undefined)renderedRunIds.add(runKey);}
-      wasRenderedTerminal=Boolean(terminal);
-      const lastConclusion=renderedCompletions.at(-1);
-      if(renderedCompletions.length>=targetTournaments&&terminal&&rendered.runIndex===lastConclusion.runIndex&&
-        Date.now()-started-lastConclusion.atMs>=1600&&(rendered.shot==='champion'||rendered.championId===null))finalPresentationObserved=true;
-      if(rendered?.lifecycle==='quarantined')break;
+      submissionSummary=await page.evaluate(()=>window.marbleCaptureSubmissionSummary());
+      renderedCompletions=submissionSummary.results.map(r=>({...r,atMs:r.firstAt-authorityStartedAtPageMs}));
+      finalPresentationObserved=!submissionSummary.overflow&&!submissionSummary.conflict&&!submissionSummary.invalidTimes&&renderedCompletions.filter(r=>r.settledAt!==null).length>=targetTournaments;
+      if(finalPresentationObserved)break;
+      const lifecycle=await page.evaluate(()=>window.marbleRenderFrame?.snapshot.lifecycle);
+      if(lifecycle==='quarantined'||submissionSummary.overflow||submissionSummary.conflict||submissionSummary.invalidTimes)break;
       if (Date.now() - lastShot > 4000) {
         const name = `rendered-frame-${String(samples.length).padStart(3, '0')}.png`;
+        const before=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,arena:window.marbleRenderFrame?.arenaId,submittedAt:window.marbleRenderFrame?.renderedAt}));
         await page.screenshot({ path: path.join(out, name) });
-        samples.push(await page.evaluate(() => ({
+        const after=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,arena:window.marbleRenderFrame?.arenaId,submittedAt:window.marbleRenderFrame?.renderedAt}));
+        samples.push({...await page.evaluate(() => ({
           telemetry: window.marbleRenderTelemetry,
           renderedTick: window.marbleRenderFrame?.snapshot.tick,
           round: window.marbleRenderFrame?.snapshot.round,
           heap: performance.memory?.usedJSHeapSize,
-        })));
+        })),file:name,before,after,exactScreenshotStateUnverified:true});
         lastShot = Date.now();
       }
       await new Promise(resolve => setTimeout(resolve, 100));
@@ -161,6 +158,9 @@ async function main() {
     await page.screenshot({path:path.join(out,observationEndFile)});
     const observationEndAfter=await page.evaluate(()=>({tick:window.marbleRenderFrame?.snapshot.tick,runIndex:window.marbleRenderFrame?.snapshot.runIndex,lifecycle:window.marbleRenderFrame?.snapshot.lifecycle,replay:window.marbleRenderFrame?.replay}));
     elapsedMs = Date.now() - started;
+    submissionSummary=await page.evaluate(()=>window.marbleCaptureSubmissionSummary());
+    renderedCompletions=submissionSummary.results.map(r=>({...r,atMs:r.firstAt-authorityStartedAtPageMs}));
+    finalPresentationObserved=!submissionSummary.overflow&&!submissionSummary.conflict&&!submissionSummary.invalidTimes&&renderedCompletions.filter(r=>r.settledAt!==null).length>=targetTournaments;
     clearInterval(sampler);
     const frameDeltas = await page.evaluate(() => window.captureFrameDeltas);
     runtime.state.paused=true;
@@ -179,11 +179,12 @@ async function main() {
       sourceDirty:execFileSync('git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}).trim().length>0,
       seed, viewport, rosterSize, targetTournaments, quality, device, headless, allowSoftware,
       host: { platform: os.platform(), cpu: os.cpus()[0]?.model, cpuCount: os.cpus().length, totalMemory: os.totalmem() },
-      elapsedMs, completedTournaments: completed.size, renderedCompletions, finalPresentationObserved,
+      elapsedMs, completedTournaments: completed.size, renderedCompletions, finalPresentationObserved, submissionSummary,
+      submissionEvidenceScope:'Render submission metadata only; a settled interval does not certify compositor presentation, pixel visibility or viewer comprehension.',
       observationEnd:{file:observationEndFile,before:observationEndBefore,after:observationEndAfter,
         exactScreenshotStateUnverified:true}, authorityStepCostsMs, startupFrameDeltas, errors, timeline, samples, frameDeltas,
       audio:{...audioCapture,authorityStartedAtPageMs,file:'tournament-audio.webm',source:'Actual final WebAudio master output; separate capture, not muxed or claimed frame-synchronized.'},
-      limitations: ['Browser capture is not an intended-device performance benchmark.', 'Screenshot and audio-encoding overhead are included in live timings.', 'No commercial-reference victory or spectator engagement result is inferred.'],
+      limitations: ['Browser capture is not an intended-device performance benchmark.', 'Screenshot and audio-encoding overhead are included in live timings.', 'Submission intervals require 1600ms qualifying metadata with gaps no greater than 500ms; this is not pixel evidence.', 'No commercial-reference victory or spectator engagement result is inferred.'],
     };
     fs.writeFileSync(path.join(out, 'capture-report.json'), JSON.stringify(report, null, 2));
     fs.writeFileSync(path.join(out, 'recorded-snapshots.json'), JSON.stringify(snapshots));
