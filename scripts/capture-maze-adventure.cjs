@@ -358,6 +358,8 @@ async function main(){
     'public/ai-maze-escape/adventure.css','public/ai-maze-escape/adventure.html','scripts/serve-maze-stream.cjs',
     'scripts/maze-adventure-config.cjs','scripts/maze-flagship-chapter.cjs','public/ai-maze-escape/audio.js','scripts/capture-maze-adventure.cjs',
     'public/ai-maze-escape/map-view.mjs','public/ai-maze-escape/fonts/tideglass-sans.woff','public/ai-maze-escape/fonts/tideglass-serif.woff',
+    'public/ai-maze-escape/textures/tideglass-plaster-v1.webp','public/ai-maze-escape/textures/tideglass-limestone-v1.webp',
+    'public/ai-maze-escape/textures/tideglass-timber-v1.webp','public/ai-maze-escape/textures/tideglass-enamel-v1.webp',
     'node_modules/three/build/three.module.js','node_modules/three/build/three.core.js','node_modules/three/package.json'];
   if(fs.existsSync(path.join(root,'public/ai-maze-escape/adventure-audio.js')))files.push('public/ai-maze-escape/adventure-audio.js');
   const compiledRoot=path.join(root,'dist/games/ai-maze-escape/src');
@@ -366,7 +368,7 @@ async function main(){
   const identity={sourceSha:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),
     workingTreeClean:!execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),
     captureRuntime:{nodeVersion:process.version},
-    sourceInventory:{scope:'Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.',fileCount:files.length,maximumFiles:4096,completeDependencyGraph:false},
+    sourceInventory:{scope:'Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, all four served material texture files, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.',fileCount:files.length,maximumFiles:4096,completeDependencyGraph:false},
     sourceSha256:Object.fromEntries(files.map(f=>[f,hash(path.join(root,f))]))};
   const journal=createCaptureEvidenceJournal(path.join(out,'capture-evidence.jsonl'));
   const records=[],captures=[],errors=[],warnings=[],serverErrors=[],pageEvents=[],nativeAvProgress=[],cleanupErrors=[],failurePersistenceErrors=[];

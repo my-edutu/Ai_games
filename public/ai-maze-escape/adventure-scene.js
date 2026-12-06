@@ -5,6 +5,7 @@ import {witnessedMotionPath,sampleWitnessedPath,ballastPushPose,visibleGuardianM
   observedBodySightlines,observedHeadSightlines,observedCompositionTarget,createObservedCameraMemory,observedBridgeStage,chooseComposedObservedCamera} from './adventure-motion.mjs';
 import {batchArticulatedRig,visibleRigPart} from './adventure-rig.js';
 import {adventureExplorerPose} from './adventure-pose.js';
+export {preloadAdventureSurfaces,releaseAdventureSurfaces} from './adventure-world.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const damp=(a,b,rate,dt)=>a+(b-a)*(1-Math.exp(-rate*dt));

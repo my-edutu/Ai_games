@@ -15,6 +15,45 @@ const MAX_BALLAST_CABLE_POINTS = MAX_CELLS + 100;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // Coordinate noise is cosmetic and never participates in game rules.
 const noise = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+export const ADVENTURE_SURFACE_ASSETS=Object.freeze({
+  plaster:'/maze/textures/tideglass-plaster-v1.webp',
+  stone:'/maze/textures/tideglass-limestone-v1.webp',
+  timber:'/maze/textures/tideglass-timber-v1.webp',
+  paint:'/maze/textures/tideglass-enamel-v1.webp',
+});
+// A world chooses its four maps once, before its first draw; late loads never
+// replace a visible material. The last world releases decoded image buffers.
+const surfaceImages=new Map();
+const surfaceCancels=new Set();
+let surfacePreload=null,surfaceUsers=0;
+export function releaseAdventureSurfaces() {
+  if(surfaceUsers)return;
+  for(const cancel of [...surfaceCancels])cancel();
+  surfaceCancels.clear();
+  for(const source of surfaceImages.values())if(source.image)source.image.src='';
+  surfaceImages.clear();surfacePreload=null;
+}
+export function preloadAdventureSurfaces({timeoutMs=4000}={}) {
+  if(surfacePreload)return surfacePreload;
+  if(typeof Image==='undefined')return Promise.resolve();
+  surfacePreload=Promise.all(Object.entries(ADVENTURE_SURFACE_ASSETS).map(([kind,url])=>new Promise(resolve=>{
+    const image=new Image();let settled=false;
+    const finish=(status)=>{
+      if(settled)return;settled=true;clearTimeout(timer);image.onload=image.onerror=null;
+      surfaceCancels.delete(cancel);
+      surfaceImages.set(kind,{status,image:status==='ready'?image:null});resolve();
+      if(status!=='ready')image.src='';
+    };
+    const cancel=()=>finish('fallback-cancelled');surfaceCancels.add(cancel);
+    const timer=setTimeout(()=>finish('fallback-timeout'),clamp(timeoutMs,1,10000));
+    image.decoding='async';image.onload=()=>{
+      const decoded=typeof image.decode==='function'?image.decode():Promise.resolve();
+      decoded.then(()=>finish('ready'),()=>finish('fallback-decode'));
+    };
+    image.onerror=()=>finish('fallback-load');image.src=url;
+  })));
+  return surfacePreload;
+}
 const palette = {
   landing: ['#9c9f8c', '#8c998e', '#a5af9a'],
   orrery: ['#879f9c', '#9fb1a8', '#7f999a'],
@@ -110,6 +149,9 @@ function architecturalSurface(material,kind,density=.36) {
   // Texture density belongs to metres, not to a cell or instance. A wall run
   // can grow on disclosure without stretching the stone grain across it.
   // This reuses the material's standard texture sample; no triplanar pass.
+  const local=kind==='timber'||kind==='paint'||kind==='load';
+  const relief={stone:.13,trim:.10,foundation:.19,floor:.075,plaster:.11,boards:.12,timber:.12,brick:.16,paint:.045,load:.14}[kind]??.08;
+  material.userData.surface={kind,density,coordinates:local?'component-metres':'world-metres',relief:'diffuse-derived, not measured'};
   material.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 vTideWorld;\n'+shader.vertexShader;
     shader.fragmentShader='varying vec3 vTideWorld;\n'+shader.fragmentShader;
@@ -123,6 +165,23 @@ function architecturalSurface(material,kind,density=.36) {
       vTideWorld=(modelMatrix*tidePosition).xyz;
       tideNormal=abs(normalize(mat3(modelMatrix)*tideNormal));
       vec2 tideUv=tideNormal.y>.65?vTideWorld.xz:(tideNormal.x>tideNormal.z?vTideWorld.zy:vTideWorld.xy);
+      ${local?`
+      // Use metres within the component for translating/rotating hardware.
+      // Parent transforms move the component and its grain together.
+      vec3 tideScale=vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));
+      #ifdef USE_INSTANCING
+        tideScale*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+      #endif
+      vec3 tideLocal=position*tideScale;
+      vec3 tideFace=abs(objectNormal);
+      tideUv=tideFace.y>.65?tideLocal.xz:(tideFace.x>tideFace.z?tideLocal.zy:tideLocal.xy);
+      ${kind==='timber'?`
+      // The long physical axis carries longitudinal grain, including diagonal
+      // braces, rotating shutters, trolley grips and bridge members.
+      if(tideScale.x>=tideScale.y&&tideScale.x>=tideScale.z)tideUv=vec2(tideFace.y>.65?tideLocal.z:tideLocal.y,tideLocal.x);
+      else if(tideScale.y>=tideScale.z)tideUv=vec2(tideFace.x>tideFace.z?tideLocal.z:tideLocal.x,tideLocal.y);
+      else tideUv=vec2(tideFace.y>.65?tideLocal.x:tideLocal.y,tideLocal.z);
+      tideUv.x*=2.0;`:''}`:''}
       #ifdef USE_MAP
         vMapUv=tideUv*${density.toFixed(4)};
       #endif
@@ -144,7 +203,7 @@ function architecturalSurface(material,kind,density=.36) {
       float joint=smoothstep(.003,.022,min(edge.x,edge.y));
       float stone=.93+.07*fract(sin(dot(floor(course),vec2(17.31,39.73)))*4375.13);
       float wash=.96+.04*sin(vTideWorld.x*.58+sin(vTideWorld.z*.42));
-      diffuseColor.rgb*=mix(.48,stone,joint)*wash;`:`
+      diffuseColor.rgb*=mix(.58,stone,joint)*wash;`:local?'':`
       float tideStain=sin((vTideWorld.x+vTideWorld.z)*2.13)*.09+sin((vTideWorld.x-vTideWorld.z)*.63)*.06;
       float dry=smoothstep(-.85,.72+tideStain,vTideWorld.y);
       diffuseColor.rgb*=mix(vec3(.43,.54,.50),vec3(1.0),dry);
@@ -160,9 +219,29 @@ function architecturalSurface(material,kind,density=.36) {
       vec2 seam=min(fract(block),1.0-fract(block));
       float mortar=smoothstep(.006,.028,min(seam.x,seam.y));
       diffuseColor.rgb*=mix(.59,1.0,mortar);`:''}`;
-    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+surface);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      // One diffuse sample supplies a deliberately subtle artistic relief
+      // derivative and wear response. These are not measured PBR maps.
+      float tideLuma=dot(sampledDiffuseColor.rgb,vec3(.2126,.7152,.0722));
+      float tideHeight=tideLuma*${relief.toFixed(4)};
+      ${surface}`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+      ${kind==='floor'?`roughnessFactor=clamp(roughness-.17*smoothstep(.30,.56,tideLuma),.60,.95);`:
+        kind==='boards'||kind==='timber'?`roughnessFactor=clamp(roughness-.11*smoothstep(.10,.28,tideLuma),.60,.92);`:
+        kind==='paint'?`float tideEnamel=smoothstep(.006,.036,sampledDiffuseColor.g-max(sampledDiffuseColor.r,sampledDiffuseColor.b));
+      roughnessFactor=mix(.84,roughness,tideEnamel);`:
+        `roughnessFactor=clamp(roughness+(tideLuma-.45)*.05,.84,1.0);`}`);
+    if(kind==='paint')shader.fragmentShader=shader.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
+      metalnessFactor=mix(.42,metalness,tideEnamel);`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      vec3 tideSigmaX=normalize(dFdx(-vViewPosition));
+      vec3 tideSigmaY=normalize(dFdy(-vViewPosition));
+      vec3 tideR1=cross(tideSigmaY,normal),tideR2=cross(normal,tideSigmaX);
+      float tideDet=dot(tideSigmaX,tideR1)*faceDirection;
+      vec3 tideGrad=sign(tideDet)*(dFdx(tideHeight)*tideR1+dFdy(tideHeight)*tideR2);
+      normal=normalize(abs(tideDet)*normal-tideGrad);`);
   };
-  material.customProgramCacheKey=()=>`tideglass-architecture-v5:${kind}:${density}`;
+  material.customProgramCacheKey=()=>`tideglass-authored-surfaces-v1:${kind}:${density}`;
   return material;
 }
 
@@ -301,24 +380,37 @@ function makeTexture(kind) {
   return texture;
 }
 
+function authoredTexture(kind) {
+  const source=surfaceImages.get(kind);
+  const fallback={plaster:'plaster',stone:'floor',timber:'wood',paint:'stone'}[kind];
+  const texture=source?.image?new THREE.Texture(source.image):makeTexture(fallback);
+  texture.name=`Tideglass authored ${kind}`;
+  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
+  texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;texture.needsUpdate=true;
+  const width=texture.image.width,height=texture.image.height;
+  texture.userData={surface:kind,source:ADVENTURE_SURFACE_ASSETS[kind],status:source?.status??'fallback-unavailable',
+    dimensions:[width,height],decodedBytesEstimate:width*height*4,mipmappedGpuBytesEstimate:Math.ceil(width*height*4*4/3)};
+  return texture;
+}
+
 /** Fixed GPU pools; updates alter matrices only when public topology changes. */
 export function createAdventureWorld({ balanced = false } = {}) {
   const group = new THREE.Group(); group.name = 'Tideglass — discovered waterworks';
   const architecture = new THREE.Group(), scenery = new THREE.Group(), fixtures = new THREE.Group();
   group.add(architecture, scenery, fixtures);
-  const stoneTexture = makeTexture('stone'), reliefTexture = makeTexture('relief'), waterTexture = makeTexture('water');
-  const floorTexture=makeTexture('floor'),woodTexture=makeTexture('wood'),plasterTexture=makeTexture('plaster'),contactTexture=makeTexture('contact');
-  const textures = [stoneTexture, reliefTexture, waterTexture,floorTexture,woodTexture,plasterTexture,contactTexture];
+  const stoneTexture=authoredTexture('stone'),reliefTexture=makeTexture('relief'),waterTexture=makeTexture('water');
+  const floorTexture=stoneTexture,woodTexture=authoredTexture('timber'),plasterTexture=authoredTexture('plaster'),paintTexture=authoredTexture('paint'),contactTexture=makeTexture('contact');
+  const textures=[stoneTexture,reliefTexture,waterTexture,woodTexture,plasterTexture,paintTexture,contactTexture];
   const materials = {
-    stone: architecturalSurface(new THREE.MeshStandardMaterial({color: '#e7e8dd', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .94, metalness: .01}),'stone',.65),
-    trim: new THREE.MeshStandardMaterial({color: '#a6b4a4', map: stoneTexture, bumpMap: reliefTexture, bumpScale: .025, roughness: .89}),
-    rock: architecturalSurface(new THREE.MeshStandardMaterial({color: '#acb4a1', map: stoneTexture, roughness: 1, bumpMap: reliefTexture, bumpScale: .045}),'foundation',.60),
-    floor: architecturalSurface(new THREE.MeshStandardMaterial({color:'#eee8d8',map:floorTexture,bumpMap:floorTexture,bumpScale:.025,roughness:.93}),'floor',.31),
-    plaster: architecturalSurface(new THREE.MeshStandardMaterial({color:'#e6e2cd',map:plasterTexture,bumpMap:reliefTexture,bumpScale:.02,roughness:.97}),'plaster',.31),
+    stone: architecturalSurface(new THREE.MeshStandardMaterial({color:'#f1f0e6',map:stoneTexture,roughness:.94,metalness:.01}),'stone',.40),
+    trim: architecturalSurface(new THREE.MeshStandardMaterial({color:'#c2ccbc',map:stoneTexture,roughness:.88}),'trim',.40),
+    rock: architecturalSurface(new THREE.MeshStandardMaterial({color:'#c4c6b4',map:stoneTexture,roughness:1}),'foundation',.40),
+    floor: architecturalSurface(new THREE.MeshStandardMaterial({color:'#ffffff',map:floorTexture,roughness:.83}),'floor',.31),
+    plaster: architecturalSurface(new THREE.MeshStandardMaterial({color:'#efecdf',map:plasterTexture,roughness:.97}),'plaster',.31),
     bronze: new THREE.MeshStandardMaterial({color: '#927a4c', roughness: .55, metalness: .62, bumpMap: reliefTexture, bumpScale: .018}),
-    timber: new THREE.MeshStandardMaterial({color: '#d6bd8a', map: woodTexture, roughness: .94}),
-    boards: architecturalSurface(new THREE.MeshStandardMaterial({color:'#d6bd99',map:woodTexture,bumpMap:reliefTexture,bumpScale:.015,roughness:.85}),'boards',.30),
-    iron: new THREE.MeshStandardMaterial({color:'#617879',roughness:.72,metalness:.46}),
+    timber: architecturalSurface(new THREE.MeshStandardMaterial({color:'#fff8e8',map:woodTexture,roughness:.79}),'timber',.43),
+    boards: architecturalSurface(new THREE.MeshStandardMaterial({color:'#fff5e1',map:woodTexture,roughness:.81}),'boards',.38),
+    iron: architecturalSurface(new THREE.MeshStandardMaterial({color:'#82958c',map:paintTexture,roughness:.62,metalness:.06}),'paint',.60),
     window: new THREE.MeshStandardMaterial({color:'#91bab9',emissive:'#3c747b',emissiveIntensity:.24,roughness:.43,metalness:.15}),
     recess: new THREE.MeshStandardMaterial({color:'#263e3e',roughness:1}),
     contact:new THREE.MeshBasicMaterial({color:'#0c211f',map:contactTexture,transparent:true,opacity:.28,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}),
@@ -476,12 +568,12 @@ export function createAdventureWorld({ balanced = false } = {}) {
       }
       ballast=null;topology='';return;
     }
-    materials.harbourBrick=architecturalSurface(new THREE.MeshStandardMaterial({color:'#a06e53',map:stoneTexture,bumpMap:reliefTexture,bumpScale:.045,roughness:.96}),'brick',1.1);
-    materials.harbourStone=architecturalSurface(new THREE.MeshStandardMaterial({color:'#c6bca7',map:floorTexture,bumpMap:floorTexture,bumpScale:.035,roughness:.96}),'floor',.31);
-    materials.harbourSteel=new THREE.MeshStandardMaterial({color:'#3d4c4c',roughness:.77,metalness:.52,bumpMap:reliefTexture,bumpScale:.012});
+    materials.harbourBrick=architecturalSurface(new THREE.MeshStandardMaterial({color:'#c28a6a',map:stoneTexture,roughness:.97}),'brick',.65);
+    materials.harbourStone=architecturalSurface(new THREE.MeshStandardMaterial({color:'#e3d7bf',map:floorTexture,roughness:.87}),'floor',.31);
+    materials.harbourSteel=architecturalSurface(new THREE.MeshStandardMaterial({color:'#596f67',map:paintTexture,roughness:.65,metalness:.07}),'paint',.60);
     materials.harbourRail=new THREE.MeshStandardMaterial({color:'#b0aaa0',roughness:.37,metalness:.76});
-    materials.harbourLoad=new THREE.MeshStandardMaterial({color:'#b8ad8d',map:stoneTexture,bumpMap:reliefTexture,bumpScale:.04,roughness:1});
-    materials.harbourPaint=new THREE.MeshStandardMaterial({color:'#e0c994',map:stoneTexture,roughness:.87});
+    materials.harbourLoad=architecturalSurface(new THREE.MeshStandardMaterial({color:'#d8ccb0',map:stoneTexture,roughness:1}),'load',.65);
+    materials.harbourPaint=architecturalSurface(new THREE.MeshStandardMaterial({color:'#f1d7a3',map:paintTexture,roughness:.64,metalness:.04}),'paint',.60);
     makePool('ballast-pavers','slab','harbourStone',MAX_CELLS);
     makePool('ballast-brickwork','box','harbourBrick',MAX_CELLS*5);
     makePool('ballast-steelwork','box','harbourSteel',MAX_CELLS*8);
@@ -2164,6 +2256,7 @@ export function createAdventureWorld({ balanced = false } = {}) {
     let instances=0;for(const {mesh} of pools.values())instances+=mesh.count;
     return{...stats,instances,geometryResources:Object.keys(geometries).length,
       materialResources:Object.keys(materials).length,textureResources:textures.length,
+      surfaceAssets:textures.filter(t=>t.userData.surface).map(t=>({...t.userData})),
       instancePools:pools.size,activeInstancePools:[...pools.values()].filter(p=>p.mesh.count>0).length,maxPublicCells:MAX_CELLS,maxFixtures:MAX_FIXTURES,
       activeFixtures:[...fixtureMap.values()].filter(r=>r.root.visible).length,
       publicLandmarks:landmarkAnchors.size,shadowlessLanternLights:lanternLights.length,
@@ -2294,9 +2387,13 @@ export function createAdventureWorld({ balanced = false } = {}) {
     for(const r of fixtureMap.values())for(const instance of r.ownedInstances||[])instance.dispose();
     for(const g of Object.values(geometries))g.dispose();
     for(const m of Object.values(materials))m.dispose();
-    for(const t of textures)t.dispose();
+    for(const t of textures){t.dispose();if(t.userData.surface)t.image=null;}
+    surfaceUsers--;releaseAdventureSurfaces();
     fixtureMap.clear();landmarkAnchors.clear();roomAnchors.clear();roomInstallations.length=0;coverBeds.length=0;wallRanges.clear();wallForEdge.clear();cameraCutaways.clear();coverPlants.length=0;coverCenters.clear();coverPoseMemory.clear();occupiedCover=null;cameraSolids.length=0;cameraDoorSolids.length=0;cameraRefugeSolids.length=0;floorPatches.clear();floorAssignments.clear();renderedCells=[];pools.clear();group.clear();latest=null;ballast=null;
   }
+  // Ownership starts only after construction succeeds, so a failed graphics
+  // initialization can still release preloaded image buffers.
+  surfaceUsers++;
   return{group,update,animate,presentActors,arrivalObject,bridgeObject,dispose,diagnostics,interactionObject,interactionAnchor,bridgePending,viewBlocked,cameraWallHits,setCameraCutaways,
     ballastAction,ballastPending,ballastAnchor,ballastObject,ballastMovingObject};
 }
