@@ -1,0 +1,7 @@
+# Vertical market shutter candidate — 6 December 2026
+
+Previous exact source c6f6a78 recorded nine strict visibility violations in the original freight fixture. The original hinged panels projected into the walking aisle, physically intersecting the courier. This candidate changes all eight panels to vertical lift motion (1.30 m maximum) with the original clock, closed geometry, components and timber materials retained. CPU emission, retained GPU shader and camera bounds are changed together. No saved citizen, economic rule, route, stall position or RNG is changed.
+
+Local source parsing and full-open production bounds evaluated successfully: world-space minimum bottom 2.19349m; all eight leaf bounds have 0.09751m depth half-extent. This is not physical hardware or whole-scene evidence. The updated independent triangle oracle distinguishes old rotational and new vertical motion; its strict anatomy, ray, body framing and authority replay gates remain. Closed geometry and all 672 triangles must be preserved. The existing human-visibility workflow will test the actual saved harvest and freight sequences on both viewports.
+
+Pending: full browser results; visual inspection of upper frontage, roof and panels at dawn/dusk; navigation collision at closed/part-open positions and other market props; independent commercial benchmark and native GPU performance. No claim of complete collision clearance, appearance improvement or Gauntlet success. PR #64 stays draft. Roll back this isolated presentation change without save migration if it regresses actual play.

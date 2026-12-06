@@ -5453,30 +5453,15 @@ void main(){
   surfaceNormal.xz=vec2(co*surfaceNormal.x+si*surfaceNormal.z,
    -si*surfaceNormal.x+co*surfaceNormal.z);
  }
- // W96: the same eight real market shutters now live in ONE durable GPU
- // mesh. Each ID decodes its original stall, hinge side and orientation.
- // The authoritative simulation clock determines the opening exactly as
- // the legacy CPU formula; no mesh regeneration or fake market action.
+ // Vertical lift shutters stay in their frontage instead of sweeping into traffic.
+ // CPU and retained GPU share the authoritative opening and 1.30m travel.
  if(materialId>14.0&&materialId<14.5){
-  float leaf=floor(fract(materialId)*32.0+0.5)-1.0;
-  float stall=floor(leaf*0.5);
-  float side=mod(leaf,2.0)*2.0-1.0;
-  vec2 center=stall<0.5?vec2(-5.4,2.25):
-   stall<1.5?vec2(4.45,2.95):
-   stall<2.5?vec2(4.30,8.50):vec2(-5.75,8.70);
-  float face=stall<1.5?1.0:-1.0;
-  vec2 pivot=center+vec2(side*1.21,face*.96);
   float hour=mod(worldTime,24.0);
   float opening=clamp(min((hour-5.75)/1.25,
    (21.75-hour)/1.25),0.0,1.0);
   opening=floor(opening*1000.0+0.5)/1000.0;
-  float angle=-side*face*opening*1.48;
-  float cs=cos(angle),sn=sin(angle);
-  vec2 rel=position.xz-pivot;
-  world.xz=pivot+vec2(cs*rel.x-sn*rel.y,sn*rel.x+cs*rel.y);
-  surfaceNormal.xz=vec2(cs*normal.x-sn*normal.z,
-   sn*normal.x+cs*normal.z);
-  surfaceMaterial=6.0; // same original timber material and atlas
+  world.y=position.y+opening*1.30;
+  surfaceMaterial=6.0;
  }
 
  // W113: true household chimney plumes and the original four civic flags
@@ -18324,9 +18309,8 @@ function marketShutterOpeningAt(time=state.t,shaderClock=false){
 function marketShutterOcclusionKey(time=state.t){
  return marketShutterOpeningAt(time)+','+marketShutterOpeningAt(time,true);
 }
-// The original seven wooden boxes and hinge are shared by drawing and
-// observation. A camera must see the same opening leaf as the world shader;
-// these measurements never become navigation obstacles or change a route.
+// Seven timber components share the same vertical lift plan in CPU drawing,
+// retained GPU drawing and camera visibility. No authoritative route changes.
 function marketOperatingShutterLeafPlan(stall,side,opening){
  const y=terrain(stall.x,stall.z),pivotX=stall.x+side*1.21,
   pivotZ=stall.z+stall.face*.96,centreX=pivotX-side*.595;
@@ -18337,8 +18321,8 @@ function marketOperatingShutterLeafPlan(stall,side,opening){
   z:pivotZ-stall.face*.053,w:.085,h:.53,d:.045,paint:'plank'});
  parts.push({x:centreX-side*.36,y:y+1.32,z:pivotZ+stall.face*.092,
   w:.095,h:.12,d:.055,paint:'hinge'});
- const angle=-side*stall.face*opening*1.48;
- return {pivotX,pivotZ,cs:Math.cos(angle),sn:Math.sin(angle),parts};
+ const lift=opening*1.30;
+ return {pivotX,pivotZ,lift,parts};
 }
 let marketShutterVolumeOpening=null,marketShutterVolumeRows=null;
 function physicalMarketShutterVolumes(time=state.t){
@@ -18353,15 +18337,9 @@ function physicalMarketShutterVolumes(time=state.t){
   for(const pose of opening===shaderOpening?[opening]:[opening,shaderOpening]){
    const leaf=marketOperatingShutterLeafPlan(stall,side,pose);
    for(const part of leaf.parts){
-    bottom=Math.min(bottom,part.y);top=Math.max(top,part.y+part.h);
-    for(const sx of [-1,1])for(const sz of [-1,1]){
-     const dx=part.x+sx*part.w/2-leaf.pivotX,
-      dz=part.z+sz*part.d/2-leaf.pivotZ;
-     const x=leaf.pivotX+leaf.cs*dx-leaf.sn*dz,
-      z=leaf.pivotZ+leaf.sn*dx+leaf.cs*dz;
-     minX=Math.min(minX,x);maxX=Math.max(maxX,x);
-     minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
-    }
+    bottom=Math.min(bottom,part.y+leaf.lift);top=Math.max(top,part.y+part.h+leaf.lift);
+    minX=Math.min(minX,part.x-part.w/2);maxX=Math.max(maxX,part.x+part.w/2);
+    minZ=Math.min(minZ,part.z-part.d/2);maxZ=Math.max(maxZ,part.z+part.d/2);
    }
   }
   // Ten micrometres cover retained vertex/hinge arithmetic rounding, not
@@ -18397,25 +18375,17 @@ function renderMarketOperatingShutters(openingOverride=null,tagForResident=false
    rail=rgb(0x9c7751),hinge=rgb(0x514a3d);
   for(const side of [-1,1]){
    const leaf=marketOperatingShutterLeafPlan(s,side,opening),
-    {pivotX,pivotZ,cs,sn}=leaf,begin=data.length;
+    {lift}=leaf;
    // W96: each ORIGINAL door leaf receives only a reversible shader tag
    // when baked at zero opening into the persistent market-front GPU VBO.
    // The legacy software/dynamic path retains ordinary timber material.
    const leafTag=14+(stallIndex*2+(side===1?1:0)+1)/32;
    materialScope(tagForResident?leafTag:MATERIAL.WOOD,()=>{
     for(const part of leaf.parts)
-     box(part.x,part.y,part.z,part.w,part.h,part.d,
+     box(part.x,part.y+lift,part.z,part.w,part.h,part.d,
       part.paint==='plank'?plank:part.paint==='rail'?rail:hinge);
    });
-   // Rotate geometry AND normals about the true wooden hinge.
-   for(let i=begin;i<data.length;i+=10){
-    const dx=data[i]-pivotX,dz=data[i+2]-pivotZ;
-    const nx=data[i+3],nz=data[i+5];
-    data[i]=pivotX+cs*dx-sn*dz;
-    data[i+2]=pivotZ+sn*dx+cs*dz;
-    data[i+3]=cs*nx-sn*nz;
-    data[i+5]=sn*nx+cs*nz;
-   }
+   // Vertical translation preserves normals and material tags.
   }
  }
  marketOperatingRenderStats.doorLeaves=MARKET_STALLS.length*2;

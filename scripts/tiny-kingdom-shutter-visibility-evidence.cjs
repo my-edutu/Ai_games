@@ -97,8 +97,10 @@ function createVisibilityOracle(source){
  const shutterShader=source.slice(shaderStart,shaderEnd);
  // The independent retained-mesh transform below must be reviewed if this
  // actual shader changes, rather than silently following the camera model.
- for(const fragment of ['side*1.21,face*.96','opening*1.48',
-  'cs*rel.x-sn*rel.y,sn*rel.x+cs*rel.y','floor(opening*1000.0+0.5)/1000.0'])
+ const verticalLift=shutterShader.includes('world.y=position.y+opening*1.30;');
+ const fragments=verticalLift?['world.y=position.y+opening*1.30;','floor(opening*1000.0+0.5)/1000.0']:
+  ['side*1.21,face*.96','opening*1.48','cs*rel.x-sn*rel.y,sn*rel.x+cs*rel.y','floor(opening*1000.0+0.5)/1000.0'];
+ for(const fragment of fragments)
   assert.ok(shutterShader.includes(fragment),'Known actual shutter shader: '+fragment);
  const emittedVertices=row=>{
   const live=Float32Array.from(shutter.emit(row.time,true));
@@ -115,6 +117,7 @@ function createVisibilityOracle(source){
    const leaf=Math.round((retained[i+9]-14)*32)-1,
     stall=stalls[Math.floor(leaf/2)],side=leaf%2?1:-1;
    assert.ok(stall&&leaf>=0&&leaf<8);
+   if(verticalLift){retained[i+1]=f(retained[i+1]+f(opening*f(1.30)));continue;}
    const px=f(f(stall.x)+f(side*f(1.21))),pz=f(f(stall.z)+f(stall.face*f(.96))),
     angle=f(f(-side*stall.face*opening)*f(1.48)),cs=f(Math.cos(angle)),sn=f(Math.sin(angle)),
     dx=f(retained[i]-px),dz=f(retained[i+2]-pz),nx=retained[i+3],nz=retained[i+5];
@@ -206,10 +209,10 @@ function createVisibilityOracle(source){
    }
    return {source:'actual-source-shutter-emission-independent-triangle-rays',
     precision:row.shutterResidency.active?
-     'Original closed Float32 mesh plus source shader hinge transform with Float32 arithmetic; double precision two-sided triangle intersections':
+     'Original closed Float32 mesh plus source-specific shader transform with Float32 arithmetic; double precision two-sided triangle intersections':
      'Original live CPU emission stored as Float32; double precision two-sided triangle intersections',
     shutterPath:row.shutterResidency.active?'original-resident-gpu':'original-live-cpu',
-    scope:'Eight unchanged market shutter leaves; not a whole-scene visibility or raster-pixel claim',
+    scope:'Eight original market shutter leaves, with variant-specific physical motion; not a whole-scene visibility or raster-pixel claim',
     triangles:vertices.length/30,meshSha256:hash(Buffer.from(vertices.buffer)),
     opening:row.shutters.openFraction,eye:eye.slice(),targets,projected,rays,interpenetration,
     blockedTargets:Object.entries(rays).filter(([,ray])=>ray.hits.length).map(([name])=>name),
@@ -297,7 +300,7 @@ async function main(){
  const out=path.join(ROOT,'artifacts/tiny-kingdom-shutter-visibility');fs.mkdirSync(out,{recursive:true});
  const started=Date.now(),report={baseline:BASELINE,fixtureProvenance:fixtures.provenance,
   renderer:'Chromium SwiftShader software WebGL',
-  scope:'Same saved world and real moving poses before/after intended observer repair; independent actual-shutter visibility gate, not a physical GPU FPS, real-time motion smoothness or whole-product acceptance claim',
+  scope:'Same saved world and real moving poses before/after intentional vertical shutter repair; independent actual-shutter visibility gate, not a physical GPU FPS, real-time motion smoothness or whole-product acceptance claim',
   presentation:{reducedMotion:'reduce',clockOverrides:false,hiddenGeometry:false,croppedFrames:false,
    camera:'Shipped harvest/delivery observation is reselected at each fixed-step sample; intended camera deltas are recorded while actor, pose, authority and rendering path stay identical'},
   inputs:{fixedStepGameHours:FIXED_STEP,ticksPerSample:TICKS_PER_SAMPLE,motionSamples:SAMPLES,
@@ -319,14 +322,20 @@ async function main(){
   verifySource(source.before);report.candidate=git(['rev-parse','HEAD']);
   const oracle={before:createVisibilityOracle(source.before),after:createVisibilityOracle(source.after)};
   assert.deepEqual(oracle.after.stalls,oracle.before.stalls,'No real market stall may be moved or removed');
-  for(const name of ['shutterShader','boxEmitter','detailedPoint'])
+  for(const name of ['boxEmitter','detailedPoint'])
    assert.equal(oracle.after.sourceHashes[name],oracle.before.sourceHashes[name],
     'Original '+name+' is unchanged by observer repair');
   // The emitter may share its hinge specification with the repaired camera.
   // Compare its actual output, not a source-text hash that forbids refactoring.
-  for(const time of [5.75,6.375,13,21,21.75])assert.deepEqual(
-   oracle.after.shutter.emit(time,true),oracle.before.shutter.emit(time,true),
-   'Every original shutter position, normal, color and tag is unchanged at '+time+' game hours');
+  // Intentional physical redesign: preserve closed timber and all components,
+  // while proving no new aisle sweep. Old and new exact source oracles remain distinct.
+  const closedBefore=oracle.before.shutter.emit(5.75,true),closedAfter=oracle.after.shutter.emit(5.75,true);
+  assert.equal(closedBefore.length,closedAfter.length);
+  for(let k=0;k<closedBefore.length;k++)assert.ok(Math.abs(closedBefore[k]-closedAfter[k])<1e-8,'Closed component parity '+k);
+  for(const time of [6.375,13,21,21.75]){
+   const mesh=oracle.after.shutter.emit(time,true),lift=oracle.after.context.marketOperatingAudit().openFraction*1.30;
+   for(let k=0;k<mesh.length;k++)assert.ok(Math.abs(mesh[k]-closedAfter[k]-(k%10===1?lift:0))<1e-8,'Vertical-only opening '+k);
+  }
   report.oracle={implementation:'Independent source-emitted Float32 triangles and two-sided segment/triangle intersections',
    sourceHashes:{before:oracle.before.sourceHashes,after:oracle.after.sourceHashes},
    targets:['torso','chest','neck','head','leftWrist','rightWrist','observedAim'],
@@ -428,7 +437,8 @@ async function main(){
        row.cameraChange=cameraChange(row,prior);
        assert.equal(row.rigSha256,prior.rigSha256,'Same actual articulated pose before/after observer change');
        assert.equal(row.embodimentSha256,prior.embodimentSha256,'Same actual head/torso pose before/after observer change');
-       assert.equal(row.visibility.meshSha256,prior.visibility.meshSha256,'Every emitted shutter triangle is unchanged');
+       assert.equal(row.visibility.triangles,prior.visibility.triangles,'All original shutter components retained');
+       row.shutterMeshChanged=row.visibility.meshSha256!==prior.visibility.meshSha256;
        assert.equal(row.visibility.shutterPath,prior.visibility.shutterPath,'Same original shutter rendering path');
        assert.equal(row.coverage.entries.find(p=>p.name===scene.actor).bodyPath,
         prior.coverage.entries.find(p=>p.name===scene.actor).bodyPath,'Same actual human rendering path');
@@ -508,7 +518,7 @@ async function main(){
    'The actual old obstruction is reproduced at both viewport sizes');
   if(report.visibilityViolations.length)throw Error(report.visibilityViolations.length+
    ' strict visibility violations; all real pose frames and videos were captured. See evidence.json.');
-  report.status='PASS';log('PASS real human visibility, moving poses, unchanged shutter meshes and identical authority replays');
+  report.status='PASS';log('PASS real human visibility, moving poses, all shutter components and identical authority replays');
  }catch(error){report.status='FAIL';report.failure=String(error);process.exitCode=1;console.error(error);}
  finally{
   report.elapsedSeconds=(Date.now()-started)/1000;save();

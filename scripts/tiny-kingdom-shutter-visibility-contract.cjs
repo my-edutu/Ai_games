@@ -125,32 +125,31 @@ function observerFixture(text = source) {
 }
 
 if (require.main === module) {
-  test('shared leaf measurements preserve every original vertex, normal, color and material tag',()=>{
+  test('lift shutter retains all 672 triangles and only moves vertically',()=>{
     const oracle=createShutterOracle();
-    // SHA256 of all emitted Float64 values from pinned a640ea9, including
-    // normals, colors and tags. No world/shutter geometry is changed here.
-    const originals=[
-      [5.75,'963160b94c38fc960a381e8020664e2358273c58f91977ed00ed9d3164f72e52'],
-      [6,'f6f0f4a0ddf520f5b8546f85bf80ded9ca191971f4099103e7c50f0f21789c3c'],
-      [6.375,'2923845f8802976306a7e0f14acb918c0d63552dd790148f184e327af87d4a90'],
-      [6.75,'5a7de7430abb162ca246a118f98b1ff53b72dc16990c59523b63b9a0b346d8c4'],
-      [13,'1399d5c0550a9d56e9608c827f0fbb982e62bad4632495216d05a8df90620abd']
-    ];
-    for(const [time,expected]of originals){
-      const mesh=oracle.emit(time);assert.equal(mesh.length/30,672);
-      assert.equal(crypto.createHash('sha256').update(Buffer.from(Float64Array.from(mesh).buffer)).digest('hex'),expected);
+    const closed=oracle.emit(5.75);
+    assert.equal(closed.length/30,672);
+    for(const time of [6,6.375,6.75,13,21,21.75]){
+      const mesh=oracle.emit(time),lift=oracle.context.marketOperatingAudit().openFraction*1.30;
+      assert.equal(mesh.length,closed.length);
+      for(let k=0;k<mesh.length;k++)
+       assert.ok(Math.abs(mesh[k]-closed[k]-(k%10===1?lift:0))<1e-8,
+        'Only vertical travel may change a timber vertex; index '+k);
+    }
+    for(const leaf of oracle.context.physicalMarketShutterVolumes(13)){
+      assert.ok(leaf.top-leaf.bottom<.71);
+      assert.ok(leaf.bottom-oracle.context.terrain(leaf.x,leaf.z)>2.10,'Open wood clears a standing adult');
+      assert.ok(leaf.rz<.10,'No swing into the freight aisle');
     }
   });
-  test('captured false-clear courier rays intersect actual emitted shutter triangles and now block camera rays', () => {
-    const oracle = observerFixture(), ctx = oracle.context;
-    for (const sample of captured) {
-      const vertices = oracle.emit(sample.time), before = JSON.stringify(ctx.state);
-      const hits = shutterTriangleHits(vertices,sample.eye,sample.target);
-      assert.equal(hits[0]?.leaf,sample.leaf,sample.label+' actual geometry witness');
-      const roofs = ctx.cameraOcclusionView('unchanged-market',[]);
-      assert.ok(ctx.followRayBlockers(sample.eye,sample.target,roofs)>0,
-        sample.label+' must not be certified clear through its real shutter');
-      assert.equal(JSON.stringify(ctx.state),before,'Observer preserves authority');
+  test('recorded obstructed freight rays are clear of the lifted timber',()=>{
+    const oracle=observerFixture(),ctx=oracle.context;
+    for(const sample of captured){
+      const vertices=oracle.emit(sample.time),before=JSON.stringify(ctx.state);
+      assert.equal(shutterTriangleHits(vertices,sample.eye,sample.target).length,0,sample.label);
+      const roofs=ctx.cameraOcclusionView('unchanged-market',[]);
+      assert.equal(ctx.followRayBlockers(sample.eye,sample.target,roofs),0,sample.label);
+      assert.equal(JSON.stringify(ctx.state),before,'Observation preserves authority');
     }
   });
   test('opening changes invalidate only live overlays and every emitted leaf point remains represented', () => {
@@ -177,8 +176,9 @@ if (require.main === module) {
     const roofs=ctx.cameraOcclusionView('fixed',[]),r=roofs[7];
     assert.ok(r,'Original right herbs leaf is represented');
     assert.equal(ctx.physicalFollowEyeClearance([r.x,(r.bottom+r.top)/2,r.z],roofs).clear,false);
-    assert.ok(ctx.foregroundSceneProjection(s.eye,s.target,roofs).actorCoreCover>.1,
-      'Large real foreground leaf must affect subject visibility');
+    const middle=(r.bottom+r.top)/2,eye=[r.x,middle,r.z-2],target=[r.x,middle,r.z+2];
+    assert.ok(shutterTriangleHits(oracle.emit(s.time),eye,target).length,'Actual lifted timber is still solid');
+    assert.ok(ctx.followRayBlockers(eye,target,roofs)>0,'Raised leaves still obstruct physical rays');
   });
   test('retained Float32 shutter vertices fit bounds across real GPU clock rounding changes',()=>{
     const oracle=observerFixture(),ctx=oracle.context,f=Math.fround;
@@ -199,12 +199,9 @@ if (require.main === module) {
         const leaf=Math.round((closed[i+9]-14)*32)-1,stall=Math.floor(leaf/2),
           side=leaf%2?1:-1,face=stall<2?1:-1,
           centre=[[-5.4,2.25],[4.45,2.95],[4.30,8.50],[-5.75,8.70]][stall];
-        const px=f(f(centre[0])+f(side*f(1.21))),pz=f(f(centre[1])+f(face*f(.96)));
-        const angle=f(f(-side*face*opening)*f(1.48)),cs=f(Math.cos(angle)),sn=f(Math.sin(angle));
-        const dx=f(closed[i]-px),dz=f(closed[i+2]-pz);
-        const x=f(px+f(f(cs*dx)-f(sn*dz))),z=f(pz+f(f(sn*dx)+f(cs*dz))),r=rows[leaf];
+        const x=closed[i],z=closed[i+2],y=f(closed[i+1]+f(opening*f(1.30))),r=rows[leaf];
         assert.ok(x>=r.x-r.rx&&x<=r.x+r.rx&&z>=r.z-r.rz&&z<=r.z+r.rz&&
-          closed[i+1]>=r.bottom&&closed[i+1]<=r.top,
+          y>=r.bottom&&y<=r.top,
           'Actual retained Float32 shader position lies outside observer bounds at '+time);
       }
       previousRows=rows;previousOpening=opening;previousCpu=cpuOpening;
@@ -280,7 +277,7 @@ if (require.main === module) {
     const prior=ctx.liveShotPlanCache.shot;
     const replanned=ctx.observedWorkdayCameraPlan(actor,prior.yaw);
     assert.ok(recertifications>0,'Even <1100ms / <.25m loaded-courier hits need current physical evidence');
-    assert.notEqual(replanned,prior,'The known blocked cached shot must be rejected');
+    assert.notEqual(replanned,prior,'Cached camera is freshly revalidated, never returned blindly');
     assert.equal(JSON.stringify(payload),authority,'No actor, parcel, city or world field may change');
   });
   test('short-lived shots do not bypass loaded revalidation or reuse a different shutter opening',()=>{
