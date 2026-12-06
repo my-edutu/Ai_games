@@ -12,7 +12,7 @@ function moduleAt(name){
   const url=`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;modules.set(name,url);return url;
 }
 const recorded=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/maze-round9-visibility-observations.json')));
-async function atRecord(name,sequence){
+async function atRecord(name,sequence,fixture=recorded){
   const THREE=await import(threeUrl),{createAdventureWorld,cellPosition}=await import(moduleAt('adventure-world.js')),
     {createExplorer,createWarden}=await import(moduleAt('characters.js')),
     {batchArticulatedRig,visibleRigPart}=await import(moduleAt('adventure-rig.js')),
@@ -21,7 +21,7 @@ async function atRecord(name,sequence){
     createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}})})};
   const world=createAdventureWorld({balanced:true}),explorer=batchArticulatedRig(adventureExplorerPose(createExplorer({balanced:true,adventure:true}))),wardens=new Map();
   explorer.group.scale.setScalar(1.12);let lastClock=0,lastChecksum='',record;
-  for(const observation of recorded.cases.find(c=>c.name===name).observations){
+  for(const observation of fixture.cases.find(c=>c.name===name).observations){
     record=observation;const s=record.snapshot,d=record.render,time=record.captureClock.performanceMs/1000,delta=lastClock?Math.min(1,time-lastClock):1/60;
     if(lastChecksum!==s.publicChecksum){world.update(s);lastChecksum=s.publicChecksum;}
     lastClock=time;const p=d.explorerPosition,concealed=s.adventure.hidden&&!d.explorerMoving;

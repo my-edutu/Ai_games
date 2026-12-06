@@ -1,0 +1,35 @@
+{
+  "baseCommit": "076bd67",
+  "rejectedNativeSource": "7d7275921cd79e63cb9f2d2fa33fbe0e088aafad",
+  "status": "Second candidate; native ordinary capture and independent review required",
+  "sourceSha256": {
+    "public/ai-maze-escape/adventure-motion.mjs": "88be78cc2a59bba5eba2a7d1654a23ec4e07db1ff40ef9205859a5eb5f0ac892",
+    "public/ai-maze-escape/adventure-scene.js": "c5210a6946e808ba702e9782e609435c032746418576fe69f11de5ccc6346e33",
+    "public/ai-maze-escape/adventure-world.js": "27b1a613f8cc1d817b703d5d270d9a1325bfdc8a4b7a91262491a0dceb2b204d",
+    "tests/phase3/maze-adventure-recorded-visibility.test.cjs": "cbf0a1a7494d19a6b32f504945bbb614b226896431de8d5a9a105772b90d75b1",
+    "tests/tooling/maze-recorded-camera-fixture.cjs": "8734857c612cd407876deb2c48ead7c9c3a3a83ff82e290993cf479a1ae8b526",
+    "tests/fixtures/maze-visibility-r1-ballast-observations.json": "250832d0031af256feeb17e497ae309d8f208eae35ccbfd335379f276b38aa8e"
+  },
+  "focusedTests": {
+    "passed": 38,
+    "failed": 0,
+    "redNewRegressions": 3,
+    "newRedLog": "contact-prediction-budget-red.txt",
+    "greenLog": "contact-prediction-budget-green.txt"
+  },
+  "capturedPhase0Relationship": {
+    "method": "Real geometry reconstructed from original public observation sequence 106; not a live frame-time measurement",
+    "searchCandidates": 14,
+    "predictionQueries": 1,
+    "currentRayTests": 238,
+    "predictionRayTests": 30,
+    "pitch": 0.46,
+    "occlusion": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "controlledNativePerformance": "Not yet measured. A separate critic was allowed to decode during these functional checks; their wall times are not a controlled performance comparison."
+}

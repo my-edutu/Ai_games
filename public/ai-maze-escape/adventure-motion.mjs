@@ -276,11 +276,19 @@ export function observedHeadSightlines(bounds,bearing={x:7,z:12.2},criticalPoint
  * endpoint pairs and the retained body-width rays cover its finite width.
  * Public pushes are one adjacent 3.2 m edge. No planned route is accepted.
  */
-export function observedActionSightlines(points,{from,to,current}) {
+export function observedActionSightlines(points,{from,to,current,contact=null}) {
   if(!Array.isArray(points)||points.length>8||![from,to,current].every(p=>p&&Number.isFinite(p.x+p.y+p.z)))
     throw new Error('Invalid observed action sweep');
+  // A walking/unconnected glove is not the future working pose. This gate is
+  // optional only for the already real handle path, which needs no actor pose.
+  if(contact){
+    const {hand,anchor,approaching}=contact;
+    if(![hand,anchor].every(p=>p&&Number.isFinite(p.x+p.y+p.z))||approaching||
+      Math.hypot(hand.x-anchor.x,hand.y-anchor.y,hand.z-anchor.z)>.075)return[];
+  }
   const distance=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z);
   if(distance>3.201)throw new Error('Action sweep exceeds the witnessed adjacent edge');
+  if(distance<.001)return[];
   const steps=Math.max(1,Math.ceil(distance/.24)),samples=[];
   for(let i=0;i<=steps;i++)for(const p of points){
     if(!p||!Number.isFinite(p.x+p.y+p.z))throw new Error('Invalid connected action cue');
@@ -306,29 +314,61 @@ export function chooseComposedObservedCamera({preferredPitch=.46,maxPitch=1.24,p
   const right={x:Math.cos(baseAngle),z:-Math.sin(baseAngle)},offsets=[{x:0,z:0},
     {x:right.x*1.1,z:right.z*1.1},{x:-right.x*1.1,z:-right.z*1.1},
     {x:Math.sin(baseAngle)*.8,z:Math.cos(baseAngle)*.8}];
-  let best=null,evaluations=0;
-  const finish=shot=>({...shot,searchEvaluations:evaluations});
+  // Current physical visibility remains mandatory. Expensive predictions have
+  // their own budget, so an unavailable future view cannot cause 392 full
+  // searches or drive the camera overhead while the actual action is clear.
+  const predictionBudget=32;
+  let best=null,evaluations=0,predictions=0;
   const less=(a,b)=>{for(let i=0;i<a.length;i++){if(a[i]!==b[i])return a[i]<b[i];}return false;};
+  const validate=coverage=>{
+    if(!Array.isArray(coverage)||coverage.length!==4||coverage.some(n=>!Number.isSafeInteger(n)||n<0))
+      throw new Error('Invalid observed shot coverage');
+    return coverage;
+  };
+  const predict=shot=>{
+    // Extra cutaways only remove registered high facade pieces. Current rays
+    // have already passed with a subset of these cuts at the exact same eye.
+    shot.cutawayKeys=[...new Set(wallHitsAt(shot.position,{futureOnly:true,knownCuts:shot.cutawayKeys}))].slice(0,32);
+    predictions++;
+    shot.occlusion=validate(occlusionAt(shot.position,shot.cutawayKeys,{futureOnly:shot.currentClear}));
+    shot.predicted=true;return shot;
+  };
+  const finish=shot=>{
+    // If no current-safe candidate was found, report its FULL real residual,
+    // never unknown/zero future counts. This is at most one final query.
+    if(!shot.predicted)predict(shot);
+    return{...shot,searchEvaluations:evaluations,anticipationEvaluations:predictions};
+  };
   const evaluate=(pitch,bearing,offset)=>{
     evaluations++;
     const target={x:projection.target.x+offset.x,y:projection.target.y,z:projection.target.z+offset.z};
     const fitted=fitObservedCamera({...projection,target,pitch,bearing});
-    const cutawayKeys=[...new Set(wallHitsAt(fitted.position))].slice(0,32),occlusion=occlusionAt(fitted.position,cutawayKeys);
-    if(!Array.isArray(occlusion)||occlusion.length!==4||occlusion.some(n=>!Number.isSafeInteger(n)||n<0))
-      throw new Error('Invalid observed shot coverage');
-    const result={...fitted,target,pitch,bearing:{...bearing},focusOffset:{...offset},cutawayKeys,occlusion:[...occlusion]};
+    const cutawayKeys=[...new Set(wallHitsAt(fitted.position,{currentOnly:true}))].slice(0,32);
+    const current=occlusionAt(fitted.position,cutawayKeys,{currentOnly:true,stopAfter:best?.occlusion.slice(0,3)});
+    // The callback may stop only after a proven worse CURRENT group. An
+    // unmeasured/pruned candidate can never become the selected shot.
+    if(current===null&&best)return null;
+    validate(current);
+    const currentClear=current.slice(0,3).every(n=>n===0),result={...fitted,target,pitch,bearing:{...bearing},
+      focusOffset:{...offset},cutawayKeys,currentClear,predicted:false,occlusion:[...current.slice(0,3),Infinity]};
+    if(currentClear&&pitch<=.70&&predictions<predictionBudget)predict(result);
     if(!best||less(result.occlusion,best.occlusion))best=result;
     return result;
   };
-  // Hold a successful low shot through the same interaction. Emergency high
-  // angles are never made permanent merely because they were once necessary.
+  // Hold a proven low shot through the same action, including its real cues.
   if(previous&&previous.pitch<=.70&&previous.pitch>=preferredPitch){
     const held=evaluate(previous.pitch,previous.bearing,previous.focusOffset);
-    if(held.occlusion.every(n=>n===0))return finish(held);
+    if(held?.predicted&&held.occlusion.every(n=>n===0))return finish(held);
   }
-  for(const pitch of pitches)for(const bearing of bearings)for(const offset of offsets){
-    const result=evaluate(pitch,bearing,offset);
-    if(result.occlusion.every(n=>n===0))return finish(result);
+  for(const pitch of pitches){
+    // Only an ACTUAL current obstruction can justify an emergency high view.
+    if(pitch>.70&&best?.currentClear)break;
+    for(const bearing of bearings)for(const offset of offsets){
+      const result=evaluate(pitch,bearing,offset);
+      if(result?.predicted&&result.occlusion.every(n=>n===0))return finish(result);
+      if(result?.currentClear&&pitch>.70)return finish(result);
+      if(best?.currentClear&&predictions>=predictionBudget)return finish(best);
+    }
   }
   return finish(best);
 }

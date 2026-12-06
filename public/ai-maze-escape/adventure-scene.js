@@ -421,38 +421,54 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     if(activeBallast){
       const staged=world.ballastAction();
       if(staged.kind==='push'&&staged.position){
-        const from=ballastPushPose({...ballastStage,phase:.3,progress:0,cellSize:CELL_SIZE}),
-          to=ballastPushPose({...ballastStage,phase:1,progress:1,cellSize:CELL_SIZE});
-        // Frame the whole already accepted push before the first load movement.
-        // A real post must stay outside the connected hand/body corridor; the
-        // camera cannot discover it only as the working hand passes behind it.
+        const to=ballastPushPose({...ballastStage,phase:1,progress:1,cellSize:CELL_SIZE});
+        // The real handle can anticipate the accepted remaining route before
+        // contact. A translated working body is valid only once its connected
+        // glove has physically reached that handle, not during the approach.
         const bodyPlane=heroCues.filter(p=>['curious head','eye -1','eye 1','glove','breathing torso'].includes(p.name));
-        const sweep=[...observedActionSightlines(bodyPlane,{from,to,current:pose}),
-          ...observedActionSightlines(actionCues,{from:ballastStage.from,to:ballastStage.to,current:staged.position})];
+        const workingHand=heroCues.find(p=>p.name==='glove');
+        const sweep=[...observedActionSightlines(bodyPlane,{from:pose,to,current:pose,
+          contact:{hand:workingHand,anchor:actionCues[0],approaching}}),
+          ...observedActionSightlines(actionCues,{from:staged.position,to:ballastStage.to,current:staged.position})];
         for(const sample of sweep){
           const t=sample.sweepFraction;sample.trolleyOffset={object:prop,
-            x:ballastStage.from.x+(ballastStage.to.x-ballastStage.from.x)*t-staged.position.x,y:0,
-            z:ballastStage.from.z+(ballastStage.to.z-ballastStage.from.z)*t-staged.position.z};
+            x:(ballastStage.to.x-staged.position.x)*t,y:0,z:(ballastStage.to.z-staged.position.z)*t};
         }
         anticipatedSamples.push(...sweep);
       }
     }
     const coverageGroups=[heroSamples,guardianSamples,supportSamples,anticipatedSamples];
-    const wallSamples=coverageGroups.flat();
-    // A prop can be behind a facade too. Its centre may be inside its own solid
-    // load, so these extra samples choose wall cuts but do not claim prop rays.
-    for(const box of [propBox,loadBox,bridgeBox].filter(Boolean))wallSamples.push({x:(box.min.x+box.max.x)/2,
+    const currentWallSamples=coverageGroups.slice(0,3).flat();
+    // A prop centre chooses real facade cuts but cannot test its own solid.
+    for(const box of [propBox,loadBox,bridgeBox].filter(Boolean))currentWallSamples.push({x:(box.min.x+box.max.x)/2,
       y:(box.min.y+box.max.y)/2,z:(box.min.z+box.max.z)/2});
-    const wallHitsAt=eye=>world.cameraWallHits?.(eye,wallSamples)??[];
-    const obstruction=(eye,cutawayKeys)=>coverageGroups.map(samples=>samples.reduce((count,sample)=>{
-      sightline.set(sample.x,sample.y,sample.z);return count+Number(world.viewBlocked(eye,sightline,{cutawayKeys,trolleyOffset:sample.trolleyOffset}));
-    },0));
+    const wallHitsAt=(eye,{currentOnly=false,futureOnly=false,knownCuts=[]}={})=>{
+      const samples=currentOnly?currentWallSamples:futureOnly?anticipatedSamples:[...currentWallSamples,...anticipatedSamples];
+      return[...new Set([...knownCuts,...(samples.length?world.cameraWallHits?.(eye,samples)??[]:[])])];
+    };
+    let currentRayTests=0,anticipatedRayTests=0;
+    const obstruction=(eye,cutawayKeys,{currentOnly=false,futureOnly=false,stopAfter=null}={})=>{
+      const counts=[0,0,0,0];let equal=!!stopAfter;
+      for(let i=futureOnly?3:0;i<(currentOnly?3:4);i++){
+        for(const sample of coverageGroups[i]){
+          if(i===3)anticipatedRayTests++;else currentRayTests++;
+          sightline.set(sample.x,sample.y,sample.z);
+          counts[i]+=Number(world.viewBlocked(eye,sightline,{cutawayKeys,trolleyOffset:sample.trolleyOffset}));
+          if(equal&&counts[i]>stopAfter[i])return null;
+        }
+        if(equal&&counts[i]<stopAfter[i])equal=false;
+      }
+      return counts;
+    };
     const preferredPitch=cameraMode==='overview'?.68:concealed?.54:basePitch;
     const minDistance=cameraRadius*(cameraMode==='overview'?1.55:cameraMode==='detail'?.82:1)*(interaction?.96:arriving?.94:1);
-    const projection={target,bounds:subjects,aspect,minDistance};
+    // Apply distance memory before the search, so the chosen safe eye already
+    // uses the distance that will actually be drawn. A second search is not
+    // needed merely because a remembered pullback differs from the first fit.
+    const heldDistance=cameraMemory.distance(minDistance,presentationDelta,first);
+    const projection={target,bounds:subjects,aspect,minDistance:heldDistance};
     const wanted=chooseComposedObservedCamera({...projection,preferredPitch,maxPitch,
       previous:focusKey===lastShotKey?lastShot:null,wallHitsAt,occlusionAt:obstruction});
-    const heldDistance=cameraMemory.distance(wanted.distance,presentationDelta,first);
     const wantedBearing=Math.atan2(wanted.bearing.x,wanted.bearing.z);
     const easedPitch=first||settings.reducedMotion?wanted.pitch:damp(cameraPitch,wanted.pitch,wanted.pitch>cameraPitch?5:1.4,presentationDelta);
     const easedBearing=first||settings.reducedMotion?wantedBearing:damp(cameraBearing,wantedBearing,4,presentationDelta);
@@ -461,13 +477,16 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
     const fitAt=(pitch,bearing,offset)=>{
       const focus={x:target.x+offset.x,y:target.y,z:target.z+offset.z};
       const fitted=fitObservedCamera({...projection,target:focus,minDistance:heldDistance,pitch,bearing});
-      return{...fitted,target:focus,pitch,bearing,focusOffset:{...offset},cutawayKeys:wallHitsAt(fitted.position)};
+      return{...fitted,target:focus,pitch,bearing,focusOffset:{...offset},cutawayKeys:wallHitsAt(fitted.position,{currentOnly:true})};
     };
     let fitted=fitAt(easedPitch,{x:Math.sin(easedBearing),z:Math.cos(easedBearing)},easedOffset);
-    // A partially eased eye must also be safe before drawing. This never
-    // substitutes a pitch after the body fit; any fallback solves both again.
-    if(obstruction(fitted.position,fitted.cutawayKeys).some(count=>count>0))fitted=chooseComposedObservedCamera({
-      ...projection,minDistance:heldDistance,preferredPitch,maxPitch,previous:wanted,wallHitsAt,occlusionAt:obstruction});
+    // Reuse the already checked, fully fitted chosen eye if easing crosses an
+    // actual blocker. Never launch another exhaustive prediction search.
+    if(obstruction(fitted.position,fitted.cutawayKeys,{currentOnly:true}).slice(0,3).some(count=>count>0))fitted=wanted;
+    else if(wanted.occlusion[3]===0&&anticipatedSamples.length){
+      fitted.cutawayKeys=wallHitsAt(fitted.position,{futureOnly:true,knownCuts:fitted.cutawayKeys});
+      if(obstruction(fitted.position,fitted.cutawayKeys,{futureOnly:true})[3]>0)fitted=wanted;
+    }
     const cameraCutaways=cameraMemory.cutaways(fitted.cutawayKeys,presentationDelta);
     world.setCameraCutaways?.(cameraCutaways);
     cameraPitch=fitted.pitch;cameraBearing=Math.atan2(fitted.bearing.x,fitted.bearing.z);
@@ -523,7 +542,8 @@ export function createMazeScene(canvas,initialSettings={},onStatus) {
         guardianPhysicalBounds:activeWardens.map(entry=>guardianBounds.get(entry)),
         cameraPosition:{x:camera.position.x,y:camera.position.y,z:camera.position.z},cameraTarget:{...fitted.target},
         cameraFramingLimited:fitted.limited,cameraFramingDistance:framingDistance,cameraFocusOffset:{...fitted.focusOffset},cameraOcclusionSamples,
-        cameraShot:shotKey,cameraCutaways,cameraBearing,cameraSolverCandidates:wanted.searchEvaluations+(fitted.searchEvaluations??0),cameraAnticipatedEvaluated:anticipatedSamples.length>0,cameraSupportEvaluated:supportSamples.length>0,
+        cameraShot:shotKey,cameraCutaways,cameraBearing,cameraSolverCandidates:wanted.searchEvaluations,cameraPredictionCandidates:wanted.anticipationEvaluations,
+        cameraCurrentRayTests:currentRayTests,cameraAnticipatedRayTests:anticipatedRayTests,cameraAnticipatedEvaluated:anticipatedSamples.length>0,cameraSupportEvaluated:supportSamples.length>0,
         world:world.diagnostics(),rigBatches:explorer.batchStats,cameraMode,cameraPitch,clearanceLimited,
         cameraSightlineMethod:concealed?'connected-hidden-face-v4':'connected-body-action-v4',
         cameraCueCounts:coverageGroups.map(samples=>samples.length),

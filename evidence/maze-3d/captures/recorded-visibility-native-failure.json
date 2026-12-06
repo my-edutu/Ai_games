@@ -1,0 +1,256 @@
+{
+  "sourceCommit": "7d7275921cd79e63cb9f2d2fa33fbe0e088aafad",
+  "status": "Rejected for integration by builder and root after ordinary capture; fresh criticism pending",
+  "captures": [
+    {
+      "chapter": "resonance",
+      "directory": "artifacts/maze-adventure/visibility-resonance-20261206",
+      "captureComplete": true,
+      "sourceUnchanged": true,
+      "sourceSha": "7d7275921cd79e63cb9f2d2fa33fbe0e088aafad",
+      "nativeVerified": true,
+      "nativeSha256": "e2495f8a92e4a019aea72f604254d69a7b5ccea01c92962fd51d70b4035ae81c",
+      "nativePacketDuration": 106.947,
+      "nativeErrors": [],
+      "pageVideoSha256": "99c573268b8d251c149d23431a9969ea0d8cf8f783d01c1d7081408b5815e188",
+      "warnings": [
+        "[.WebGL-0x38a400905b00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x38a400905b00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x38a400905b00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x38a400905b00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      ],
+      "pageErrors": [],
+      "cleanupErrors": [],
+      "observations": 125,
+      "bodyCropObservations": 0,
+      "nonzeroCurrentOrAnticipatedObservations": 2,
+      "maxPitch": 1.24,
+      "maxRenderCpuMs": 1073,
+      "maxCandidateCount": 393,
+      "highCostObservations": [
+        {
+          "sequence": 53,
+          "elapsed": 28.58,
+          "renderedTick": 21,
+          "frames": 57,
+          "ballastPhase": null,
+          "explorerPosition": {
+            "x": 1.9397818181818374,
+            "y": 0,
+            "z": 3.2
+          },
+          "explorerMoving": true,
+          "cameraPitch": 0.46,
+          "cameraSolverCandidates": 393,
+          "renderCpuMs": 434.40000000037253,
+          "cameraOcclusionSamples": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sequence": 85,
+          "elapsed": 45.451,
+          "renderedTick": 34,
+          "frames": 84,
+          "ballastPhase": null,
+          "explorerPosition": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "explorerMoving": true,
+          "cameraPitch": 0.8379786159002743,
+          "cameraSolverCandidates": 114,
+          "renderCpuMs": 248,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sequence": 144,
+          "elapsed": 63.053,
+          "renderedTick": 52,
+          "frames": 120,
+          "ballastPhase": null,
+          "explorerPosition": {
+            "x": -3.2,
+            "y": 0,
+            "z": -9.600000000000001
+          },
+          "explorerMoving": true,
+          "cameraPitch": 0.8241375303221659,
+          "cameraSolverCandidates": 119,
+          "renderCpuMs": 313.80000000074506,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "sequence": 162,
+          "elapsed": 68.936,
+          "renderedTick": 57,
+          "frames": 129,
+          "ballastPhase": null,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": -3.2
+          },
+          "explorerMoving": true,
+          "cameraPitch": 1.24,
+          "cameraSolverCandidates": 393,
+          "renderCpuMs": 1073,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "sequence": 172,
+          "elapsed": 72.105,
+          "renderedTick": 58,
+          "frames": 134,
+          "ballastPhase": null,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 3.2
+          },
+          "explorerMoving": true,
+          "cameraPitch": 0.6241922601483731,
+          "cameraSolverCandidates": 71,
+          "renderCpuMs": 219.2999999988824,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": "ballast",
+      "directory": "artifacts/maze-adventure/visibility-ballast-20261206",
+      "captureComplete": false,
+      "sourceUnchanged": true,
+      "sourceSha": "7d7275921cd79e63cb9f2d2fa33fbe0e088aafad",
+      "nativeVerified": false,
+      "nativeSha256": "1b44957eabb91d715ef8dc50cd5ef8f7c4113a734fda137f42334c7b3912e16d",
+      "nativePacketDuration": 58.313,
+      "nativeErrors": [
+        {
+          "message": "Native AV finalization timed out",
+          "stage": "capture-finalization"
+        },
+        {
+          "message": "Browser final totals are unavailable; disk-byte equality could not be verified",
+          "stage": "byte-verification"
+        },
+        {
+          "message": "Native AV parser did not complete without warnings/errors; inspect mediaProbe.probeDiagnostics",
+          "stage": "media-probe"
+        }
+      ],
+      "pageVideoSha256": "e5e3468eeb05f39cb6aaa98936d04fd68d72b4a236e920fe36f8a9e757451833",
+      "warnings": [
+        "[.WebGL-0x1d54000e9500]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1d54000e9500]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1d54000e9500]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+        "[.WebGL-0x1d54000e9500]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)",
+        "Maze view connection AbortError",
+        "Maze view connection AbortError",
+        "Maze view connection AbortError",
+        "Maze view connection AbortError",
+        "Maze view connection AbortError"
+      ],
+      "pageErrors": [],
+      "cleanupErrors": [],
+      "observations": 42,
+      "bodyCropObservations": 0,
+      "nonzeroCurrentOrAnticipatedObservations": 3,
+      "maxPitch": 1.02,
+      "maxRenderCpuMs": 2807.2000000011176,
+      "maxCandidateCount": 394,
+      "highCostObservations": [
+        {
+          "sequence": 106,
+          "elapsed": 50.661,
+          "renderedTick": 39,
+          "frames": 86,
+          "ballastPhase": 0,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": -3.2
+          },
+          "explorerMoving": true,
+          "cameraPitch": 1.02,
+          "cameraSolverCandidates": 392,
+          "renderCpuMs": 2807.2000000011176,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "sequence": 114,
+          "elapsed": 79.828,
+          "renderedTick": 39,
+          "frames": 95,
+          "ballastPhase": 1,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 1.5500000000000003
+          },
+          "explorerMoving": false,
+          "cameraPitch": 0.68,
+          "cameraSolverCandidates": 394,
+          "renderCpuMs": 2773.89999999851,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "sequence": 116,
+          "elapsed": 82.962,
+          "renderedTick": 39,
+          "frames": 96,
+          "ballastPhase": 1,
+          "explorerPosition": {
+            "x": 3.2,
+            "y": 0,
+            "z": 1.5500000000000003
+          },
+          "explorerMoving": false,
+          "cameraPitch": 0.68,
+          "cameraSolverCandidates": 394,
+          "renderCpuMs": 2605.7999999988824,
+          "cameraOcclusionSamples": [
+            0,
+            0,
+            0,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

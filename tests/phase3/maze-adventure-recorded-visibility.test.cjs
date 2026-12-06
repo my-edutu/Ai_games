@@ -112,3 +112,92 @@ test('a single low shot keeps the actual glove/handle clear through the recorded
     }
   }finally{f.dispose();}
 });
+
+
+const failedApproach=require('../fixtures/maze-visibility-r1-ballast-observations.json');
+
+test('the actual tick-39 approach predicts the accepted handle path before it predicts a connected working body',async()=>{
+  const f=await atRecord('ballast-approach-r1',106,failedApproach);
+  try{
+    const {observedActionSightlines,ballastPushPose}=await import(moduleAt('adventure-motion.mjs')),
+      action=f.world.ballastAction(),s=f.record.snapshot,
+      point=cell=>({x:(cell%s.width-(s.width-1)/2)*3.2,y:0,z:(Math.floor(cell/s.width)-(s.height-1)/2)*3.2}),
+      from=point(action.fromCell),to=point(action.toCell),root=f.explorer.group.position,
+      destination=ballastPushPose({from,to,start:root,heading:action.heading,phase:1,progress:1,cellSize:3.2}),
+      hand=f.explorer.group.getObjectByName('glove').getWorldPosition(new f.THREE.Vector3()),anchor=new f.THREE.Vector3();
+    assert.ok(f.world.ballastAnchor('push',anchor));
+    assert.equal(f.record.render.ballastPhase,0);assert.equal(f.record.render.explorerMoving,true);
+    assert.equal(f.record.render.cameraSolverCandidates,392,'retain the original native failure');
+    assert.ok(f.record.render.renderCpuMs>2000,'the old ordinary render exhausted seconds on this first approach');
+    const bodyPoints=cues(f,f.explorer.group).filter(p=>['curious head','eye -1','eye 1','connected glove','breathing torso'].includes(p.label));
+    const body=observedActionSightlines(bodyPoints,{from:root,to:destination,current:root,
+      contact:{hand,anchor,approaching:true}});
+    assert.deepEqual(body,[],'an unsettled gait and unconnected glove cannot stand in for a future working pose');
+    assert.ok(hand.distanceTo(anchor)>.075,'this is the actual unconnected approach, not just a boolean fixture');
+    assert.deepEqual(observedActionSightlines(bodyPoints,{from:root,to:destination,current:root,contact:{hand,anchor,approaching:false}}),[],
+      'the actual contact distance is required even if a caller labels the approach finished');
+    const handles=observedActionSightlines([anchor],{from:action.position,to,current:action.position});
+    assert.ok(handles.length>2,'the actual accepted handle and route must still be anticipated');
+    assert.ok(handles.every(p=>p.z>=anchor.z-.00001&&p.z<=anchor.z+3.20001));
+  }finally{f.dispose();}
+});
+
+test('the completed captured tick-39 push has no remaining motion to predict',async()=>{
+  const f=await atRecord('ballast-approach-r1',116,failedApproach);
+  try{
+    const {observedActionSightlines}=await import(moduleAt('adventure-motion.mjs')),action=f.world.ballastAction(),anchor=new f.THREE.Vector3();
+    assert.ok(f.world.ballastAnchor('push',anchor));assert.equal(action.progress,1);
+    assert.equal(f.record.render.cameraSolverCandidates,394,'retain the repeated native completion failure');
+    assert.deepEqual(observedActionSightlines([anchor],{from:action.position,to:action.position,current:action.position}),[],
+      'a completed load cannot trigger another historical-edge prediction');
+  }finally{f.dispose();}
+});
+
+test('unavailable anticipation has a hard query budget and cannot alone force an overhead camera',async()=>{
+  const {chooseComposedObservedCamera}=await import(moduleAt('adventure-motion.mjs'));
+  const bounds=[{min:{x:-.7,y:0,z:-.6},max:{x:.7,y:2.4,z:.6}}];let predictedQueries=0,currentQueries=0;
+  const shot=chooseComposedObservedCamera({target:{x:0,y:.95,z:0},bounds,aspect:16/9,minDistance:12.2,preferredPitch:.46,
+    wallHitsAt:()=>[],occlusionAt:(eye,keys,request={})=>{
+      if(request.currentOnly){currentQueries++;return[0,0,0,0];}
+      predictedQueries++;return[0,0,0,3];
+    }});
+  assert.ok(currentQueries>0,'present physical coverage must be checked separately from prediction');
+  assert.ok(predictedQueries<=33,`an unavailable prediction caused ${predictedQueries} full future queries`);
+  assert.ok(shot.searchEvaluations<=197,'the current-safety emergency search remains bounded');
+  assert.ok(shot.pitch<=.68,'a prediction-only failure cannot force a high camera');
+  assert.deepEqual(shot.occlusion,[0,0,0,3],'an unresolved anticipated obstruction must remain visible in diagnostics');
+});
+
+test('actual pre-contact geometry keeps current body and handles visible within the prediction-query budget',async()=>{
+  const f=await atRecord('ballast-approach-r1',106,failedApproach);
+  try{
+    const motion=await import(moduleAt('adventure-motion.mjs')),action=f.world.ballastAction(),s=f.record.snapshot,
+      position=action.position,to={x:(action.toCell%s.width-(s.width-1)/2)*3.2,y:0,z:(Math.floor(action.toCell/s.width)-(s.height-1)/2)*3.2},
+      heroBox=f.bound(f.explorer.group),hero=cues(f,f.explorer.group),grips=[-1,1].map(side=>{
+        const p=new f.THREE.Vector3();assert.ok(f.world.ballastAnchor('push',p,side));return p;});
+    const current=motion.observedBodySightlines(f.explorer.group.position,heroBox,false,hero.concat(grips));
+    const predicted=motion.observedActionSightlines(grips,{from:position,to,current:position});
+    for(const sample of predicted)sample.trolleyOffset={object:f.world.ballastObject(),x:(to.x-position.x)*sample.sweepFraction,y:0,z:(to.z-position.z)*sample.sweepFraction};
+    const propBox=new f.THREE.Box3().setFromObject(f.world.ballastObject()),bounds=[heroBox,propBox,
+      propBox.clone().translate(new f.THREE.Vector3(to.x-position.x,0,to.z-position.z)),
+      heroBox.clone().translate(new f.THREE.Vector3(to.x-f.explorer.group.position.x,0,to.z-1.65-f.explorer.group.position.z))];
+    let currentRays=0,predictionRays=0,predictionQueries=0;
+    const shot=motion.chooseComposedObservedCamera({target:f.record.render.cameraTarget,bounds,aspect:16/9,minDistance:12.2,preferredPitch:.46,
+      wallHitsAt:(eye,request={})=>[...new Set([...(request.knownCuts||[]),...f.world.cameraWallHits(eye,request.currentOnly?current:request.futureOnly?predicted:current.concat(predicted))])],
+      occlusionAt:(eye,keys,request={})=>{
+        const result=[0,0,0,0];
+        if(!request.futureOnly)for(const p of current){currentRays++;result[0]+=Number(f.world.viewBlocked(eye,p,{cutawayKeys:keys}));
+          if(request.stopAfter&&result[0]>request.stopAfter[0])return null;}
+        if(!request.currentOnly){predictionQueries++;for(const p of predicted){predictionRays++;result[3]+=Number(f.world.viewBlocked(eye,p,{cutawayKeys:keys,trolleyOffset:p.trolleyOffset}));}}
+        return result;
+      }});
+    assert.ok(predictionQueries<=33);assert.ok(currentRays+predictionRays<=4000,`actual approach required ${currentRays+predictionRays} ray queries`);
+    assert.ok(shot.pitch<=.68,`the actual approach must remain low (${shot.pitch})`);
+    assert.deepEqual(shot.occlusion.slice(0,3),[0,0,0]);assertFrame(f,shot,bounds,16/9);
+    f.world.setCameraCutaways(shot.cutawayKeys);f.world.group.updateMatrixWorld(true);
+    const blocked=hero.concat(grips).filter(p=>f.actualHits(shot.position,p).some(h=>!ownEndpointHit(h,p)));
+    assert.deepEqual(blocked.map(p=>p.label||'actual handle'),[],'bounded work cannot waive current actual cue visibility');
+    if(process.env.MAZE_VISIBILITY_DETAILS)console.log(JSON.stringify({scenario:'actual failed tick-39 phase-0 relationship',
+      searchCandidates:shot.searchEvaluations,predictionQueries,currentRays,predictionRays,pitch:shot.pitch,occlusion:shot.occlusion}));
+  }finally{f.dispose();}
+});
