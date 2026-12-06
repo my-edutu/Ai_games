@@ -9,6 +9,7 @@
   const director = api.createReplayDirector({
     now: () => root.performance.now(),
     canPlay: () => Boolean(root.document.querySelector('.broadcast-shell.webgl-ready')),
+    presentedFrame: () => root.marbleRenderFrame||null,
     fetchReplay: async signal => {
       const response = await root.fetch('/api/replay', { cache: 'no-store', signal });
       if (!response.ok) throw new Error('Replay unavailable');
@@ -28,6 +29,8 @@
   const MIN_CLIP_MS = 400;
   const MAX_CLIP_MS = 1600;
   const RETURN_MARGIN_MS = 200;
+  // Reserve the last part of the existing terminal window for the official result.
+  const FINAL_RESULT_RESERVE_MS=2400;
   const HOLD_LIFECYCLES = new Set(['round-result', 'tournament-result', 'intermission']);
 
   function freezeTree(value) {
@@ -40,6 +43,9 @@
     return `${snapshot?.season?.id ?? ''}:${snapshot?.runIndex}:${snapshot?.round?.index}:${snapshot?.round?.heatNumber ?? 1}`;
   }
 
+  function isFinalResult(snapshot){
+    return ['tournament-result','intermission'].includes(snapshot?.lifecycle)&&['champion','no-winner'].includes(snapshot?.result?.kind);
+  }
   function validSource(replay, live) {
     if (!replay || replay.version !== 1 || replay.available !== true
       || replay.runIndex !== live.runIndex || replay.roundIndex !== live.round.index
@@ -98,7 +104,7 @@
       runIndex: replay.runIndex, roundIndex: replay.roundIndex };
   }
 
-  function createReplayDirector({ now = () => performance.now(), fetchReplay, canPlay = () => true, onState = () => {} } = {}) {
+  function createReplayDirector({ now = () => performance.now(), fetchReplay, canPlay = () => true, presentedFrame=()=>null, onState = () => {} } = {}) {
     let live = null;
     let liveKey = null;
     let attemptedKey = null;
@@ -109,6 +115,10 @@
     let status = Object.freeze({ active: false, label: null, runIndex: null, roundIndex: null,
       firstTick: null, lastTick: null, reason: 'live' });
 
+    function finalAlreadySubmitted(){
+      const shown=presentedFrame();
+      return isFinalResult(live)&&!shown?.replay&&isFinalResult(shown?.snapshot)&&identity(shown.snapshot)===liveKey;
+    }
     function publish(active, reason, sourceClip = clip) {
       status = Object.freeze({ active, label: active ? 'REPLAY' : null,
         runIndex: sourceClip?.runIndex ?? live?.runIndex ?? null,
@@ -161,11 +171,12 @@
         cancel('live');
         return;
       }
-      deadline = now() + remaining * 1000 / tickRate;
+      deadline = now() + remaining * 1000 / tickRate - (isFinalResult(snapshot)?FINAL_RESULT_RESERVE_MS:0);
       if (clip) {
         if (clip.endsAt > deadline - RETURN_MARGIN_MS) cancel('window-shortened');
         return;
       }
+      if(finalAlreadySubmitted()){attemptedKey=key;return;}
       if (attemptedKey === key || typeof fetchReplay !== 'function'
         || deadline - now() - RETURN_MARGIN_MS < MIN_CLIP_MS) return;
       attemptedKey = key;
@@ -175,7 +186,7 @@
       try {
         const replay = await fetchReplay(request.signal);
         if (!canPlay() || requestGeneration !== generation || key !== liveKey || !HOLD_LIFECYCLES.has(live.lifecycle)
-          || !validSource(replay, live)) return;
+          || finalAlreadySubmitted() || !validSource(replay, live)) return;
         const startedAt = now();
         const selected = chooseClip(replay, deadline - startedAt - RETURN_MARGIN_MS);
         if (!selected) return;

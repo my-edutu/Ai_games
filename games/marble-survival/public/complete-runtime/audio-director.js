@@ -18,9 +18,20 @@
     onStatus: updateControl,
   });
   root.MarbleAudioDirector = Object.freeze({ getStatus: director.getStatus });
-  root.addEventListener('marble-snapshot', event => director.acceptLiveSnapshot(event.detail));
-  root.addEventListener('marble-replay-frame', event => director.acceptReplaySnapshot(event.detail));
-  root.addEventListener('marble-replay-state', event => director.setReplayActive(Boolean(event.detail?.active), event.detail));
+  // Route audio from actual submitted scenes, not speculative replay state.
+  root.addEventListener('marble-snapshot', event => {
+    if(!shell.classList.contains('webgl-ready')||!root.marbleRenderFrame){
+      director.setReplayActive(false);director.acceptLiveSnapshot(event.detail);
+    }
+  });
+  root.addEventListener('marble-frame-submitted',event=>{
+    const frame=event.detail;if(!frame?.snapshot)return;
+    director.setReplayActive(Boolean(frame.replay),{firstTick:frame.replayFirstTick});
+    if(frame.replay)director.acceptReplaySnapshot(frame.snapshot);else director.acceptLiveSnapshot(frame.snapshot);
+  });
+  root.addEventListener('marble-render-unavailable',()=>{
+    director.setReplayActive(false);if(root.marbleLatestSnapshot)director.acceptLiveSnapshot(root.marbleLatestSnapshot);
+  });
   button.addEventListener('click', event => {
     event.stopImmediatePropagation();
     director.setEnabled(!director.getStatus().enabled);

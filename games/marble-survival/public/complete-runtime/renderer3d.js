@@ -438,11 +438,19 @@ function start(){
       drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
       textures:renderer.info.memory.textures,width:canvas.width,height:canvas.height,quality,software,detailCounts,worldShading:shell.dataset.worldShading});
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),cameraMode:shot,cameraFocusIds,cameraClearance:shell.dataset.cameraClearance,editorialCut:shell.dataset.editorialCut==='true'};
+    const priorSubmission=window.marbleRenderFrame;
+    window.marbleRenderFrame={snapshot:latest,marbles,viewProjection:Array.from(vp.elements),renderedAt:now,arenaId,replay:Boolean(replay),replayFirstTick:replay?.firstTick??null,cameraMode:shot,cameraFocusIds,cameraClearance:shell.dataset.cameraClearance,editorialCut:shell.dataset.editorialCut==='true'};
     // Optional evidence tap observes actual render submissions, not simulation changes.
     window.marbleCaptureObserveSubmission?.(window.marbleRenderFrame,performance.now());
-    if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));
     shell.classList.add('webgl-ready');shell.dataset.renderer='webgl2';shell.dataset.renderEngine='three-0.186.0';shell.dataset.renderTick=String(latest.tick);shell.dataset.renderArena=arenaId;
+    const submitted=window.marbleRenderFrame;
+    // Broadcast graphics advance only after a real scene submission.
+    // Coalesce identical snapshots/shot cohorts to avoid per-RAF DOM work.
+    if(priorSubmission?.snapshot!==submitted.snapshot||priorSubmission.replay!==submitted.replay||priorSubmission.cameraMode!==submitted.cameraMode||
+      priorSubmission.cameraFocusIds?.join(',')!==submitted.cameraFocusIds?.join(',')){
+      window.dispatchEvent(new CustomEvent('marble-frame-submitted',{detail:submitted}));
+    }
+    if(replay)window.dispatchEvent(new CustomEvent('marble-replay-frame',{detail:latest}));
     frameCount++;if(now-fpsStart>=1000){const fps=frameCount*1000/(now-fpsStart);frameCount=0;fpsStart=now;
       shell.dataset.renderFps=fps.toFixed(1);window.marbleRenderTelemetry={renderer:'Three.js WebGL2',fps,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,tick:latest.tick,arena:arenaId,measuredAt:now,adaptiveResolution:adaptive,effectivePixelScale:canvas.width/viewport.width,softwareRenderer:software,shot,cameraPosition:camera.position.toArray(),cameraTarget:previousTarget.toArray(),visibleBodies:marbles.filter(m=>m.status!=='eliminated').map(m=>{const p=world(latest.arena,m.x,m.y,m.elevation+(m.radius??280)).project(camera);return{id:m.id,x:p.x,y:p.y,inFrame:Math.abs(p.x)<.98&&Math.abs(p.y)<.94}}),frameDeltas:frameDeltas.slice(-300)};
     }
@@ -468,6 +476,8 @@ function start(){
   }
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();contextLost=true;shell.classList.remove('webgl-ready');shell.dataset.renderer='context-lost';
+    window.marbleRenderFrame=null;
+    window.dispatchEvent(new CustomEvent('marble-render-unavailable'));
     releaseLostContextResources();
   });
   canvas.addEventListener('webglcontextrestored',()=>{

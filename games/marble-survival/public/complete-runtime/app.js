@@ -636,10 +636,12 @@ function competitionCopy(next) {
   return {name,qualification,subtitle,loneFinal};
 }
 
-function renderHud(next) {
-  const orderFeed=document.getElementById('race-order-feed');if(orderFeed)orderFeed.textContent=window.MarbleReplayDirector?.getFrame(performance.now())?'REPLAY':'LIVE';
+function renderHud(next, renderedCamera=null) {
+  const showingReplay=Boolean(renderedCamera?.replay);
+  shell.dataset.playback=showingReplay?'replay':'live';
+  const replayLabel=document.getElementById('replay-label');if(replayLabel)replayLabel.hidden=!showingReplay;
+  const orderFeed=document.getElementById('race-order-feed');if(orderFeed)orderFeed.textContent=showingReplay?'REPLAY':'LIVE';
   const directive = next.camera.directive || { mode: 'overview', focusIds: [], zoomPermille: 1000 };
-  const renderedCamera=shell.classList.contains('webgl-ready')?window.marbleRenderFrame:null;
   focusIds = new Set(renderedCamera?.cameraFocusIds || directive.focusIds || []);
   const competition=competitionCopy(next);
   roundName.textContent = competition.name;
@@ -865,7 +867,8 @@ function acceptSnapshot(next) {
   snapshotReceivedAt = performance.now();
   window.marbleLatestSnapshot = next;
   window.dispatchEvent(new CustomEvent('marble-snapshot', { detail: next }));
-  if(!window.MarbleReplayDirector?.getFrame(performance.now()))renderHud(next);
+  // Fallback consumes latest public state; WebGL HUD awaits its submitted scene.
+  if(!window.marbleRenderFrame||!shell.classList.contains('webgl-ready'))renderHud(next);
   playNewAudio(next.events || []);
 }
 
@@ -941,12 +944,16 @@ leaderboard.addEventListener('click', event => {
   const marbleId = Number(button.dataset.marbleId);
   if (!Number.isInteger(marbleId)) return;
   selectedSpotlightId = selectedSpotlightId === marbleId ? null : marbleId;
-  if (snapshot) renderHud(snapshot);
+  const shown=window.marbleRenderFrame;
+  if(shown&&shell.classList.contains('webgl-ready'))renderHud(shown.snapshot,shown);
+  else if(snapshot)renderHud(snapshot);
 });
 document.getElementById('spotlight-close')?.addEventListener('click', () => {
   selectedSpotlightId = null;
   if (spotlightCard) spotlightCard.hidden = true;
-  if (snapshot) renderHud(snapshot);
+  const shown=window.marbleRenderFrame;
+  if(shown&&shell.classList.contains('webgl-ready'))renderHud(shown.snapshot,shown);
+  else if(snapshot)renderHud(snapshot);
 });
 
 qualitySelect.addEventListener('change', () => {
@@ -968,12 +975,11 @@ function render(now) {
 }
 
 window.addEventListener('resize', resizeCanvas, { passive: true });
-window.addEventListener('marble-replay-state',event=>{
-  const label=document.getElementById('replay-label');if(label)label.hidden=!event.detail.active;
-  shell.dataset.playback=event.detail.active?'replay':'live';
-  if(!event.detail.active&&snapshot)renderHud(snapshot);
+window.addEventListener('marble-frame-submitted',event=>{
+  const frame=event.detail;
+  if(frame?.snapshot?.arena?.id===frame?.arenaId&&frame===window.marbleRenderFrame)renderHud(frame.snapshot,frame);
 });
-window.addEventListener('marble-replay-frame',event=>renderHud(event.detail));
+window.addEventListener('marble-render-unavailable',()=>{if(snapshot)renderHud(snapshot);});
 refreshSnapshot();
 refreshHealth();
 refreshInfluenceStatus();

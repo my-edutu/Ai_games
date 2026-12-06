@@ -116,6 +116,7 @@ test('actual context handlers clear readiness and reset recovery state without f
   const bindings = { contextLost: false, cameraReady: true, lastSize: '1280-720', frameTime: 123,
     scene, environment: oldEnvironment, profile: null, renderer: { dependencyIdentity: 'original-renderer' },
     venue:null,course:null,venueLighting:null,courseLighting:null,createWorldLighting:()=>{throw Error('unexpected empty-scene lighting creation');},
+    window:{marbleRenderFrame:{old:true},dispatchEvent(){}},CustomEvent:class{constructor(type){this.type=type;}},
     shell: { dataset: { renderer: 'webgl2' }, classList: classList(['webgl-ready']) } };
   for (const [name,resource] of [['environment',oldEnvironment],['instances',instanced],['shadow',light.shadow.map],['geometry',geometry],['material',material],['texture',texture]]) {
     resource.addEventListener('dispose',()=>{
@@ -138,6 +139,7 @@ test('actual context handlers clear readiness and reset recovery state without f
   assert.equal(prevented, 1); assert.equal(bindings.contextLost, true);
   assert.equal(bindings.shell.classList.contains('webgl-ready'), false);
   assert.equal(bindings.shell.dataset.renderer, 'context-lost');
+  assert.equal(bindings.window.marbleRenderFrame,null,'stale submission invalidated before fallback');
   assert.deepEqual(lifecycle.slice().sort(),['release:environment','release:geometry','release:instances','release:material','release:shadow','release:texture']);
   assert.equal(light.shadow.map,null);assert.equal(light.shadow.mapPass,null);
   eventHandler('webglcontextrestored', bindings)();
