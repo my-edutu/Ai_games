@@ -1,0 +1,28 @@
+{
+  "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-v",
+    "warning",
+    "-threads",
+    "1",
+    "-i",
+    "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay-canvas-av.webm",
+    "-map",
+    "0:v:0",
+    "-map",
+    "0:a:0",
+    "-fps_mode:v",
+    "passthrough",
+    "-enc_time_base:v",
+    "1:1000",
+    "-f",
+    "null",
+    "-"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "sourceSha256": "89bda5ecff9f83f3596094eedc48a50d24ae74d363de8185a910f7a8a217ccd6",
+  "scope": "Complete audio/video decoding with explicit millisecond video output timebase and no output frame synchronization. Original media is unchanged. Earlier default-null-muxer timestamp warnings are retained separately; this check does not establish listening or visual quality."
+}

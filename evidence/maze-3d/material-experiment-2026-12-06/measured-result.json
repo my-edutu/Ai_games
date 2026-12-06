@@ -1,0 +1,313 @@
+{
+  "kind": "controlled-held-public-frame-material-diagnostic",
+  "complete": true,
+  "identitySha256": "c3f2465f33ca2750e96524c7f54f976a7d6e47d21e6b1275086820efd9fdb7be",
+  "fixtureSha256": "351a3e9e50c2626f93e7f54cf7d3e970c0d6b478b7a8dd5eaf43e073c8354679",
+  "diagnosticSha256": "05779de8f87b8baaee222c2653b0510c852abce938acdf7b75fabf265f8c9ba2",
+  "scope": "One unaltered recorded public snapshot in a presentation envelope made by the unchanged public controller with no event history. Existing reducedMotion=1 is used equally in both variants for a static material comparison. Native RAF timestamps stay unchanged. This is not autonomous gameplay, motion approval, recorded-audio reproduction, or target-GPU evidence.",
+  "sourceDifferences": [],
+  "matchedScene": true,
+  "matchedContext": true,
+  "summaries": [
+    {
+      "id": "view-01",
+      "source": "baseline",
+      "rows": 43,
+      "counterFps": 1.9908138162478497,
+      "nativeRafMs": {
+        "n": 42,
+        "min": 466.59999999999854,
+        "p50": 500,
+        "p95": 549.8999999999978,
+        "p99": 566.6000000000022,
+        "max": 566.6000000000022
+      },
+      "wholeCallbackMs": {
+        "n": 43,
+        "min": 2.599999999627471,
+        "p50": 3,
+        "p95": 4.800000000745058,
+        "p99": 5.200000001117587,
+        "max": 5.200000001117587
+      },
+      "drawSubmissionMs": {
+        "n": 43,
+        "min": 1.599999999627471,
+        "p50": 1.900000000372529,
+        "p95": 3.199999999254942,
+        "p99": 3.900000000372529,
+        "max": 3.900000000372529
+      },
+      "sceneSubmissionMs": {
+        "n": 43,
+        "min": 2.400000000372529,
+        "p50": 2.800000000745058,
+        "p95": 4.5,
+        "p99": 4.900000000372529,
+        "max": 4.900000000372529
+      },
+      "uploadBytes": {
+        "n": 43,
+        "min": 658720,
+        "p50": 658720,
+        "p95": 658720,
+        "p99": 658720,
+        "max": 658720
+      },
+      "compilationCalls": 0,
+      "linkCalls": 0,
+      "distinctShapes": [
+        "{\"publicChecksum\":\"3fb8e889\",\"runToken\":\"e6b764c8\",\"tick\":16,\"drawCalls\":219,\"triangles\":100946,\"instances\":994,\"knownCells\":48,\"geometries\":20,\"textures\":9,\"wardens\":0,\"camera\":{\"x\":3.8,\"y\":8.75,\"z\":12.2},\"target\":{\"x\":-3.2,\"y\":0.55,\"z\":0},\"explorer\":{\"x\":-3.2,\"y\":0,\"z\":0},\"heading\":0,\"heroBounds\":{\"left\":-0.06360748,\"right\":0.07642175,\"top\":0.23875423,\"bottom\":-0.13481015,\"inFrame\":true},\"progress\":1,\"checkpoint\":\"clear\",\"cssWidth\":1280,\"cssHeight\":720,\"pixelRatio\":1,\"width\":1280,\"height\":720}"
+      ],
+      "processCpu": [
+        {
+          "type": "browser",
+          "pid": 22,
+          "cpuSeconds": 0.03,
+          "approximateCores": 0.0014545454545454545
+        },
+        {
+          "type": "renderer",
+          "pid": 67,
+          "cpuSeconds": 1.46,
+          "approximateCores": 0.07078787878787879
+        },
+        {
+          "type": "GPU",
+          "pid": 40,
+          "cpuSeconds": 162.34,
+          "approximateCores": 7.871030303030303
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 42,
+          "cpuSeconds": 0,
+          "approximateCores": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "pid": 94,
+          "cpuSeconds": 0.09999999999999999,
+          "approximateCores": 0.0048484848484848485
+        }
+      ]
+    },
+    {
+      "id": "view-02",
+      "source": "candidate",
+      "rows": 43,
+      "counterFps": 2.0504808865888786,
+      "nativeRafMs": {
+        "n": 42,
+        "min": 433.2999999999993,
+        "p50": 483.3999999999978,
+        "p95": 549.9000000000015,
+        "p99": 566.6000000000022,
+        "max": 566.6000000000022
+      },
+      "wholeCallbackMs": {
+        "n": 43,
+        "min": 2.700000001117587,
+        "p50": 3.200000001117587,
+        "p95": 4.799999998882413,
+        "p99": 5,
+        "max": 5
+      },
+      "drawSubmissionMs": {
+        "n": 43,
+        "min": 1.599999999627471,
+        "p50": 1.900000000372529,
+        "p95": 3.100000001490116,
+        "p99": 3.700000001117587,
+        "max": 3.700000001117587
+      },
+      "sceneSubmissionMs": {
+        "n": 43,
+        "min": 2.599999999627471,
+        "p50": 3,
+        "p95": 4.600000001490116,
+        "p99": 4.900000000372529,
+        "max": 4.900000000372529
+      },
+      "uploadBytes": {
+        "n": 43,
+        "min": 658720,
+        "p50": 658720,
+        "p95": 658720,
+        "p99": 658720,
+        "max": 658720
+      },
+      "compilationCalls": 0,
+      "linkCalls": 0,
+      "distinctShapes": [
+        "{\"publicChecksum\":\"3fb8e889\",\"runToken\":\"e6b764c8\",\"tick\":16,\"drawCalls\":219,\"triangles\":100946,\"instances\":994,\"knownCells\":48,\"geometries\":20,\"textures\":9,\"wardens\":0,\"camera\":{\"x\":3.8,\"y\":8.75,\"z\":12.2},\"target\":{\"x\":-3.2,\"y\":0.55,\"z\":0},\"explorer\":{\"x\":-3.2,\"y\":0,\"z\":0},\"heading\":0,\"heroBounds\":{\"left\":-0.06360748,\"right\":0.07642175,\"top\":0.23875423,\"bottom\":-0.13481015,\"inFrame\":true},\"progress\":1,\"checkpoint\":\"clear\",\"cssWidth\":1280,\"cssHeight\":720,\"pixelRatio\":1,\"width\":1280,\"height\":720}"
+      ],
+      "processCpu": [
+        {
+          "type": "browser",
+          "pid": 22,
+          "cpuSeconds": 0.030000000000000027,
+          "approximateCores": 0.0014667774898547905
+        },
+        {
+          "type": "renderer",
+          "pid": 108,
+          "cpuSeconds": 1.46,
+          "approximateCores": 0.07138317117293307
+        },
+        {
+          "type": "GPU",
+          "pid": 40,
+          "cpuSeconds": 160.66000000000003,
+          "approximateCores": 7.8550823840023485
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 42,
+          "cpuSeconds": 0.009999999999999995,
+          "approximateCores": 0.0004889258299515961
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "pid": 94,
+          "cpuSeconds": 0.09000000000000002,
+          "approximateCores": 0.004400332469564368
+        }
+      ]
+    },
+    {
+      "id": "view-03",
+      "source": "baseline",
+      "rows": 41,
+      "counterFps": 1.8455717812074652,
+      "nativeRafMs": {
+        "n": 40,
+        "min": 466.7000000000007,
+        "p50": 533.2999999999993,
+        "p95": 616.7000000000007,
+        "p99": 683.3000000000029,
+        "max": 683.3000000000029
+      },
+      "wholeCallbackMs": {
+        "n": 41,
+        "min": 2.699999999254942,
+        "p50": 3.199999999254942,
+        "p95": 4.299999998882413,
+        "p99": 9.699999999254942,
+        "max": 9.699999999254942
+      },
+      "drawSubmissionMs": {
+        "n": 41,
+        "min": 1.599999999627471,
+        "p50": 2,
+        "p95": 2.900000000372529,
+        "p99": 7.899999998509884,
+        "max": 7.899999998509884
+      },
+      "sceneSubmissionMs": {
+        "n": 41,
+        "min": 2.5,
+        "p50": 3,
+        "p95": 4.099999999627471,
+        "p99": 9.299999998882413,
+        "max": 9.299999998882413
+      },
+      "uploadBytes": {
+        "n": 41,
+        "min": 658720,
+        "p50": 658720,
+        "p95": 658720,
+        "p99": 658720,
+        "max": 658720
+      },
+      "compilationCalls": 0,
+      "linkCalls": 0,
+      "distinctShapes": [
+        "{\"publicChecksum\":\"3fb8e889\",\"runToken\":\"e6b764c8\",\"tick\":16,\"drawCalls\":219,\"triangles\":100946,\"instances\":994,\"knownCells\":48,\"geometries\":20,\"textures\":9,\"wardens\":0,\"camera\":{\"x\":3.8,\"y\":8.75,\"z\":12.2},\"target\":{\"x\":-3.2,\"y\":0.55,\"z\":0},\"explorer\":{\"x\":-3.2,\"y\":0,\"z\":0},\"heading\":0,\"heroBounds\":{\"left\":-0.06360748,\"right\":0.07642175,\"top\":0.23875423,\"bottom\":-0.13481015,\"inFrame\":true},\"progress\":1,\"checkpoint\":\"clear\",\"cssWidth\":1280,\"cssHeight\":720,\"pixelRatio\":1,\"width\":1280,\"height\":720}"
+      ],
+      "processCpu": [
+        {
+          "type": "browser",
+          "pid": 22,
+          "cpuSeconds": 0.020000000000000018,
+          "approximateCores": 0.0009462080711548478
+        },
+        {
+          "type": "renderer",
+          "pid": 130,
+          "cpuSeconds": 1.69,
+          "approximateCores": 0.07995458201258457
+        },
+        {
+          "type": "GPU",
+          "pid": 40,
+          "cpuSeconds": 166.07000000000005,
+          "approximateCores": 7.856838718834274
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "pid": 42,
+          "cpuSeconds": 0,
+          "approximateCores": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "pid": 94,
+          "cpuSeconds": 0.10999999999999999,
+          "approximateCores": 0.005204144391351658
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "server-ready",
+      "variant": "startup",
+      "hostMs": 1796538951605,
+      "text": "AI Maze Escape stream source listening on port 4403\n"
+    },
+    {
+      "type": "console",
+      "variant": "view-01",
+      "hostMs": 1796538954857,
+      "level": "warning",
+      "text": "[.WebGL-0x2064009af800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "console",
+      "variant": "view-01",
+      "hostMs": 1796538955517,
+      "level": "warning",
+      "text": "[.WebGL-0x2064009af800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "console",
+      "variant": "view-01",
+      "hostMs": 1796538956085,
+      "level": "warning",
+      "text": "[.WebGL-0x2064009af800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "console",
+      "variant": "view-01",
+      "hostMs": 1796538956681,
+      "level": "warning",
+      "text": "[.WebGL-0x2064009af800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "errors": [],
+  "cleanupErrors": [],
+  "survivors": [],
+  "partialRuns": [],
+  "stderr": {
+    "bytes": 4604,
+    "totalBytes": 4604,
+    "truncated": false
+  },
+  "serverExit": {
+    "pid": 10,
+    "exitCode": 0,
+    "signalCode": null
+  },
+  "disposition": "No visual approval. A separate fresh critic must compare the actual full-resolution stills. A held reduced-motion frame does not establish ordinary motion, listening, sustained reliability, or target-GPU performance."
+}

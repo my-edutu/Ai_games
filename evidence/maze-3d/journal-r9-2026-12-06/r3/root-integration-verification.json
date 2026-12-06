@@ -1,0 +1,38 @@
+{
+  "integratedLocalHead": "bbc0ca18fd8ecdcf6878b9aff39ce385ee6aaa3f",
+  "journalSource": "eadbea32715c4b84e53af461a918ac8d96b13ec1",
+  "byteIdenticalSourceFiles": [
+    "docs/reviews/maze-3d/2026-12-06-round9-journal-handoff.md",
+    "docs/reviews/maze-3d/2026-12-06-round9-journal-r2-handoff.md",
+    "docs/reviews/maze-3d/2026-12-06-round9-journal-r3-handoff.md",
+    "evidence/maze-3d/journal-r9-2026-12-06/added-alias-provenance.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/builder-verification.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/frozen-export-inventory.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/inline-archive-index.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/added-alias-provenance.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/builder-verification.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/final-targeted-tests.txt",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/frozen-export-inventory.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/material-component-provenance.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/original-red.txt",
+    "evidence/maze-3d/journal-r9-2026-12-06/r2/repaired-green.txt",
+    "evidence/maze-3d/journal-r9-2026-12-06/r3/added-alias-provenance.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r3/builder-verification.json",
+    "evidence/maze-3d/journal-r9-2026-12-06/r3/frozen-export-inventory.json",
+    "public/ai-maze-escape/progress.css",
+    "public/ai-maze-escape/progress.html",
+    "public/ai-maze-escape/progress.js",
+    "public/ai-maze-escape/progress.json",
+    "tests/phase3/maze-journal-comparison-startup.test.cjs"
+  ],
+  "exporterMerge": "Preserves both declared captured-input validation and authored-texture copying; automatic merge, syntax check passed.",
+  "focusedTestCommand": "node --test tests/phase3/maze-journal-comparison-startup.test.cjs",
+  "observedFocusedResult": {
+    "pass": 18,
+    "fail": 0,
+    "durationMs": 220.151754
+  },
+  "testScope": "Behavior checks after integration. Native R3 narrow layout/play controls reviewed separately; no game-quality approval.",
+  "rerunPolicy": "This records the actual prior command result; no test was rerun to produce this record.",
+  "publication": "R3 source transfer was rejected for one oversized media object. Live Site remains previous version 3. A separately frozen R4 relocates only that original to a direct saved file."
+}

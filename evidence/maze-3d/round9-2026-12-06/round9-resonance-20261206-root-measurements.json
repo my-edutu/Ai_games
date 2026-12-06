@@ -1,0 +1,167 @@
+{
+  "method": "Root arithmetic over every original append-only observation; full native audio/video decode is separate from subjective review. Counter rate is not a whole-run frame-interval percentile or a controlled comparison.",
+  "run": "round9-resonance-20261206",
+  "sourceCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+  "sourceTree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+  "workingTreeCleanAtCapture": true,
+  "sourceInputsIndependentlyRehashed": 121,
+  "observations": 214,
+  "retainedManifestObservations": 214,
+  "firstObservation": {
+    "elapsed": 13.963,
+    "frames": 26
+  },
+  "lastObservation": {
+    "elapsed": 193.464,
+    "frames": 356
+  },
+  "elapsedWindowSeconds": 179.501,
+  "renderedIncrements": 330,
+  "renderedIncrementsPerSecond": 1.8384298694714791,
+  "drawCalls": {
+    "min": 48,
+    "median": 63.0,
+    "max": 104
+  },
+  "triangles": {
+    "min": 29162,
+    "median": 80956.0,
+    "max": 110062
+  },
+  "renderSubmissionCpuMs": {
+    "min": 1,
+    "median": 1.599999999627471,
+    "max": 48.59999999962747
+  },
+  "renderSceneCpuMs": {
+    "min": 1.900000000372529,
+    "median": 5.099999999627471,
+    "max": 60.59999999962747
+  },
+  "javascriptHeapUsedBytes": {
+    "min": 37300000,
+    "median": 37300000.0,
+    "max": 37300000
+  },
+  "heapScope": "Browser JS heap observation only; excludes GPU/native/process memory and does not prove absence of leaks.",
+  "maxQueuedFrames": 2,
+  "maxDroppedFrames": 0,
+  "structuralSightlineFlagObservations": [],
+  "bodyCropFlagObservations": [],
+  "cameraFramingLimitedObservations": [],
+  "checkpointPhases": {
+    "clear": 212,
+    "out": 1,
+    "hold": 1
+  },
+  "contextLostObserved": false,
+  "runs": [
+    {
+      "runToken": "96b779b5",
+      "observations": 90,
+      "elapsed": [
+        13.963,
+        101.865
+      ],
+      "tickRange": [
+        7,
+        79
+      ],
+      "results": [
+        {
+          "reason": "escape",
+          "kind": "game"
+        }
+      ],
+      "maxRecoveries": 1,
+      "lastLifecycle": "intermission"
+    },
+    {
+      "runToken": "15161371",
+      "observations": 115,
+      "elapsed": [
+        102.345,
+        185.253
+      ],
+      "tickRange": [
+        0,
+        67
+      ],
+      "results": [
+        {
+          "reason": "escape",
+          "kind": "game"
+        }
+      ],
+      "maxRecoveries": 0,
+      "lastLifecycle": "intermission"
+    },
+    {
+      "runToken": "eeece349",
+      "observations": 9,
+      "elapsed": [
+        189.247,
+        193.464
+      ],
+      "tickRange": [
+        0,
+        2
+      ],
+      "results": [],
+      "maxRecoveries": 0,
+      "lastLifecycle": "running"
+    }
+  ],
+  "native": {
+    "bytes": 6848156,
+    "sha256": "feae02f8792cebc0acdb98ad6198ec0b869eed92fe3925146f8c99ada5522894",
+    "durationFromPacketsSeconds": 182.835,
+    "packetSummary": {
+      "0": {
+        "packetCount": 335,
+        "firstPtsSeconds": 0,
+        "lastPtsSeconds": 182.134,
+        "lastEndSeconds": 182.70499999999998,
+        "maxInterPacketGapSeconds": 0.968,
+        "nonMonotonicPackets": 0
+      },
+      "1": {
+        "packetCount": 3023,
+        "firstPtsSeconds": 0.035,
+        "lastPtsSeconds": 182.775,
+        "lastEndSeconds": 182.835,
+        "maxInterPacketGapSeconds": 0.10099999999999909,
+        "nonMonotonicPackets": 0
+      }
+    }
+  },
+  "fullDecode": {
+    "command": [
+      "ffmpeg",
+      "-v",
+      "warning",
+      "-threads",
+      "1",
+      "-i",
+      "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-resonance-20261206/gameplay-canvas-av.webm",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-f",
+      "null",
+      "-"
+    ],
+    "exitCode": 0,
+    "stderr": "[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 15 >= 15\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 25 >= 25\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 52 >= 52\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 69 >= 69\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 74 >= 74\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 142 >= 142\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 145 >= 145\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 150 >= 150\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 153 >= 153\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 157 >= 157\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 162 >= 162\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 165 >= 165\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 169 >= 169\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 172 >= 172\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 197 >= 197\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 216 >= 216\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 238 >= 238\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 286 >= 286\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 288 >= 288\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 293 >= 293\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 297 >= 297\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 300 >= 300\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 303 >= 303\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 306 >= 306\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 309 >= 309\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 313 >= 313\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 316 >= 316\n[null @ 0x5585e7739c40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 317 >= 317\n",
+    "scope": "Every native video/audio frame decoded. Not a listening, perceptual synchronization, smooth-animation or quality verdict."
+  },
+  "captureErrors": [],
+  "changedSourceFiles": [],
+  "sourceVerificationErrors": [],
+  "limits": [
+    "Sparse software-rendered native cadence.",
+    "Separate captures and changing scenes do not establish causal performance improvement.",
+    "No target-hardware, long-running reliability, listening or commercial-quality approval."
+  ]
+}

@@ -149,7 +149,7 @@ function rig(name, { balanced = false } = {}) {
 }
 function motionState(options) {
   const result = typeof options.result === 'string' ? options.result : options.result?.reason ?? options.result?.status ?? options.result?.outcome;
-  return {time:finite(options.time), delta:Math.max(0,Math.min(.1,finite(options.delta,1/60))), moving:!!options.moving,
+  return {time:finite(options.time), delta:Math.max(0,Math.min(Number.isFinite(options.presentationDelta)?1:.1,finite(options.presentationDelta,finite(options.delta,1/60)))), moving:!!options.moving,
     danger:Math.min(1,Math.max(0,finite(Number(options.danger)))), reduced:!!options.reducedMotion,
     win:['escaped','escape','won','win','success'].includes(result), lose:['capture','trap-death','timer-expired','stagnation','caught','failed','failure','lost','loss','dead','timeout','exhausted'].includes(result)};
 }
@@ -157,6 +157,151 @@ function face(group, heading, delta, reduced) {
   if (!Number.isFinite(heading)) return;
   const distance = Math.atan2(Math.sin(heading-group.rotation.y),Math.cos(heading-group.rotation.y));
   group.rotation.y += distance * (reduced ? 1 : 1-Math.exp(-14*delta));
+}
+
+function smoothSearch(value){const x=Math.max(0,Math.min(1,value));return x*x*(3-2*x);}
+function heldSearchSweep(age){
+  const t=((age%6.8)+6.8)%6.8;
+  if(t<.65)return 0;
+  if(t<1.65)return -.85*smoothSearch((t-.65)/1.0);
+  if(t<2.4)return -.85;
+  if(t<4.0)return -.85+1.65*smoothSearch((t-2.4)/1.6);
+  if(t<4.85)return .8;
+  if(t<5.95)return .8*(1-smoothSearch((t-4.85)/1.1));
+  return 0;
+}
+
+// A bounded presentation contact solver. The host still owns the actor root,
+// floor height and measured travel. A stance holds a world point; only travel
+// advances the cycle. Every solve rotates the existing two connected links.
+// Turns clamp to the original limb reach, and a published relocation discards
+// old contacts rather than dragging a leg across rooms. Scratch is per rig.
+function createGroundContacts(root, specifications, {cycleLength,stance=.64,lift=.08,startDistance=.08}) {
+  const rootPoint=new THREE.Vector3(),lastRoot=new THREE.Vector3(),scale=new THREE.Vector3();
+  const local=new THREE.Vector3(),hipWorld=new THREE.Vector3(),target=new THREE.Vector3();
+  const travelAxis=new THREE.Vector3(0,0,1);
+  const direction=new THREE.Vector3(),pole=new THREE.Vector3(),joint=new THREE.Vector3(),jointDirection=new THREE.Vector3(),lower=new THREE.Vector3();
+  const inverseParent=new THREE.Matrix4(),inverseHip=new THREE.Quaternion(),rootRotation=new THREE.Quaternion();
+  const ankleRotation=new THREE.Quaternion();
+  const feet=specifications.map(spec=>({ ...spec,
+    upper:spec.knee.position.clone().normalize(),upperLength:spec.knee.position.length(),
+    lower:spec.end.clone().normalize(),lowerLength:spec.end.length(),
+    target:new THREE.Vector3(),poseFrom:new THREE.Vector3(),poseGoal:new THREE.Vector3(),poseDone:false,support:true,cycle:0
+  }));
+  let distancePhase=stance/2,initialized=false,lastMoving=false,walkDistance=0;
+  let lastResult=false,lastRecovery=false,lastReduced=false;
+  let stanceTag=null;
+  const state={phase:distancePhase,moving:false,supportDrop:0,reset,advance,solve,poseStance,clearStance:()=>{stanceTag=null;}};
+  function reset(){initialized=false;distancePhase=stance/2;lastMoving=false;walkDistance=0;stanceTag=null;state.phase=distancePhase;state.moving=false;}
+  function poseStance(tag,width,stagger,progress,liftHeight=.055){
+    if(feet.length!==2)return;
+    if(stanceTag!==tag){
+      stanceTag=tag;
+      for(const foot of feet){foot.poseFrom.copy(foot.target);foot.poseDone=false;}
+    }
+    // Establish one foot, then the other. Once each sole lands its world
+    // contact remains fixed through a held task, including consecutive turns.
+    for(let i=0;i<2;i++){
+      const foot=feet[i],t=THREE.MathUtils.clamp((progress-(i===0?0:.55))/.45,0,1);
+      if(!foot.poseDone){
+        local.set(i===0?-width:width,foot.rest.y,foot.rest.z+(i===0?stagger:-stagger));
+        foot.poseGoal.copy(local).applyMatrix4(root.matrixWorld);
+        foot.target.lerpVectors(foot.poseFrom,foot.poseGoal,t*t*(3-2*t));
+        foot.target.y+=Math.sin(Math.PI*t)*liftHeight*Math.abs(scale.y);
+        if(t>=1)foot.poseDone=true;
+      }else foot.target.copy(foot.poseGoal);
+      foot.support=true;
+    }
+  }
+  function advance(options){
+    root.updateMatrixWorld(true);root.getWorldPosition(rootPoint);root.getWorldScale(scale);root.getWorldQuaternion(rootRotation);
+    const unit=Math.max(.001,Math.abs(scale.x));
+    const distance=Math.max(0,finite(options.travelDistance));
+    const terminal=!!options.result,recovering=!!options.recovery&&options.recovery.phase<1,reduced=!!options.reducedMotion;
+    const relocation=initialized&&rootPoint.distanceTo(lastRoot)>Math.max(.35*unit,distance*1.5+.08);
+    const fresh=!initialized||relocation||reduced!==lastReduced||(lastResult&&!terminal)||(recovering&&!lastRecovery);
+    if(fresh){reset();initialized=true;travelAxis.set(0,0,1);}
+    const travel=options.moving&&!terminal&&!recovering&&!options.hidden&&!reduced?distance/unit:0;
+    if(travel>0){
+      distancePhase=(distancePhase+Math.min(travel/cycleLength,32))%4096;
+      walkDistance=Math.min(startDistance,(lastMoving?walkDistance:0)+travel);
+    }
+    state.phase=distancePhase%1;state.moving=travel>1e-7;
+    if(state.moving&&!fresh&&Math.hypot(rootPoint.x-lastRoot.x,rootPoint.z-lastRoot.z)>1e-7){
+      // The public root also describes side steps into an interaction. A
+      // stance stays anchored while the swing follows that observed travel,
+      // even when the chest is already facing a wheel or inscription.
+      travelAxis.copy(rootPoint).sub(lastRoot);travelAxis.y=0;
+      travelAxis.applyQuaternion(inverseHip.copy(rootRotation).invert()).normalize();
+    }
+    const dt=Math.max(0,Math.min(1,finite(options.presentationDelta,finite(options.delta,1/60))));
+    for(const foot of feet){
+      const phase=(distancePhase+foot.offset)%1,cycle=Math.floor(distancePhase+foot.offset);
+      const floor=rootPoint.y+foot.rest.y*scale.y;
+      if(fresh||reduced){
+        foot.target.copy(foot.rest).applyMatrix4(root.matrixWorld);foot.support=true;foot.cycle=cycle;
+      }
+      if(state.moving){
+        if(phase<stance){
+          if(!foot.support||foot.cycle!==cycle){
+            local.copy(foot.rest).addScaledVector(travelAxis,cycleLength*(stance/2-phase));
+            foot.target.copy(local).applyMatrix4(root.matrixWorld);
+          }
+          foot.target.y=floor;foot.support=true;
+        }else{
+          const swing=(phase-stance)/(1-stance),ease=swing*swing*(3-2*swing);
+          local.copy(foot.rest).addScaledVector(travelAxis,cycleLength*stance*(ease-.5));
+          local.y+=Math.sin(Math.PI*swing)*lift*Math.min(1,walkDistance/startDistance);
+          foot.target.copy(local).applyMatrix4(root.matrixWorld);foot.support=false;
+        }
+      }else{
+        // A foot already in the air settles vertically. Its X/Z contact and
+        // cycle do not crawl while a held public frame keeps saying moving.
+        foot.target.y=reduced?floor:approach(foot.target.y,floor,24,dt);
+        if(Math.abs(foot.target.y-floor)<.0001)foot.target.y=floor;
+        foot.support=true;
+      }
+      foot.cycle=cycle;
+    }
+    lastRoot.copy(rootPoint);lastMoving=state.moving;lastResult=terminal;lastRecovery=recovering;lastReduced=reduced;
+  }
+  function solve(){
+    root.updateMatrixWorld(true);state.supportDrop=0;
+    for(const foot of feet){
+      const {hip,knee}=foot,a=foot.upperLength,b=foot.lowerLength,maxReach=(a+b)*.998;
+      hipWorld.copy(hip.position).applyMatrix4(hip.parent.matrixWorld);
+      let dx=foot.target.x-hipWorld.x,dz=foot.target.z-hipWorld.z;
+      const horizontal=Math.hypot(dx,dz),reach=maxReach*Math.abs(scale.x);
+      // Pip can lower a socket within its existing pelvis to retain the
+      // last walking stance while standing still. There is no leg scaling.
+      if(foot.lowerable&&horizontal<reach){
+        const supportedY=foot.target.y+Math.sqrt(Math.max(0,reach*reach-horizontal*horizontal));
+        const drop=Math.max(0,Math.min(.10,(hipWorld.y-supportedY)/Math.max(.001,Math.abs(scale.y))));
+        if(drop>0){hip.position.y-=drop;state.supportDrop=Math.max(state.supportDrop,drop);hipWorld.copy(hip.position).applyMatrix4(hip.parent.matrixWorld);}
+      }
+      const vertical=foot.target.y-hipWorld.y,allowed=Math.sqrt(Math.max(.000001,reach*reach-vertical*vertical));
+      if(horizontal>allowed){
+        // Replant only as far as the original skeleton can reach during a
+        // large turn. Keeping Y fixed preserves contact with the real deck.
+        const ratio=allowed/horizontal;foot.target.x=hipWorld.x+dx*ratio;foot.target.z=hipWorld.z+dz*ratio;
+      }
+      inverseParent.copy(hip.parent.matrixWorld).invert();
+      target.copy(foot.target).applyMatrix4(inverseParent).sub(hip.position);
+      const length=Math.max(Math.abs(a-b)+.0001,Math.min(maxReach,target.length()));
+      direction.copy(target).normalize();pole.copy(foot.pole).addScaledVector(direction,-foot.pole.dot(direction)).normalize();
+      const cosine=THREE.MathUtils.clamp((a*a+length*length-b*b)/(2*a*length),-1,1);
+      joint.copy(direction).multiplyScalar(a*cosine).addScaledVector(pole,a*Math.sqrt(Math.max(0,1-cosine*cosine)));
+      hip.quaternion.setFromUnitVectors(foot.upper,jointDirection.copy(joint).normalize());
+      lower.copy(direction).multiplyScalar(length).sub(joint);
+      inverseHip.copy(hip.quaternion).invert();lower.applyQuaternion(inverseHip).normalize();
+      knee.quaternion.setFromUnitVectors(foot.lower,lower);
+      if(foot.ankle){
+        hip.updateMatrixWorld(true);knee.getWorldQuaternion(ankleRotation).invert();
+        foot.ankle.quaternion.copy(ankleRotation.multiply(rootRotation));
+      }
+    }
+  }
+  return state;
 }
 
 export function createExplorer(options = {}) {
@@ -221,10 +366,18 @@ export function createExplorer(options = {}) {
     const knee=pivot(hip,`knee ${side}`,[0,-.225,0]);
     ball(knee,brass,[0,0,0],[.086,.08,.085]);
     tube(knee,dark,[0,-.085,0],.067,.14);
-    rounded(knee,rubber,[0,-.17,.035],[.205,.18,.32],.055);
-    rounded(knee,rubber,[0,-.235,.048],[.213,.065,.333],.025);
-    rounded(knee,teal,[0,-.135,.175],[.13,.055,.025],.012);
-    legs.push({hip,knee});
+    if(options.adventure){
+      const ankle=pivot(knee,`ankle ${side}`,[0,-.17,.035]);
+      rounded(ankle,rubber,[0,0,0],[.205,.18,.32],.055);
+      rounded(ankle,rubber,[0,-.065,.013],[.213,.065,.333],.025);
+      rounded(ankle,teal,[0,.035,.14],[.13,.055,.025],.012);
+      legs.push({hip,knee,ankle});
+    }else{
+      rounded(knee,rubber,[0,-.17,.035],[.205,.18,.32],.055);
+      rounded(knee,rubber,[0,-.235,.048],[.213,.065,.333],.025);
+      rounded(knee,teal,[0,-.135,.175],[.13,.055,.025],.012);
+      legs.push({hip,knee});
+    }
   }
   const arms=[];
   for (const side of [-1,1]) {
@@ -298,13 +451,17 @@ export function createExplorer(options = {}) {
   ball(lamp,glow,[0,0,0],[.066,.09,.066]);
   for (let i=0;i<4;i++) { const a=i*TAU/4; bar(lamp,brass,[Math.sin(a)*.087,-.085,Math.cos(a)*.087],[Math.sin(a)*.087,.075,Math.cos(a)*.087],.009); }
   r.finish();
+  const groundContacts=options.adventure?createGroundContacts(group,legs.map((leg,index)=>({
+    ...leg,end:leg.ankle.position.clone(),rest:new THREE.Vector3(index===0?-.16:.16,.115,.035),
+    pole:new THREE.Vector3(index===0?-.10:.10,0,1),offset:index*.5,lowerable:true
+  })),{cycleLength:.56,stance:.64,lift:.085,startDistance:.075}):null;
   let gait=0, stride=0;
-  return {group, dispose:r.dispose, update(options={}) {
+  return {group, groundContacts, dispose:r.dispose, update(options={}) {
     if (r.isDisposed()) return;
     const s=motionState(options), amount=s.reduced?0:1;
     face(group,options.heading,s.delta,s.reduced);
     stride=approach(stride,s.moving&&!s.win&&!s.lose?1:0,10,s.delta);
-    gait += s.delta*(8.5+s.danger*3)*stride;
+    gait += Number.isFinite(options.travelDistance)?Math.max(0,options.travelDistance)*TAU/.96:s.delta*(8.5+s.danger*3)*stride;
     const step=Math.sin(gait)*stride*amount, idle=Math.sin(s.time*2.4)*amount;
     const turn=Number.isFinite(options.heading)?Math.atan2(Math.sin(options.heading-group.rotation.y),Math.cos(options.heading-group.rotation.y)):0;
     const rest=(1-stride)*amount;
@@ -602,6 +759,7 @@ export function createExplorer(options = {}) {
 }
 
 export function createWarden(options = {}) {
+  const adventure=options.adventure===true;
   const r=rig('Thornback · ancient garden warden', options), {group,material,ball,tube,ring,rounded,pivot,bar}=r;
   // The old jade-on-jade shell disappeared against the adjacent garden
   // parapets in real 390px encounter footage. Give Thornback a consistent
@@ -789,7 +947,7 @@ export function createWarden(options = {}) {
   // Every part belongs to the existing mask; no AI, collision, new threat,
   // secret map information or render-frame object allocation is involved.
   rounded(head,plates,[0,.17,.29],[.16,.26,.18],.036);
-  const facialShells=[];
+  const facialShells=[],guardianPupils=[];
   for (const side of [-1,1]) {
     const upperRim=rounded(head,dark,[side*.205,.20,.19],[.33,.14,.24],.036);
     upperRim.rotation.z=-side*.12;
@@ -812,6 +970,7 @@ export function createWarden(options = {}) {
     optic.rotation.x=-.28;
     const pupilRoot=pivot(head,`rooted guardian pupil root ${side}`,
       [side*.205,.458,.537]);
+    guardianPupils.push({root:pupilRoot,side});
     const pupil=ball(pupilRoot,dark,[0,0,0],[.092,.067,.065]);
     pupil.name=`rooted guardian readable pupil ${side}`;
     const brow=rounded(head,claw,[side*.195,.435,.255],[.30,.075,.15],.023);
@@ -897,15 +1056,22 @@ export function createWarden(options = {}) {
     }
     legs.push({hip,knee,side,index:i,pincer});
   }
-  r.finish(); let gait=0, stride=0;
+  r.finish(); let gait=0, stride=0,adventureMode=null,adventureAge=0,adventureNoticeAge=1.2;
   // One reusable, non-rendered probe follows the REAL articulated rear claws.
   // During a witnessed counter, deck contact is solved against this actor's
   // current tile elevation, not faked by simply bending legs in midair.
   const earnedDeckToe=new THREE.Vector3();
-  return {group,dispose:r.dispose,suspendGpuBuffers:r.suspendGpuBuffers,
+  const groundContacts=adventure?createGroundContacts(group,legs.map(leg=>({
+    hip:leg.hip,knee:leg.knee,end:new THREE.Vector3(leg.side*.16,-.70,.15),
+    rest:new THREE.Vector3(leg.side*.88,.05,.585-leg.index*.47),
+    pole:new THREE.Vector3(leg.side,.65,0),offset:(leg.index%2===0?0:.5)+(leg.side===1?.5:0)
+  })),{cycleLength:.90,stance:.68,lift:.10,startDistance:.10}):null;
+  return {group,groundContacts,dispose:r.dispose,suspendGpuBuffers:r.suspendGpuBuffers,
     reset() {
       if (r.isDisposed()) return;
       gait = 0; stride = 0; group.rotation.set(0, 0, 0);
+      groundContacts?.reset();
+      adventureMode=null;adventureAge=0;adventureNoticeAge=1.2;
       // A reused, formerly observed guardian must not display a previous
       // run's disclosed threat pose, terminal expression or private bearing.
       // This is strictly a deterministic cosmetic reset of the same rig.
@@ -915,6 +1081,8 @@ export function createWarden(options = {}) {
     update(options={}) {
     if (r.isDisposed()) return;
     const s=motionState(options), amount=s.reduced?0:1;
+    const hasPublicMode=adventure&&Object.hasOwn(options,'guardianMode');
+    const publicAttentionHeading=hasPublicMode&&options.guardianMode!=='pursue'?undefined:options.attentionHeading;
     // Source-authentic 320/390px guardian frames exposed the armored BACK
     // throughout the disclosed duel: the head alone could swivel only .58rad
     // while the stationary full-body root remained at its old travel heading.
@@ -929,22 +1097,22 @@ export function createWarden(options = {}) {
     // once the source counter expires normal route heading resumes. No secret
     // cell, extra actor or separate event may set this flag.
     const parryBackstep=!s.win&&!s.lose&&options.lanternParried===true
-      &&Number.isFinite(options.attentionHeading)
+      &&Number.isFinite(publicAttentionHeading)
       &&finite(options.attentionStrength)>.24;
     const witnessedStand = !s.win && !s.lose && !s.moving
       && Number.isFinite(options.encounterBeat)
-      && Number.isFinite(options.attentionHeading)
+      && Number.isFinite(publicAttentionHeading)
       && finite(options.attentionStrength) > .35;
-    face(group,witnessedStand ? options.attentionHeading : options.heading,
+    face(group,witnessedStand ? publicAttentionHeading : options.heading,
       s.delta,s.reduced||s.win||s.lose);
     // Apply the earned backstep facing AFTER the protected normal-walk or
     // witnessed-stand course. Preserve both original source and actual
     // grounded movement; only a genuinely active public counter overrides.
     if(parryBackstep&&!witnessedStand)
-      face(group,options.attentionHeading,s.delta,s.reduced||s.win||s.lose);
-    const reacting=!s.win&&!s.lose&&Number.isFinite(options.attentionHeading);
+      face(group,publicAttentionHeading,s.delta,s.reduced||s.win||s.lose);
+    const reacting=!s.win&&!s.lose&&Number.isFinite(publicAttentionHeading);
     const alert=reacting?Math.max(0,Math.min(1,finite(options.attentionStrength))):0;
-    const relativeLook=reacting?Math.atan2(Math.sin(options.attentionHeading-group.rotation.y),Math.cos(options.attentionHeading-group.rotation.y)):0;
+    const relativeLook=reacting?Math.atan2(Math.sin(publicAttentionHeading-group.rotation.y),Math.cos(publicAttentionHeading-group.rotation.y)):0;
     const lookYaw=Math.max(-.58,Math.min(.58,relativeLook))*alert;
     // A real public encounter should read as a sequence: sight/recognition,
     // grounded brace, then two physical shell halves opening. The optional
@@ -1172,7 +1340,8 @@ export function createWarden(options = {}) {
         :encounter>0 && hasWitnessBeat && display<1
           ? -.92*(1-display) : 0;
     }
-    stride=approach(stride,s.moving?1:0,12,s.delta); gait+=s.delta*(10+s.danger*3)*stride;
+    stride=approach(stride,s.moving?1:0,12,s.delta);
+    gait+=adventure?Math.max(0,finite(options.travelDistance))*TAU/.90:s.delta*(10+s.danger*3)*stride;
     // ACTUAL witnessed warning: Thornback crouches behind its planted foreclaws,
     // then recoils taller on the same shell-release beat. It is a connected,
     // source-public defensive performance, not a strike or authoritative move.
@@ -1354,5 +1523,55 @@ export function createWarden(options = {}) {
     red.emissiveIntensity=s.win?.45:s.lose?1.6:parried
       ?(counterPhase===null?.55:1.05+1.45*counterFaceCue)
       :1.1+s.danger*.4+alert*1.25;
+    if(groundContacts&&!hasWitnessBeat&&counterPhase===null){
+      // The adventure has measured travel and no authored court clock.
+      // Give its six original claws alternating support, keep the mask ahead
+      // of a restrained carapace, and let a disclosed pursuit tense the body.
+      // A stationary searching heading can turn over those contacts without
+      // running a time-driven walk or inventing a strike/recoil event.
+      groundContacts.advance(options);
+      const cycle=groundContacts.phase*TAU,walk=groundContacts.moving?1:0;
+      const breath=s.reduced||s.win||s.lose?0:Math.sin(s.time*1.7)*.005;
+      const turn=Number.isFinite(options.heading)?Math.atan2(Math.sin(options.heading-group.rotation.y),Math.cos(options.heading-group.rotation.y)):0;
+      const mode=s.win||s.lose?'patrol':hasPublicMode?options.guardianMode:(alert>.24?'pursue':'patrol');
+      if(mode!==adventureMode){adventureMode=mode;adventureAge=0;adventureNoticeAge=0;}
+      else{adventureAge=(adventureAge+s.delta)%6.8;adventureNoticeAge=Math.min(1.2,adventureNoticeAge+s.delta);}
+      const searching=mode==='search'||mode==='investigate';
+      const scanScale=mode==='search'?1:.48;
+      const scan=searching&&!s.reduced?heldSearchSweep(adventureAge)*scanScale:0;
+      const eyeLead=searching&&!s.reduced?heldSearchSweep(adventureAge+.40)*scanScale:0;
+      const bodyFollow=searching&&!s.reduced?heldSearchSweep(adventureAge-.45)*scanScale*.17:0;
+      const inspection=searching?.55+.45*(1-Math.min(1,Math.abs(scan))):0;
+      const tense=mode==='pursue'?Math.max(.35,alert):mode==='investigate'?.25:0;
+      const notice=mode==='pursue'&&!s.reduced?1-Math.min(1,adventureNoticeAge/.8):0;
+      const gaze=mode==='pursue'?lookYaw:scan;
+      // Search has no target coordinate: eyes choose a held direction first,
+      // then the mask investigates, and the carapace follows only slightly.
+      // A supplied current-Pip bearing is ignored unless public mode pursues.
+      body.position.set(Math.sin(cycle)*.027*walk,.79+breath-inspection*.045-notice*.075+Math.cos(cycle*2)*.016*walk,-.035+inspection*.025);
+      body.rotation.set(.035+inspection*.11-tense*.05,bodyFollow+lookYaw*.15,-Math.sin(cycle)*.05*walk);
+      head.position.set(0,.27-inspection*.035+tense*.025,.73+inspection*.13+tense*.07);head.scale.setScalar(1);
+      head.rotation.set(s.win?.10:s.lose?-.13:.04+inspection*.18-tense*.09,gaze-body.rotation.y+THREE.MathUtils.clamp(turn,-.6,.6)*.35,-body.rotation.z*.65-scan*.06);
+      for(const pupil of guardianPupils)pupil.root.position.set(pupil.side*.205+THREE.MathUtils.clamp(eyeLead-scan,-.6,.6)*.075,.458,.537);
+      for(const {antenna,side}of antennae){
+        antenna.rotation.set(inspection*.17+tense*.22,eyeLead*.25,side*(.08+tense*.32));
+      }
+      lowerJaw.rotation.x=inspection*.08+tense*.26;
+      openMaw.visible=inspection>.1||alert>.24;
+      for(const {vane,side}of tailVanes)vane.rotation.set(-alert*.23,-side*alert*.12,side*alert*.14);
+      for(const shellHalf of elytra){
+        const side=shellHalf.side;
+        shellHalf.wing.rotation.set(-alert*.045,-side*alert*.10,side*alert*.34);
+        shellHalf.tideblade.rotation.x=-alert*.26;
+        shellHalf.fronds.rotation.set(-alert*.96,0,side*alert*.22);shellHalf.fronds.scale.setScalar(1);
+        shellHalf.tideSail.rotation.set(-alert*.70,0,side*alert*.12);
+      }
+      for(const {guard,side}of shoulderGuards)guard.rotation.set(-alert*.15,0,side*alert*.11);
+      for(const {hinge,side}of facialShells)hinge.rotation.set(0,side*alert*.20,side*alert*.08);
+      // The upper pincer finger clears the deck; the original lower claw
+      // remains the load-bearing contact throughout its stance.
+      for(const leg of legs){leg.hip.position.y=-.09;if(leg.pincer)leg.pincer.rotation.set(-.15,0,0);}
+      groundContacts.solve();
+    }
   }};
 }

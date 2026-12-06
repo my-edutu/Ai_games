@@ -1,0 +1,30 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Maze-Round9-Ballast-full-page-original.webm",
+    "file_id": "file_00000000f68c821095e277f0831487b6",
+    "library_file_id": "libfile_fde3_f-41012dbd1d9881918885c816304c5a3d_f47f8c95325c819180d21eb4f4924fcb",
+    "file_name": "Maze-Round9-Ballast-full-page-original.webm",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "video/webm",
+    "library_artifact_type": "other",
+    "file_size_bytes": 44700960,
+    "external_connectors_accessed": false
+  },
+  "isError": false
+}

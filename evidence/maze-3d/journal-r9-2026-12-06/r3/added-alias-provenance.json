@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "file": "round9-journal-r2-independent-rejected.md",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/verdict-r2-locked.md",
+      "bytes": 11360,
+      "sha256": "fb2730eb88f38037ec2f6dce8a4b9c1b8da2647624dfcebda25fbb3e3ba6ba89",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-independent-rejected.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/verdict-r2-locked.json",
+      "bytes": 1592,
+      "sha256": "7c280deb72bcda0f42115a3abfb39e3728a430e6760f64b3240634058f9db6a9",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-default-player-overflow.png",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-mobile-320-unshifted-featured-overflow.png",
+      "bytes": 44412,
+      "sha256": "faee128389d840edf5825762607dcb743a9e502f372c2eda59d42b4ecdf93e86",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-player-overflow-geometry.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-remaining-mobile-overflow.json",
+      "bytes": 14683,
+      "sha256": "8826bc373899c4af993fe08c5a95d524bd1916e8de83edb12b38b8de81a498ce",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-final-mobile-failure.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-final-mobile-failure.json",
+      "bytes": 204,
+      "sha256": "2ce1933814efad5a38f3ee7dacf5526583a905149543f42a536eb060cae228d3",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-render-and-mobile.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-render-and-mobile.json",
+      "bytes": 1643,
+      "sha256": "63904da1513c1f7f75fecf5efc4c0e92252aa36b20d504fe383e4b67601ed547",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-component-playback-and-links.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-component-playback-and-links.json",
+      "bytes": 64559,
+      "sha256": "98f697f0b519348f6b24e6233c54cecbc2293f46aa7976eb1a606479e7496ea8",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-featured-media-recheck.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-featured-media-recheck.json",
+      "bytes": 3929,
+      "sha256": "3a87049f72eae60552979b1ed1f2f22149be313d27d8472b6efd181915e13193",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-alternate-fixture.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/controlled-alternate-fixture.json",
+      "bytes": 516,
+      "sha256": "798c1a9940ec72ddd1d2c1594bf8f2a0c8210089b1212fec3ce6b059ca1e610f",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-final-integrity-and-links.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-final-integrity-and-links.json",
+      "bytes": 1686,
+      "sha256": "48961ed09cc6942275257129538d5dd6e633bbf5be61fcf89ee3322fbf452e48",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-provenance-and-retention.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-provenance-and-retention.json",
+      "bytes": 2804,
+      "sha256": "e6b4704f7f19936edc25595f477458d2ff37b91f3ad498207284cfe46a56400f",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    },
+    {
+      "file": "round9-journal-r2-cleanup-status.json",
+      "source": "/workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r2/r2-cleanup-status.json",
+      "bytes": 1235,
+      "sha256": "44918b6ba21f358f866306c99b268247549d7cf269fa44030edce7f5ab724611",
+      "scope": "Exact independent R2 review evidence bytes. The original failed R2 export remains immutable."
+    }
+  ],
+  "scope": "Original R2 failure/recheck bytes copied unchanged for R3 evidence navigation. No media processing, new capture or browser review."
+}

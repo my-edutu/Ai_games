@@ -1,0 +1,26 @@
+{
+  "checkpoints": [
+    {
+      "local": "54011d187e78f7467f3c66c3ef84cf1f832062e5",
+      "remote": "9f1d21aad2c3de3de3ff90d317f5b615b22adcdf",
+      "tree": "d45b76452e803ecf110d621277047313c1dd53be",
+      "parentRemote": "6b9d940456f599c11da1513f9a2f0e1b970fee29"
+    },
+    {
+      "local": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+      "remote": "e52933c22f2c654e35616f42125eb79b40993c9b",
+      "tree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+      "parentRemote": "9f1d21aad2c3de3de3ff90d317f5b615b22adcdf"
+    },
+    {
+      "local": "74b2dbf94522851e2548bf96f5faf3db670b8cd0",
+      "remote": "73d44c0acba22966781f3b5cb01360fad763858e",
+      "tree": "769d5a8e232de7ec35561f5b4b2ca1718a5f5f5c",
+      "parentRemote": "e52933c22f2c654e35616f42125eb79b40993c9b"
+    }
+  ],
+  "referenceResult": {
+    "success": true
+  },
+  "scope": "Connected GitHub writer commits have different metadata from local commits, but each exact tree was independently computed locally and matched the returned created tree before the expected-head nonforce branch update."
+}

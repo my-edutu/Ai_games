@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+  "remoteContentTwin": "8d9255e483774f7128d6ad8189c0a755ce3c25dc",
+  "sourceTree": "4e6057bc8892e1b75009351737e0704b3468dc5f",
+  "opaqueReviewedVariant": "K",
+  "postLockDisclosure": true,
+  "review": "/maze/evidence/material-component-independent-locked.md",
+  "reviewSha256": "74eb348890119e22f50420ee9028d3186d6f897e573b28505ca0096c36c41c1c",
+  "method": "/maze/evidence/material-component-inspection.md",
+  "methodSha256": "5e78a9e9f57acd5b350bc6c2f90cbd6814d8fabdf009c64f569a5f2d81c86720",
+  "componentCaptures": [
+    {
+      "chapter": "resonance",
+      "nativeFile": "material-resonance-native.webm",
+      "nativeBytes": 1798058,
+      "nativeSha256": "d380e7a0fdd834e1596ddaf39825167f8bc523ae7d728f7ad514e1211c44d2f3",
+      "nativeDurationSeconds": 47.267,
+      "manifestFile": "material-resonance-manifest.json",
+      "manifestSha256": "64a042d40cfd96da0448bb54719c3424482fb6e7e98625fe0992382b0bd82401",
+      "posterOriginalFile": "frame-001-tune.png",
+      "posterSha256": "56c7f79b62dc1a5faf3e37092d0df17793130d920d26bf697a308ae8b252112a",
+      "recordedAt": "2026-12-06T07:11:21.276Z"
+    },
+    {
+      "chapter": "ballast",
+      "nativeFile": "material-ballast-native.webm",
+      "nativeBytes": 2936388,
+      "nativeSha256": "e56d6ac59ca9820176ec3f404694a86bb58dd57bfe7c9e1b5f98a1e513a2e6b9",
+      "nativeDurationSeconds": 77.289,
+      "manifestFile": "material-ballast-manifest.json",
+      "manifestSha256": "91202934316807248a1ae9dd5f3df9460754a47b9c2393d78768568db35f3d19",
+      "posterOriginalFile": "frame-003-push.png",
+      "posterSha256": "9cd8d06cd9469c43bb3e1d275b80dac59ba4c8606eac8a8454825f4e496d6dfb",
+      "recordedAt": "2026-12-06T07:13:09.668Z"
+    }
+  ],
+  "originalArchive": {
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-7cbf373427bc8191892fbc6398be3ae4_f47f8c95325c819180d21eb4f4924fcb&account_id=personal",
+    "fileCount": 55,
+    "bytes": 69679382,
+    "sha256": "e91938d761a105bf3241d0188d4eda415db283d60c613ce960847888342fa3a7"
+  },
+  "limits": [
+    "Short component recordings, not full episodes.",
+    "No later camera repair in these captures.",
+    "Fine temporal texture stability, animation, listening, performance and commercial readiness remain unverified.",
+    "The locked verdict used disclosed short comparison excerpts and original PNGs; full original native takes are presented separately here."
+  ],
+  "previewUnchanged": "4b70af42499b0d3dff2345d617ca193109ad3e13 / Worker 42b84394d66597bca5375d15f831beb7b00625cebb66a722e834ef30d5f39864"
+}

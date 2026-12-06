@@ -1,0 +1,35 @@
+✔ camera fits the whole visible guardian as well as Pip after an occlusion rise (81.686999ms)
+✔ camera fit preserves disclosed input and includes an interaction prop without hidden-state input (1.60893ms)
+✔ a bounded camera fit reports a real framing limit rather than claiming success (0.302777ms)
+✔ clearance protects head, body and grounded feet through the recorded bridge relationship (586.719635ms)
+✔ a clock jump cannot expose checkpoint relocation before an opaque old and new draw (2.986952ms)
+✔ duplicate notification cannot restart a fade and reset cannot retain a hidden screen (0.47668ms)
+✔ only a new confirmed checkpoint recovery in the same expedition requests the transition (0.527486ms)
+✔ the recorded stationary search relationship fits both actors without the distant Pip-centred pivot (77.537776ms)
+✔ stationary interaction composition does not creep with breathing or repeated identical public actions (6.209378ms)
+✔ wall and distance release use elapsed hysteresis and remain bounded across reset (0.729442ms)
+✔ the open disclosed bridge is staged before entry without an exit or private route (0.519615ms)
+✔ hidden Pip sightlines use an actual supplied head box, while travel keeps body and ground coverage (0.493426ms)
+✔ a disclosed foreground cutaway is considered before an otherwise avoidable camera climb (4.865649ms)
+✔ the witnessed bridge departure clears the retained real post without an overhead shot (565.728127ms)
+✔ lost public packets follow witnessed turns instead of cutting diagonally through masonry (3.382469ms)
+✔ closed doors, missing observations and checkpoint recovery cannot animate invented travel (0.494177ms)
+✔ memory of a hidden guardian cannot drive a present-tense threat cue (0.553756ms)
+✔ rig batching preserves hidden parent joints and physical visibility without a false held prop (54.357086ms)
+✔ the new hiding pose folds real knees while keeping ankle height and model scale (67.983988ms)
+✔ the interaction solver can place the connected glove on the disclosed wheel hub (27.05382ms)
+✔ the connected glove reaches the real moving wheel grip and inscription latch (375.699665ms)
+✔ disclosed structural sightlines detect the recorded conservatory obstruction and retain an open doorway (289.523572ms)
+✔ a push approaches from the actually displayed root and follows the real load only after contact (4.463031ms)
+✔ lost or nonadjacent trolley descriptions cannot create a diagonal invented push (0.802301ms)
+✔ the host retains the actual accepted push before its same-step checkpoint recovery (854.065681ms)
+✔ the packaged Worker publishes the same push and recovery with an extra presentation interval (2710.607374ms)
+✔ rejecting the recovered frame rolls back the accepted push and its extra delay together (317.827364ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4099.686584

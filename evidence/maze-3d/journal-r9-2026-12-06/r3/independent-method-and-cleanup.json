@@ -1,0 +1,109 @@
+{
+  "timeUTC": "2026-12-06T08:10:46.471707+00:00",
+  "nativeSessionId": 64027,
+  "browserVersion": "140.0.7339.16",
+  "nativeSessionCount": 1,
+  "tty": true,
+  "internalWatchdogMs": 360000,
+  "outerTimeoutSeconds": 390,
+  "lifecycle": [
+    {
+      "timeUTC": "2026-12-06T08:07:27.991Z",
+      "kind": "launch-start",
+      "scope": "one native Chromium session; static frozen export; ordinary media controls"
+    },
+    {
+      "timeUTC": "2026-12-06T08:07:28.132Z",
+      "kind": "launch-ready",
+      "browserVersion": "140.0.7339.16",
+      "currentOrigin": "http://127.0.0.1:41415"
+    },
+    {
+      "timeUTC": "2026-12-06T08:09:27.475Z",
+      "kind": "cleanup-start",
+      "reason": "requested-close"
+    },
+    {
+      "timeUTC": "2026-12-06T08:09:27.535Z",
+      "kind": "browser-close-complete",
+      "reason": "requested-close"
+    },
+    {
+      "timeUTC": "2026-12-06T08:09:27.535Z",
+      "kind": "cleanup-finally",
+      "reason": "requested-close"
+    }
+  ],
+  "supportedCloseResult": {
+    "exitCode": 0,
+    "observed": true
+  },
+  "earlierR1BlankSetupCleanup": "unverified",
+  "failureAttempts": [
+    {
+      "timeUTC": "2026-12-06T08:08:09.964Z",
+      "kind": "command-error",
+      "elapsedMs": 0,
+      "error": "SyntaxError: Unterminated string in JSON at position 4095 (line 1 column 4096)",
+      "stack": "SyntaxError: Unterminated string in JSON at position 4095 (line 1 column 4096)\n    at JSON.parse (<anonymous>)\n    at /workspace/scratch/8fc9c3a71c3f/round9-journal-fresh-critic/r3/native-r3-bounded-driver.cjs:74:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    }
+  ],
+  "failedInputFile": "failed-overlong-tty-command.json",
+  "failedInputCharacters": 4358,
+  "failedInputExecution": "JSON parse failed before command execution; no browser operation in this command was executed.",
+  "correctedSameSessionCommandFile": "mobile-check-command.js",
+  "correction": "Short stdin command read the preserved command file; no new browser, server, capture, or retry of already completed media sweeps.",
+  "successfulCommandTimings": [
+    {
+      "name": "r3-first-render-and-selectors",
+      "timeUTC": "2026-12-06T08:07:39.872Z",
+      "elapsedMs": 484
+    },
+    {
+      "name": "r3-mobile-layout-checks-from-preserved-command-file",
+      "timeUTC": "2026-12-06T08:08:40.692Z",
+      "elapsedMs": 875
+    },
+    {
+      "name": "r3-narrow-native-control-and-audit-links",
+      "timeUTC": "2026-12-06T08:09:04.067Z",
+      "elapsedMs": 3040
+    }
+  ],
+  "requestAbortedEvents": [
+    {
+      "timeUTC": "2026-12-06T08:07:40.276Z",
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:41415/maze/evidence/round9-resonance-native.webm",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "timeUTC": "2026-12-06T08:07:40.281Z",
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:41415/maze/evidence/round8-integrated-native.webm",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "timeUTC": "2026-12-06T08:08:40.098Z",
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:41415/maze/evidence/material-resonance-native.webm",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "timeUTC": "2026-12-06T08:08:40.209Z",
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:41415/maze/evidence/material-ballast-native.webm",
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "nativeSlotReleased": true,
+  "noNewDecodingOrEncoding": true
+}

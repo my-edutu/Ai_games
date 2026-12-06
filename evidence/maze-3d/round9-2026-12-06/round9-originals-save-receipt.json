@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/Maze-Gauntlet-2026-12-06-Round9-resonance-evidence.zip",
+      "file_id": "file_00000000be6c81f4adf22c99d026cea7",
+      "library_file_id": "libfile_fde3_f-517cdee9b67c8191add498e4ef1f1810_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "Maze-Gauntlet-2026-12-06-Round9-resonance-evidence.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 45548365
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/Maze-Gauntlet-2026-12-06-Round9-ballast-evidence.zip",
+      "file_id": "file_00000000c1008210a14f750e8da0d195",
+      "library_file_id": "libfile_fde3_f-0e458b2d324c81919daf6d15861f48e9_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "Maze-Gauntlet-2026-12-06-Round9-ballast-evidence.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 86266187
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/round9-originals-archive-index.json",
+      "file_id": "file_00000000606482108f6b51c61ec03113",
+      "library_file_id": "libfile_fde3_f-6623aca1678c8191869b59aefc1e2553_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "round9-originals-archive-index.json",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/json",
+      "library_artifact_type": "other",
+      "file_size_bytes": 455
+    }
+  ],
+  "warnings": [],
+  "external_connectors_accessed": false
+}

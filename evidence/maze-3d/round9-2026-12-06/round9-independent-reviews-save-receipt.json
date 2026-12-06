@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/Maze-Gauntlet-2026-12-06-Round9-independent-reviews.zip",
+      "file_id": "file_000000009ef081f4bae4de9de1a8250f",
+      "library_file_id": "libfile_fde3_f-f9d7ddf3fdb08191b8b6f0a071dd8a09_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "Maze-Gauntlet-2026-12-06-Round9-independent-reviews.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 101441780
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/round9-independent-reviews-archive-index.json",
+      "file_id": "file_00000000bc3c82108d5e9534608dff7b",
+      "library_file_id": "libfile_fde3_f-7bbee5b664e08191805b9094c512a9a2_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "round9-independent-reviews-archive-index.json",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/json",
+      "library_artifact_type": "other",
+      "file_size_bytes": 271
+    }
+  ],
+  "warnings": [],
+  "external_connectors_accessed": false
+}

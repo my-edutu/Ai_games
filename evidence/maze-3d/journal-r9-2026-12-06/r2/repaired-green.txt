@@ -1,0 +1,26 @@
+✔ exhausted source elements fail before play without starting a lone pane (5.529014ms)
+✔ a standalone source load failure explicitly marks the recording unavailable without relying on video.error (2.184565ms)
+✔ a standalone failed primary source keeps a successful alternate available (1.716061ms)
+✔ archived recordings retain their poster, original link and rejected verdict without claiming no capture exists (2.28055ms)
+✔ a known unavailable recording is not mislabeled as an unrecorded candidate (1.112714ms)
+✔ private original navigation includes archives beyond the previous twelve-item limit (28.529264ms)
+✔ source exhaustion during unresolved play stops both and restores controls (1.54273ms)
+✔ a failed first candidate permits its usable alternate to start normally (1.178773ms)
+✔ unsettled play promises are bounded by a startup deadline (1.639716ms)
+✔ resolved promises and playing events cannot approve unready media (3.77711ms)
+✔ one rejected play fails promptly even if the other promise never settles (1.512505ms)
+✔ resolved play waits for later ready media before reporting success (1.807788ms)
+✔ switching comparison cancels the old attempt and ignores late old events (1.496741ms)
+✔ Pause cancels startup and late promise resolution cannot announce playing (1.211683ms)
+✔ pagehide stops a pending pair and cancels its deadline and late callbacks (1.619055ms)
+✔ a usable sequence can start after an earlier attempt timed out (2.388122ms)
+✔ a same-mode retry ignores late promises belonging to the timed-out attempt (2.839931ms)
+✔ pageshow reconstructs comparison controls after pagehide and accepts a new start (2.50665ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.853724

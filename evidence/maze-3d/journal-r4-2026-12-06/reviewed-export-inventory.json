@@ -1,0 +1,1307 @@
+{
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 15720,
+      "sha256": "cc8f6edbfc85ec67c236defcb387af1df6193e8f6bd7694b56436dab15d7f38e"
+    },
+    {
+      "path": "maze/adventure-app.js",
+      "bytes": 19828,
+      "sha256": "4b8ad15207f9bb72b8663d77bf6bfcc4522a23223ea51eaaf435cb53447a7d82"
+    },
+    {
+      "path": "maze/adventure-audio.js",
+      "bytes": 36567,
+      "sha256": "0c48b25041dfd7435a40c1e0b1c9b7accd2a31906c37ada864926209e116c90a"
+    },
+    {
+      "path": "maze/adventure-motion.mjs",
+      "bytes": 8149,
+      "sha256": "cfa72c09b2d79f3be78f775645d3adc8d019b4299427cc25ccf590120c2c55da"
+    },
+    {
+      "path": "maze/adventure-pose.js",
+      "bytes": 13220,
+      "sha256": "25fefe5ad359499ad02f8c5088f602bbc53501c060b7925837ad9a7cabf05f1d"
+    },
+    {
+      "path": "maze/adventure-rig.js",
+      "bytes": 4541,
+      "sha256": "b07c5eafe7890b4049761dd79ed8e4f8cba6f1eaba5816daca4b8617bb6c4e55"
+    },
+    {
+      "path": "maze/adventure-scene.js",
+      "bytes": 31650,
+      "sha256": "7896598f0b77627839faa119f6d1db8f5a6e22549327ac430c8df8d5cfa0fe47"
+    },
+    {
+      "path": "maze/adventure-worker.js",
+      "bytes": 196314,
+      "sha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b"
+    },
+    {
+      "path": "maze/adventure-world.js",
+      "bytes": 87866,
+      "sha256": "cc2e06a4c28723692000ff3ac6a3796e1feaf569b6b0e61a912e1b03b51901fd"
+    },
+    {
+      "path": "maze/adventure.css",
+      "bytes": 11785,
+      "sha256": "082a346a20cac7d0cf4a9e2903a26e1be91162db38240788acb7017d433906f6"
+    },
+    {
+      "path": "maze/audio.js",
+      "bytes": 7096,
+      "sha256": "cd42dfacc80298c207a99c1b2f717b7fbf8398e01e54bdd0a2ed49bf90751988"
+    },
+    {
+      "path": "maze/characters.js",
+      "bytes": 103411,
+      "sha256": "6f3696e7a9554e8167aade50b7016081f2f6a008846e1f4fe2a5f9ec237691ea"
+    },
+    {
+      "path": "maze/evidence/2026-12-04-gameplay.md",
+      "bytes": 11614,
+      "sha256": "0758ef43b1dde49b99333ed815ea8fb1c167f932955dabbcbe780ae249804115"
+    },
+    {
+      "path": "maze/evidence/2026-12-04-official-gameplay-study.md",
+      "bytes": 10100,
+      "sha256": "e0946fd632f8b3835976acb029213d86b34f5e609111fccb8ab4e0d5d332933b"
+    },
+    {
+      "path": "maze/evidence/2026-12-04-world.md",
+      "bytes": 8947,
+      "sha256": "607fc5216fa7c8cdb3d7df9da29071333e5dd301ab1b3b9c49a0284e6c8e1809"
+    },
+    {
+      "path": "maze/evidence/ballast-authority-original-rejection.md",
+      "bytes": 14287,
+      "sha256": "486c7bd7f7493d0bffc022d1e4587aca0062e6089bdd8b60afd4e0bf2657797c"
+    },
+    {
+      "path": "maze/evidence/ballast-authority-recheck.md",
+      "bytes": 10342,
+      "sha256": "5875118b53bf76ca54f10560f70ef87d13a8bead22c1b5940b1b27f4dea3f5ee"
+    },
+    {
+      "path": "maze/evidence/ballast-integrated-root-measurements.json",
+      "bytes": 11127,
+      "sha256": "0ee4862a60b2d3858253ee628f7369bdb3241e504a719baf771ceb03782b29ad"
+    },
+    {
+      "path": "maze/evidence/ballast-native-full-decode.json",
+      "bytes": 588,
+      "sha256": "b01e8f258f636754ffaf3aa40c301ff633d9353f99a52e356a1981e6f161a4fa"
+    },
+    {
+      "path": "maze/evidence/ballast-native-originals-index.json",
+      "bytes": 7361,
+      "sha256": "893e5fe5105560882f1fe4590bd340123ae93c75aa38bd33b161e72e7ccf214d"
+    },
+    {
+      "path": "maze/evidence/baseline-gameplay.webm",
+      "bytes": 5810717,
+      "sha256": "9e1cf5d4b61ba775c5526f1133752de2e2f6036fd7ac39a8c84da88602b31414"
+    },
+    {
+      "path": "maze/evidence/baseline-view.png",
+      "bytes": 604754,
+      "sha256": "bedc3245fff3d64618297a96fd1accffcd889c8a2af07b163f48a8b18eb442b9"
+    },
+    {
+      "path": "maze/evidence/caption-and-traces-originals-index.json",
+      "bytes": 1951,
+      "sha256": "062fb2fbbe83e09b2f3794d536448209667f36dfccb995bfbad592495b4043ac"
+    },
+    {
+      "path": "maze/evidence/caption-and-traces-save-receipt.json",
+      "bytes": 3041,
+      "sha256": "116ef5b59cd26d0166d274eaee625f4dceb62ff6fbcfee8bfdfe6bf4bf705605"
+    },
+    {
+      "path": "maze/evidence/ci-workflow-15341366.json",
+      "bytes": 14424,
+      "sha256": "fa04ffa5ead007e5078912552e2bcf8ca148f7e39d53a4a93a20a060cf499c8a"
+    },
+    {
+      "path": "maze/evidence/ci-workflow-41399dc4.json",
+      "bytes": 7329,
+      "sha256": "0bb9a2bb45cc919a9c7a8affaefff64c829481e485920cbc991e982505976609"
+    },
+    {
+      "path": "maze/evidence/ci-workflow-68d53c1a.json",
+      "bytes": 14562,
+      "sha256": "59845bc70d9fac55bae4b682d9e462f4a7ec9ca9b7d639ae549153515015db2b"
+    },
+    {
+      "path": "maze/evidence/ci-workflow-7cbfaf67.json",
+      "bytes": 14506,
+      "sha256": "27a9ba324c4f7f841bbf800710d940363bca8f73f2c8ed5374c0c3804428a252"
+    },
+    {
+      "path": "maze/evidence/cpu-rig-profile-manifest.json",
+      "bytes": 309002,
+      "sha256": "66faca84350cd81e1c62ec50822e7f5ac71de0f3495e69c4240ae7f10f56a362"
+    },
+    {
+      "path": "maze/evidence/exhaustive-384-final.json",
+      "bytes": 393710,
+      "sha256": "f692a6738454c21c711016b930b9140e68754bc60630ef617385af78775039ef"
+    },
+    {
+      "path": "maze/evidence/final-source-push-receipt.json",
+      "bytes": 582,
+      "sha256": "8d9a9b09a4fba6119cbbc40456e0ffb7e65f651665a5f544548043a18ecec472"
+    },
+    {
+      "path": "maze/evidence/independent-gameplay-review.md",
+      "bytes": 12248,
+      "sha256": "9da6b19e084b8a65504ec4a042eb9dc22d3eab12aedd6fe84c5df6275dfc28ab"
+    },
+    {
+      "path": "maze/evidence/independent-preview-ui-review.md",
+      "bytes": 15039,
+      "sha256": "601472a630773e7aadd2a8c87842726c6a9b94cda7047da0efc57440302bf91f"
+    },
+    {
+      "path": "maze/evidence/journal-export-rejected-195357.json",
+      "bytes": 143809,
+      "sha256": "df3c82ac52bdb0ebb6450b39ef244472c7e0254e87adb592a59d7f0ee51f0f1e"
+    },
+    {
+      "path": "maze/evidence/journal-export-rejected-205357-wat.md",
+      "bytes": 10676,
+      "sha256": "d47a4201e98a7cccc7f82fc04f87d5d6b1cc80a850c6520219c8159c14a68c50"
+    },
+    {
+      "path": "maze/evidence/journal-export-rejected-aliases-195357.json",
+      "bytes": 14306,
+      "sha256": "29c2c07af62168128d954772c358e8b19ff530f8e4c298363d90ac524a6c8e9b"
+    },
+    {
+      "path": "maze/evidence/journal-freeze-193405-wat.md",
+      "bytes": 18817,
+      "sha256": "0fab75a440afe0b80617d556a9842bcc1a4ebe9fb643eb433db3d0b65b8ad412"
+    },
+    {
+      "path": "maze/evidence/journal-freeze-200854-wat.md",
+      "bytes": 20667,
+      "sha256": "0c665af7dc986b210a8d684e0f558430d06fc6fe5709d3479162269839e73c31"
+    },
+    {
+      "path": "maze/evidence/journal-freeze-202639-wat.md",
+      "bytes": 16956,
+      "sha256": "9ffccd9c20af446450a0fcbf4a3022a125b1e3926bc782757ed02c71f72755a4"
+    },
+    {
+      "path": "maze/evidence/journal-reviewed-190854.json",
+      "bytes": 79168,
+      "sha256": "88a18c6a13d21a042f1469e888aa95f0b85f9bfc5d35672b319efd09e5aaa89c"
+    },
+    {
+      "path": "maze/evidence/journal-reviewed-192639-html.txt",
+      "bytes": 13387,
+      "sha256": "94c83c05a3d59d3cd26cc3a447231a617fd653a58657960286a21f5ea79ec12d"
+    },
+    {
+      "path": "maze/evidence/journal-reviewed-192639.json",
+      "bytes": 97827,
+      "sha256": "dd978dda27e3d1e94e79f75b93d6805540859fd883fdf39f9c63080d4af265cf"
+    },
+    {
+      "path": "maze/evidence/journal-round5-aliases.json",
+      "bytes": 9992,
+      "sha256": "73a52385cafdd545fbf80a7c7606190bfd2688f352ae5247f76e6087bd6c3b5e"
+    },
+    {
+      "path": "maze/evidence/journal-round6-capture-aliases.json",
+      "bytes": 17655,
+      "sha256": "c2c3eb3707bee38ddda805dab1824c6ae2236a502531271764498b2e41db4556"
+    },
+    {
+      "path": "maze/evidence/journal-round6-delta-aliases.json",
+      "bytes": 4235,
+      "sha256": "dcafe5a4e381cc508ecfdefeb7904196c863709c238a8562a67110727cc92106"
+    },
+    {
+      "path": "maze/evidence/live-host-final.json",
+      "bytes": 4296,
+      "sha256": "5cd4ef3e61153e2f55d9daa244048f4e06c5921f9d54a287483190d3815801fc"
+    },
+    {
+      "path": "maze/evidence/native-six-run-lifecycle.json",
+      "bytes": 36660,
+      "sha256": "15dda9d15ce0fab9a5e3477f725ef9f4711fc0d518b34bd935397abd808a1225"
+    },
+    {
+      "path": "maze/evidence/native-ui-1280-rerun.json",
+      "bytes": 9706,
+      "sha256": "e2e42f4e2a90209ed8461559d6589ea4d9919b1b141ef96e69b4d9f488d38b4b"
+    },
+    {
+      "path": "maze/evidence/native-ui-320.json",
+      "bytes": 11795,
+      "sha256": "a0fa9a42ddce6cb5df72a898dc359973eed1ffee2d549594a97f0893f1dfb4e9"
+    },
+    {
+      "path": "maze/evidence/native-ui-390.json",
+      "bytes": 25227,
+      "sha256": "b03e53665497cf77ff6f5bde7579f13651e998b9c0a42015a11dfbfb40c91eef"
+    },
+    {
+      "path": "maze/evidence/native-ui-844.json",
+      "bytes": 16109,
+      "sha256": "a47f936c401d6f416f4ced35a3218fe94c29e690a072c0355d58df6c12c6c81a"
+    },
+    {
+      "path": "maze/evidence/native-ui-fallback-320.json",
+      "bytes": 22387,
+      "sha256": "fffe724be50bd8c4bec9d2e0cadcd4da5092142ee2dd96abfdca4e7779c08feb"
+    },
+    {
+      "path": "maze/evidence/official-media-manifest.json",
+      "bytes": 13773,
+      "sha256": "b48f051909053664539ff8c204c12855858db4693f98b65da4a442702efe3850"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate1-corpus.json",
+      "bytes": 472782,
+      "sha256": "76df35ffe1d2c6c36c4c392c3c52d4b9343c9c701ee175852b88a129fb462ebd"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate1-review.md",
+      "bytes": 14425,
+      "sha256": "f62139ec9c61ba6150fb44ed716ec5001d6ea793e41e26ac68955a219be04ab1"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate2-corpus.json",
+      "bytes": 474321,
+      "sha256": "cfc42ae1545780d4774b110996df628cca170829518fd4a6fff624ed78bb1c37"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate2-invariance-restore.json",
+      "bytes": 590,
+      "sha256": "d19afdf4d197a5b61874af58ac3baf0144a40313fbcea22f78b52c6496977200"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate2-review.md",
+      "bytes": 9580,
+      "sha256": "879f90e7a55edaa81d5c6aa54e9e6363233fa8883964abbeba624cefca33d9cd"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate3-corpus.json",
+      "bytes": 761418,
+      "sha256": "b29901f2ae35cafff64cc4819f1f43474ddb06bb6110bce2ee6ed17368e8b61e"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate3-failed-cover-probe.json",
+      "bytes": 1814,
+      "sha256": "3992357e9c18c23cd42bc240d53fe5b2e7893e1e121813be6a5c35efc813c89b"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate3-invariance-restore.json",
+      "bytes": 735,
+      "sha256": "d5826a9e07753b162fa8b22d03533868eb9dc24bb7dbbefd6fc91d641b62d9b3"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate3-review.md",
+      "bytes": 17311,
+      "sha256": "68114cd3cbe3d8a0c664b0c1a7bcad64ea9632ed0a26be86fad2a04a3dbeeb54"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate3-semantic-probes.json",
+      "bytes": 19780,
+      "sha256": "d4aab76b1081c55820a9ab2b861f78da4d2dab6921bc90901ff4233e7ee41bd8"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-builder-corpus.json",
+      "bytes": 655734,
+      "sha256": "d5df46165f54afd73a8b876f102e2b3e309a315f45d14d2f2d2ff5ccb00a6309"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-builder-review.md",
+      "bytes": 19183,
+      "sha256": "a9bfd00edea8ed654d3d86b499d1c6f357f94018323498823b7039c562a4b0be"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-builder-semantic-closure.json",
+      "bytes": 10653,
+      "sha256": "f7208775974810f66d0173e7c4de0cf43f1ed2f35590bfa761bb6bbbc47849c8"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-builder-tests.txt",
+      "bytes": 6950,
+      "sha256": "2aaabd0f66b18b5795a84543da8f682b8bef4450eaabd415d3db443d2a2646c7"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-c3-comparison.json",
+      "bytes": 1454,
+      "sha256": "f79a74e6b18b4d085fb5ded344d3bb626e6b6440553117698d238ec42ce26656"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-corpus.json",
+      "bytes": 761381,
+      "sha256": "ecd8186b7e3cc0b260aa3a321bf4958952a979187337f7f9e51cfc7a02c7e8af"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-invariance-restore.json",
+      "bytes": 806,
+      "sha256": "79e53afb8e9f5e4935354a851d9c5f98f02b9892772697ec3569baeaae57aac1"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-review.md",
+      "bytes": 20877,
+      "sha256": "dd26237de33bbff39eb7e866c4295e8b3df74b1d235f237c5189cb38fb89f20b"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-semantic-closure.json",
+      "bytes": 321164,
+      "sha256": "c1d0030ecb78fe34a9a5bd891afdd1f203a26462e8ac9143259795c5e8b987c7"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-tail-annotations.json",
+      "bytes": 19665,
+      "sha256": "063bcf05ade5bccd2164915b22e9e5f4bb9d837e88d6b715b0bff5aa45f6548c"
+    },
+    {
+      "path": "maze/evidence/pacing-candidate4-independent-tests.txt",
+      "bytes": 4164,
+      "sha256": "8c9d3f811d789ebc8156cf4f464d33c3dda0038dac8847e0e96cb6dfba7a551f"
+    },
+    {
+      "path": "maze/evidence/pacing-indicators.json",
+      "bytes": 483,
+      "sha256": "de012a61db9192005579f83acf16c22027122c94e3616d42897903d8546c9716"
+    },
+    {
+      "path": "maze/evidence/preview-browser-audit.json",
+      "bytes": 289432,
+      "sha256": "7165f3d9929ee37a678405d7f47beecbdb28170758bda9b5a7c43b195b1029be"
+    },
+    {
+      "path": "maze/evidence/preview-evidence-file-audit.json",
+      "bytes": 5911,
+      "sha256": "3637383411b07b34fd849957afffccb593c70fa993e6f5b51ae472439aa1b03b"
+    },
+    {
+      "path": "maze/evidence/preview-worker-logical-audit-current.json",
+      "bytes": 6816,
+      "sha256": "76799aa05e6aa22a5cc92e9945b94423613c41f13945b28bc6692e8d79e3c30d"
+    },
+    {
+      "path": "maze/evidence/preview-worker-source-manifest.json",
+      "bytes": 4731,
+      "sha256": "a31bb69321be43f5347a5226fed77242a3a97151807f842f8d917e9bcf94cf65"
+    },
+    {
+      "path": "maze/evidence/reference-ln2-concealment-view-vp8.webm",
+      "bytes": 158327,
+      "sha256": "d83abbd9cff055cae298d9477d8e2a6b472e904e3f10aefe14808f6030b07bec"
+    },
+    {
+      "path": "maze/evidence/reference-ln2-concealment.mp4",
+      "bytes": 962180,
+      "sha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62"
+    },
+    {
+      "path": "maze/evidence/reference-ln2.png",
+      "bytes": 2862570,
+      "sha256": "3c23b638e9e8d065417e2a4f855ab7759cff9c277ccb289af10a4e43503cb117"
+    },
+    {
+      "path": "maze/evidence/reference-portal-causality-view-vp8.webm",
+      "bytes": 596108,
+      "sha256": "cc4e3d90d28dc8f2292a30d1e9b8dccd7c2327f7b9707a67f80b8273504e87ca"
+    },
+    {
+      "path": "maze/evidence/reference-portal-causality.mp4",
+      "bytes": 6280590,
+      "sha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957"
+    },
+    {
+      "path": "maze/evidence/restart-crash-metrics-default-summary.json",
+      "bytes": 8563,
+      "sha256": "dc8f8a85686035e2f9cdf7df2d7155c51de299987bfbb766660a0490749827b2"
+    },
+    {
+      "path": "maze/evidence/restore-final-closure.json",
+      "bytes": 2613,
+      "sha256": "5ca3aef1137903380710919f57bdb788eb66e49c38cd6a597357feca512c8e36"
+    },
+    {
+      "path": "maze/evidence/round-1-manifest.json",
+      "bytes": 1492791,
+      "sha256": "ace92441d2c164f06c780dceb7aa7050e3640cc168c4669e9da10455092180b2"
+    },
+    {
+      "path": "maze/evidence/round-2-manifest.json",
+      "bytes": 614628,
+      "sha256": "d8181d1e684c60804828c04261771b778379035b58b7cd729a42926937e2a72b"
+    },
+    {
+      "path": "maze/evidence/round-2-view-transcode.json",
+      "bytes": 2185,
+      "sha256": "15c2ddd8a4fde7e95ae26f70e40418dbdc5795e647e6044b334eb1e2233ff65b"
+    },
+    {
+      "path": "maze/evidence/round2-integrated-review.md",
+      "bytes": 20625,
+      "sha256": "507dce22d970f5450d9e516e7dc9f918d51895b631c5b6ecc12246d92c409f24"
+    },
+    {
+      "path": "maze/evidence/round2-masked-visual.md",
+      "bytes": 10362,
+      "sha256": "2956203bfa978e5502871d6bca23b022551d56fdd0ec14b3e667e3b8398312a6"
+    },
+    {
+      "path": "maze/evidence/round3-audio-initial-review.md",
+      "bytes": 13990,
+      "sha256": "b60db066be7184374aa60541384ff7be37dbb4f8f5fd05fffc6a255f1cb7f9ea"
+    },
+    {
+      "path": "maze/evidence/round3-audio-palette-comparison.json",
+      "bytes": 345,
+      "sha256": "aa82af7ffc30166879dec041d00ea49dfc6b97e619aee51061cb7512a4a87f29"
+    },
+    {
+      "path": "maze/evidence/round3-audio-recheck.md",
+      "bytes": 5917,
+      "sha256": "a0b6a8081b7eea06d2430f6000c94a0480d7d0c7b28ba3f4076c93912fcc82a2"
+    },
+    {
+      "path": "maze/evidence/round3-frozen-export-audit.json",
+      "bytes": 42694,
+      "sha256": "f727b497b1c9d5ba78977cf4d00a72b3e164b90e2f528ad4a90d9905dd10c469"
+    },
+    {
+      "path": "maze/evidence/round3-frozen-export-focused-closure.json",
+      "bytes": 7983,
+      "sha256": "db7dfa978eac07ddc75b4eefc83b0b8a008e90a591561dab5799a23c5f8af7f4"
+    },
+    {
+      "path": "maze/evidence/round3-frozen-export-focused-closure.md",
+      "bytes": 6418,
+      "sha256": "37908390cb749de6046e672806da326d573c5ce3e161a93a2ede18ad63bbb199"
+    },
+    {
+      "path": "maze/evidence/round3-frozen-export-media-followup.json",
+      "bytes": 8452,
+      "sha256": "2c9b4d38114c53815ac0a0435453f65ec1e310ec326ad4ba45c286636231af45"
+    },
+    {
+      "path": "maze/evidence/round3-frozen-export-review.md",
+      "bytes": 14300,
+      "sha256": "02733c8948fa7959583a52f4a77f3929817ce9f841281185938b1bfa19ce2d5b"
+    },
+    {
+      "path": "maze/evidence/round3-native-audio-recheck.json",
+      "bytes": 28089,
+      "sha256": "46b33d5d5015da5db3e3f03ef0d4fbaee1bbf8f57c8b759748fc4d0ab85b39dd"
+    },
+    {
+      "path": "maze/evidence/round3-regression-measurements.json",
+      "bytes": 2998,
+      "sha256": "12839ae0b9b70df5347d11385401bd412a3d74359316d1ab045caa88be83fbcd"
+    },
+    {
+      "path": "maze/evidence/round3-regression-review.md",
+      "bytes": 19695,
+      "sha256": "0a7fabe46d889600b1d381bd9d0238f29699ebfc46e0f374c6dc764ab72bde6a"
+    },
+    {
+      "path": "maze/evidence/round4-adverse24-manifest-compact.json",
+      "bytes": 2112271,
+      "sha256": "53f228906648684b82f50d05a3db0a18731ddd0149aa652e549820c830bd2538"
+    },
+    {
+      "path": "maze/evidence/round4-anonymous-first-pass.md",
+      "bytes": 9278,
+      "sha256": "542da56a9ec00592606150636d29239672296c192f337a3b68511cbac5f8e4e1"
+    },
+    {
+      "path": "maze/evidence/round4-audio-av-review.json",
+      "bytes": 2912,
+      "sha256": "f419f2a897a2e052186a6feb1488e4270590ba878dfa7a0663c8320a66f7bc2c"
+    },
+    {
+      "path": "maze/evidence/round4-audio-av-review.md",
+      "bytes": 13079,
+      "sha256": "dede3e654d1faf7efc89ab90d80150b63b2fe05f1bfafe5a6d36b4ddaf138cb5"
+    },
+    {
+      "path": "maze/evidence/round4-audio-first-failure.json",
+      "bytes": 2750,
+      "sha256": "794ac69445634db7e24596f11501d6a19efd2a28ea5182c8c1a91e75bbf341fb"
+    },
+    {
+      "path": "maze/evidence/round4-audio-native-addendum.json",
+      "bytes": 1359,
+      "sha256": "8b6dd23c73d44c7676a2e1382b64bb25f71868ae1af899f7a2c350352aaa8dd4"
+    },
+    {
+      "path": "maze/evidence/round4-audio-native-addendum.md",
+      "bytes": 3913,
+      "sha256": "4ebbd5c99ebea850f757bdc2f7789d8b95c8e4b7b2fa3214b68ef211650f0e94"
+    },
+    {
+      "path": "maze/evidence/round4-av-smoke-manifest.json",
+      "bytes": 354093,
+      "sha256": "b2c3080c2e7fcf0a8fb4aaf7a7a40513792a9de9a997c7504d72b7588ce2d9e5"
+    },
+    {
+      "path": "maze/evidence/round4-default-manifest-compact.json",
+      "bytes": 1971368,
+      "sha256": "61dcf0d6d7666dff30ca4d2b285a295b380fe8fda28c204191950ffac59f0d1d"
+    },
+    {
+      "path": "maze/evidence/round4-integrated-before-world-review.md",
+      "bytes": 21422,
+      "sha256": "40a040630bf359727c920e54074ca53a182a535689509c9c8ff9fe2d7cbe77dd"
+    },
+    {
+      "path": "maze/evidence/round4-native-audio-results.json",
+      "bytes": 26613,
+      "sha256": "07a82ce98eac8158e724e0600fc72b1192606e184a581bbea61085d5a291fea5"
+    },
+    {
+      "path": "maze/evidence/round4-originals-index.json",
+      "bytes": 5809,
+      "sha256": "4fa981142b69a2eea9619ed3b1c9ad9e6a7748caa49299b92e16acd518ec25f8"
+    },
+    {
+      "path": "maze/evidence/round4-originals-save-receipt.json",
+      "bytes": 4929,
+      "sha256": "f6222066a37c2f9a01e905bcd063b1e6831870842fc83ec505eda1551ca99de3"
+    },
+    {
+      "path": "maze/evidence/round4-world-diagnostic-review.md",
+      "bytes": 13762,
+      "sha256": "af61b82680a21b9cddb9968a071938e9d8a3c0a59612992cb0f9828380847b06"
+    },
+    {
+      "path": "maze/evidence/round4-world-smoke-manifest.json",
+      "bytes": 327115,
+      "sha256": "cb69bba4c674957a946ca6a1939524f3e52d4357972fd2cc07470452c99d429d"
+    },
+    {
+      "path": "maze/evidence/round5-av-probe-r1-manifest-compact.json",
+      "bytes": 2541195,
+      "sha256": "24543f252303a57f80284e8374abca0c8d88b5b15f15b836f477786d6820e8ed"
+    },
+    {
+      "path": "maze/evidence/round5-av-probe-r2-failure.json",
+      "bytes": 13904,
+      "sha256": "8169806c40c8cc20f623243acc7ee2a50498780f78253c170dadfc8dc20aff0a"
+    },
+    {
+      "path": "maze/evidence/round5-av-probe-r2-followup.json",
+      "bytes": 1730,
+      "sha256": "53d91559a20e8cd3671e6e66c2c0bdf74f37908c9e4611d1461cfacb594e2bcb"
+    },
+    {
+      "path": "maze/evidence/round5-capture-independent-cases.json",
+      "bytes": 2742,
+      "sha256": "4c349c1644d622c5c9d5c11ddf2264637a952963b28d5c510c256773a58a7a39"
+    },
+    {
+      "path": "maze/evidence/round5-capture-independent-evidence.json",
+      "bytes": 72505,
+      "sha256": "58d387a30a808a21891cacb9f09e884b0032d0b1ae0be9d21eca4096a9f1fbaa"
+    },
+    {
+      "path": "maze/evidence/round5-capture-media-checks.json",
+      "bytes": 13313,
+      "sha256": "7a0caa6f729ab60de292e6486f4a4625a338832fe1105da5926f47bbdfbe766e"
+    },
+    {
+      "path": "maze/evidence/round5-capture-method-review.md",
+      "bytes": 16952,
+      "sha256": "c70659a091eb9f14828f72f98367fd424eca224d9f261a4dfa3823cde8d2bf98"
+    },
+    {
+      "path": "maze/evidence/round5-frame-sampling-method.json",
+      "bytes": 1223,
+      "sha256": "97ce32080558db3c6acf54f90500f26c1971e1b2bacece66818d1ca723fa2647"
+    },
+    {
+      "path": "maze/evidence/round5-integrated-failure.json",
+      "bytes": 18378,
+      "sha256": "0999a558c07728420ca13287e0f08a35438af0e86ad02ab956d3be7ffad9d6a9"
+    },
+    {
+      "path": "maze/evidence/round5-integrated-partial-review.md",
+      "bytes": 19935,
+      "sha256": "f7735dd56b23c70140c81e17de35efc6d9afbffe5b544ddcf724b1dea88ef6cd"
+    },
+    {
+      "path": "maze/evidence/round5-no-video-diagnostic-source.txt",
+      "bytes": 7045,
+      "sha256": "85fccee5460ec9628d14da1d97fcf4147728051cfa266ec26d31a654276a7984"
+    },
+    {
+      "path": "maze/evidence/round5-no-video-diagnostic.json",
+      "bytes": 9664,
+      "sha256": "4cdfdb5e2ba2cd81800c0c4804af7e6d24947c28fa7e7197c572603c6a99de1f"
+    },
+    {
+      "path": "maze/evidence/round5-no-video-preflight.json",
+      "bytes": 9161,
+      "sha256": "0a5d1a6cefad536b1cdeb329ff2be0620bd3051ed5679c35d452f13653d060aa"
+    },
+    {
+      "path": "maze/evidence/round5-originals-index.json",
+      "bytes": 4800,
+      "sha256": "5c1f1359ff98038ebf622b8dcfa830fafb51f905f0a1fb41a8fc3ca3c4871cb7"
+    },
+    {
+      "path": "maze/evidence/round5-originals-save-receipt.json",
+      "bytes": 5575,
+      "sha256": "4890c9332c13e01dd383db41c2f86c772b25ca535f8409313ec1f463083f9924"
+    },
+    {
+      "path": "maze/evidence/round6-actual-capture-review.md",
+      "bytes": 14181,
+      "sha256": "d2b8a820942d9eb7dc90a8bcaf71429ebaf2f6825e51115e21c16abb2d513020"
+    },
+    {
+      "path": "maze/evidence/round6-actual-capture-verdict.json",
+      "bytes": 2379,
+      "sha256": "7fdfae7b3dd733bef8a47b6f22cdf18970d272616bb562e5ae39d1a5f6cd10d4"
+    },
+    {
+      "path": "maze/evidence/round6-anonymous-method.md",
+      "bytes": 1522,
+      "sha256": "313d1eb572cb38db45f04e1650000778e5221bcaf48d8ca2cd9ebbacc803c7e8"
+    },
+    {
+      "path": "maze/evidence/round6-anonymous-provenance.json",
+      "bytes": 2752,
+      "sha256": "561a5d4b81c358dd06b2ad4a85a2ad6e384ca675d847924ebd4dfedd6c5b7130"
+    },
+    {
+      "path": "maze/evidence/round6-arrival-native-regression.json",
+      "bytes": 37679,
+      "sha256": "e8970193f5b6d405e03b6ce2917aefc78889075f246144cca4e6761e07716566"
+    },
+    {
+      "path": "maze/evidence/round6-arrival-regression-source.txt",
+      "bytes": 10989,
+      "sha256": "14a86d9d4e3d73821e6cacf2417ec823abf294d37d40d4f86a76dda3a94bc948"
+    },
+    {
+      "path": "maze/evidence/round6-blind-verdict-locked.md",
+      "bytes": 9845,
+      "sha256": "83d40d965fe43d103cf37ea336f2322f4b19410a6ff38b7dec138795a98c2e2c"
+    },
+    {
+      "path": "maze/evidence/round6-caption-replay-manifest.json",
+      "bytes": 41543,
+      "sha256": "b89ae4fa0d0e2908c8ab48182938b9e584e18d928543a6d16d1788b43e33520f"
+    },
+    {
+      "path": "maze/evidence/round6-caption-replay-public-frames.json",
+      "bytes": 62705,
+      "sha256": "39037a8df9e5d31f3796dff510cb3cc0a2174536aab53b63c617ac84183b2e70"
+    },
+    {
+      "path": "maze/evidence/round6-caption-replay-review.md",
+      "bytes": 9850,
+      "sha256": "b846f340d127801882c1f2462b56d19795e9ad343af31b2623d0f7c3c83078c9"
+    },
+    {
+      "path": "maze/evidence/round6-caption-replay-source.txt",
+      "bytes": 8095,
+      "sha256": "e385eb4f307ed327d2e65909ef0ce82688988447f042af4e5a71468ef6d8a491"
+    },
+    {
+      "path": "maze/evidence/round6-capture-helper-review.md",
+      "bytes": 15444,
+      "sha256": "9dbdde13d35cb3d5950fc0b3a2ee5baf21cc0bb85ebd5c0bc544e3b43fe22679"
+    },
+    {
+      "path": "maze/evidence/round6-capture-read-hash-audit.json",
+      "bytes": 13314,
+      "sha256": "cdb0636d93d7ae111918e55bf58130c3c4b8598da58defd02fb73fbeba79fdc3"
+    },
+    {
+      "path": "maze/evidence/round6-decoded-audio-zero-check.json",
+      "bytes": 491,
+      "sha256": "af42b9b8f78fa168a8b2750ad96a382170c6106e38476419972a97aa09b0ebc0"
+    },
+    {
+      "path": "maze/evidence/round6-export-jsonl-failure.json",
+      "bytes": 29887,
+      "sha256": "3e87cdff29610e9e02f79e758cb196429963c93db5be10df2d41131c05c22d8f"
+    },
+    {
+      "path": "maze/evidence/round6-independent-journal-review.md",
+      "bytes": 11830,
+      "sha256": "db281f30f4bd90ae431483b1aa7e6a44ced605cbfacac88fe15bac0dfe2bcb5d"
+    },
+    {
+      "path": "maze/evidence/round6-independent-probe-source.txt",
+      "bytes": 9326,
+      "sha256": "d2867116e7c2779c22e66094c15f08f04cb0e25976504e5e9fe1c506e1e9824e"
+    },
+    {
+      "path": "maze/evidence/round6-independent-renderer-review-updated.md",
+      "bytes": 12349,
+      "sha256": "70e5acb5360e8e9554bb1d44d78ae0c080721f127502855c736005c32332f351"
+    },
+    {
+      "path": "maze/evidence/round6-independent-renderer-review.md",
+      "bytes": 11900,
+      "sha256": "4f5754f1f4ff7b3a94ca1e89a5cbb99ba72011571e106c0e352580823c82deee"
+    },
+    {
+      "path": "maze/evidence/round6-integrated-review.md",
+      "bytes": 15101,
+      "sha256": "b84198047841add1bbd4e378fbc3110a2277edaaa10e574c20d80c3333e6f09b"
+    },
+    {
+      "path": "maze/evidence/round6-journal-delta-audit-192639.json",
+      "bytes": 27184,
+      "sha256": "652eede4496e9708c81d5c033e6d8a49c1b35476867f8bfd3fa464904d40bf5d"
+    },
+    {
+      "path": "maze/evidence/round6-journal-delta-review-192639.md",
+      "bytes": 9221,
+      "sha256": "8d9b0decb4cd65e3eeee28bc98cee0213a44579484e2fd026eef5080cf386d46"
+    },
+    {
+      "path": "maze/evidence/round6-journal-fallback-closure.json",
+      "bytes": 836,
+      "sha256": "66b7b65cb167874823320d9c40d28d9861f68eab9f0499a7b560ed4066770f83"
+    },
+    {
+      "path": "maze/evidence/round6-native-full-decode.txt",
+      "bytes": 274169,
+      "sha256": "3c52dc43c528f05e6c53f0996c4180caa8f29ecd6d6cedd8c0f39a6e972a1b33"
+    },
+    {
+      "path": "maze/evidence/round6-native-media-audit.json",
+      "bytes": 10269,
+      "sha256": "755e63b110fb896c44335eee23993fd8fa87509ab9884edbff8b3f2278065554"
+    },
+    {
+      "path": "maze/evidence/round6-native-packet-timing.json",
+      "bytes": 682,
+      "sha256": "9995474ec34aee68bf748b8680113b586ffc16302e94c771733b9094199ed5a1"
+    },
+    {
+      "path": "maze/evidence/round6-native-packets.json",
+      "bytes": 648551,
+      "sha256": "f7ea8f5ee495a55f3f5e00b12d74370c6ab35791a3d9baa48ff8bc94d2c38350"
+    },
+    {
+      "path": "maze/evidence/round6-originals-index.json",
+      "bytes": 3145,
+      "sha256": "0f8fb41073eb2a5a6cfbb21838b4280d2f7d65d01e4402045a83832bd31fb3f9"
+    },
+    {
+      "path": "maze/evidence/round6-originals-save-receipt.json",
+      "bytes": 3891,
+      "sha256": "b162a9f985607c8c57b0c7614cb3641a4c1da7719c73136d0a788bc32a447252"
+    },
+    {
+      "path": "maze/evidence/round6-post-capture-source-boundary.json",
+      "bytes": 661,
+      "sha256": "57279dc098cbb705d0ba7c59f5780f033c0f3438edcfb31f51ab0dc5d488d820"
+    },
+    {
+      "path": "maze/evidence/round6-renderer-investigation.md",
+      "bytes": 10047,
+      "sha256": "1f9a0c6c6f34fcf4452015755eef8024366aca539f36780c5974b72477e806f5"
+    },
+    {
+      "path": "maze/evidence/round6-sightlines-browser-stderr.txt",
+      "bytes": 6073,
+      "sha256": "4b871d5c4ef720df0be0f00a879a73cc4a93e0aaa5a987d8ee77ecc96a5ae741"
+    },
+    {
+      "path": "maze/evidence/round6-sightlines-candidate.md",
+      "bytes": 3598,
+      "sha256": "fd4af6776ee90267f072b2bd9b836d98a81c81be5aa3f2dce75a18c334a40b44"
+    },
+    {
+      "path": "maze/evidence/round6-sightlines-capture-source.txt",
+      "bytes": 50946,
+      "sha256": "beeb7b59febf25330e20281359d482f9fa390ac0133b2f9e87ae514599965008"
+    },
+    {
+      "path": "maze/evidence/round6-sightlines-evidence.txt",
+      "bytes": 1797652,
+      "sha256": "bf3d7d6a1332c2be0d76f3157becf2c533d418673d63c6f1d857139c9363e06a"
+    },
+    {
+      "path": "maze/evidence/round6-sightlines-manifest-compact.json",
+      "bytes": 1790552,
+      "sha256": "4568768b511bc46dfda9913272078e6f8cc30be4984661eab290648aaeec6ea4"
+    },
+    {
+      "path": "maze/evidence/round7-and-camera-aliases.json",
+      "bytes": 7257,
+      "sha256": "6d082d443d4abeb5bf34cd76862e76cb0c5ed5d9ec9c1f1f46864c96e8916016"
+    },
+    {
+      "path": "maze/evidence/round7-baseline-manifest-compact.json",
+      "bytes": 2264404,
+      "sha256": "d61aad09f422b2ef8d85bf7446153671b84d2a09323f1426377530f98c837e1b"
+    },
+    {
+      "path": "maze/evidence/round7-baseline-native.webm",
+      "bytes": 5295122,
+      "sha256": "4a67811352cb2f1a7201063d7f95b6991efa4278be4201ee292374153e468db8"
+    },
+    {
+      "path": "maze/evidence/round7-baseline-poster.png",
+      "bytes": 891724,
+      "sha256": "4a72a428bc80ac56f0d6eb964ada63aff9b953669ae4c33139457d411ab790fc"
+    },
+    {
+      "path": "maze/evidence/round7-capture-measurements.md",
+      "bytes": 7622,
+      "sha256": "5b8eeb00938188b62982cbe674af5d1e83a1bbd170af1047f76a0883f7635d50"
+    },
+    {
+      "path": "maze/evidence/round7-character-independent.md",
+      "bytes": 22552,
+      "sha256": "08b36b48cb7dcc002791c8f8691c71ddc5c48a3ae82710eb917bd3ece96df45f"
+    },
+    {
+      "path": "maze/evidence/round7-integrated-manifest-compact.json",
+      "bytes": 2263681,
+      "sha256": "05ad2c2e49da9a0bbd715a41cc6ac2f8fc241e203e8789c432734d2604fcf018"
+    },
+    {
+      "path": "maze/evidence/round7-integrated-native.webm",
+      "bytes": 5313934,
+      "sha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8"
+    },
+    {
+      "path": "maze/evidence/round7-integrated-page.webm",
+      "bytes": 18380578,
+      "sha256": "26d4d4e1efd6506d04122b37278d9e73eb74c2b61aa4ce3c422409db720883e8"
+    },
+    {
+      "path": "maze/evidence/round7-integrated-poster.png",
+      "bytes": 924067,
+      "sha256": "24cfc787617fd42e3dc3b8833e0c419630cfc8dc42dbd7fc36e6ebe0c8198672"
+    },
+    {
+      "path": "maze/evidence/round7-native-analysis.json",
+      "bytes": 50363,
+      "sha256": "a65c98d2cfe4155ee50f0bc68d1656479721f1a9f68289b700bcc81b26805407"
+    },
+    {
+      "path": "maze/evidence/round7-reference-excerpts.json",
+      "bytes": 4800,
+      "sha256": "60ba025e72c1bb01bc07905e21e1605406ca64a07ad1af276d8cf30681e41fc2"
+    },
+    {
+      "path": "maze/evidence/round7-reference-recovery.md",
+      "bytes": 13392,
+      "sha256": "88b43a72670c92fcf2465e6fba0135987b5a5042cb9fe8e13058e38fbef3f9ea"
+    },
+    {
+      "path": "maze/evidence/round7-render-profile.md",
+      "bytes": 7575,
+      "sha256": "f40b0ab2d6dd58dfe42d20498efd65263771a562b08148f435890261165bf41e"
+    },
+    {
+      "path": "maze/evidence/round7-source-checkpoint.md",
+      "bytes": 1175,
+      "sha256": "34d3217056564c4ac88de98c9965262d054ea586990b17ec0a16271a68b67541"
+    },
+    {
+      "path": "maze/evidence/round7-world-independent.md",
+      "bytes": 31021,
+      "sha256": "5bb617145ef81221651b7fe8dc23482b2478c4160bf3ca2fc06042e87744b1ba"
+    },
+    {
+      "path": "maze/evidence/round8-acting-independent.md",
+      "bytes": 12596,
+      "sha256": "cc0867160ea2dc0aacdedacff793dd149d03581dcb638b2bdb1035f25e93a87e"
+    },
+    {
+      "path": "maze/evidence/round8-acting-locked.md",
+      "bytes": 18981,
+      "sha256": "c0e4ef03252a5980dd7892a3f9b8c6a89cc94c282157216db0199f9c6f6ab142"
+    },
+    {
+      "path": "maze/evidence/round8-acting-provenance.json",
+      "bytes": 6814,
+      "sha256": "75d241044e945b184a1a24fd5e46e8a5699406bd9db72749970bad273e006c60"
+    },
+    {
+      "path": "maze/evidence/round8-camera-independent.md",
+      "bytes": 27793,
+      "sha256": "9727ada618843a67c95c49f41582f755bcc581cc94b869faa468103bb332e160"
+    },
+    {
+      "path": "maze/evidence/round8-camera-manifest-compact.json",
+      "bytes": 1763916,
+      "sha256": "bacd49b591fd544325d641c723e130f128d1d562aa7b7a1d516445c7aee94758"
+    },
+    {
+      "path": "maze/evidence/round8-camera-native.webm",
+      "bytes": 4048832,
+      "sha256": "ce779cd1a41e4c4a5861341c341ca2a99500fd93d9c8867af935614e3e5c48c8"
+    },
+    {
+      "path": "maze/evidence/round8-camera-poster.png",
+      "bytes": 888606,
+      "sha256": "5133e77111fbbbfc6915f9aceb6e9fff370bd438d5b8104b98cb53a5484d828b"
+    },
+    {
+      "path": "maze/evidence/round8-compact-manifest-viewing-copies.json",
+      "bytes": 4885,
+      "sha256": "0d66aad8410ec033a228508caa02f307cdd5c762f8f1dcf932ec05fff7bad640"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-aliases.json",
+      "bytes": 2423,
+      "sha256": "0f71a86381fb2cfc0853ded54f62e74a3da7abb2b9b87c2c0a3070b24eac2996"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-manifest-compact.json",
+      "bytes": 2928615,
+      "sha256": "0bc559ba498b9ece4d40a17b4957b47d049208dba343e23105705b9cb439e2a6"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-measurements.json",
+      "bytes": 2122,
+      "sha256": "656ccab7d6eea0c3c2b5c43ad44d1ead92a97ad3ec866f93629480e3d8f9b4cc"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-native.webm",
+      "bytes": 5796867,
+      "sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-page.webm",
+      "bytes": 19359009,
+      "sha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624"
+    },
+    {
+      "path": "maze/evidence/round8-integrated-poster.png",
+      "bytes": 814880,
+      "sha256": "550f398e134ee65adee16981ebc95a7329e6c1a55cbd2ae6a881d478aa952fb1"
+    },
+    {
+      "path": "maze/evidence/round8-journal-first-browser-audit.json",
+      "bytes": 56633,
+      "sha256": "1fe4ee220bea531fa15c7b536da8c41b290c24d3a0b78cc90321cb4f58b980ce"
+    },
+    {
+      "path": "maze/evidence/round8-journal-first-independent-rejected.md",
+      "bytes": 13958,
+      "sha256": "af70b8b3508a6efa60999c4a695931598d72dd5711f66412ff69d7d7b9bd5283"
+    },
+    {
+      "path": "maze/evidence/round8-journal-first-review-aliases.json",
+      "bytes": 1210,
+      "sha256": "cce3909343d8cd5c26a6bffbaf79ce53cfb3db24fb0cf3959409ce8744d2f81a"
+    },
+    {
+      "path": "maze/evidence/round8-journal-first-source-audit.json",
+      "bytes": 22098,
+      "sha256": "dde94ec58ed3f54aaf030f5b938ec813ae4b5b1dda0ca4545356aec354ab4499"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r2-browser-audit.json",
+      "bytes": 65482,
+      "sha256": "188ee5f95e1c5037b7726ccbd5d03e109f02823827b96ddb2537c53b906eab0d"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r2-independent-rejected.md",
+      "bytes": 11688,
+      "sha256": "1d6a609ca9dc386304468d2fab407a6cb24b3dee53b9592ef1ac586d98690234"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r2-missing-copy-failure.png",
+      "bytes": 276409,
+      "sha256": "e34b9e91ed12f2bc0d9d4ffe2ca1eb75ccb2a80148df200b10008e32f2331b4e"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r2-review-aliases.json",
+      "bytes": 1728,
+      "sha256": "f3f0f5a43e0741c1235415a2b4841dce8efa802ed2b0abcd9157f6789e866c29"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r2-source-audit.json",
+      "bytes": 2304,
+      "sha256": "7bbb7733217ce98d3eb13cd6a8acb1dd01cee8163963515ddb6b88bf3dd198c6"
+    },
+    {
+      "path": "maze/evidence/round8-journal-r3-independent-recheck.md",
+      "bytes": 11677,
+      "sha256": "d3299356f7b7a4c418108c878e87a7a03cffcd1aaffdaea7a5908e43b6cad316"
+    },
+    {
+      "path": "maze/evidence/round8-original-manifests-save-receipt.json",
+      "bytes": 1537,
+      "sha256": "a99b36e10ec15a37b79cbb0206ffca09e0c357b96f790c5ddd0c4fc093f40901"
+    },
+    {
+      "path": "maze/evidence/round8-reference-viewing-copies.json",
+      "bytes": 26544,
+      "sha256": "6ff5236d25f0f65104550b55054b6dc4af6660605862824d90ad675b29ac07e2"
+    },
+    {
+      "path": "maze/evidence/round8-site-r3-size-rejection.json",
+      "bytes": 1248,
+      "sha256": "8fdddb084d5b7452bd7f58d3b69d52c6580d7ecd9f857886c37badf970e74a49"
+    },
+    {
+      "path": "maze/evidence/round8-world-independent.md",
+      "bytes": 26156,
+      "sha256": "35374c34a9899881b62851ac9af7c2ed0ae26afbb7538e0b9e7c87f7b47dcb05"
+    },
+    {
+      "path": "maze/evidence/round8-world-side-by-side.jpg",
+      "bytes": 587815,
+      "sha256": "084e124f341166b28c6f6f1e934c6ebfbb8d86174d46bfcf7bd2faee4b9ba8ff"
+    },
+    {
+      "path": "maze/evidence/site-v1-publication.json",
+      "bytes": 533,
+      "sha256": "5bcaa19fab7886e74fc8655f14a20d7408aea8b0a29a1c223c995dd78f7a36f3"
+    },
+    {
+      "path": "maze/evidence/tideglass-av-probe-r1.webm",
+      "bytes": 6038566,
+      "sha256": "c720ea9f9b56212754a67ead979e295a29f30f4882401a2f943185ac088f92fc"
+    },
+    {
+      "path": "maze/evidence/tideglass-round-1.png",
+      "bytes": 633801,
+      "sha256": "a79856b12d5229a13495eecbd2eb0175d10966c8235426eb5a7441f2c7be3e9a"
+    },
+    {
+      "path": "maze/evidence/tideglass-round-1.webm",
+      "bytes": 18716504,
+      "sha256": "348b8c45ce2449e9df3161ed0781b8d3e741af7dced89850991c8a92e8d37641"
+    },
+    {
+      "path": "maze/evidence/tideglass-round-2-view.mp4",
+      "bytes": 13905537,
+      "sha256": "e324f795e0bf565e2c00f434700650c43feca887deafbebdb20905df595854dd"
+    },
+    {
+      "path": "maze/evidence/tideglass-round-2-view.webm",
+      "bytes": 14740967,
+      "sha256": "5578b1fd02fe50a42cac4332b24879cf341b070ad801fb347fbfe98aa164db57"
+    },
+    {
+      "path": "maze/evidence/tideglass-round-2.png",
+      "bytes": 942616,
+      "sha256": "2013813dd6b947e84228dd631b152786007ff314c6bae01feb67b0004dabdb39"
+    },
+    {
+      "path": "maze/evidence/tideglass-round4-adverse24.png",
+      "bytes": 891029,
+      "sha256": "8de15c75ad17338097b4bdf6be46a224570e6d23031644341db941676c4cba52"
+    },
+    {
+      "path": "maze/evidence/tideglass-round4-adverse24.webm",
+      "bytes": 24807774,
+      "sha256": "82b2d7ab421af2586b9a5323d891e258eb91843b5fa0ce8a9d7aec3eacc7b636"
+    },
+    {
+      "path": "maze/evidence/tideglass-round4-default.png",
+      "bytes": 869609,
+      "sha256": "aecb09c3267d7d1c277df35583b7771d0e54efcada2a373059990bad0d7471eb"
+    },
+    {
+      "path": "maze/evidence/tideglass-round4-default.webm",
+      "bytes": 25007409,
+      "sha256": "813070e1205ef07e6dc359a61003aa53d29bd8af5810160b9c8c06cd85615141"
+    },
+    {
+      "path": "maze/evidence/tideglass-round5-partial.png",
+      "bytes": 876106,
+      "sha256": "85697822ed88e28a28f94c552b5abca7eac77fd5550b2d31ebbdf047e774708f"
+    },
+    {
+      "path": "maze/evidence/tideglass-round5-partial.webm",
+      "bytes": 13568834,
+      "sha256": "eb052da07e8be39278d266eaf963a4897e6f79bc6a505aedd20208125970f473"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-canvas-av.webm",
+      "bytes": 4865272,
+      "sha256": "2f2ffc8098c573f7d5a792a82017e4a36c79daf46349fff01ccfd23c5b0d5f9b"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-caption-replay-after.png",
+      "bytes": 721725,
+      "sha256": "19287514131161369a3ac074c3bc784159c9d38370b770b74cba8ad76e9e08ee"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-caption-replay.webm",
+      "bytes": 2000010,
+      "sha256": "13fbc73c4f47c488e29865d405b455a0020fb44dbcef925ad3c74a771b7e8105"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-cover.png",
+      "bytes": 841103,
+      "sha256": "b63e17a3c9e7b7b9adec9e13db2dc68e86281b05301082b1bba15feccb77b0b9"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-exit.png",
+      "bytes": 729588,
+      "sha256": "74a69797f464a5f2ff388c6610492662f055f0f4705a1e165a89dd42df1e94a1"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-guardian.png",
+      "bytes": 931383,
+      "sha256": "40d8013ec95d882dfba573064c61c955a9907669eb55cefe2445967806b00b76"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-passage.png",
+      "bytes": 998745,
+      "sha256": "3432d04ba41ba74133e3b0a90ef69944dbb49d65cf6605c55d7b06ffb082ec48"
+    },
+    {
+      "path": "maze/evidence/tideglass-round6-sightlines.webm",
+      "bytes": 18484549,
+      "sha256": "88d6e35896e507ef309de4b9035236cf15e9dec938f96e5076c7668a599b5692"
+    },
+    {
+      "path": "maze/evidence/tideglass-world-smoke-archive.png",
+      "bytes": 877766,
+      "sha256": "a91135c64a28de85821096b8a65d32db1d1f421c9b60e38cedd36eec26ae98d3"
+    },
+    {
+      "path": "maze/evidence/tideglass-world-smoke-landing.png",
+      "bytes": 896110,
+      "sha256": "3eac699caa4fc0385436bf20b796f77cf04329b90cf1f7a9ff3ddb6f056fb949"
+    },
+    {
+      "path": "maze/fonts/LICENSE.txt",
+      "bytes": 2839,
+      "sha256": "c531929ba65d68fcd5db6004342b39e8dda58f22aeb1e5e91782fea712783de4"
+    },
+    {
+      "path": "maze/fonts/tideglass-sans.woff",
+      "bytes": 48284,
+      "sha256": "94f007d656a1644d913f36e98082ced0c1750c42a5e75fd032734fe6bd15eb63"
+    },
+    {
+      "path": "maze/fonts/tideglass-serif.woff",
+      "bytes": 43584,
+      "sha256": "ceb170c5d432d3a2f6543eefa6e2b00a7adafad495b83771aaf9b8cadbaea7e9"
+    },
+    {
+      "path": "maze/index.html",
+      "bytes": 5515,
+      "sha256": "79c920e73c74cbda72f4d121027eb056e4d1a5020281b5ef715e8934d33ba55a"
+    },
+    {
+      "path": "maze/map-view.mjs",
+      "bytes": 87656,
+      "sha256": "fde1f44053f0a8623b853dc00a547a905ce322df66ee407a3ecc553b1c09d18b"
+    },
+    {
+      "path": "maze/preview-build.json",
+      "bytes": 5179,
+      "sha256": "0ced1a79756baa682f0d55fa7c22d251c8fa1c4f694a7dee198cbb58359d8cb9"
+    },
+    {
+      "path": "maze/progress/index.html",
+      "bytes": 15720,
+      "sha256": "cc8f6edbfc85ec67c236defcb387af1df6193e8f6bd7694b56436dab15d7f38e"
+    },
+    {
+      "path": "maze/progress.css",
+      "bytes": 21386,
+      "sha256": "e4758fe2d4f31f66fd9e9c42b3ea58ce680796192275d6ba1b2f3947b301d4d0"
+    },
+    {
+      "path": "maze/progress.html",
+      "bytes": 15720,
+      "sha256": "cc8f6edbfc85ec67c236defcb387af1df6193e8f6bd7694b56436dab15d7f38e"
+    },
+    {
+      "path": "maze/progress.js",
+      "bytes": 24686,
+      "sha256": "04b5fcb7f05914315f5abf6f14ba151a4c8f572ef5ca7b54eb2fd3955a3ba93e"
+    },
+    {
+      "path": "maze/progress.json",
+      "bytes": 197386,
+      "sha256": "e3f88576275be7723173fa827d53c663ce4919c746fd892794cc70cc2fe7ac65"
+    },
+    {
+      "path": "maze/vendor/three-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "maze/vendor/three.core.js",
+      "bytes": 1458113,
+      "sha256": "9edde002b066a9a05676a6127f67735b62baf399bdea529f2f7e31657da769e6"
+    },
+    {
+      "path": "maze/vendor/three.module.js",
+      "bytes": 662772,
+      "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea"
+    }
+  ],
+  "fileCount": 250,
+  "expandedStaticBytes": 265229413,
+  "expandedLimitBytes": 268435456,
+  "remainingBytesAfterHostingMetadata": 3205937,
+  "digestMethod": "sha256 of UTF-8 compact JSON array of sorted path/bytes/sha256 objects",
+  "digest": "28de1bdc775ad8a4d45c4add3e78104f47de15be23ea455c8e5a009b7d98c3d7",
+  "previousExportDigest": "8e7c53ddf3ce237f551bec22f7de520198363ef388ed6c17168997232e6e7327",
+  "changedPaths": [
+    "index.html",
+    "maze/preview-build.json",
+    "maze/progress.html",
+    "maze/progress.json",
+    "maze/progress/index.html"
+  ],
+  "removedOriginalsPreservedInArchive": [
+    "maze/evidence/round4-adverse24-manifest.json",
+    "maze/evidence/round4-default-manifest.json",
+    "maze/evidence/round5-av-probe-r1-manifest.json",
+    "maze/evidence/round6-sightlines-manifest.json",
+    "maze/evidence/round7-baseline-manifest.json",
+    "maze/evidence/round7-integrated-manifest.json",
+    "maze/evidence/round8-camera-manifest.json",
+    "maze/evidence/round8-integrated-manifest.json"
+  ],
+  "addedPaths": [
+    "maze/evidence/ballast-integrated-root-measurements.json",
+    "maze/evidence/ballast-native-full-decode.json",
+    "maze/evidence/ballast-native-originals-index.json",
+    "maze/evidence/round4-adverse24-manifest-compact.json",
+    "maze/evidence/round4-default-manifest-compact.json",
+    "maze/evidence/round5-av-probe-r1-manifest-compact.json",
+    "maze/evidence/round6-sightlines-manifest-compact.json",
+    "maze/evidence/round7-baseline-manifest-compact.json",
+    "maze/evidence/round7-integrated-manifest-compact.json",
+    "maze/evidence/round8-camera-manifest-compact.json",
+    "maze/evidence/round8-compact-manifest-viewing-copies.json",
+    "maze/evidence/round8-integrated-manifest-compact.json",
+    "maze/evidence/round8-journal-r3-independent-recheck.md",
+    "maze/evidence/round8-original-manifests-save-receipt.json",
+    "maze/evidence/round8-site-r3-size-rejection.json"
+  ],
+  "unalteredMediaFiles": 41,
+  "compactManifestsParsedEqual": 8,
+  "byteIdenticalArchiveOriginals": 8,
+  "workerSha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b",
+  "playerJavaScriptUnchanged": true,
+  "exporterOutput": {
+    "out": "/workspace/scratch/8fc9c3a71c3f/round8-journal-export-r4",
+    "modules": 39,
+    "workerBytes": 196314,
+    "evidenceFiles": 224,
+    "workerSha256": "b0a477a82c91ebfd3e9633ac41304fc832defd8288ab9d87562671d42a94a09b"
+  }
+}

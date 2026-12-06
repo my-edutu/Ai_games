@@ -1,0 +1,164 @@
+{
+  "method": "Root arithmetic over every original append-only observation and independent file/source hashing. No new browser, media decode, simulation, instrumentation, or clocks were used.",
+  "run": "visibility-r2-resonance-20261206",
+  "sourceCommit": "98a72e781c2b31b83b028c2b738d198885974654",
+  "sourceTree": "8ee60c27f56801eef537d9d3d2515775573996bb",
+  "sourceInputsIndependentlyRehashed": 121,
+  "workingTreeCleanAtCapture": true,
+  "captureComplete": true,
+  "observationCount": 142,
+  "originalScreenshotCount": 7,
+  "observationWindowSeconds": 104.233,
+  "renderedFrameCounterIncrements": 201,
+  "renderedIncrementsPerSecond": 1.9283720127023112,
+  "observationSampledSceneCpuMs": {
+    "min": 2.300000000745058,
+    "median": 6.699999999254942,
+    "max": 232.5
+  },
+  "observationSampledSubmissionCpuMs": {
+    "min": 1,
+    "median": 1.599999999627471,
+    "max": 19.09999999962747
+  },
+  "solverCandidates": {
+    "min": 1,
+    "median": 1.0,
+    "max": 117
+  },
+  "predictionCandidates": {
+    "min": 1,
+    "median": 1.0,
+    "max": 32
+  },
+  "nonzeroCoverageObservations": [
+    {
+      "observationIndex": 15,
+      "elapsed": 26.119,
+      "renderedTick": 20,
+      "groups": [
+        0,
+        0,
+        0,
+        5
+      ],
+      "pitch": 0.46,
+      "candidates": 32,
+      "predictionCandidates": 32,
+      "renderCpuMs": 108.5
+    },
+    {
+      "observationIndex": 33,
+      "elapsed": 44.233,
+      "renderedTick": 35,
+      "groups": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "pitch": 0.46,
+      "candidates": 56,
+      "predictionCandidates": 32,
+      "renderCpuMs": 160.90000000037253
+    }
+  ],
+  "actualCurrentCoverageFlagCount": 0,
+  "futureOnlyCoverageFlagCount": 2,
+  "bodyCropFlagIndices": [],
+  "maxQueuedFrames": 1,
+  "maxDroppedPresentationFrames": 0,
+  "contextLossObserved": false,
+  "javascriptHeapUsedBytes": {
+    "min": 33100000,
+    "median": 33100000.0,
+    "max": 33100000
+  },
+  "heapScope": "Coarse browser JS observations only; excludes GPU/native/process memory and supplies no leak-absence evidence.",
+  "runs": [
+    {
+      "runToken": "96b779b5",
+      "observations": 111,
+      "elapsed": [
+        13.723,
+        101.604
+      ],
+      "tickRange": [
+        7,
+        79
+      ],
+      "results": [
+        {
+          "reason": "escape",
+          "kind": "game"
+        }
+      ],
+      "lastLifecycle": "intermission",
+      "maxRecoveries": 1
+    },
+    {
+      "runToken": "15161371",
+      "observations": 31,
+      "elapsed": [
+        102.032,
+        117.956
+      ],
+      "tickRange": [
+        0,
+        12
+      ],
+      "results": [],
+      "lastLifecycle": "running",
+      "maxRecoveries": 0
+    }
+  ],
+  "native": {
+    "sha256": "dacb9a1c24058fc2b16df724f366ce8e7154464bd51c6eb3d87bfde994a40e96",
+    "bytes": 4062605,
+    "durationFromPacketsSeconds": 107.538,
+    "captureVerified": true,
+    "packetSummary": {
+      "0": {
+        "packetCount": 206,
+        "firstPtsSeconds": 0,
+        "lastPtsSeconds": 106.612,
+        "lastEndSeconds": 106.675,
+        "maxInterPacketGapSeconds": 0.8700000000000045,
+        "nonMonotonicPackets": 0
+      },
+      "1": {
+        "packetCount": 1778,
+        "firstPtsSeconds": 0.033,
+        "lastPtsSeconds": 107.478,
+        "lastEndSeconds": 107.538,
+        "maxInterPacketGapSeconds": 0.09099999999999397,
+        "nonMonotonicPackets": 0
+      }
+    }
+  },
+  "page": {
+    "sha256": "682512e379e481934434642d0596f53f54b7875ec966af8625536612ae669def",
+    "bytes": 15051948
+  },
+  "errors": {
+    "errors": [],
+    "serverErrors": [],
+    "captureErrors": [],
+    "cleanupErrors": [],
+    "changedSourceFiles": [],
+    "sourceVerificationErrors": []
+  },
+  "warnings": [
+    "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x2fbc000ee200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "limits": [
+    "Software rendering, with a separate earlier un-navigated journal setup whose cleanup remains unverified.",
+    "Reported callback values are observation samples, not every-frame timing percentiles.",
+    "Separate scene-changing runs do not establish causal performance gains.",
+    "A zero geometry flag does not approve actual pictures; independent rendered review is required.",
+    "No target-hardware, smoothness, listening, endurance or commercial-quality approval."
+  ]
+}

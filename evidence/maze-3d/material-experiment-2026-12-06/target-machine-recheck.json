@@ -1,0 +1,24 @@
+{
+  "operation": "Read-only pwd through intended-machine connector",
+  "result": {
+    "error": "McpServerError: Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "type": "http_error",
+      "code": 404,
+      "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+      "payload": {
+        "error": {
+          "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "tunnel_client_not_seen"
+        }
+      },
+      "url": "https://tunnel-service.gateway.unified-0.internal.api.openai.org/v1/mcp/tunnel_6abb744bac8c81918b66bff68b0f0509"
+    }
+  },
+  "scope": "The exact response records a disconnected tunnel; it supplies no target-hardware measurement.",
+  "recordedAt": "2026-12-06T06:37:53.074334+00:00",
+  "timingNote": "Saved after the read-only check; this is the record creation time, not an asserted exact request timestamp."
+}

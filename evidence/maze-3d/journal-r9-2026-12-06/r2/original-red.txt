@@ -1,0 +1,70 @@
+✔ exhausted source elements fail before play without starting a lone pane (4.333377ms)
+✖ a standalone source load failure explicitly marks the recording unavailable without relying on video.error (1.68185ms)
+✖ a standalone failed primary source keeps a successful alternate available (0.955387ms)
+✔ archived recordings retain their poster, original link and rejected verdict without claiming no capture exists (1.789982ms)
+✔ a known unavailable recording is not mislabeled as an unrecorded candidate (0.842327ms)
+✔ private original navigation includes archives beyond the previous twelve-item limit (27.381098ms)
+✔ source exhaustion during unresolved play stops both and restores controls (1.342298ms)
+✔ a failed first candidate permits its usable alternate to start normally (1.110911ms)
+✔ unsettled play promises are bounded by a startup deadline (1.520567ms)
+✔ resolved promises and playing events cannot approve unready media (1.932776ms)
+✔ one rejected play fails promptly even if the other promise never settles (1.442129ms)
+✔ resolved play waits for later ready media before reporting success (1.79544ms)
+✔ switching comparison cancels the old attempt and ignores late old events (2.634131ms)
+✔ Pause cancels startup and late promise resolution cannot announce playing (1.856181ms)
+✔ pagehide stops a pending pair and cancels its deadline and late callbacks (1.195217ms)
+✔ a usable sequence can start after an earlier attempt timed out (2.038977ms)
+✔ a same-mode retry ignores late promises belonging to the timed-out attempt (2.65968ms)
+✔ pageshow reconstructs comparison controls after pagehide and accepts a new start (2.356574ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 16
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146.713379
+
+✖ failing tests:
+
+test at tests/phase3/maze-journal-comparison-startup.test.cjs:146:1
+✖ a standalone source load failure explicitly marks the recording unavailable without relying on video.error (1.68185ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unavailable evidence, not a reviewed playback/i. Input:
+  
+  '     Your browser cannot play this recording. Use the original recording link below.  Original browser recording  Open recording ↗  ·  Private original ↗   Recorded take  '
+  
+      at TestContext.<anonymous> (/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/tests/phase3/maze-journal-comparison-startup.test.cjs:151:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '     Your browser cannot play this recording. Use the original recording link below.  Original browser recording  Open recording ↗  ·  Private original ↗   Recorded take  ',
+    expected: /unavailable evidence, not a reviewed playback/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/phase3/maze-journal-comparison-startup.test.cjs:157:1
+✖ a standalone failed primary source keeps a successful alternate available (0.955387ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /unavailable evidence/i. Input:
+  
+  '      Your browser cannot play this recording. Use the original recording link below.  Original browser recording  Open recording ↗   Recorded take  '
+  
+      at TestContext.<anonymous> (/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-journal-round9/tests/phase3/maze-journal-comparison-startup.test.cjs:164:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '      Your browser cannot play this recording. Use the original recording link below.  Original browser recording  Open recording ↗   Recorded take  ',
+    expected: /unavailable evidence/i,
+    operator: 'match',
+    diff: 'simple'
+  }

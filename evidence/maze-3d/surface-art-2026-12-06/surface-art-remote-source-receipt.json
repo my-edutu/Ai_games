@@ -1,0 +1,72 @@
+{
+  "localCommit": "fd84b57352bf2a4043ce5f29a823ba48a1190dfe",
+  "localBase": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+  "remoteCommit": "8d9255e483774f7128d6ad8189c0a755ce3c25dc",
+  "remoteParent": "e52933c22f2c654e35616f42125eb79b40993c9b",
+  "branch": "feat/maze-surface-art-20261206",
+  "verifiedExactTree": "4e6057bc8892e1b75009351737e0704b3468dc5f",
+  "isolatedCandidate": true,
+  "independentReviewPending": true,
+  "binaries": [
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-enamel-source-v1.png",
+      "sha": "17145d3e91b3d47ce910cf901fc4580c04fd5c3c",
+      "bytes": 2352097,
+      "sha256": "f13c428fd72c97b663ff3aa4c33db7062e77dd7c13792b09b6d48894a8047ef0"
+    },
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-limestone-source-flat-v2.png",
+      "sha": "0434b262a834c1d23bb0606b563b7be209fdeef2",
+      "bytes": 2091633,
+      "sha256": "3f7acbec243eaf8d5c196b9aa72ffe98b071742d5279d8a85e7169fd4fad6b3c"
+    },
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-limestone-source-v1.png",
+      "sha": "2782c6356aa9576a680f3773568be6407d386d06",
+      "bytes": 2368168,
+      "sha256": "768456f066698a9d7203baae2b4238666098cac039ba637dce6a93bd62226a38"
+    },
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-plaster-source-flat-v2.png",
+      "sha": "ac32dffe74775369f71043dd52f7fb1548128a51",
+      "bytes": 2091810,
+      "sha256": "7436bd64db80f1132f4fbd8fb30872b00c0d39e220fc53596883f3b215f394eb"
+    },
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-plaster-source-v1.png",
+      "sha": "140d978586a90e21ad7a85dfb9f3e9e9b7e5df5a",
+      "bytes": 2635596,
+      "sha256": "e0f363a0ff28e9a5a29aab6b3eb0ff9ed26ca7f7ae1691348772e1217c806811"
+    },
+    {
+      "path": "assets/ai-maze-escape/surface-art-v1/tideglass-timber-source-v1.png",
+      "sha": "dfa7c04d893d5cfed4eae8c00ef0d8080789b808",
+      "bytes": 2367449,
+      "sha256": "9573f3e8b9d346e212032cc76ee74dd8e68280aba47e65d568c746c0583c12a6"
+    },
+    {
+      "path": "public/ai-maze-escape/textures/tideglass-enamel-v1.webp",
+      "sha": "ddf3f123117478c08e612ea01026d6f50a8216a6",
+      "bytes": 49568,
+      "sha256": "930c55b41ef689b4180e457bdac5c093e7b91eaeba5588cac4ba72d1d9826795"
+    },
+    {
+      "path": "public/ai-maze-escape/textures/tideglass-limestone-v1.webp",
+      "sha": "9b7ce347c06313860599b18956e4ddee75d29f6c",
+      "bytes": 44812,
+      "sha256": "7295b123fe1c35f4c7738365d08699f5353cdf886c0efc1734a45ad0833d09fb"
+    },
+    {
+      "path": "public/ai-maze-escape/textures/tideglass-plaster-v1.webp",
+      "sha": "a61660b5877588806a053fcbd7ff36cab6f7c013",
+      "bytes": 22518,
+      "sha256": "c05789b5267e9f56e747e7ef6b940a318864f6b38a6715160baf836a158d5142"
+    },
+    {
+      "path": "public/ai-maze-escape/textures/tideglass-timber-v1.webp",
+      "sha": "8156f6415e059dce5aab374cee1aaa91d8c50917",
+      "bytes": 89580,
+      "sha256": "224594228ef962112de336dcddef387a9dc49561690d3707cce14d1ad3f126cf"
+    }
+  ]
+}

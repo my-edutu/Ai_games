@@ -1,0 +1,9 @@
+{
+  "operation": "Read-only pwd through the intended-machine connector",
+  "errorCode": "NOT_FOUND",
+  "httpStatus": 404,
+  "tunnelError": "tunnel_client_not_seen",
+  "message": "Tunnel-client has not been seen for 300 seconds. Ensure tunnel-client is running and connected.",
+  "scope": "The connector reports a disconnected target. No command reached the intended machine, and no hardware, performance, audio, or reliability observation is implied.",
+  "timingNote": "This preserves a second actual check from the ongoing session; the exact request time was not captured."
+}

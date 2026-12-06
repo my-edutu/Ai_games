@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "created": "2026-12-06",
+  "purpose": "Original material source art for Tideglass real-time 3D surfaces. These files are material inputs, never gameplay screenshots or evidence.",
+  "generation": {
+    "provider": "OpenAI",
+    "tool": "built-in image_gen.imagegen",
+    "referencedImages": [],
+    "humanInputAssets": []
+  },
+  "rights": {
+    "status": "Original AI-generated project assets created in this authorized session. No third-party reference pixels, game artwork, logos, or text used.",
+    "license": "Project-owned generated output; no claim of exclusive copyright or measured PBR provenance."
+  },
+  "sourceFiles": [
+    {
+      "kind": "plaster",
+      "prompt": "Use case: stylized-concept. Asset type: original seamless base-color texture for real-time 3D game material, not a game scene, not gameplay. Create one square 1024x1024 tileable material swatch of aged warm off-white lime plaster in an old coastal waterworks, covering approximately 3.2 meters in real scale. Flat orthographic straight-on crop filling the whole image, with no border. Authored, art-directed surface: broad uneven hand-trowelled lime layers, sparse small areas of worn chalk exposing slightly warmer sand, a few branching fine plaster hairline fissures, one or two subtle diffuse mineral tide stains. Variations belong to the physical material, never illumination. Keep about 75 percent of the field quiet with restrained medium-scale marks; warm bone and muted cool grey, low saturation, moderate contrast. The fine pores should be barely visible at game viewing distance. Perfect seamless tiling at all four edges, no focal object and no repeated regular motifs. Completely diffuse neutral flat albedo: no cast shadows, no directional highlights, no ambient occlusion, no vignette, no perspective, no raised 3D showcase, no floor/wall scene, no text, no symbols, no logo, no watermark. The real-time 3D engine will provide all light and shading.",
+      "source": "tideglass-plaster-source-flat-v2.png",
+      "originalSource": "tideglass-plaster-source-v1.png",
+      "flatteningEdit": {
+        "tool": "built-in image_gen.imagegen",
+        "input": "tideglass-plaster-source-v1.png",
+        "prompt": "Use case: precise-object-edit. Asset type: strict diffuse base-color / albedo map for a real-time 3D lime-plaster material, not a scene or gameplay. The attached texture is the edit target. Remove all apparent directional lighting and three-dimensional embossing from this image: eliminate the bright rims and dark recess shading around plaster flakes, any highlighted ridges, and all directional micro-shadows. Preserve the exact broad pigment stains, fine material cracks, warm off-white and cooler mineral color variation, existing scale and composition. Treat every surface as perfectly flat pigment photographed under equal diffuse light, with cracks expressed as restrained albedo pigmentation rather than black occlusion. Keep the low contrast warm chalky field and subtle trowel wear. Do not add detail or objects. Preserve four-edge seamless tiling. No vignette, no shadows, no highlights, no ambient occlusion, no perspective, no text. The result must be flat albedo only; the game engine provides all relief and illumination."
+      },
+      "sha256": "7436bd64db80f1132f4fbd8fb30872b00c0d39e220fc53596883f3b215f394eb",
+      "bytes": 2091810,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "originalSourceSha256": "e0f363a0ff28e9a5a29aab6b3eb0ff9ed26ca7f7ae1691348772e1217c806811",
+      "runtime": {
+        "file": "public/ai-maze-escape/textures/tideglass-plaster-v1.webp",
+        "sha256": "c05789b5267e9f56e747e7ef6b940a318864f6b38a6715160baf836a158d5142",
+        "bytes": 22518,
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "kind": "stone",
+      "prompt": "Use case: stylized-concept. Asset type: original seamless base-color texture for a 3D limestone floor material, not a scene or gameplay. Create one square 1024x1024 seamless tile of centuries-worn pale grey limestone in a coastal waterworks, approximately 3.2 meters across. Flat orthographic straight-on edge-to-edge texture. Show mellow wide mineral grain, soft rubbed areas where feet polished the stone, sparse warm chalk inclusions, restrained irregular grey hairline mineral veins and a few shallow-looking small chipped regions expressed by albedo only. The material field is continuous without any grid, tile joints, cobbles or mortar; the 3D engine supplies slab edges. Mostly quiet surface, low saturation warm grey-beige with a slight cool slate undertone, enough deliberate medium-scale variation to be visible without noisy speckles. Four edges must tile seamlessly. Diffuse flat color only, equal neutral illumination everywhere: no cast shadows, no directional highlights, no baked ambient occlusion, no vignette, no perspective, no objects, no scene, no text, no symbols, no logos. Original hand-authored stylized-realistic material suited to a small adventurous 3D game; not a photograph of a tiled floor.",
+      "source": "tideglass-limestone-source-flat-v2.png",
+      "originalSource": "tideglass-limestone-source-v1.png",
+      "flatteningEdit": {
+        "tool": "built-in image_gen.imagegen",
+        "input": "tideglass-limestone-source-v1.png",
+        "prompt": "Use case: precise-object-edit. Asset type: strict diffuse base-color / albedo map for a real-time 3D limestone material, not a scene or gameplay. The attached texture is the edit target. Remove all apparent directional lighting, embossed relief, bevel shading and ambient occlusion. In particular remove the bright upper-edge rims and dark lower-edge shadows around the pale limestone inclusions and veins. Preserve the broad warm-grey and pale chalk pigment pattern, mineral veins, material scale, low saturation and quiet overall composition. It should read as flat stone coloration with no raised or depressed regions depicted by light. Keep the surface continuous with no tiles, joints or grid. Preserve four-edge seamless tiling and edge-to-edge framing. Do not add wear, noise, objects, text, symbols or lighting gradients. Completely neutral illumination with no cast shadows or highlights; the game engine will supply actual lighting and relief."
+      },
+      "sha256": "3f7acbec243eaf8d5c196b9aa72ffe98b071742d5279d8a85e7169fd4fad6b3c",
+      "bytes": 2091633,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "originalSourceSha256": "768456f066698a9d7203baae2b4238666098cac039ba637dce6a93bd62226a38",
+      "runtime": {
+        "file": "public/ai-maze-escape/textures/tideglass-limestone-v1.webp",
+        "sha256": "7295b123fe1c35f4c7738365d08699f5353cdf886c0efc1734a45ad0833d09fb",
+        "bytes": 44812,
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "kind": "timber",
+      "prompt": "Use case: stylized-concept. Asset type: original seamless base-color texture for real-time 3D timber beams, not a game scene or gameplay. Create one square 1024x1024 tileable texture of aged honey-brown oak rubbed dark by decades in a coastal industrial waterworks. Grain runs vertically from top to bottom, made of broad uneven elongated grain bands, sparse thin dark longitudinal seasoning splits, small worn smooth areas and a couple understated elongated knots. This is a continuous field of timber grain, with no boards, plank seams, frames, nails or endgrain circles; actual geometry supplies the beams. Deep muted tobacco and medium warm taupe/brown palette, not orange, medium-light average value so real lighting can shape it. Restrained hand-authored stylized-realistic material, medium-scale irregularity rather than repetitive striped noise. Seamless edges in both directions. Flat orthographic straight-on, edge to edge. Completely diffuse neutral albedo; no cast shadows, no ambient occlusion, no directional lighting, no vignette, no highlights, no perspective, no objects, no text, no logo, no watermark.",
+      "source": "tideglass-timber-source-v1.png",
+      "sha256": "9573f3e8b9d346e212032cc76ee74dd8e68280aba47e65d568c746c0583c12a6",
+      "bytes": 2367449,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "runtime": {
+        "file": "public/ai-maze-escape/textures/tideglass-timber-v1.webp",
+        "sha256": "224594228ef962112de336dcddef387a9dc49561690d3707cce14d1ad3f126cf",
+        "bytes": 89580,
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "kind": "paint",
+      "prompt": "Use case: stylized-concept. Asset type: original seamless base-color texture for painted industrial metal in a real-time 3D game, not a scene or gameplay. Create one square 1024x1024 tileable material texture of aged desaturated pale slate-green enamel on harbour iron. Around 88 percent quiet painted surface with cloudy worn brush coverage; 12 percent restrained irregular chips and rubbed areas exposing dull dark grey iron and thin warm brown oxide at some chipped boundaries. Wear must be asymmetrical and physical, with sparse short scuffs, not uniform grunge or speckle noise. Keep medium-scale chip groupings well spaced; no panel lines, rivets, seams, hardware, geometry, symbols or letters. Medium-light average value, subtle low saturation palette, no bright white chips, no shiny metal glints. Four edges seamless. Straight-on orthographic edge-to-edge flat diffuse albedo with completely neutral uniform illumination: no cast shadows, no ambient occlusion, no directional highlights, no light gradient, no vignette, no perspective, no text, no logos, no watermark. Original art-directed stylized-realistic material.",
+      "source": "tideglass-enamel-source-v1.png",
+      "sha256": "f13c428fd72c97b663ff3aa4c33db7062e77dd7c13792b09b6d48894a8047ef0",
+      "bytes": 2352097,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "runtime": {
+        "file": "public/ai-maze-escape/textures/tideglass-enamel-v1.webp",
+        "sha256": "930c55b41ef689b4180e457bdac5c093e7b91eaeba5588cac4ba72d1d9826795",
+        "bytes": 49568,
+        "dimensions": [
+          1024,
+          1024
+        ]
+      }
+    }
+  ],
+  "runtimeTransform": {
+    "operation": "ImageMagick, one thread: resize the selected generated source to 1024x1024, convert to sRGB, strip metadata, encode WebP quality 84 / method 6. No manual retouching or compositing.",
+    "sourcePreservation": "Original unmodified generator output PNG bytes are retained, including the first plaster and limestone sources and their generated flat-albedo edits.",
+    "encoder": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org"
+  },
+  "materialDerivatives": "Material relief and wear roughness are artistic derivatives of the diffuse sample, not physically measured PBR maps. Real-time standard-material lighting supplies illumination. Component-local coordinates keep moving paint, loads and timber attached; fixed architecture uses world metres.",
+  "approval": "Candidate only. Requires matched native gameplay render and independent criticism; source thumbnails establish neither gameplay nor commercial quality.",
+  "memory": {
+    "runtimeDimensions": [
+      1024,
+      1024
+    ],
+    "channels": 4,
+    "authoredTextureCount": 4,
+    "approximateDecodedSourceBytes": 16777216,
+    "approximateAuthoredGpuBytesWithMipmaps": 22369622,
+    "otherWorldTextures": {
+      "count": 3,
+      "dimensions": [
+        256,
+        256
+      ],
+      "approximateGpuBytesWithMipmaps": 1048576
+    },
+    "note": "RGBA8 estimates before driver-specific storage; source PNGs are not shipped to the browser. Four decoded images live only while worlds own them; last-world disposal clears source references. Original world used seven 256-pixel maps."
+  }
+}

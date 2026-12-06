@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/Maze-Gauntlet-2026-12-06-Material-experiment.zip",
+      "file_id": "file_00000000d5f081f4a3e7ac891651b03c",
+      "library_file_id": "libfile_fde3_f-1da965c976a48191b9bb83ebc9d8006a_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "Maze-Gauntlet-2026-12-06-Material-experiment.zip",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/zip",
+      "library_artifact_type": "other",
+      "file_size_bytes": 3088859
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/material-experiment-archive-index.json",
+      "file_id": "file_00000000cee88210aa26c25beb2f9cc8",
+      "library_file_id": "libfile_fde3_f-044b254f84fc8191aafd3e0d09d2ba66_f47f8c95325c819180d21eb4f4924fcb",
+      "file_name": "material-experiment-archive-index.json",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "application/json",
+      "library_artifact_type": "other",
+      "file_size_bytes": 180
+    }
+  ],
+  "warnings": [],
+  "external_connectors_accessed": false
+}

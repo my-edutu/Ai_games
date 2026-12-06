@@ -1,0 +1,9 @@
+{
+  "local": "eadbea32715c4b84e53af461a918ac8d96b13ec1",
+  "remote": "4860d105e6861a1596fd7420a5272976160f8c9c",
+  "tree": "96b6786dd1aea864620b76571eff36dae22d698a",
+  "branch": "feat/maze-journal-round9-20261206",
+  "previousRemote": "21a9b5ff2be6de79356c02469b68ddd7fc2aabe8",
+  "scope": "Isolated R3 journal source preservation. Rendered delta recheck and publication pending.",
+  "verifiedExactTree": true
+}

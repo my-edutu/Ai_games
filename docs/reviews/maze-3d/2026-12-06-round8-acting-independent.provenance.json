@@ -1,0 +1,128 @@
+{
+  "maskedVerdictSha256": "c0e4ef03252a5980dd7892a3f9b8c6a89cc94c282157216db0199f9c6f6ab142",
+  "media": {
+    "A/native": {
+      "packetSha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8",
+      "originalSha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/artifacts/maze-adventure/round7-integrated-20261206/gameplay-canvas-av.webm",
+      "matchesManifestRetainedNative": true
+    },
+    "A/page": {
+      "packetSha256": "26d4d4e1efd6506d04122b37278d9e73eb74c2b61aa4ce3c422409db720883e8",
+      "originalSha256": "26d4d4e1efd6506d04122b37278d9e73eb74c2b61aa4ce3c422409db720883e8",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/ai-maze-escape/artifacts/maze-adventure/round7-integrated-20261206/gameplay.webm"
+    },
+    "B/native": {
+      "packetSha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+      "originalSha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay-canvas-av.webm",
+      "matchesManifestRetainedNative": true
+    },
+    "B/page": {
+      "packetSha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624",
+      "originalSha256": "fb541f4fe44096a713157bd7685b10c16875cd6701dfc8c17a9a3402af319624",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round8-render/artifacts/maze-adventure/round8-integrated-20261206/gameplay.webm"
+    },
+    "C": {
+      "packetSha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be",
+      "originalSha256": "9040fa4d8a0a6acf53d8771cf91157f95eb04c91f8373da81dd421928a2d82be",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-forest-rise-and-run-9-15p5.mp4"
+    },
+    "D": {
+      "packetSha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62",
+      "originalSha256": "a676e728baaf55b37e06660deff280fdca3975b56bf65e118b8cf29c637c8d62",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/ln2-hide-piano-47p8-52p2.mp4"
+    },
+    "E": {
+      "packetSha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713",
+      "originalSha256": "692fc284bdf7d549fa7e027cad4de2c01655ea43a1915fc5fe8473643fb8c713",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-vacuum-action-15p6-18p2.mp4"
+    },
+    "F": {
+      "packetSha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4",
+      "originalSha256": "3d342dcc0991fffb8cecfab553a68b20fe00226e2386eb95bc5cf366d1e801c4",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/luigi-corridor-turn-19-21.mp4"
+    },
+    "G": {
+      "packetSha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957",
+      "originalSha256": "ce505527e05b93a060731bb6e08a2ffd4db5b186ab8d35b46cf9a21f269e2957",
+      "equal": true,
+      "original": "/workspace/scratch/8fc9c3a71c3f/reference-round7-20261206/excerpts/portal2-beam-to-stairs-75-86p5.mp4"
+    }
+  },
+  "manifests": {
+    "A": {
+      "recordedAt": "2026-12-06T04:35:25.851Z",
+      "sourceSha": "abc86e780334b6eead9842386f7417a6d9a73ee4",
+      "workingTreeClean": false,
+      "sourceInventory": {
+        "scope": "Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.",
+        "fileCount": 112,
+        "maximumFiles": 4096,
+        "completeDependencyGraph": false
+      },
+      "changedSourceFiles": [],
+      "sourceVerificationErrors": [],
+      "captureComplete": true,
+      "captureErrors": [],
+      "retainedNativeFile": {
+        "file": "gameplay-canvas-av.webm",
+        "observedHostMs": 1796531725908,
+        "identityScope": "Physical retained file, separate from fully acknowledged fragment counters",
+        "bytes": 5313934,
+        "sha256": "126b9a728fd4b8102152c14b9e43be51c00c257159b2855aeded288802b518a8",
+        "final": true,
+        "error": null
+      },
+      "captureMethod": "Ordinary live server with a native sound-button click and read-only post-master output fan-out. Full-page Playwright video remains silent; separate canvas-only MediaRecorder video has actual native Opus audio. No action, simulation-clock, animation-clock or output-timestamp changes.",
+      "manifestSha256": "985e0f8250fbf35a215296c5e2b9bdc6b975957b56c8e7c76a394537516e2e80"
+    },
+    "B": {
+      "recordedAt": "2026-12-06T05:21:33.827Z",
+      "sourceSha": "72dffc1db0250eb58a975075b7a67c78e9640734",
+      "workingTreeClean": false,
+      "sourceInventory": {
+        "scope": "Listed adventure presentation and host modules, all compiled Maze and shared-package JavaScript, map view, both served fonts, both served Three build files and Three package metadata. Browser executable/system libraries and other dependency bytes are not hashed.",
+        "fileCount": 112,
+        "maximumFiles": 4096,
+        "completeDependencyGraph": false
+      },
+      "changedSourceFiles": [],
+      "sourceVerificationErrors": [],
+      "captureComplete": true,
+      "captureErrors": [],
+      "retainedNativeFile": {
+        "file": "gameplay-canvas-av.webm",
+        "observedHostMs": 1796534493920,
+        "identityScope": "Physical retained file, separate from fully acknowledged fragment counters",
+        "bytes": 5796867,
+        "sha256": "60cbc21c98745c71d52a9ced084a305086daf09039126f2c8809ad815fd564bf",
+        "final": true,
+        "error": null
+      },
+      "captureMethod": "Ordinary live server with a native sound-button click and read-only post-master output fan-out. Full-page Playwright video remains silent; separate canvas-only MediaRecorder video has actual native Opus audio. No action, simulation-clock, animation-clock or output-timestamp changes.",
+      "manifestSha256": "e872653ee216cf8353e3ad3c35302eeca78c1d49e2e3e90be920dfb119b28fa3"
+    }
+  },
+  "BCurrentCheckout": {
+    "head": "72dffc1db0250eb58a975075b7a67c78e9640734",
+    "tree": "81e8764ccd13d4ef4768e7b532d1b04ee71243d3",
+    "statusPorcelain": [
+      "?? node_modules"
+    ],
+    "manifestSourceFileHashVerification": {
+      "checked": 112,
+      "mismatches": [],
+      "missing": []
+    },
+    "nodeModulesIsSymlink": true
+  }
+}

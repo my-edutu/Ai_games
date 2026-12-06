@@ -1,0 +1,10 @@
+{
+  "scope": "Camera-owned source before root renderer integration; visual acceptance pending",
+  "sourceSha256": {
+    "public/ai-maze-escape/adventure-scene.js": "298a5df6198e1d5fe8f43d67440ebf7b938d8ca63c6f1f8ecb9472b6789139ab",
+    "public/ai-maze-escape/adventure-motion.mjs": "93363a6445e35c3b4184980ab3ff86ca6334d3bad6857bf1350d7b4159a10787",
+    "tests/phase3/maze-adventure-composition.test.cjs": "8ca886baa70a1f3967308143806270192c412b6429493a320c7772af6ffc9152",
+    "tests/tooling/maze-camera-composition.geometry.cjs": "a8f1a608f711cbf51c9751b050b4f72be7a7286acd075343e4fa4d833faa41ce"
+  },
+  "geometryWorldSourceSha256": "89e0671eab32c49797a75310dd8370ba2f6f757eb02ebc342cf6266f62dbaa96"
+}

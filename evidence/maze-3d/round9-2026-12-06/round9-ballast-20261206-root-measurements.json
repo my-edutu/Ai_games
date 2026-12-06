@@ -1,0 +1,167 @@
+{
+  "method": "Root arithmetic over every original append-only observation; full native audio/video decode is separate from subjective review. Counter rate is not a whole-run frame-interval percentile or a controlled comparison.",
+  "run": "round9-ballast-20261206",
+  "sourceCommit": "4b70af42499b0d3dff2345d617ca193109ad3e13",
+  "sourceTree": "562841f2c9a52e32d18b2bb015fdef162d8fe3e3",
+  "workingTreeCleanAtCapture": true,
+  "sourceInputsIndependentlyRehashed": 121,
+  "observations": 405,
+  "retainedManifestObservations": 256,
+  "firstObservation": {
+    "elapsed": 13.81,
+    "frames": 26
+  },
+  "lastObservation": {
+    "elapsed": 373.235,
+    "frames": 657
+  },
+  "elapsedWindowSeconds": 359.425,
+  "renderedIncrements": 631,
+  "renderedIncrementsPerSecond": 1.7555818320929262,
+  "drawCalls": {
+    "min": 60,
+    "median": 201,
+    "max": 258
+  },
+  "triangles": {
+    "min": 31192,
+    "median": 116008,
+    "max": 136560
+  },
+  "renderSubmissionCpuMs": {
+    "min": 1,
+    "median": 2.199999999254942,
+    "max": 54.79999999888241
+  },
+  "renderSceneCpuMs": {
+    "min": 2,
+    "median": 5.699999999254942,
+    "max": 301.5
+  },
+  "javascriptHeapUsedBytes": {
+    "min": 42100000,
+    "median": 42100000,
+    "max": 42100000
+  },
+  "heapScope": "Browser JS heap observation only; excludes GPU/native/process memory and does not prove absence of leaks.",
+  "maxQueuedFrames": 2,
+  "maxDroppedFrames": 0,
+  "structuralSightlineFlagObservations": [],
+  "bodyCropFlagObservations": [],
+  "cameraFramingLimitedObservations": [],
+  "checkpointPhases": {
+    "clear": 403,
+    "out": 1,
+    "hold": 1
+  },
+  "contextLostObserved": false,
+  "runs": [
+    {
+      "runToken": "824beb67",
+      "observations": 129,
+      "elapsed": [
+        13.81,
+        139.046
+      ],
+      "tickRange": [
+        10,
+        87
+      ],
+      "results": [
+        {
+          "reason": "escape",
+          "kind": "game"
+        }
+      ],
+      "maxRecoveries": 0,
+      "lastLifecycle": "intermission"
+    },
+    {
+      "runToken": "e6b764c8",
+      "observations": 131,
+      "elapsed": [
+        139.452,
+        251.622
+      ],
+      "tickRange": [
+        0,
+        70
+      ],
+      "results": [
+        {
+          "reason": "escape",
+          "kind": "game"
+        }
+      ],
+      "maxRecoveries": 0,
+      "lastLifecycle": "intermission"
+    },
+    {
+      "runToken": "c882ab3a",
+      "observations": 145,
+      "elapsed": [
+        256.162,
+        373.235
+      ],
+      "tickRange": [
+        0,
+        85
+      ],
+      "results": [],
+      "maxRecoveries": 2,
+      "lastLifecycle": "running"
+    }
+  ],
+  "native": {
+    "bytes": 13782062,
+    "sha256": "89bda5ecff9f83f3596094eedc48a50d24ae74d363de8185a910f7a8a217ccd6",
+    "durationFromPacketsSeconds": 362.398,
+    "packetSummary": {
+      "0": {
+        "packetCount": 636,
+        "firstPtsSeconds": 0,
+        "lastPtsSeconds": 361.532,
+        "lastEndSeconds": 362.032,
+        "maxInterPacketGapSeconds": 0.981000000000023,
+        "nonMonotonicPackets": 0
+      },
+      "1": {
+        "packetCount": 6007,
+        "firstPtsSeconds": 0.025,
+        "lastPtsSeconds": 362.338,
+        "lastEndSeconds": 362.398,
+        "maxInterPacketGapSeconds": 0.1039999999999992,
+        "nonMonotonicPackets": 0
+      }
+    }
+  },
+  "fullDecode": {
+    "command": [
+      "ffmpeg",
+      "-v",
+      "warning",
+      "-threads",
+      "1",
+      "-i",
+      "/workspace/scratch/8fc9c3a71c3f/maze-source/.worktrees/maze-round9-render/artifacts/maze-adventure/round9-ballast-20261206/gameplay-canvas-av.webm",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-f",
+      "null",
+      "-"
+    ],
+    "exitCode": 0,
+    "stderr": "[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 237 >= 237\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 242 >= 242\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 248 >= 248\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 252 >= 252\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 257 >= 257\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 259 >= 259\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 470 >= 470\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 487 >= 487\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 493 >= 493\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 503 >= 503\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 516 >= 516\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 524 >= 524\n[null @ 0x559dae59bc40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: 572 >= 572\n",
+    "scope": "Every native video/audio frame decoded. Not a listening, perceptual synchronization, smooth-animation or quality verdict."
+  },
+  "captureErrors": [],
+  "changedSourceFiles": [],
+  "sourceVerificationErrors": [],
+  "limits": [
+    "Sparse software-rendered native cadence.",
+    "Separate captures and changing scenes do not establish causal performance improvement.",
+    "No target-hardware, long-running reliability, listening or commercial-quality approval."
+  ]
+}
